@@ -1,6 +1,6 @@
 # Pod Spaces
 
-*Tellipod pod ontology — concept summary, updated 2026-11-17*
+*Elepod pod ontology — concept summary, updated 2026-11-17*
 
 ## The problem
 
@@ -8,7 +8,7 @@ A pod's **category tags** (`pod:categoryTag`, drawn from `podcat:PodCategorySche
 
 Before pods were flattened, nesting carried that missing fact. A pod placed beneath the pod about a person (Alice › People › Immediate Family › Paula › Things) belonged to that person's life, and the whole Person branch of the taxonomy could be reused there. Removing nesting removed this second axis.
 
-Without pod spaces Tellipod is really only convenient for organizing information about one's self. It doesn't scale to more complex situations such as when one has to take care of a child or aging parent. For example Alice, Paula and Sophia may all have different primary care physicians, without pod spaces the user is forced to manually add #Paula or #Sophia tags to pods and search by these tags to distinguish the pods related to these people. The newbie user can indeed use user tags to do this, but when there is a lot of information about, say, Paula or Sophia, creating a separate pod space is much more convenient: no need to add user tags like #Sophia and instead of adding #Sophia to the view filter, just use the pod space switcher control. 
+Without pod spaces Elepod is really only convenient for organizing information about one's self. It doesn't scale to more complex situations such as when one has to take care of a child or aging parent. For example Alice, Paula and Sophia may all have different primary care physicians, without pod spaces the user is forced to manually add #Paula or #Sophia tags to pods and search by these tags to distinguish the pods related to these people. The newbie user can indeed use user tags to do this, but when there is a lot of information about, say, Paula or Sophia, creating a separate pod space is much more convenient: no need to add user tags like #Sophia and instead of adding #Sophia to the view filter, just use the pod space switcher control. 
 
 **Pod spaces** restore it without bringing back nesting.
 

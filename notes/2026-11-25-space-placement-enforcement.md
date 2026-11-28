@@ -1,6 +1,6 @@
 # Space Placement Enforcement
 
-*Tellipod pod ontology — concept summary, updated 2026-11-25*
+*Elepod pod ontology — concept summary, updated 2026-11-25*
 
 ## The question
 
@@ -26,7 +26,7 @@ The app then offers "Move to ⟨space name⟩?" when the tag is added or the for
 
 The relation exception is what keeps the hint quiet on the relationship pod. In the example, the *Sophia Walker* pod has Sophia as its form topic and she is the subject of Alice's space for Sophia, but its tag, Immediate Family, sits under People, so no hint appears. The same holds for *Paula Walker* (Immediate Family), *Ginger* (Pets) and *Acme* (Work). *Sophia's Health*, whose form topic is the subject of the space it already sits in, triggers nothing either. Had Alice filed *Sophia's Health* in her default space, the hint would have offered to move it.
 
-## 2. Telli as placement coach (future)
+## 2. Assistant as placement coach (future)
 
 The hint cannot see:
 
@@ -34,15 +34,15 @@ The hint cannot see:
 - a pod with no category tag;
 - a form topic that is not yet any space's subject, where the right answer may be "create a space for this party" — suggested only when the user already keeps several pods about that party's own life.
 
-These need judgment, so they go to the user's personal agent. As the user creates, tags and moves pods, Telli notices a pod that by the rule belongs elsewhere, and suggests the change in the Telli chat, giving its reason in the rule's own terms. It never moves a pod itself.
+These need judgment, so they go to the user's Assistant. As the user creates, tags and moves pods, Assistant notices a pod that by the rule belongs elsewhere, and suggests the change in the Assistant chat, giving its reason in the rule's own terms. It never moves a pod itself.
 
 This waits on two things the initial implementation does not have:
 
-- **read-only access to the user's list of spaces and their subjects**, since the PACRs currently confine the agent to the current pod. Spaces are not pod content and belong to the user alone, so this may be safe to grant early. It is tracked in [open-items.md](open-items.md#space-placement).
+- **read-only access to the user's list of spaces and their subjects**, since the ACRs currently confine the agent to the current pod. Spaces are not pod content and belong to the user alone, so this may be safe to grant early. It is tracked in [open-items.md](open-items.md#space-placement).
 - **a proactive mode**, in which the agent reacts to the user's pod actions rather than only to the user's messages.
 
 ## Where it is documented
 
 - app-behavior.md, [Pod Spaces](../app-behavior.md#pod-spaces): "Placement is half enforced", and the placement hint.
-- app-behavior.md, [Use Cases](../personal-agent.md#coaching-and-auto-filing): the fourth use case, Coaching pod placement.
-- notes/open-items.md, Space placement item 2: Telli's access to the user's spaces.
+- app-behavior.md, [Use Cases](../assistant.md#coaching-and-auto-filing): the fourth use case, Coaching pod placement.
+- notes/open-items.md, Space placement item 2: Assistant's access to the user's spaces.

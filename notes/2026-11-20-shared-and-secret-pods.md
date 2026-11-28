@@ -1,6 +1,6 @@
 # Shared and Secret Pods
 
-*Tellipod pod ontology — concept summary, 2026-11-20*
+*Elepod pod ontology — concept summary, 2026-11-20*
 
 ## The problem
 

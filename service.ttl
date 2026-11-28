@@ -11,13 +11,13 @@
 @base <http://mee.foundation/ontologies/service> .
 
 <http://mee.foundation/ontologies/service> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/service/3.0.4> ;
-    dc:date "2026-11-21"^^xsd:date ;
-    owl:versionInfo "Version 3.0.4 - service:actsFor comment refers to pod:moduleTag"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/service/3.1.0> ;
+    dc:date "2026-11-28"^^xsd:date ;
+    owl:versionInfo "Version 3.1.0 - service:PersonalAgent renamed to service:Assistant"@en ;
     owl:imports <https://w3id.org/cco-domains/cco/AgentOntology> ,
                 <http://mee.foundation/ontologies/prov-upper-subset> ;
     rdfs:label "Service Ontology"@en ;
-    rdfs:comment """Service Ontology for the Tellipod App.
+    rdfs:comment """Service Ontology for the Elepod App.
                     Describes the non-human services a person invites to collaborate inside a
                     shared pod — the second kind of first-class, member-capable participant,
                     peer to persona.ttl (models Person). A service is not a service plus some
@@ -25,7 +25,7 @@
                     service:Service classes below, and every one of them is a service the app
                     can run. The file also defines two pieces of software that are deliberately
                     not service:Service subclasses, since neither ever joins a pod: a user's
-                    service:PersonalAgent and the language model it uses, a
+                    service:Assistant and the language model it uses, a
                     service:LLMService.
                     A pod's members are only ever
                     p:Person or service:Service individuals: o:Organization
@@ -43,7 +43,7 @@
                     http://mee.foundation/ontologies/prov-upper-subset), a hand-curated subset
                     of the W3C PROV Ontology (PROV-O), since a service:Service is also a
                     real-world instance of prov:Agent, its software kinds
-                    (service:AgentService, service:PersonalAgent,
+                    (service:AgentService, service:Assistant,
                     service:LLMService) are prov:SoftwareAgent, and service:actsFor is a narrower case of PROV-O's
                     prov:actedOnBehalfOf delegation relation — see each term's own comment
                     below for the exact alignment triples."""@en .
@@ -82,7 +82,7 @@ service:Service rdf:type owl:Class ;
                     (service:siteDomain), with no member or organization it is known to act
                     for. The concrete service the app ships is service:ArcaBackup, a leaf
                     under service:AgentService. A user's AI agent is not a service:Service at
-                    all: it is a service:PersonalAgent, which never joins a pod. No class here
+                    all: it is a service:Assistant, which never joins a pod. No class here
                     is declared owl:disjointWith any other, since one real service can
                     legitimately be more than one kind at once. rdfs:subClassOf cco:ont00001017 (CCO Agent,
                     "A Material Entity that bears an Agent Capability", itself a
@@ -148,17 +148,17 @@ service:AgentService rdf:type owl:Class ;
 service:actsFor rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf prov:actedOnBehalfOf ;
     rdfs:domain [ rdf:type owl:Class ;
-                  owl:unionOf ( service:AgentService service:PersonalAgent ) ] ;
+                  owl:unionOf ( service:AgentService service:Assistant ) ] ;
     rdfs:range p:Person ;
     rdfs:label "acts for"@en ;
-    rdfs:comment """Identifies the one p:Person this agent service or personal agent is a
+    rdfs:comment """Identifies the one p:Person this agent service or Assistant is a
                     delegate for — e.g. Alice's own backup service carries
                     service:actsFor :Self. Required, exactly one value on both: a
                     service:AgentService is always invited into a pod by, and acts on behalf
                     of, exactly one person, never independently — a second member who wants
                     their own agent invites a separate service:AgentService individual of
                     their own, with its own service:actsFor value — and a
-                    service:PersonalAgent belongs to exactly one user. That one-principal rule is
+                    service:Assistant belongs to exactly one user. That one-principal rule is
                     also why a pod:moduleTag (pod.ttl) written by an agent service is
                     never propagated on a share: the tag means something only in the instance
                     of the member the service acts for. The range is p:Person alone, not the
@@ -192,15 +192,15 @@ service:ArcaBackup rdf:type owl:Class ;
 
 
 #################################################################
-#    Personal Agent
+#    Assistant
 #################################################################
 
-service:PersonalAgent rdf:type owl:Class ;
+service:Assistant rdf:type owl:Class ;
     rdfs:subClassOf cco:ont00001017 ,  # CCO Agent
                     prov:SoftwareAgent ;
-    rdfs:label "Personal Agent"@en ;
+    rdfs:label "Assistant"@en ;
     rdfs:comment """A user's own AI agent, acting for that one user alone (service:actsFor,
-                    required exactly once) under rules the user sets, the Personal Agent
+                    required exactly once) under rules the user sets, the Assistant
                     Control Rules (app-behavior.md). It runs in the user's own app and talks
                     with the user in a secret chat that belongs to no pod. It is never a pod
                     member: whatever it writes into a pod — a note edit, a tool graph, a chat
@@ -215,10 +215,10 @@ service:PersonalAgent rdf:type owl:Class ;
                     service:AgentService carries."""@en .
 
 service:usesLLM rdf:type owl:ObjectProperty ;
-    rdfs:domain service:PersonalAgent ;
+    rdfs:domain service:Assistant ;
     rdfs:range service:LLMService ;
     rdfs:label "uses LLM"@en ;
-    rdfs:comment """The language model that produces this personal agent's replies and
+    rdfs:comment """The language model that produces this Assistant's replies and
                     contributions. Required, exactly one value."""@en .
 
 
@@ -230,11 +230,11 @@ service:LLMService rdf:type owl:Class ;
     rdfs:subClassOf cco:ont00001017 ,  # CCO Agent
                     prov:SoftwareAgent ;
     rdfs:label "LLM Service"@en ;
-    rdfs:comment """A large language model a service:PersonalAgent uses. Directly
+    rdfs:comment """A large language model a service:Assistant uses. Directly
                     instantiable: a model with no vendor class of its own (e.g. one an
                     individual hosts themselves) is typed service:LLMService and nothing
                     more. Who runs it is recorded by service:hostedBy. Not a
-                    service:Service, for the same reason as service:PersonalAgent: it never
+                    service:Service, for the same reason as service:Assistant: it never
                     joins a pod."""@en .
 
 service:hostedBy rdf:type owl:ObjectProperty ;
@@ -256,10 +256,10 @@ service:hostedBy rdf:type owl:ObjectProperty ;
 service:ChatGPT rdf:type owl:Class ;
     rdfs:subClassOf service:LLMService ;
     rdfs:label "ChatGPT"@en ;
-    rdfs:comment """OpenAI's ChatGPT, as the language model behind a service:PersonalAgent.
+    rdfs:comment """OpenAI's ChatGPT, as the language model behind a service:Assistant.
                     Carries no service:providedBy, since the class already names the vendor;
                     who runs a particular instance is recorded by service:hostedBy. See
-                    app-behavior.md's Personal Agent section for what the agent does with
+                    app-behavior.md's Assistant section for what the agent does with
                     it."""@en .
 
 

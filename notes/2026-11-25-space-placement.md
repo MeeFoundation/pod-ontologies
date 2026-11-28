@@ -1,6 +1,6 @@
 # Space Placement
 
-*Tellipod pod ontology — concept summary, updated 2026-11-25*
+*Elepod pod ontology — concept summary, updated 2026-11-25*
 
 ## The question
 

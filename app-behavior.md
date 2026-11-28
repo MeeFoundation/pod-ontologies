@@ -1,6 +1,6 @@
 # App Behavior
 
-This file continues [README.md](README.md) and [example.md](example.md), which describe the Category, Pod, Graph, Persona, Organization, and Service ontologies and illustrate them with a worked example. This file documents how the app behaves *on top of* that data — pod lifecycle, storage, sharing, permissions, naming/renaming, what actions a user can take on a pod, what happens when a shared pod arrives somewhere new, and so on. The user's personal agent, Telli, is documented separately, in [personal-agent.md](personal-agent.md).
+This file continues [README.md](README.md) and [example.md](example.md), which describe the Category, Pod, Graph, Persona, Organization, and Service ontologies and illustrate them with a worked example. This file documents how the app behaves *on top of* that data — pod lifecycle, storage, sharing, permissions, naming/renaming, what actions a user can take on a pod, what happens when a shared pod arrives somewhere new, and so on. The user's Assistant, Assistant, is documented separately, in [assistant.md](assistant.md).
 
 Nothing in this file changes any `.ttl` file or DataBook triple — every rule here is app-level behavior, not an ontology rule. This file is also written at the **user level** throughout: it describes what a member can do and sees in the app, not how the PDN layer beneath implements it. The two can legitimately differ, and where they do this file follows the user's view — see [Tool & Member Info Permissions](#tool--member-info-permissions) for the case where they diverge most visibly.
 
@@ -26,7 +26,7 @@ A pod's own **name** is a separate, purely display-level choice, independent of 
 
 ### Scaffolding: This Repo's Filesystem Tree
 
-The app does not exist yet, so this repository carries its worked example on disk, under `example/pod-spaces/`: one folder per pod space, and in it one folder per pod in that space, `example/pod-spaces/<Space>/<Name>/`, no pod folder nested inside another, each marked as a pod by a reserved `_pod-attachments` folder directly inside it, holding that pod's structured content as a `.databook.md` file, its note, when it has any content, as a Markdown file named after the folder (a stand-in approximating what the app's Markdown export of the note would write, not the note's own format; an empty note has no file), the holding member's own meta note, when they have written one, as a Markdown file `<Name>.meta.md` beside it, and its attachments inside the reserved folder. **All of that is development scaffolding** — a way to carry, validate and diagram real pod content before there is an app to hold it — and none of it is a commitment about how Tellipod stores anything. It is specified in [Development Scaffolding](pod-databook.md#development-scaffolding) in pod-databook.md, which is the file to read wherever this repo's layout and the model above appear to disagree; [storage.md](storage.md) draws the boundary between the two.
+The app does not exist yet, so this repository carries its worked example on disk, under `example/pod-spaces/`: one folder per pod space, and in it one folder per pod in that space, `example/pod-spaces/<Space>/<Name>/`, no pod folder nested inside another, each marked as a pod by a reserved `_pod-attachments` folder directly inside it, holding that pod's structured content as a `.databook.md` file, its note, when it has any content, as a Markdown file named after the folder (a stand-in approximating what the app's Markdown export of the note would write, not the note's own format; an empty note has no file), the holding member's own meta note, when they have written one, as a Markdown file `<Name>.meta.md` beside it, and its attachments inside the reserved folder. **All of that is development scaffolding** — a way to carry, validate and diagram real pod content before there is an app to hold it — and none of it is a commitment about how Elepod stores anything. It is specified in [Development Scaffolding](pod-databook.md#development-scaffolding) in pod-databook.md, which is the file to read wherever this repo's layout and the model above appear to disagree; [storage.md](storage.md) draws the boundary between the two.
 
 <p align="center"><img src="images/folder-mapping.png" alt="This repo's scaffolding: a pod-spaces folder holding one folder per pod space and, in each, one folder per pod, one of them expanded to show its pod DataBook, its note file, and its _pod-attachments folder holding three attachments"></p>
 
@@ -235,7 +235,7 @@ Every pod sits in exactly one of the member's own **pod spaces** — the life it
 **Placement is half enforced.** README's [placement rule](README.md#placing-pods-in-spaces) — a pod sits in the space of the party whose life its category tag describes — has two halves, and the app enforces only the first. *Which kind of life* is enforced: every category tag must fall under its space's root, so an Organization- or Pet-branch tag can never sit in a Person-rooted space, and a move or a space deletion drops any tag that would break this. *Whose life*, among spaces sharing a root, is not and cannot be: a child's height tagged Health & Wellness is as valid in the parent's default space as in the child's, since nothing in the data says whose health it is. That half is a recommendation, and the app helps with it in two ways:
 
 - **A placement hint.** When a pod's form topic is the subject of one of the user's *other* spaces, and none of its category tags names a party's relation to the space's subject — in the Person branch, a concept under People, Pets, Work or Groups — the pod is probably in the wrong space, and the app offers to move it there ("Move to ⟨space name⟩?") as the tag is added or the form created. The hint reads only the pod's own form topics and tags and the user's own spaces, and needs no agent. The user may decline it, and it is not offered again for that pod.
-- **The user's personal agent**, for what the hint cannot see: a pod with no form topic, a pod with no category tag, or a form topic that is no space's subject yet. See placement coaching under [Coaching and Auto-Filing](personal-agent.md#coaching-and-auto-filing) in personal-agent.md.
+- **The user's Assistant**, for what the hint cannot see: a pod with no form topic, a pod with no category tag, or a form topic that is no space's subject yet. See placement coaching under [Coaching and Auto-Filing](assistant.md#coaching-and-auto-filing) in assistant.md.
 
 Spaces form a flat set, and so do the pods in each. A space, its name, root and subject, and which space a pod sits in are all the member's own, never shared pod content.
 
@@ -279,7 +279,7 @@ It could then ask follow-up questions: "Do you know the name of the bank that is
 
 #### Tidy
 
-The app uses entity recognition to turn a message in the pod's chat into a form tool in the same pod. Suppose a neighbor in a neighborhood pod asks whether anyone knows a good plumber, and the user replies with the name and contact information of one they like to use. Tidy turns the reply into a form holding the plumber's name, phone number and email, parsed into fields and values. A [personal agent](personal-agent.md#future-experiences) could one day go further, creating a new pod about the user's relationship with the plumber — a use case that waits on PACR capabilities the first release withholds (see [Future Experiences](personal-agent.md#future-experiences) in personal-agent.md).
+The app uses entity recognition to turn a message in the pod's chat into a form tool in the same pod. Suppose a neighbor in a neighborhood pod asks whether anyone knows a good plumber, and the user replies with the name and contact information of one they like to use. Tidy turns the reply into a form holding the plumber's name, phone number and email, parsed into fields and values. A [Assistant](assistant.md#future-experiences) could one day go further, creating a new pod about the user's relationship with the plumber — a use case that waits on ACR capabilities the first release withholds (see [Future Experiences](assistant.md#future-experiences) in assistant.md).
 
 
 ### Finding Pods by Name
@@ -325,7 +325,7 @@ Space links are computed each time a list is drawn, from each pod's derived subj
 
 ### Finding Pods by Property
 
-Tags are not the only way to gather pods. The user — or their [personal agent](personal-agent.md), working on their behalf — can also search for every pod whose tool graph carries a given **property**, and get back the same flat list of pod links a tag search returns.
+Tags are not the only way to gather pods. The user — or their [Assistant](assistant.md), working on their behalf — can also search for every pod whose tool graph carries a given **property**, and get back the same flat list of pod links a tag search returns.
 
 The worked example is the one a tag would otherwise have handled: "show me every pod where I hold a loyalty program." That is a search for `sa:loyaltyProgramID` (see [Service Accounts Ontology](other-ontologies.md#service-accounts-ontology) in other-ontologies.md), and it returns every pod whose tool graph records a loyalty program membership number, without anyone having had to label those pods. For a worked case, see example.md's [Travel Providers](example.md#travel-providers).
 
@@ -387,7 +387,7 @@ A pod that carries a chat tool (`pod:Chat`) shows a Chat area, the tool's contri
 
 The chat projects its messages into the pod graph, like every tool, and the Chat area renders from that graph (see [The Pod Graph](README.md#the-pod-graph) in README.md). Every message's triples reach every member, like the rest of the pod's shared content.
 
-A user's own personal agent is not a member, and the user does not talk with it in a pod's chat area; how it can appear in a pod's group stream is described in [personal-agent.md](personal-agent.md#posting-in-a-pods-chat).
+A user's own Assistant is not a member, and the user does not talk with it in a pod's chat area; how it can appear in a pod's group stream is described in [assistant.md](assistant.md#posting-in-a-pods-chat).
 
 ### Inviting Services
 
@@ -427,7 +427,7 @@ One is documented here:
 |---|---|---|
 | Arca Backup | `s:ArcaBackup` (an `s:AgentService`) | Backs up the member's own copy of a pod, acting for that one member |
 
-A user's AI agent is not a service: it is a [personal agent](personal-agent.md), which never joins a pod and is described in personal-agent.md.
+A user's AI agent is not a service: it is a [Assistant](assistant.md), which never joins a pod and is described in assistant.md.
 
 An `s:ServiceProvider` — an organization's own service, such as a bank's — is equally a service by this definition; it simply acts for the organization that provides it rather than for a member, and the app does not ship its code. So is an `s:WebsiteService`, the website a credential is issued by or presented to, known by its `s:siteDomain`. The app runs no code for one: either the site takes no part in the pod and the app simply mints its member, or the site supports the Pod Interface natively and takes part as an `s:ServiceProvider` would — see [Browser Extension](#browser-extension) below.
 
@@ -440,7 +440,7 @@ This is why an invited service needs no special-case permission logic anywhere i
 - **Read access is unrestricted across the pod** — every member, human or service, can read the note, the group chat stream, every member's and every tool's claims, and attachment metadata.
 - **Write access is scoped to the caller's own claimant identity** — a service creates, updates and deletes only the claims it claims itself. It can edit the shared note and add attachments like any member, but it can never write to another party's `pod:member` graph or tool graph.
 - **A service is never an owner.** It cannot be promoted (`pod:owner`'s range is `p:Person`), so it permanently sits at the non-owner baseline: it cannot delete another member's claims or attachments, and it cannot delete the pod for everyone.
-- **Its access is its principal's access.** An `s:AgentService` operates with the access of the one member it `s:actsFor`, never more — inviting an agent service grants it nothing its principal did not already have. A personal agent is not a member and reaches a pod as its user (see [Overview](personal-agent.md#overview) in personal-agent.md).
+- **Its access is its principal's access.** An `s:AgentService` operates with the access of the one member it `s:actsFor`, never more — inviting an agent service grants it nothing its principal did not already have. An Assistant is not a member and reaches a pod as its user (see [Overview](assistant.md#overview) in assistant.md).
 - **Hidden [module tags](README.md#tags) are namespace-scoped.** A module searches, reads, adds and deletes only the `pod:moduleTag` nodes carrying its own developer's `pod:tagNamespace`; another module's are neither readable nor writable, and none of them is exposed to the user's own UI at all.
 
 What a service does *beyond* the pod — call an LLM, read an address book, write a backup — is its own business and is not the Pod Interface's concern. The interface's job is that everything arriving back *in* the pod arrives through the same door, under the same rules, as a person's own edits.
@@ -469,7 +469,7 @@ That tag stays in the syncing member's own copy and is never shared: it is that 
 
 ### Browser Extension
 
-This connector (`pod:Browser`) connects the app to a standalone web browser on the member's own device, letting the app act as the person's **digital wallet** for credentials of any format (e.g. a W3C verifiable credential or a KERI ACDC). It is not a service, and it needs a Tellipod browser extension installed in that browser: the extension is what sees a site offer or ask for a credential, and what carries the credential between the site and the app. It never joins a pod as a member. The party in a credential's pod is the site itself, recorded as an `s:WebsiteService` member known by its `s:siteDomain`, and the extension is only the channel between the two.
+This connector (`pod:Browser`) connects the app to a standalone web browser on the member's own device, letting the app act as the person's **digital wallet** for credentials of any format (e.g. a W3C verifiable credential or a KERI ACDC). It is not a service, and it needs an Elepod browser extension installed in that browser: the extension is what sees a site offer or ask for a credential, and what carries the credential between the site and the app. It never joins a pod as a member. The party in a credential's pod is the site itself, recorded as an `s:WebsiteService` member known by its `s:siteDomain`, and the extension is only the channel between the two.
 
 A credential is kept as a pod [attachment](#pod-contents), stored exactly as the issuer sent it, never parsed into a graph: its signature has to verify for whoever it is later presented to, and re-serializing it would break that. As an attachment, it would travel with the pod if the pod were ever shared with a person. The `pod:Browser` connector itself holds nothing; it is the member's connection to the extension and their view of the credentials the pod holds, and the app puts one on the person's own copy of every pod the two flows below find or create.
 

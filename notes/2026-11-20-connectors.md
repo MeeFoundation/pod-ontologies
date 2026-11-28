@@ -1,13 +1,13 @@
 # Connectors
 
-*Tellipod pod ontology — concept summary, 2026-11-20*
+*Elepod pod ontology — concept summary, 2026-11-20*
 
 ## The problem
 
 `pod:Tool` covered two different things:
 
 - **Content tools** — a form, a calendar, a drawing canvas, a map. These hold data inside the pod that every member shares. A form tool holds one graph per claiming member, all about the tool's single `pod:formTopic`.
-- **Device links** — an address-book sync (`pod:Contacts`), a connection to a web browser through the Tellipod extension (`pod:Browser`). These hold no pod content. They link one member's copy of the pod to something on that member's own device.
+- **Device links** — an address-book sync (`pod:Contacts`), a connection to a web browser through the Elepod extension (`pod:Browser`). These hold no pod content. They link one member's copy of the pod to something on that member's own device.
 
 All of them sat on `pod:SharedPod` via `pod:tool`, so a device link was treated as shared content, and it can't be. A member on an Android phone gets nothing from another member's Apple Contacts link, and a member without the browser extension gets nothing from another member's browser connection.
 

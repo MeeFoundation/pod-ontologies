@@ -9,7 +9,7 @@ description: >
   specific trip Alice is planning with her spouse Dave. A two-member pod, Alice and Dave, each
   with a self-claimed member entry (graph-66, graph-68). The trip itself is backed by two tool
   graphs sharing one subject (:Kyoto_Trip_2027), one per member, each with a distinct claimant —
-  Alice's own draft itinerary (graph-69), worked out with her personal agent and claimed by her,
+  Alice's own draft itinerary (graph-69), worked out with her Assistant and claimed by her,
   and Dave's own contribution (graph-91) — reaching pod:formGraph's real upper bound (one graph
   per member, see YAML-8) and mirroring how a tool's topic may be claimed from more than one side
   (see the Medical Appointment pod's two "Med. Appt mt." squares in README.md's Representative
@@ -117,7 +117,7 @@ This graph is the pod's second required `member` entry — Dave's own self-claim
 
 #### Overview
 
-This graph is one of the pod's two tool graphs — Alice's own claim about the trip itself, backing the pod's derived subject `:Kyoto_Trip_2027` with a real graph claimed by her directly (see YAML-4). It holds her draft itinerary, which she works out turn by turn with her personal agent in her secret agent chat (see app-behavior.md's Personal Agent section). The agent appears nowhere in the graph: it writes as Alice, so the claim is hers, revised in place rather than replaced each turn. Typed `itineraries:Itinerary`, validated by the `ItineraryShape` per-template SHACL shape, which requires only a human-readable label or description rather than any structured trip-planning fields. This graph and Dave's ([graph 91](#graph-91)) share the same subject but a different claimant — mirroring the Medical Appointment pod's two "Med. Appt mt." squares (see README.md's Representative Pods diagram), where one tool's topic is claimed from each side.
+This graph is one of the pod's two tool graphs — Alice's own claim about the trip itself, backing the pod's derived subject `:Kyoto_Trip_2027` with a real graph claimed by her directly (see YAML-4). It holds her draft itinerary, which she works out turn by turn with her Assistant in her secret agent chat (see app-behavior.md's Assistant section). The agent appears nowhere in the graph: it writes as Alice, so the claim is hers, revised in place rather than replaced each turn. Typed `itineraries:Itinerary`, validated by the `ItineraryShape` per-template SHACL shape, which requires only a human-readable label or description rather than any structured trip-planning fields. This graph and Dave's ([graph 91](#graph-91)) share the same subject but a different claimant — mirroring the Medical Appointment pod's two "Med. Appt mt." squares (see README.md's Representative Pods diagram), where one tool's topic is claimed from each side.
 
 #### Graph
 
@@ -134,7 +134,7 @@ This graph is one of the pod's two tool graphs — Alice's own claim about the t
 :Kyoto_Trip_2027 rdf:type owl:NamedIndividual ,
                           itineraries:Itinerary ;
     rdfs:label "Kyoto Trip, Spring 2027"@en ;
-    rdfs:comment "Draft itinerary, refined turn by turn with Alice's personal agent: cherry blossom season in Kyoto and Nara, proposed late-March dates, and a shortlist of ryokan lodging near Higashiyama."@en .
+    rdfs:comment "Draft itinerary, refined turn by turn with Alice's Assistant: cherry blossom season in Kyoto and Nara, proposed late-March dates, and a shortlist of ryokan lodging near Higashiyama."@en .
 ```
 
 <a id="graph-91"></a>

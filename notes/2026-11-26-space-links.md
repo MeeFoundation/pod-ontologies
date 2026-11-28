@@ -1,6 +1,6 @@
 # Space Links
 
-*Tellipod pod ontology — concept summary, updated 2026-11-26*
+*Elepod pod ontology — concept summary, updated 2026-11-26*
 
 ## The need
 

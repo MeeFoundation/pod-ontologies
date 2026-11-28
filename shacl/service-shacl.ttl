@@ -11,8 +11,8 @@
 
 <http://mee.foundation/ontologies/service/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/service> ;
-    owl:versionIRI <http://mee.foundation/ontologies/service/shapes/3.0.0> ;
-    dc:date "2026-10-28"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/service/shapes/3.1.0> ;
+    dc:date "2026-11-28"^^xsd:date ;
     rdfs:label "Service Ontology SHACL Validation Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the Service Ontology."@en .
 
@@ -107,21 +107,21 @@
 
 
 #################################################################
-#  Personal Agent
+#  Assistant
 #################################################################
 
-:PersonalAgentShape
+:AssistantShape
     a sh:NodeShape ;
-    sh:targetClass service:PersonalAgent ;
+    sh:targetClass service:Assistant ;
 
-    # service:actsFor — required, exactly one value: a personal agent
+    # service:actsFor — required, exactly one value: an Assistant
     # belongs to exactly one user.
     sh:property [
         sh:path service:actsFor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class p:Person ;
-        sh:message "A service:PersonalAgent must have exactly one service:actsFor value, a single p:Person."@en
+        sh:message "A service:Assistant must have exactly one service:actsFor value, a single p:Person."@en
     ] ;
 
     # service:usesLLM — required, exactly one value.
@@ -130,9 +130,9 @@
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class service:LLMService ;
-        sh:message "A service:PersonalAgent must have exactly one service:usesLLM value, a single service:LLMService."@en
+        sh:message "A service:Assistant must have exactly one service:usesLLM value, a single service:LLMService."@en
     ] ;
-    sh:message "Personal Agent validation."@en .
+    sh:message "Assistant validation."@en .
 
 
 #################################################################

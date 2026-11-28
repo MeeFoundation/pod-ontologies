@@ -4,7 +4,7 @@
 
 Apple Contacts is reached through a **connector** (`pod:Contacts`), not a service and not a tool. It never joins a pod as a member, and it is not shared content either: it links one member's own copy of a pod to the address book on that member's own device. See app-behavior.md's Connectors section.
 
-Tellipod can hold nearly everything an Apple Contacts card holds, and a great deal more: many graphs about one person, claims made by different people, and links to other people as real individuals rather than free-text names. Importing from Apple Contacts into the app is therefore mostly straightforward, but exporting from the app back to Apple Contacts means flattening, and that requires explicit design decisions. Round-tripping losslessly is achievable but requires an anchor strategy (see below).
+Elepod can hold nearly everything an Apple Contacts card holds, and a great deal more: many graphs about one person, claims made by different people, and links to other people as real individuals rather than free-text names. Importing from Apple Contacts into the app is therefore mostly straightforward, but exporting from the app back to Apple Contacts means flattening, and that requires explicit design decisions. Round-tripping losslessly is achievable but requires an anchor strategy (see below).
 
 There are two levels to address:
 
@@ -16,7 +16,7 @@ Apple Contacts' core design assumption is **one card per person**, with everythi
 
 The app follows the same design assumption. When exporting a person to Apple Contacts, **all N of that person's graphs are merged into a single vCard**. Each field value carries the label from the graph it came from (e.g. a phone number from a work graph gets the `work` label). If two different work graphs both contribute a phone number, the vCard will have two `work` phone numbers — this is correct and consistent with how vCard works.
 
-**Import (Apple Contacts → the app):** each contact record becomes a graph. Most standard vCard fields have direct counterparts in the persona ontology: names, phone numbers, email addresses, postal addresses, organization, job title, birthday, anniversary and photo. A few map less cleanly and need checking against `persona.ttl` before an implementation relies on them. Notes have no per-person field. Social profiles and URLs may be represented differently. Related names are free-text names in vCard, but in Tellipod they are links to other `p:Person` individuals, so on import each one must either be matched to a person the user already has or be kept as a plain name.
+**Import (Apple Contacts → the app):** each contact record becomes a graph. Most standard vCard fields have direct counterparts in the persona ontology: names, phone numbers, email addresses, postal addresses, organization, job title, birthday, anniversary and photo. A few map less cleanly and need checking against `persona.ttl` before an implementation relies on them. Notes have no per-person field. Social profiles and URLs may be represented differently. Related names are free-text names in vCard, but in Elepod they are links to other `p:Person` individuals, so on import each one must either be matched to a person the user already has or be kept as a plain name.
 
 **Export (the app → Apple Contacts):** merge all graphs for the person into a single vCard. Map the part of life each value belongs to (work, personal, family, etc.) to the corresponding vCard label. Multiple values under the same label are permitted and expected.
 

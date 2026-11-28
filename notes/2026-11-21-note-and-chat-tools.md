@@ -1,6 +1,6 @@
 # Note and Chat Tools
 
-*Tellipod pod ontology — concept summary, 2026-11-21*
+*Elepod pod ontology — concept summary, 2026-11-21*
 
 ## The concept
 

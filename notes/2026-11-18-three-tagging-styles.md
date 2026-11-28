@@ -1,4 +1,4 @@
-# Three Tagging Styles in the Tellipod Example
+# Three Tagging Styles in the Elepod Example
 
 *Summary of changes made 2026-11-18 to `example.md`, `app-behavior.md` and `README.md` in pod-ontologies.*
 

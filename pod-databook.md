@@ -2,11 +2,11 @@
 
 ## Development Scaffolding
 
-**This file specifies an artifact that will not exist once the Tellipod app ships, and describes a
-filesystem layout that will not exist either.** Tellipod persists no data in the user's filesystem at all:
+**This file specifies an artifact that will not exist once the Elepod app ships, and describes a
+filesystem layout that will not exist either.** Elepod persists no data in the user's filesystem at all:
 a pod's entire content — everything this document describes, plus the note, the attachments and the
 chat — lives in a protected, app-managed store, encrypted at
-rest. See [storage.md](storage.md) for that decision and the reasoning behind it. A running Tellipod
+rest. See [storage.md](storage.md) for that decision and the reasoning behind it. A running Elepod
 produces no folders, no `.databook.md` file, and no files of any kind.
 
 The app does not exist yet, and `example/pod-spaces/` is how this project carries, validates and diagrams
@@ -126,20 +126,20 @@ format the right shape for that job.
 be navigated, inspected, and edited with ordinary tools, which is the only way it can be worked on
 before there is an app. Maintaining this repo's own example pods in VS Code and Claude Code is the
 demonstration: everything the format carries is legible as text, and anything wrong with it is
-visible in a diff. That property belongs to the scaffolding rather than to Tellipod, and it is worth being
+visible in a diff. That property belongs to the scaffolding rather than to Elepod, and it is worth being
 clear about what it does not buy: a format made of ordinary files in ordinary folders was once also
-an argument that Tellipod's storage could interoperate with a PKM vault such as Obsidian. It cannot, and
-that argument is retired — Tellipod writes no files for a vault to see.
+an argument that Elepod's storage could interoperate with a PKM vault such as Obsidian. It cannot, and
+that argument is retired — Elepod writes no files for a vault to see.
 
 **It is machine-verifiable.** The format is constrained from three directions: SHACL shapes
 validate a pod's synthesized triples, [integrity.md](integrity.md)'s checks cover what SHACL cannot
 express, and [CLAUDE.md](CLAUDE.md) records the conventions behind both. Together they are a
 diagnostic independent of the app — a second reading of the same rules, against which whatever
-validation Tellipod implements internally can be checked. A single implementation has nothing to disagree
+validation Elepod implements internally can be checked. A single implementation has nothing to disagree
 with.
 
 The format will change, though. It has so far been exercised by one worked example and the
-validation pipeline around it, not by an implementation, and the Tellipod implementation team will find
+validation pipeline around it, not by an implementation, and the Elepod implementation team will find
 requirements it does not yet meet — a field that has to be added, a convention that holds across the
 example pods but not across a real user's, a distinction that only matters once pods are syncing
 between real instances. The largest known gap is tools: four of the six kinds have no data format
@@ -150,7 +150,7 @@ keeps a proposed change honest is that [integrity.md](integrity.md)'s checks and
 
 ## Filename Convention
 
-**Scaffolding only.** At runtime there is no file and so no filename; nothing in a running Tellipod
+**Scaffolding only.** At runtime there is no file and so no filename; nothing in a running Elepod
 depends on any of this section. It governs the DataBooks in this repo, and it is what integrity.md's
 FS-5 and YAML-5 read.
 
@@ -219,7 +219,7 @@ event in the pod's membership store; the id itself is not stored.
 A founding event is valid only when the id recomputed from its fields matches and its signature
 verifies (see [Deriving and Checking a Pod Id](app-behavior.md#deriving-and-checking-a-pod-id)).
 This is what prevents a member from feeding a device that already knows the id (from its identity's
-records or a note link) a forged history with a different founder — a random id such as a Tellipod UUID
+records or a note link) a forged history with a different founder — a random id such as an Elepod UUID
 names no one and cannot. The context strings keep this hash and signature apart from any other made
 over the same bytes; without the founding event, which only members hold, the id reveals neither
 creator nor creation time.

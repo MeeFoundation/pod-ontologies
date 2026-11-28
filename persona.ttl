@@ -16,17 +16,17 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.27.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.27.1> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
-    dc:date "2026-11-13"^^xsd:date ;
-    owl:versionInfo "Version 4.27.0 - documents the CCO kinship properties has mother, is mother of, has daughter and is daughter of as used"@en ;
+    dc:date "2026-11-28"^^xsd:date ;
+    owl:versionInfo "Version 4.27.1 - the app renamed to Elepod"@en ;
     rdfs:label "Persona Ontology"@en ;
-    rdfs:comment """Persona Ontology for the Tellipod App.
+    rdfs:comment """Persona Ontology for the Elepod App.
 
                     This application ontology extends PersonOntology, AddressOntology,
-                    and StagingOntology for the Tellipod App
+                    and StagingOntology for the Elepod App
 
                     ARCHITECTURE:
                     This application ontology serves as:
@@ -159,12 +159,12 @@ p:usagePattern rdf:type owl:AnnotationProperty ;
 
 
 #################################################################
-#    Person - Tellipod-specific extension of cco:Person
+#    Person - Elepod-specific extension of cco:Person
 #################################################################
 p:Person rdf:type owl:Class ;
     rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00001262> ;  # CCO Person
     rdfs:label "Person"@en ;
-    rdfs:comment """A Tellipod-specific extension of CCO Person. Each graph file (named graph)
+    rdfs:comment """An Elepod-specific extension of CCO Person. Each graph file (named graph)
                     contains exactly one persona:Person individual representing the subject
                     of that graph. The same IRI is used for the same real-world person
                     across all graph files — each file is a named-graph slice of that

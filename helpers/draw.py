@@ -159,7 +159,7 @@ LABELS = {
     str(SERVICE.Service):                       "Service",
     str(SERVICE.AgentService):                  "AgentService",
     str(SERVICE.ChatGPT):                       "ChatGPT",
-    str(SERVICE.PersonalAgent):                 "PersonalAgent",
+    str(SERVICE.Assistant):                     "Assistant",
     str(SERVICE.LLMService):                    "LLMService",
     str(SERVICE.AppleContacts):                 "AppleContacts",
     str(SERVICE.ArcaBackup):                    "ArcaBackup",
@@ -234,7 +234,7 @@ def style_class(g: Graph, iri: URIRef) -> str:
     if ORG.Organization in types:
         return "org"
     if types & {SERVICE.Service, SERVICE.AgentService, SERVICE.ChatGPT,
-                SERVICE.PersonalAgent, SERVICE.LLMService,
+                SERVICE.Assistant, SERVICE.LLMService,
                 SERVICE.AppleContacts, SERVICE.ArcaBackup,
                 SERVICE.ServiceProvider}:
         return "service"

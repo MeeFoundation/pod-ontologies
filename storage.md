@@ -1,10 +1,10 @@
 # Storage
 
-Tellipod persists **no data in the user's filesystem**. Every pod and everything in it lives in a
+Elepod persists **no data in the user's filesystem**. Every pod and everything in it lives in a
 protected, app-managed store, encrypted at rest.
 
 This document is the canonical statement of where pod content lives and of what follows from it — in
-particular, which parts of this repository are real Tellipod and which are development scaffolding. It is
+particular, which parts of this repository are real Elepod and which are development scaffolding. It is
 linked from [README.md](README.md), [app-behavior.md](app-behavior.md),
 [pod-databook.md](pod-databook.md) and [CLAUDE.md](CLAUDE.md), which describe the model itself and
 point here rather than restating any of this.
@@ -36,13 +36,13 @@ filesystems and platforms. Dan Luu's [survey of file-consistency
 bugs](https://danluu.com/file-consistency/) collects the evidence. A single store the app controls
 end to end is the tractable version of the problem.
 
-**Security, which is the product's whole point.** Tellipod exists so that two people can share information
+**Security, which is the product's whole point.** Elepod exists so that two people can share information
 directly, end-to-end encrypted, with no corporate intermediary in the middle. Data transmission is
 built to that standard. Leaving the same content sitting as plaintext files in the user's
 filesystem — where any other process, sync client, backup agent or indexer on the machine can read
 it — undercuts exactly the guarantee the transport layer provides. The risk is not acceptable for
 notes, and it is not acceptable for attachments either. Encryption at rest is therefore a property
-of *all* Tellipod data, with no carve-out for the unstructured parts.
+of *all* Elepod data, with no carve-out for the unstructured parts.
 
 ## What follows from it
 
@@ -69,10 +69,10 @@ of *all* Tellipod data, with no carve-out for the unstructured parts.
 - **The meta note.** One per member per pod, the member's own personal note about it, in the same
   format as the note, projected into the member's own copy of the pod graph. It is secret to that member: it stays in their own copy of the pod, syncs
   across their own devices, and never propagates on a share.
-- **PKM tools.** Tellipod's store is not a PKM vault, and no Obsidian-style tool reads it directly.
+- **PKM tools.** Elepod's store is not a PKM vault, and no Obsidian-style tool reads it directly.
   The note's wikilink-style links and its Markdown export are the bridge to such tools.
 
-## What is real Tellipod, and what is scaffolding
+## What is real Elepod, and what is scaffolding
 
 The app does not exist yet. This repository develops the ontologies for it and documents the use
 cases they have to serve, and it needs real content to do that against — so it carries a worked
@@ -80,7 +80,7 @@ example on disk, in the only form available to a repository. **That on-disk form
 scaffolding in its entirety**: not merely the `.databook.md` files, but the folder layout around
 them too.
 
-| Ships as Tellipod | Development scaffolding |
+| Ships as Elepod | Development scaffolding |
 |---|---|
 | Every `*.ttl` ontology — `persona.ttl`, `pod.ttl`, `pod-categories.ttl`, `pod-category-templates.ttl`, `service.ttl`, `organization.ttl`, and every `other/`, `persona-ext/` and `pod-category-ext/` peer file (possibly expressed differently in the app) | Every `*.databook.md` file, and the whole format specified in [pod-databook.md](pod-databook.md) |
 | Every `**/shacl/*.ttl` shapes file | The `example/pod-spaces/` directory, and every folder in it |
@@ -89,7 +89,7 @@ them too.
 
 The scaffolding is genuinely useful and is not going away before the app arrives: it is how the
 ontologies get exercised, validated and diagrammed against real content, and it is a diagnostic
-independent of any implementation. But nothing in it is a commitment about how Tellipod stores anything.
+independent of any implementation. But nothing in it is a commitment about how Elepod stores anything.
 Where a document in this repo describes a folder, a filename, or a file on disk, it is describing
 this repository — see [Development Scaffolding](pod-databook.md#development-scaffolding) in
 pod-databook.md for the detailed account, and

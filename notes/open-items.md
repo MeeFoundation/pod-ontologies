@@ -1,6 +1,6 @@
 # Open Items
 
-*Tellipod pod ontology — design questions raised but not yet decided. Remove an item once it is settled; the dated concept notes record the decisions.*
+*Elepod pod ontology — design questions raised but not yet decided. Remove an item once it is settled; the dated concept notes record the decisions.*
 
 ## Apple Contacts connector
 
@@ -66,9 +66,9 @@ Raised 2026-11-25 when the space-placement rule was written into README.md's [Pl
 
 A joint bank account, or a family trip taken with a child, passes the "⟨space subject⟩'s ⟨category⟩" test in two spaces. Proposed tiebreak: the default space whenever the user is themselves a party to it (the example's Kyoto Trip, taken with Dave, stays in Alice's default space). Not yet decided, and not yet stated in README.md.
 
-### 2. Telli's access to the user's spaces
+### 2. Assistant's access to the user's spaces
 
-Placement coaching (personal-agent.md's [Coaching and Auto-Filing](../personal-agent.md#coaching-and-auto-filing)) needs the personal agent to read the user's list of spaces and their subjects. In the first release the PACRs confine the agent to the current pod. Spaces are not pod content and belong to the user alone, so read-only access to them may be safe enough to grant from the start. Undecided: whether to grant it in the initial implementation, and whether the proactive mode (reacting to pod actions, not only to messages) needs a PACR of its own.
+Placement coaching (assistant.md's [Coaching and Auto-Filing](../assistant.md#coaching-and-auto-filing)) needs the Assistant to read the user's list of spaces and their subjects. In the first release the ACRs confine the agent to the current pod. Spaces are not pod content and belong to the user alone, so read-only access to them may be safe enough to grant from the start. Undecided: whether to grant it in the initial implementation, and whether the proactive mode (reacting to pod actions, not only to messages) needs a ACR of its own.
 
 ## The pod graph
 
@@ -85,16 +85,16 @@ To decide, for each of these, which classes and properties are suggested and whe
 
 ### 2. Example triples in the scaffolding
 
-The example DataBooks carry no note or chat triples. To decide whether, once item 1 is settled, `pod-databook.md` should give them a place, either as a `tpod.tool` entry with a body section or by generating them from each pod's `X.md`, so that integrity checks and Telli use cases can exercise them.
+The example DataBooks carry no note or chat triples. To decide whether, once item 1 is settled, `pod-databook.md` should give them a place, either as a `tpod.tool` entry with a body section or by generating them from each pod's `X.md`, so that integrity checks and Assistant use cases can exercise them.
 
-## Personal agent
+## Assistant
 
-Raised 2026-11-28 in a design review of [personal-agent.md](../personal-agent.md).
+Raised 2026-11-28 in a design review of [assistant.md](../assistant.md).
 
 ### 1. Other members' content and the user's language model
 
-Each turn's context sends every member's graphs and the shared note to the user's chosen language model (personal-agent.md's [Each Turn's Context](../personal-agent.md#each-turns-context)), which a third party may host. A member who shared content within a pod did not thereby agree to that party seeing it. Candidates: a notice to every member that a member's agent may read the pod; a per-pod setting, set by an owner, that keeps agents out or limits them to the user's own content; a per-member choice to withhold one's own graphs from other members' agents. Undecided.
+Each turn's context sends every member's graphs and the shared note to the user's chosen language model (assistant.md's [Each Turn's Context](../assistant.md#each-turns-context)), which a third party may host. A member who shared content within a pod did not thereby agree to that party seeing it. Candidates: a notice to every member that a member's agent may read the pod; a per-pod setting, set by an owner, that keeps agents out or limits them to the user's own content; a per-member choice to withhold one's own graphs from other members' agents. Undecided.
 
 ### 2. Which values besides credentials are withheld from the model
 
-Passwords and other credentials never reach the model. Undecided: whether government identity numbers (a Social Security number, a passport number) should be withheld the same way, at the cost of Telli being unable to answer a query for one.
+Passwords and other credentials never reach the model. Undecided: whether government identity numbers (a Social Security number, a passport number) should be withheld the same way, at the cost of Assistant being unable to answer a query for one.

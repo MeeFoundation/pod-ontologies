@@ -6,7 +6,7 @@ Like app-behavior.md, nothing in this file changes any `.ttl` file or DataBook t
 
 ## Overview
 
-A user's **Assistant** (`s:Assistant` — see README.md's [Service Ontology](README.md#service-ontology)) is an AI agent that works for that one user (`s:actsFor`) and no one else, helping them keep and organize the information of their life in their pods. Its replies come from a language model the user chooses and pays for (`s:usesLLM`).
+A user's **Assistant** (`s:Assistant` — see README.md's [Service Ontology](README.md#service-ontology)) is their personal agent: an AI agent that works for that one user (`s:actsFor`) and no one else, helping them keep and organize the information of their life in their pods. Its replies come from a language model the user chooses and pays for (`s:usesLLM`).
 
 **Where the user meets it.** The user talks with the Assistant in the **Assistant chat**, a secret conversation that belongs to no pod and sits apart from the UI in which the user sees and edits their spaces and pods. The Assistant works across all of the user's pods, searching for the ones a message concerns and reading their graphs, into which every tool projects its content (see [The Pod Graph](README.md#the-pod-graph) in README.md). See [Assistant Experience](#assistant-experience).
 
@@ -26,7 +26,7 @@ The rest of this file describes the Assistant Experience from the user's side; t
 
 The user talks with the Assistant in the **Assistant chat**, a chat widget holding a secret conversation between the user and the Assistant alone, which belongs to no pod. The Assistant chat is a UI of its own, apart from the one in which the user sees and edits their spaces and pods, so no pod is singled out for the Assistant by what the user happens to have open: the Assistant works across all of the user's pods, finding and reading the ones each message concerns. The Assistant's replies come from a language model (`s:usesLLM`, an `s:LLMService` such as `s:ChatGPT`), which the user pays for and which a company or the user themselves may host (`s:hostedBy`). How the Assistant behaves is set by its [Assistant instructions](#assistant-instructions-design); everything it may do is governed by the user's ACRs.
 
-The Assistant chat is the Assistant's only home. The user does not talk with the Assistant in a pod's chat area (see [Chat Area](app-behavior.md#chat-area) in app-behavior.md), and the conversation itself stays secret: what surfaces in a pod is the changes the Assistant makes there (note edits, tool-graph revisions, new forms and attachments), recorded as the user's own, and — in later releases, only as ACRs allow — messages it posts in the pod's group stream, marked as described in [Posting in a Pod's Chat](#posting-in-a-pods-chat).
+The Assistant chat is the Assistant's only home. The user does not talk with the Assistant in a pod's chat area (see [Chat Area](app-behavior.md#chat-area) in app-behavior.md), and the conversation itself stays secret: what surfaces in a pod are the changes the Assistant makes there (note edits, tool-graph revisions, new forms and attachments), recorded as the user's own, and — in later releases, only as ACRs allow — messages it posts in the pod's group stream, marked as described in [Posting in a Pod's Chat](#posting-in-a-pods-chat).
 
 Whenever the Assistant answers from a pod or changes one, it names the pod, so the user can always see which pod an exchange concerned.
 
@@ -43,7 +43,7 @@ Most of what a user types to the Assistant is one of three kinds of prompt: a qu
 - writing it overwrites no existing value;
 - the user stated it themselves, rather than the Assistant having read it in another pod.
 
-It then says which pod and where in it the claim went, in a saved notice the user can undo or move from (see [Undo and the Activity Log](#undo-and-the-activity-log)). Otherwise it answers with a [plan](#plans-propose-confirm-execute). A recorded fact is written into the user's own tool graph, claimed by the user exactly as if they had typed it into the form themselves.
+A file is never recorded directly; it always gets a plan (see below). It then says which pod and where in it the claim went, in a saved notice the user can undo or move from (see [Undo and the Activity Log](#undo-and-the-activity-log)). Otherwise it answers with a [plan](#plans-propose-confirm-execute). A recorded fact is written into the user's own tool graph, claimed by the user exactly as if they had typed it into the form themselves.
 
 **Requests** ask the Assistant to change what the user's pods already hold, or how they are arranged: "Change my passport's expiration date to 2034", "Remove my old work number", "Tag my cat's pod as Pets", "Add a vehicle form to my car's pod", "Keep this scan with my passport". The Assistant can do anything the user could do by hand in the app's own UI, as the user and within the user's ACRs, and nothing the UI does not offer. A request that only adds to the user's own entry where no other member will see it, or edits the user's meta note or a draft, is carried out directly, as a claim would be. Any other — replacing or removing a value, changing what other members see, retagging, adding a form or an attachment, publishing a draft — is answered with a [plan](#plans-propose-confirm-execute), which shows each old value beside its new one and marks each removal. A request for something the ACRs withhold in the first release, such as creating a pod, or for one of the acts that stay the user's own in every release (see [Never](#never)), gets a plan made of steps for the user to take by hand.
 
@@ -117,7 +117,7 @@ The instructions tell the Assistant that it works for one user only, as that use
 
 The Assistant changes nothing by what it writes in the Assistant chat: it acts only through a set of **actions** the app offers it on each turn — searching and reading the user's pods, recording a value, revising a draft, editing the meta note, proposing and executing a plan, undoing an entry, updating its memory — each of which returns a result. The instructions list the actions available on the turn, so that what the ACRs withhold is simply absent, and tell the Assistant to report something as saved or done only once its result says it succeeded. Controls such as a saved notice's Undo and Move, and the plan card's Confirm, Change and Reject, are drawn by the app, not written by the Assistant. The app checks every call again against the rules the instructions state, so the instructions guide the Assistant and the app enforces. The actions are defined in [Assistant Actions](#assistant-actions).
 
-### Questions Beyond the Pod
+### Questions Beyond the User's Pods
 
 The Assistant answers questions about the user's information only from the pods it finds and reads. It answers questions about using Elepod itself from a short guide to the app carried in the instructions. It may also answer a general question unrelated to the user's pods, but says that the answer comes from the language model's general knowledge rather than from the user's information, and records nothing from it unless asked.
 

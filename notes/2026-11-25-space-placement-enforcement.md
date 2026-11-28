@@ -34,7 +34,7 @@ The hint cannot see:
 - a pod with no category tag;
 - a form topic that is not yet any space's subject, where the right answer may be "create a space for this party" — suggested only when the user already keeps several pods about that party's own life.
 
-These need judgment, so they go to the user's Assistant. As the user creates, tags and moves pods, Assistant notices a pod that by the rule belongs elsewhere, and suggests the change in the Assistant chat, giving its reason in the rule's own terms. It never moves a pod itself.
+These need judgment, so they go to the user's Assistant. As the user creates, tags and moves pods, the Assistant notices a pod that by the rule belongs elsewhere, and suggests the change in the Assistant chat, giving its reason in the rule's own terms. It never moves a pod itself.
 
 This waits on two things the initial implementation does not have:
 
@@ -45,4 +45,4 @@ This waits on two things the initial implementation does not have:
 
 - app-behavior.md, [Pod Spaces](../app-behavior.md#pod-spaces): "Placement is half enforced", and the placement hint.
 - app-behavior.md, [Use Cases](../assistant.md#coaching-and-auto-filing): the fourth use case, Coaching pod placement.
-- notes/open-items.md, Space placement item 2: Assistant's access to the user's spaces.
+- notes/open-items.md, Space placement item 2: the Assistant's access to the user's spaces.

@@ -11,9 +11,9 @@
 @base <http://mee.foundation/ontologies/service> .
 
 <http://mee.foundation/ontologies/service> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/service/3.1.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/service/3.1.1> ;
     dc:date "2026-11-28"^^xsd:date ;
-    owl:versionInfo "Version 3.1.0 - service:PersonalAgent renamed to service:Assistant"@en ;
+    owl:versionInfo "Version 3.1.1 - comments point to assistant.md for the Assistant"@en ;
     owl:imports <https://w3id.org/cco-domains/cco/AgentOntology> ,
                 <http://mee.foundation/ontologies/prov-upper-subset> ;
     rdfs:label "Service Ontology"@en ;
@@ -151,7 +151,7 @@ service:actsFor rdf:type owl:ObjectProperty ;
                   owl:unionOf ( service:AgentService service:Assistant ) ] ;
     rdfs:range p:Person ;
     rdfs:label "acts for"@en ;
-    rdfs:comment """Identifies the one p:Person this agent service or Assistant is a
+    rdfs:comment """Identifies the one p:Person this agent service or service:Assistant is a
                     delegate for — e.g. Alice's own backup service carries
                     service:actsFor :Self. Required, exactly one value on both: a
                     service:AgentService is always invited into a pod by, and acts on behalf
@@ -201,7 +201,7 @@ service:Assistant rdf:type owl:Class ;
     rdfs:label "Assistant"@en ;
     rdfs:comment """A user's own AI agent, acting for that one user alone (service:actsFor,
                     required exactly once) under rules the user sets, the Assistant
-                    Control Rules (app-behavior.md). It runs in the user's own app and talks
+                    Control Rules (assistant.md). It runs in the user's own app and talks
                     with the user in a secret chat that belongs to no pod. It is never a pod
                     member: whatever it writes into a pod — a note edit, a tool graph, a chat
                     message — it writes as the user, and the user is that content's
@@ -259,8 +259,7 @@ service:ChatGPT rdf:type owl:Class ;
     rdfs:comment """OpenAI's ChatGPT, as the language model behind a service:Assistant.
                     Carries no service:providedBy, since the class already names the vendor;
                     who runs a particular instance is recorded by service:hostedBy. See
-                    app-behavior.md's Assistant section for what the agent does with
-                    it."""@en .
+                    assistant.md for how the Assistant uses it."""@en .
 
 
 #################################################################

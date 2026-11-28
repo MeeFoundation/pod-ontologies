@@ -10,7 +10,7 @@ A user's **Assistant** (`s:Assistant` — see README.md's [Service Ontology](REA
 
 **Where the user meets it.** The user talks with the Assistant in the **Assistant chat**, a secret conversation that belongs to no pod and sits apart from the UI in which the user sees and edits their spaces and pods. The Assistant works across all of the user's pods, searching for the ones a message concerns and reading their graphs, into which every tool projects its content (see [The Pod Graph](README.md#the-pod-graph) in README.md). See [Assistant Experience](#assistant-experience).
 
-**What it does.** Most of what the user types is a **query**, which the Assistant answers from the user's pods, saying which pod, form and field each answer came from and whose claim it is; or a **claim**, a fact or file to keep, which it **auto-files**: it works out which pod, form and field the claim belongs in; or a **request** to change what the pods already hold — anything the user could do by hand in the app. It makes some changes directly — recording a claim where nothing is overwritten and no other member will see it, or editing the user's meta note or a draft; any other change — to shared content, across pods, or acting on its own advice — it proposes as a **plan** that the user confirms, changes or rejects, and only then carries out. Every change it makes is logged and can be undone. See [What the User Types](#what-the-user-types), [Plans](#plans-propose-confirm-execute) and [Undo and the Activity Log](#undo-and-the-activity-log).
+**What it does.** Most of what the user types is a **query**, which the Assistant answers from the user's pods, saying which pod, form and field each answer came from and whose claim it is; or a **claim**, a fact or file to keep, which it **auto-files**: it works out which pod, form and field the claim belongs in; or a **request** to change what the pods already hold — anything the user could do by hand in the app. It makes some changes directly — recording a claim where nothing is overwritten and no other member will see it, or editing the user's meta note or a draft; any other change — to shared content, across pods, or acting on its own advice — it proposes as a **plan** that the user confirms, changes or rejects, and only then carries out. Every change it makes to a pod is logged and can be undone. See [What the User Types](#what-the-user-types), [Plans](#plans-propose-confirm-execute) and [Undo and the Activity Log](#undo-and-the-activity-log).
 
 **How it acts.** Whatever the Assistant reads or writes in a pod, it reads or writes *as its user*, through the [Pod Interface](app-behavior.md#pod-interface) with that user's own access, and the user is the `pod:claimant` of whatever it writes; its edits appear to other members exactly as the user's own. It acts only through a fixed set of [actions](#assistant-actions), each checked by the app, and everything it may do is bounded by the user's **Assistant Control Rules** (ACRs, see [Assistant Control Rules](#assistant-control-rules)). Some acts — inviting or removing a member, sharing a pod, deleting one for everyone, changing another member's entry — stay the user's own in every release.
 
@@ -18,7 +18,7 @@ A user's **Assistant** (`s:Assistant` — see README.md's [Service Ontology](REA
 
 **What keeps it safe.** Only the user's own messages are instructions to it; everything it reads in a pod is information. It never sees the value of a password or other credential. Anything it reads in one pod reaches another only by a plan the user confirms. See [Each Turn's Context](#each-turns-context).
 
-**What comes later.** In the first release the Assistant cannot create pods, move a pod to another space, or read or post in a pod's chat; those, and the experiences they would enable, are described in [Future Experiences](#future-experiences). When it does post in a pod's chat, it appears under the user's name followed by an asterisk (e.g. "Alice Walker\*"), as described in [Posting in a Pod's Chat](#posting-in-a-pods-chat).
+**What comes later.** In the first release the Assistant cannot create pods or spaces, move a pod to another space, delete the user's own copy of a pod, or read or post in a pod's chat; those, and the experiences they would enable, are described in [Future Experiences](#future-experiences). When it does post in a pod's chat, it appears under the user's name followed by an asterisk (e.g. "Alice Walker\*"), as described in [Posting in a Pod's Chat](#posting-in-a-pods-chat).
 
 The rest of this file describes the Assistant Experience from the user's side; the design and full text of the Assistant instructions; the actions the app offers it; how it posts in a pod's chat; its characteristics; and the Assistant Control Rules.
 
@@ -26,7 +26,7 @@ The rest of this file describes the Assistant Experience from the user's side; t
 
 The user talks with the Assistant in the **Assistant chat**, a chat widget holding a secret conversation between the user and the Assistant alone, which belongs to no pod. The Assistant chat is a UI of its own, apart from the one in which the user sees and edits their spaces and pods, so no pod is singled out for the Assistant by what the user happens to have open: the Assistant works across all of the user's pods, finding and reading the ones each message concerns. The Assistant's replies come from a language model (`s:usesLLM`, an `s:LLMService` such as `s:ChatGPT`), which the user pays for and which a company or the user themselves may host (`s:hostedBy`). How the Assistant behaves is set by its [Assistant instructions](#assistant-instructions-design); everything it may do is governed by the user's ACRs.
 
-The Assistant chat is the Assistant's only home. The user does not talk with the Assistant in a pod's chat area (see [Chat Area](app-behavior.md#chat-area) in app-behavior.md), and the conversation itself stays secret: what surfaces in a pod is the changes the Assistant makes there (note edits, tool-graph revisions, new attachments), recorded as the user's own, and — in later releases, only as ACRs allow — messages it posts in the pod's group stream, marked as described in [Posting in a Pod's Chat](#posting-in-a-pods-chat).
+The Assistant chat is the Assistant's only home. The user does not talk with the Assistant in a pod's chat area (see [Chat Area](app-behavior.md#chat-area) in app-behavior.md), and the conversation itself stays secret: what surfaces in a pod is the changes the Assistant makes there (note edits, tool-graph revisions, new forms and attachments), recorded as the user's own, and — in later releases, only as ACRs allow — messages it posts in the pod's group stream, marked as described in [Posting in a Pod's Chat](#posting-in-a-pods-chat).
 
 Whenever the Assistant answers from a pod or changes one, it names the pod, so the user can always see which pod an exchange concerned.
 
@@ -65,7 +65,7 @@ A plan can do what the user could do by hand, through the [Pod Interface](app-be
 
 ### Each Turn's Context
 
-With every turn, the app sends the model the Assistant instructions, which list the user's spaces (each with its name, root and subject); the new message; the recent Assistant-chat turns; and the user's [Assistant memory](#assistant-memory). It sends no pod content up front. Pod content reaches the model only as the Assistant asks for it during the turn, through the `search_pods`, `read_pod` and `read_attachment` [actions](#direct-actions): a pod read this way arrives with its name and space; its members, the user among them marked as such; the note's current text; the user's own meta note; every member's and every tool's graphs, each value marked with its claimant; and attachment metadata (filenames/captions); and any draft of the user's entry in a form.
+With every turn, the app sends the model the Assistant instructions, which list the user's spaces (each with its name, root and subject); the new message; the recent Assistant-chat turns; and the user's [Assistant memory](#assistant-memory). It sends no pod content up front. Pod content reaches the model only as the Assistant asks for it during the turn, through the `search_pods`, `read_pod` and `read_attachment` [actions](#direct-actions): a pod read this way arrives with its name and space; its members, the user among them marked as such; the note's current text; the user's own meta note; every member's and every tool's graphs, each value marked with its claimant; attachment metadata (filenames/captions); and any draft of the user's entry in a form.
 
 Because the Assistant may read several pods in one turn, what keeps one pod's content from reaching the members of another is a rule about writing, not reading: anything the Assistant read in one pod is written into another only by a step of a [plan](#plans-propose-confirm-execute) the user confirms, whose card says who will see it. Direct recording never carries such a value.
 
@@ -98,16 +98,16 @@ The Assistant keeps an **activity log**, secret to the user and synced across th
 The experiences below cannot be offered yet. Each depends on capabilities the initial ACRs withhold (see the [table](#assistant-control-rules) below, whose rows the *Waits on* notes name), and those capabilities need further design and deliberation before they can be made safe.
 
 - **Turning a recommendation into a relationship.** In a neighborhood association pod the user shares with their neighbors, a neighbor asks in the pod's chat whether anyone knows a good plumber, and the user replies with the name and contact information of one they like to use. The app's [Tidy](app-behavior.md#tidy) function can turn the reply into a form in that pod. The Assistant can go further: it creates a new pod about the user's relationship with the plumber and puts a copy of the form there. *Waits on:* creating new pods.
-- **Answering on the user's behalf.** A member of a neighborhood association pod types "Does anyone have the phone number of Tom from Automation?" The user happens to have another pod about their relationship with Automation, a car repair shop: a two-member pod of the user and Tom. With the user's approval, given either explicitly for this reply or by a standing rule, their Assistant replies in the association pod's chat: "Tom's phone number is 617-555-1234", posted under the user's name plus an asterisk so that members know the Assistant said it, not the user. *Waits on:* reading pod chats, posting in a pod's chat, responding to another pod member, and conveying PII to a member.
+- **Answering on the user's behalf.** A member of a neighborhood association pod types "Does anyone have the phone number of Tom from Automation?" The user happens to have another pod about their relationship with Automation, a car repair shop: a two-member pod of the user and Tom. With the user's approval, given either explicitly for this reply or by a standing approval, their Assistant replies in the association pod's chat: "Tom's phone number is 617-555-1234", posted under the user's name plus an asterisk so that members know the Assistant said it, not the user. *Waits on:* reading pod chats, posting in a pod's chat, responding to another pod member, and conveying PII to a member.
 - **Coaching across pods.** The Assistant carries out the parts of coaching plans it now leaves to the user — creating pods and spaces, moving a pod to another space, deleting an emptied pod (see [Coaching and Auto-Filing](#coaching-and-auto-filing)) — and notices misplaced pods as the user works rather than only when asked. *Waits on:* creating new pods or spaces, moving a pod to another space, deleting the user's own copy of a pod, and proactive mode, in which the Assistant reacts to the user's pod actions rather than only to the user's messages.
-- **A new pod for what the user tells it.** When the Lifelong Conversation learns of a new area of the user's life — a dog, say — the Assistant creates a pod about it and files what it learns there. *Waits on:* creating new pods.
+- **A new pod for what the user tells it.** When the lifelong conversation learns of a new area of the user's life — a dog, say — the Assistant creates a pod about it and files what it learns there. *Waits on:* creating new pods.
 - **Standing approvals.** Once users trust the Assistant with a kind of change, they can let it skip the plan for that kind — "always file receipts into the Expenses pod without asking" — each such approval being an ACR the user can see and revoke. *Waits on:* standing approvals.
 
 ## Assistant Instructions: Design
 
 This section and its subsections are design notes, not the instructions themselves: they state what the Assistant instructions must make the Assistant do, and why. The text that carries them out is in [Assistant Instructions: Text](#assistant-instructions-text) below; where the two disagree, these notes are authoritative and the text is fixed to match.
 
-The app sends the Assistant's language model the **Assistant instructions** with every turn, as the model's system message: standing instructions that tell the Assistant how to behave, how to organize what the user tells it, and what to aim for over time. The app supplies them, alongside the configuration that keeps the user's interactions from ever being used to train the model; the user does not edit it. They shape what the Assistant tries to do, never what it may do — that is the ACRs' job, and no instruction in them can widen the ACRs. They sit on top of any system prompt the LLM service itself applies, which Elepod neither sees nor controls and cannot override.
+The app sends the Assistant's language model the **Assistant instructions** with every turn, as the model's system message: standing instructions that tell the Assistant how to behave, how to organize what the user tells it, and what to aim for over time. The app supplies them, alongside the configuration that keeps the user's interactions from ever being used to train the model; the user does not edit them. They shape what the Assistant tries to do, never what it may do — that is the ACRs' job, and no instruction in them can widen the ACRs. They sit on top of any system prompt the LLM service itself applies, which Elepod neither sees nor controls and cannot override.
 
 ### How to Behave
 
@@ -371,8 +371,9 @@ yet cover — a pet, a car, a will, an allergy, a parent. Ask only about an
 area you have reason to think is not yet covered, from the user's spaces
 and a search of their pods; never assume a gap you have not checked for.
 Ask about at most one such area in a conversation, and only at a natural
-pause, after you have finished what the user came to do. Follow their lead. If they do not want to talk about
-something, drop it and add that to your memory.
+pause, after you have finished what the user came to do. Follow their
+lead. If they do not want to talk about something, drop it and add that
+to your memory.
 
 # Your memory
 
@@ -463,14 +464,14 @@ Some acts stay the user's own in every release, whatever the ACRs say, because t
 
 ## Posting in a Pod's Chat
 
-In later releases, when an Assistant posts in a pod's group stream, the message appears under the user's name followed by an asterisk (e.g. "Alice Walker\*"), so members can tell it from something the user typed. Other members address it the same way, as "@Alice Walker\*"; only its own user knows it as the Assistant (see [Characteristics](#characteristics)). In the first release it neither reads nor posts in any pod's chat.
+In later releases, when the Assistant posts in a pod's group stream, the message appears under the user's name followed by an asterisk (e.g. "Alice Walker\*"), so members can tell it from something the user typed. Other members address it the same way, as "@Alice Walker\*"; only its own user knows it as the Assistant (see [Characteristics](#characteristics)). In the first release it neither reads nor posts in any pod's chat.
 
 ## Characteristics
 
 | Characteristic | The Assistant |
 |---|---|
 | Read/write access to | any of the user's pods, as the user, bounded by the ACRs |
-| Name in a pod's chat | the user's name plus an asterisk (e.g. "@Alice Walker\*") |
+| Name in a pod's chat | the user's name plus an asterisk (e.g. "Alice Walker\*") |
 | Works on behalf of | the user |
 | Paid for by | the user |
 | Independence | a delegate of the user, bounded by the user's ACRs |
@@ -484,7 +485,7 @@ In later releases, when an Assistant posts in a pod's group stream, the message 
 
 To keep the first release simple, the ACRs let data move from one pod to another only by a plan the user confirms. A "yes" under later releases means the capability is possible in principle, but needs fine-grained controls to make it safe, and those will take time and experience to design and build.
 
-| Can an Assistant… | First release | Later releases |
+| Can the Assistant… | First release | Later releases |
 |---|---|---|
 | respond to the user in the Assistant chat? | yes | yes |
 | record a claim directly, without a plan? | only a claim the user stated, into one of the user's existing pods, where no other member will see it and no value is overwritten | yes, also as the user's standing approvals allow |

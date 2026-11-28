@@ -97,4 +97,4 @@ Every pod the Assistant reads sends its members' graphs and its shared note to t
 
 ### 2. Which values besides credentials are withheld from the model
 
-Passwords and other credentials never reach the model. Undecided: whether government identity numbers (a Social Security number, a passport number) should be withheld the same way, at the cost of Assistant being unable to answer a query for one.
+Passwords and other credentials never reach the model. Undecided: whether government identity numbers (a Social Security number, a passport number) should be withheld the same way, at the cost of the Assistant being unable to answer a query for one.

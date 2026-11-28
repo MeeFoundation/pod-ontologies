@@ -1,6 +1,6 @@
 # App Behavior
 
-This file continues [README.md](README.md) and [example.md](example.md), which describe the Category, Pod, Graph, Persona, Organization, and Service ontologies and illustrate them with a worked example. This file documents how the app behaves *on top of* that data — pod lifecycle, storage, sharing, permissions, naming/renaming, what actions a user can take on a pod, what happens when a shared pod arrives somewhere new, and so on. The user's Assistant, Assistant, is documented separately, in [assistant.md](assistant.md).
+This file continues [README.md](README.md) and [example.md](example.md), which describe the Category, Pod, Graph, Persona, Organization, and Service ontologies and illustrate them with a worked example. This file documents how the app behaves *on top of* that data — pod lifecycle, storage, sharing, permissions, naming/renaming, what actions a user can take on a pod, what happens when a shared pod arrives somewhere new, and so on. The user's personal agent, the Assistant, is documented separately, in [assistant.md](assistant.md).
 
 Nothing in this file changes any `.ttl` file or DataBook triple — every rule here is app-level behavior, not an ontology rule. This file is also written at the **user level** throughout: it describes what a member can do and sees in the app, not how the PDN layer beneath implements it. The two can legitimately differ, and where they do this file follows the user's view — see [Tool & Member Info Permissions](#tool--member-info-permissions) for the case where they diverge most visibly.
 
@@ -279,7 +279,7 @@ It could then ask follow-up questions: "Do you know the name of the bank that is
 
 #### Tidy
 
-The app uses entity recognition to turn a message in the pod's chat into a form tool in the same pod. Suppose a neighbor in a neighborhood pod asks whether anyone knows a good plumber, and the user replies with the name and contact information of one they like to use. Tidy turns the reply into a form holding the plumber's name, phone number and email, parsed into fields and values. A [Assistant](assistant.md#future-experiences) could one day go further, creating a new pod about the user's relationship with the plumber — a use case that waits on ACR capabilities the first release withholds (see [Future Experiences](assistant.md#future-experiences) in assistant.md).
+The app uses entity recognition to turn a message in the pod's chat into a form tool in the same pod. Suppose a neighbor in a neighborhood pod asks whether anyone knows a good plumber, and the user replies with the name and contact information of one they like to use. Tidy turns the reply into a form holding the plumber's name, phone number and email, parsed into fields and values. The user's [Assistant](assistant.md#future-experiences) could one day go further, creating a new pod about the user's relationship with the plumber — a use case that waits on ACR capabilities the first release withholds (see [Future Experiences](assistant.md#future-experiences) in assistant.md).
 
 
 ### Finding Pods by Name
@@ -427,7 +427,7 @@ One is documented here:
 |---|---|---|
 | Arca Backup | `s:ArcaBackup` (an `s:AgentService`) | Backs up the member's own copy of a pod, acting for that one member |
 
-A user's AI agent is not a service: it is a [Assistant](assistant.md), which never joins a pod and is described in assistant.md.
+A user's personal agent is not a service: it is the user's [Assistant](assistant.md), which never joins a pod.
 
 An `s:ServiceProvider` — an organization's own service, such as a bank's — is equally a service by this definition; it simply acts for the organization that provides it rather than for a member, and the app does not ship its code. So is an `s:WebsiteService`, the website a credential is issued by or presented to, known by its `s:siteDomain`. The app runs no code for one: either the site takes no part in the pod and the app simply mints its member, or the site supports the Pod Interface natively and takes part as an `s:ServiceProvider` would — see [Browser Extension](#browser-extension) below.
 
@@ -440,7 +440,7 @@ This is why an invited service needs no special-case permission logic anywhere i
 - **Read access is unrestricted across the pod** — every member, human or service, can read the note, the group chat stream, every member's and every tool's claims, and attachment metadata.
 - **Write access is scoped to the caller's own claimant identity** — a service creates, updates and deletes only the claims it claims itself. It can edit the shared note and add attachments like any member, but it can never write to another party's `pod:member` graph or tool graph.
 - **A service is never an owner.** It cannot be promoted (`pod:owner`'s range is `p:Person`), so it permanently sits at the non-owner baseline: it cannot delete another member's claims or attachments, and it cannot delete the pod for everyone.
-- **Its access is its principal's access.** An `s:AgentService` operates with the access of the one member it `s:actsFor`, never more — inviting an agent service grants it nothing its principal did not already have. An Assistant is not a member and reaches a pod as its user (see [Overview](assistant.md#overview) in assistant.md).
+- **Its access is its principal's access.** An `s:AgentService` operates with the access of the one member it `s:actsFor`, never more — inviting an agent service grants it nothing its principal did not already have. A user's Assistant is not a member and reaches a pod as its user (see [Overview](assistant.md#overview) in assistant.md).
 - **Hidden [module tags](README.md#tags) are namespace-scoped.** A module searches, reads, adds and deletes only the `pod:moduleTag` nodes carrying its own developer's `pod:tagNamespace`; another module's are neither readable nor writable, and none of them is exposed to the user's own UI at all.
 
 What a service does *beyond* the pod — call an LLM, read an address book, write a backup — is its own business and is not the Pod Interface's concern. The interface's job is that everything arriving back *in* the pod arrives through the same door, under the same rules, as a person's own edits.

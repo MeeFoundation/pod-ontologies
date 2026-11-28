@@ -114,7 +114,7 @@
     a sh:NodeShape ;
     sh:targetClass service:Assistant ;
 
-    # service:actsFor — required, exactly one value: an Assistant
+    # service:actsFor — required, exactly one value: a service:Assistant
     # belongs to exactly one user.
     sh:property [
         sh:path service:actsFor ;

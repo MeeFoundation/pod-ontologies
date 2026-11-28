@@ -7,7 +7,7 @@
 Elepod has **no direct messages**. A pod's chat (`pod:Chat`) is a single group stream, and every member sees every message in it.
 
 - **Directed messages stay in the stream.** A member can @-mention another. The message and the reply are both in the shared stream, so every member sees them.
-- **Assistant lives only in the Assistant chat.** The user talks with their Assistant in the Assistant chat, a secret conversation that belongs to no pod. There is no @Assistant thread inside a pod's chat area. The agent works on the **current pod**, the pod the user is interacting with.
+- **The Assistant lives only in the Assistant chat.** The user talks with their Assistant in the Assistant chat, a secret conversation that belongs to no pod. There is no @Assistant thread inside a pod's chat area. The agent works on the **current pod**, the pod the user is interacting with.
 - **The chat is ordinary shared content.** Every tool's content now reaches every member. In the pod graph, the one projected content with a narrower reach is a member's meta note, which stays in that member's own copy.
 
 ## Consequences

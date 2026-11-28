@@ -22,7 +22,7 @@ Review `README.md`, `example.md`, `app-behavior.md` and `assistant.md` and move 
 
 Find every sentence or clause in `example.md`, `app-behavior.md` or `assistant.md` that states a **universal fact about the ontologies, core data structures or design** — a rule that would hold for any pod, not an account of the example or of app behavior. Move it to the `README.md` section that documents that term or mechanism.
 
-- Example (`example.md`, Pod Spaces): *"In the repo, a pod in any space but the default carries a `tpod.space` mapping naming the space's id, name, root and subject (see [The `tpod` Block](pod-databook.md#the-tpod-block))."* — a universal statement about every non-default-space pod, not about Alice's pods. It does not belong in `example.md`.
+- Example (`example.md`, Pod Spaces): *"In the repo, a pod in any space but the default carries a `tpod.space` mapping naming the space's id, name, root and subject (see [The `tpod` Block](../../pod-databook.md#the-tpod-block))."* — a universal statement about every non-default-space pod, not about Alice's pods. It does not belong in `example.md`.
 - In `example.md`, the typical tells are "every pod …", "a pod in any …", "always", "never", "exactly one", a property's range or cardinality, "in the repo …", or a "why the model is this way" aside, inside a section otherwise telling Alice's story.
 - In `app-behavior.md`, the tells are a property's domain, range or cardinality, a class hierarchy, or the reasoning for a modeling choice, stated as though the app enforced it. App rules stated in app terms ("a member can …", "the app shows …", "when a pod is shared …") stay.
 - `example.md` may keep a statement about *what the example does*: "Alice's Ginger pods carry `tpod.space`" is example text; "a non-default-space pod carries `tpod.space`" is not.
@@ -34,7 +34,7 @@ Find every place `README.md` uses the example to carry an explanation: a specifi
 - to `example.md` when it is about the example's pods and graphs;
 - to `app-behavior.md` when it is really app behavior (what a user does or sees), whether or not it names an example individual — de-exemplify it on the way if `app-behavior.md` states its rules in the general case there.
 
-Then leave `README.md` with the general statement plus, where useful, a one-line pointer: "for a worked X, see [example.md](example.md#anchor)". That pointer is all of the example that belongs in `README.md`.
+Then leave `README.md` with the general statement plus, where useful, a one-line pointer: "for a worked X, see `[example.md](example.md#anchor)`". That pointer is all of the example that belongs in `README.md`.
 
 **Standing exception**: prose captioning a diagram embedded in `README.md` (e.g. the Representative Pods section, which names the boxes in `images/representative-pods.png`) stays, per CLAUDE.md's README Coverage section.
 
@@ -44,7 +44,7 @@ Then leave `README.md` with the general statement plus, where useful, a one-line
 
 - **Rewrite the rule in general terms in place** — "a member shares a pod with another member", "a pod whose one form tool is about a third party", "a pod tagged `podcat:Vehicles`" — keeping every condition the rule actually depends on, so the general statement says no less than the example did.
 - **Move the worked instance to `example.md`**, into the section that already tells that pod's story (e.g. the Medical-pod join walk-through into Caring for Ginger, the Appointment-pod naming case into Taking Care of Sophia), merging it into that section's narrative rather than appending it. If that section already says it, just delete the `app-behavior.md` copy.
-- **Leave a one-line pointer** in `app-behavior.md` where a reader benefits from seeing the case worked: "for a worked example, see example.md's [Section](example.md#anchor)". That pointer is all of the example that stays.
+- **Leave a one-line pointer** in `app-behavior.md` where a reader benefits from seeing the case worked: "for a worked example, see example.md's `[Section](example.md#anchor)`". That pointer is all of the example that stays.
 
 A hypothetical illustration built for the rule and not part of the Alice scenario (a dog-walking business tagged Pets and Work, a neighbor asking for a plumber, an Apple Contacts group called "Christmas List") is general-case explanation, not example text, and stays — unless it names an example individual, in which case swap the name for a generic role ("a member", "the user's mother") rather than moving it. A UI string that merely uses a placeholder name (e.g. "Alice Walker\*" showing the asterisk convention) may stay, or become "the user's name\*", whichever reads better.
 

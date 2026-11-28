@@ -66,9 +66,9 @@ Raised 2026-11-25 when the space-placement rule was written into README.md's [Pl
 
 A joint bank account, or a family trip taken with a child, passes the "⟨space subject⟩'s ⟨category⟩" test in two spaces. Proposed tiebreak: the default space whenever the user is themselves a party to it (the example's Kyoto Trip, taken with Dave, stays in Alice's default space). Not yet decided, and not yet stated in README.md.
 
-### 2. Assistant's access to the user's spaces
+### 2. A proactive mode for the Assistant
 
-Placement coaching (assistant.md's [Coaching and Auto-Filing](../assistant.md#coaching-and-auto-filing)) needs the Assistant to read the user's list of spaces and their subjects. In the first release the ACRs confine the agent to the current pod. Spaces are not pod content and belong to the user alone, so read-only access to them may be safe enough to grant from the start. Undecided: whether to grant it in the initial implementation, and whether the proactive mode (reacting to pod actions, not only to messages) needs a ACR of its own.
+Placement coaching (assistant.md's [Coaching and Auto-Filing](../assistant.md#coaching-and-auto-filing)) now reads the user's spaces, which the Assistant instructions list on every turn, and any of the user's pods. Undecided: whether a proactive mode, in which the Assistant reacts to the user's pod actions and not only to their messages, needs an ACR of its own.
 
 ## The pod graph
 
@@ -93,7 +93,7 @@ Raised 2026-11-28 in a design review of [assistant.md](../assistant.md).
 
 ### 1. Other members' content and the user's language model
 
-Each turn's context sends every member's graphs and the shared note to the user's chosen language model (assistant.md's [Each Turn's Context](../assistant.md#each-turns-context)), which a third party may host. A member who shared content within a pod did not thereby agree to that party seeing it. Candidates: a notice to every member that a member's agent may read the pod; a per-pod setting, set by an owner, that keeps agents out or limits them to the user's own content; a per-member choice to withhold one's own graphs from other members' agents. Undecided.
+Every pod the Assistant reads sends its members' graphs and its shared note to the user's chosen language model (assistant.md's [Each Turn's Context](../assistant.md#each-turns-context)), which a third party may host. A member who shared content within a pod did not thereby agree to that party seeing it. Candidates: a notice to every member that a member's agent may read the pod; a per-pod setting, set by an owner, that keeps agents out or limits them to the user's own content; a per-member choice to withhold one's own graphs from other members' agents. Undecided.
 
 ### 2. Which values besides credentials are withheld from the model
 

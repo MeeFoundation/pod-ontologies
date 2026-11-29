@@ -53,6 +53,10 @@
          uri="other/education.ttl"/>
     <uri id="education-shacl"             name="http://mee.foundation/ontologies/education/shapes"
          uri="other/shacl/education-shacl.ttl"/>
+    <uri id="marriages"                   name="http://mee.foundation/ontologies/marriages"
+         uri="other/marriages.ttl"/>
+    <uri id="marriages-shacl"             name="http://mee.foundation/ontologies/marriages/shapes"
+         uri="other/shacl/marriages-shacl.ttl"/>
     <uri id="sources"                     name="http://mee.foundation/ontologies/sources"
          uri="other/sources.ttl"/>
     <uri id="sources-shacl"               name="http://mee.foundation/ontologies/sources/shapes"

@@ -53,6 +53,10 @@
          uri="file:/Users/paul/GitHub/pod-ontologies/other/education.ttl"/>
     <uri id="education-shacl"             name="http://mee.foundation/ontologies/education/shapes"
          uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/education-shacl.ttl"/>
+    <uri id="marriages"                   name="http://mee.foundation/ontologies/marriages"
+         uri="file:/Users/paul/GitHub/pod-ontologies/other/marriages.ttl"/>
+    <uri id="marriages-shacl"             name="http://mee.foundation/ontologies/marriages/shapes"
+         uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/marriages-shacl.ttl"/>
     <uri id="sources"                     name="http://mee.foundation/ontologies/sources"
          uri="file:/Users/paul/GitHub/pod-ontologies/other/sources.ttl"/>
     <uri id="sources-shacl"               name="http://mee.foundation/ontologies/sources/shapes"

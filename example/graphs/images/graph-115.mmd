@@ -1,0 +1,67 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Alice_Dave_Marriage\nshape: marriageshapes:MarriageRecordShape"]:::meta
+    end
+
+    n03f770b0d121[":Alice_Dave_Marriage\n(MarriageRecord)"]
+    nae7fa8821f2e("TX"):::lit
+    n57d5d0061eac("Travis County"):::lit
+    n837bcd43c01d("2012-ML-048213"):::lit
+    n6100b9052107("2012-05-29"):::lit
+    n76d47cf07b78("2012-08-27"):::lit
+    n8ca15a08495f("2012-06-16"):::lit
+    n2bec834dfa21("Laguna Gloria, Austin, Texas"):::lit
+    nb93e205656a3("Rev. Thomas Okafor"):::lit
+    n349d29a9d4a1("Minister"):::lit
+    n49b291bc9e35("Paula Walker"):::lit
+    ne13c2fac0877("Bob Johnson"):::lit
+    nd57d79b7bdae("2012-06-25"):::lit
+    n7226febe75fb("TX-2012-0193377"):::lit
+    na33e011f99b4{"MarriageParty"}
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    nb8ce85402663("Margery Alice Arnold"):::lit
+    nf6e1a34e433c("Margery Alice Walker"):::lit
+    nfe6b0a5d67ad("Texas"):::lit
+    n215528fd6663("Austin, Texas"):::lit
+    n9483f5314012("0"):::lit
+    n97d64e5c8d66{"MarriageParty"}
+    n5385e460d2e9[":Dave\n(Person)"]:::person
+    nc834f7c9b438("David Walker"):::lit
+    nc59b1ccd7500("David Walker"):::lit
+    n98d965f4ced4("Austin, Texas"):::lit
+    n63c43d27d816("0"):::lit
+
+    n03f770b0d121 -->|"issuingState"| nae7fa8821f2e
+    n03f770b0d121 -->|"issuingCounty"| n57d5d0061eac
+    n03f770b0d121 -->|"licenseNumber"| n837bcd43c01d
+    n03f770b0d121 -->|"licenseIssueDate"| n6100b9052107
+    n03f770b0d121 -->|"licenseExpirationDate"| n76d47cf07b78
+    n03f770b0d121 -->|"marriageDate"| n8ca15a08495f
+    n03f770b0d121 -->|"ceremonyLocation"| n2bec834dfa21
+    n03f770b0d121 -->|"officiantName"| nb93e205656a3
+    n03f770b0d121 -->|"officiantTitle"| n349d29a9d4a1
+    n03f770b0d121 -->|"witnessName"| n49b291bc9e35
+    n03f770b0d121 -->|"witnessName"| ne13c2fac0877
+    n03f770b0d121 -->|"recordedDate"| nd57d79b7bdae
+    n03f770b0d121 -->|"certificateNumber"| n7226febe75fb
+    n03f770b0d121 -->|"party"| na33e011f99b4
+    na33e011f99b4 -->|"spouse"| n61a8e87382f0
+    na33e011f99b4 -->|"nameBeforeMarriage"| nb8ce85402663
+    na33e011f99b4 -->|"nameAfterMarriage"| nf6e1a34e433c
+    na33e011f99b4 -->|"birthPlace"| nfe6b0a5d67ad
+    na33e011f99b4 -->|"residence"| n215528fd6663
+    na33e011f99b4 -->|"previousMarriages"| n9483f5314012
+    n03f770b0d121 -->|"party"| n97d64e5c8d66
+    n97d64e5c8d66 -->|"spouse"| n5385e460d2e9
+    n97d64e5c8d66 -->|"nameBeforeMarriage"| nc834f7c9b438
+    n97d64e5c8d66 -->|"nameAfterMarriage"| nc59b1ccd7500
+    n97d64e5c8d66 -->|"residence"| n98d965f4ced4
+    n97d64e5c8d66 -->|"previousMarriages"| n63c43d27d816
+    n61a8e87382f0 -->|"hasMarriage"| n03f770b0d121

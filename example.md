@@ -15,7 +15,7 @@ Alice keeps nine persistent views. A view is scoped to all spaces unless she nar
 | View | Query | Pods it gathers |
 |---|---|---|
 | People | category tag `podcat:People` | Sophia Walker and Paula Walker (via `podcat:ImmediateFamily`), Bob Johnson and Fred Flintstone (both via `podcat:Others`) |
-| Government | category tag `podcat:Government` | Passport and SSN (via `podcat:Federal`), Birth Certificate and Drivers License (via `podcat:State`) |
+| Government | category tag `podcat:Government` | Passport and SSN (via `podcat:Federal`), Birth Certificate, Drivers License and Marriage License (via `podcat:State`) |
 | Companies | category tag `podcat:Companies` | Google, ATT, Arca and Facenook directly, and PRIVO via `podcat:IdVerification` |
 | Vehicles | category tag `podcat:Vehicles`, all spaces | RAV4, and Honda in her space for Paula |
 | Primary Care Physicians | category tag `podcat:PrimaryCarePhysician`, all spaces | Marcus Bell, Ruth Alvarez, Jane Starostina |
@@ -163,6 +163,10 @@ Alice has a Social Security number (SSN) issued to her by the Social Security Ad
 
 <p align="center"><img src="example/images/gov-federal.png" alt="Government — Federal pods"></p>
 
+### Marriage License
+
+Alice and Dave married in Austin, Texas, under a license the Travis County Clerk issued under Texas law. Alice keeps the certified copy of the license and certificate in a *Marriage License* pod and has entered what it says into the pod's tool graph ([graph 115](<example/pod-spaces/Alice Walker (default)/Marriage License/Marriage License.databook.md#graph-115>)), a `marriages:MarriageRecord` whose `pod:formTopic` is the marriage itself, `:Alice_Dave_Marriage`. The record names its two spouses through two `marriages:MarriageParty` nodes, one for `:Self` and one for `:Dave`, each carrying the names and details the license recorded for that applicant; Alice's name before marriage, Margery Alice Arnold, is the maiden name on her birth certificate. It also records the license number and dates, the ceremony location, officiant and witnesses, and the date the county recorded the marriage. The pod's required `member` entry ([graph 114](<example/pod-spaces/Alice Walker (default)/Marriage License/Marriage License.databook.md#graph-114>)) is just her bare given name. `podcat:MarriageLicense` is narrower than `podcat:State`, so Alice's Government view finds this pod alongside her birth certificate and driver's license. The pod is not drawn in the `gov-state.png` diagram above.
+
 ### Current and Previous Homes
 
 Alice lived in Boston until August 2025 and now lives in Paradise, CA. Her *Paradise* pod is tagged `podcat:Home`, and her *Boston* pod `podcat:Previous`, a concept narrower than `podcat:Home`, so a search for `podcat:Home` finds both. Boston was tagged `podcat:Home` while she lived there, and adding that tag gave the pod the `residences:Residence` form tool `podcat:Home`'s template declares (see app-behavior.md's [Lazy Instantiation](app-behavior.md#lazy-instantiation)). When she moved she changed the tag to `podcat:Previous`, whose template declares no tool, and the pod kept its tool, since changing a tag never removes one. Both pods carry a form tool: each `pod:member` entry ([graph 13](<example/pod-spaces/Alice Walker (default)/Boston/Boston.databook.md#graph-13>), [graph 18](<example/pod-spaces/Alice Walker (default)/Paradise/Paradise.databook.md#graph-18>)) is the usual bare given-name stub, and each tool graph carries the actual `residences:Residence` — Boston's in [graph 82](<example/pod-spaces/Alice Walker (default)/Boston/Boston.databook.md#graph-82>), Paradise's in [graph 83](<example/pod-spaces/Alice Walker (default)/Paradise/Paradise.databook.md#graph-83>).
@@ -274,7 +278,7 @@ The pod carries no user tag, and needs none: `sa:loyaltyProgramID` in its own to
 
 ## Pods Mentioned
 
-A summary of all thirty-three pods under `example/pod-spaces/`, grouped by the subsection that describes each. User tags and pod spaces are Alice's own and secret to her; a pod with no space noted sits in her default space.
+A summary of all thirty-four pods under `example/pod-spaces/`, grouped by the subsection that describes each. User tags and pod spaces are Alice's own and secret to her; a pod with no space noted sits in her default space.
 
 | Subsection | Name | Pod DataBook | Subject(s) | Category Tag | Space | User Tags | Graphs |
 |---|---|---|---|---|---|---|---|
@@ -297,6 +301,7 @@ A summary of all thirty-three pods under `example/pod-spaces/`, grouped by the s
 | Birth Certificate and Driver's License | Drivers License | [Drivers License.databook.md](<example/pod-spaces/Alice Walker (default)/Drivers License/Drivers License.databook.md>) {9} | Self | `podcat:DriversLicense` | — | — | 15, 79 |
 | Passport and Social Security Number | Passport | [Passport.databook.md](<example/pod-spaces/Alice Walker (default)/Passport/Passport.databook.md>) {5} | Self | `podcat:Passport` | — | — | 19, 81 |
 | Passport and Social Security Number | SSN | [SSN.databook.md](<example/pod-spaces/Alice Walker (default)/SSN/SSN.databook.md>) {6} | Self | `podcat:SSN` | — | — | 23, 80 |
+| Marriage License | Marriage License | [Marriage License.databook.md](<example/pod-spaces/Alice Walker (default)/Marriage License/Marriage License.databook.md>) {58} | Alice and Dave's marriage | `podcat:MarriageLicense` | — | — | 114, 115 |
 | Current and Previous Homes | Boston | [Boston.databook.md](<example/pod-spaces/Alice Walker (default)/Boston/Boston.databook.md>) {7} | Self | `podcat:Previous` | — | — | 13, 82 |
 | Current and Previous Homes | Paradise | [Paradise.databook.md](<example/pod-spaces/Alice Walker (default)/Paradise/Paradise.databook.md>) {8} | Self, Alice's PG&E Account | `podcat:Home` | — | — | 18, 83, 113 |
 | Possessions (Things) | Things | [Things.databook.md](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md>) {11} | Self | `podcat:Things` | — | — | 22 |
@@ -357,6 +362,7 @@ The graphs in the table below are *about* Alice and claimed *by* Alice. The "Pod
 | 107 | [Honda.databook.md](<example/pod-spaces/Paula Walker/Honda/Honda.databook.md#graph-107>) {55} | `podcat:Vehicles` | The required `member` entry of the Honda pod in Alice's space for Paula — her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) | [view](example/graphs/images/graph-107.png) |
 | 109 | [Marcus Bell.databook.md](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md#graph-109>) {56} | `podcat:PrimaryCarePhysician` | The Marcus Bell pod's required `member` entry — Alice's given-name stub | [view](example/graphs/images/graph-109.png) |
 | 111 | [Ruth Alvarez.databook.md](<example/pod-spaces/Paula Walker/Ruth Alvarez/Ruth Alvarez.databook.md#graph-111>) {57} | `podcat:PrimaryCarePhysician` | The Ruth Alvarez pod's required `member` entry — Alice's given-name stub | [view](example/graphs/images/graph-111.png) |
+| 114 | [Marriage License.databook.md](<example/pod-spaces/Alice Walker (default)/Marriage License/Marriage License.databook.md#graph-114>) {58} | `podcat:MarriageLicense` | The Marriage License pod's required `member` entry — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) | [view](example/graphs/images/graph-114.png) |
 
 The following table lists graphs that are *about* Alice but claimed by others.
 
@@ -409,6 +415,7 @@ The following table lists graphs about anyone or anything else in Alice's pods: 
 | 110 | [Marcus Bell.databook.md](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md#graph-110>) {56} | `podcat:PrimaryCarePhysician` | Alice's record of Dr. Marcus Bell, her own primary care physician — name and specialty (Internal Medicine); the pod's form-tool graph, in her default space | [view](example/graphs/images/graph-110.png) |
 | 112 | [Ruth Alvarez.databook.md](<example/pod-spaces/Paula Walker/Ruth Alvarez/Ruth Alvarez.databook.md#graph-112>) {57} | `podcat:PrimaryCarePhysician` | Alice's record of Dr. Ruth Alvarez, her mother Paula's primary care physician — name and specialty (Geriatrics); the pod's form-tool graph, in her space for Paula | [view](example/graphs/images/graph-112.png) |
 | 113 | [Paradise.databook.md](<example/pod-spaces/Alice Walker (default)/Paradise/Paradise.databook.md#graph-113>) {8} | `podcat:Home` | Alice's basic claim about her PG&E utility account — service name, username, service URI, and password, typed `sa:ServiceAccount`; the pod's second form tool, added by hand beside the Residence form `podcat:Home` declares, its `formTopic: ":Alice_PGE_Account"` joining `:Self` in the pod's derived subject | [view](example/graphs/images/graph-113.png) |
+| 115 | [Marriage License.databook.md](<example/pod-spaces/Alice Walker (default)/Marriage License/Marriage License.databook.md#graph-115>) {58} | `podcat:MarriageLicense` | Alice and Dave's Texas marriage record — issuing state and county, license number and dates, marriage date, ceremony location, officiant, witnesses, recorded date and certificate number, and a `marriages:MarriageParty` per spouse; typed `marriages:MarriageRecord`, the pod's form-tool graph, `formTopic: ":Alice_Dave_Marriage"` | [view](example/graphs/images/graph-115.png) |
 
 ## Diagrams
 
@@ -497,7 +504,7 @@ already targets a narrow, specific document/account class with no such risk, so 
 original targeting.
 
 The two passes use **different base merges**. `pod-category-templates.ttl` is in the template pass's base but
-deliberately out of the pod pass's, so `pod-shacl`'s `:PodShape` can't fire on the 107
+deliberately out of the pod pass's, so `pod-shacl`'s `:PodShape` can't fire on the 128
 `ctpl:*TemplatePod` individuals — generic class-level content bound to no real person, and not what
 a pod-databook's own validation is about. Both bases are built once per run, not once per pod.
 

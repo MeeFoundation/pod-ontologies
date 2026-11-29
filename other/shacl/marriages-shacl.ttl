@@ -1,0 +1,209 @@
+@prefix : <http://mee.foundation/ontologies/marriages/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix marriages: <http://mee.foundation/ontologies/marriages#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<http://mee.foundation/ontologies/marriages/shapes> rdf:type owl:Ontology ;
+    owl:imports <http://mee.foundation/ontologies/marriages> ;
+    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/1.0.0> ;
+    dc:date "2026-11-28"^^xsd:date ;
+    rdfs:label "Marriages Template SHACL Shapes"@en ;
+    rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
+                    marriageshapes:MarriageRecordShape. Paired with other/marriages.ttl, the
+                    ontology it validates. :MarriageRecordShape requires the three things without
+                    which a record says nothing about a marriage — its two parties, its date, and the
+                    state whose law it was made under — and validates each party node through
+                    :MarriagePartyShape, which requires only the person that party is. Every other
+                    field is optional and capped at one value, except the witnesses (any number) and
+                    a party's parents (at most two)."""@en .
+
+
+#################################################################
+#  MarriageRecord Shape
+#  Targets marriages:MarriageRecord individuals.
+#  Required: party (2..2, each conforming to :MarriagePartyShape),
+#            marriageDate (1..1), issuingState (1..1, two-letter USPS code)
+#  Optional: issuingCounty, licenseNumber, licenseIssueDate,
+#            licenseExpirationDate, ceremonyLocation, officiantName,
+#            officiantTitle, recordedDate, certificateNumber (each 0..1),
+#            witnessName (0..N)
+#################################################################
+
+:MarriageRecordShape
+    a sh:NodeShape ;
+    sh:targetClass marriages:MarriageRecord ;
+    sh:message "A MarriageRecord must name its two parties, its marriage date, and its issuing state."@en ;
+
+    sh:property [
+        sh:path marriages:party ;
+        sh:class marriages:MarriageParty ;
+        sh:node :MarriagePartyShape ;
+        sh:minCount 2 ;
+        sh:maxCount 2 ;
+        sh:message "A MarriageRecord must have exactly two marriages:party values, each a MarriageParty naming its spouse."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:marriageDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord must have exactly one marriages:marriageDate, an xsd:date."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:issuingState ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Z]{2}$" ;
+        sh:message "A MarriageRecord must have exactly one marriages:issuingState, a two-letter USPS state code."@en
+    ] ;
+
+    # ── Optional fields ──────────────────────────────────────────────────────
+    sh:property [
+        sh:path marriages:issuingCounty ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:issuingCounty."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:licenseNumber ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:licenseNumber."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:licenseIssueDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:licenseIssueDate, an xsd:date."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:licenseExpirationDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:licenseExpirationDate, an xsd:date."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:ceremonyLocation ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:ceremonyLocation."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:officiantName ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:officiantName."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:officiantTitle ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:officiantTitle."@en
+    ] ;
+
+    # No sh:maxCount — how many witnesses sign, if any, varies by state.
+    sh:property [
+        sh:path marriages:witnessName ;
+        sh:datatype xsd:string ;
+        sh:message "Each marriages:witnessName value must be a string."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:recordedDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:recordedDate, an xsd:date."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:certificateNumber ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageRecord may have at most one marriages:certificateNumber."@en
+    ] .
+
+
+#################################################################
+#  MarriageParty Shape
+#  Targets marriages:MarriageParty individuals; also reached from
+#  :MarriageRecordShape via sh:node on marriages:party.
+#  Required: spouse (1..1, a persona:Person)
+#  Optional: nameBeforeMarriage, nameAfterMarriage, birthDate, birthPlace,
+#            residence, previousMarriages (each 0..1), parentName (0..2)
+#################################################################
+
+:MarriagePartyShape
+    a sh:NodeShape ;
+    sh:targetClass marriages:MarriageParty ;
+    sh:message "A MarriageParty must name exactly one spouse."@en ;
+
+    sh:property [
+        sh:path marriages:spouse ;
+        sh:class persona:Person ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageParty must have exactly one marriages:spouse, a persona:Person."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:nameBeforeMarriage ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageParty may have at most one marriages:nameBeforeMarriage."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:nameAfterMarriage ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageParty may have at most one marriages:nameAfterMarriage."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:birthDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageParty may have at most one marriages:birthDate, an xsd:date."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:birthPlace ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageParty may have at most one marriages:birthPlace."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:residence ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageParty may have at most one marriages:residence."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:parentName ;
+        sh:datatype xsd:string ;
+        sh:maxCount 2 ;
+        sh:message "A MarriageParty may have at most two marriages:parentName values."@en
+    ] ;
+
+    sh:property [
+        sh:path marriages:previousMarriages ;
+        sh:datatype xsd:nonNegativeInteger ;
+        sh:maxCount 1 ;
+        sh:message "A MarriageParty may have at most one marriages:previousMarriages, an xsd:nonNegativeInteger."@en
+    ] .

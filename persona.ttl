@@ -13,15 +13,16 @@
 @prefix identitydocuments: <http://mee.foundation/ontologies/identity-documents#> .
 @prefix banking: <http://mee.foundation/ontologies/banking#> .
 @prefix education: <http://mee.foundation/ontologies/education#> .
+@prefix marriages: <http://mee.foundation/ontologies/marriages#> .
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.27.1> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.28.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
     dc:date "2026-11-28"^^xsd:date ;
-    owl:versionInfo "Version 4.27.1 - the app renamed to Elepod"@en ;
+    owl:versionInfo "Version 4.28.0 - added p:hasMarriage, the thin link to other/marriages.ttl's marriages:MarriageRecord"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -252,6 +253,24 @@ p:hasEducation rdf:type owl:ObjectProperty ;
                     either direction. Which stage a given record represents is carried there by
                     education:educationLevel, so this one property serves every stage rather than
                     there being a separate link per stage."""@en .
+
+#################################################################
+#    Marriage-related
+#################################################################
+
+p:hasMarriage rdf:type owl:ObjectProperty ;
+    rdfs:domain p:Person ;
+    rdfs:range marriages:MarriageRecord ;    # other/marriages.ttl, referenced by name — no owl:imports either direction
+    rdfs:label "has marriage"@en ;
+    rdfs:comment """Links a Person to the record of a marriage they are a party to — a US marriage
+                    license and the certificate it becomes. Repeat the property for each marriage.
+                    Either spouse may assert it to the same record; which persons the record names as
+                    its two spouses is carried there, by marriages:party and marriages:spouse, not by
+                    this link. What a marriage record *is* lives in the peer other/marriages.ttl
+                    ontology, not here — the same thin has-link pattern
+                    p:hasPet/p:hasVehicle/p:hasIdentityDocument/p:hasEducation already establish;
+                    marriages:MarriageRecord is referenced by name only, no owl:imports either
+                    direction."""@en .
 
 
 #################################################################

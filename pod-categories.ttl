@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.4.1> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.5.0> ;
     dc:date "2026-11-28"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -438,6 +438,12 @@ podcat:DriversLicense rdf:type skos:Concept ;
     skos:broader podcat:State ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A driver's license issued by a state agency that issues and holds these records."@en .
+
+podcat:MarriageLicense rdf:type skos:Concept ;
+    skos:prefLabel "Marriage License"@en ;
+    skos:broader podcat:State ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "A marriage license, and the certificate it becomes once the marriage is solemnized and recorded, issued under state law."@en .
 
 #################################################################
 #    podcat:Information and narrower concepts

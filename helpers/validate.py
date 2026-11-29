@@ -109,6 +109,7 @@ SHAPE_NS = {
     "other/shacl/itineraries-shacl.ttl":  "http://mee.foundation/ontologies/itineraries/shapes#",
     "shacl/organization-shacl.ttl":       "http://mee.foundation/ontologies/organization/shapes#",
     "other/shacl/education-shacl.ttl":    "http://mee.foundation/ontologies/education/shapes#",
+    "other/shacl/marriages-shacl.ttl":    "http://mee.foundation/ontologies/marriages/shapes#",
     "persona-ext/shacl/directory-profile-shacl.ttl": "http://mee.foundation/ontologies/directory-profile/shapes#",
     "pod-category-ext/shacl/boston-hub-society-shacl.ttl": "http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes#",
 }
@@ -130,6 +131,7 @@ PREFIX_TO_FILES = {
     "itineraryshapes": ["other/shacl/itineraries-shacl.ttl"],
     "oshapes": ["shacl/organization-shacl.ttl"],
     "educationshapes": ["other/shacl/education-shacl.ttl"],
+    "marriageshapes": ["other/shacl/marriages-shacl.ttl"],
     "dpshapes": ["persona-ext/shacl/directory-profile-shacl.ttl"],
     "bhsshapes": ["pod-category-ext/shacl/boston-hub-society-shacl.ttl"],
 }
@@ -161,6 +163,7 @@ SHAPE_TO_FILE = {
     "VehicleShape":                  "other/shacl/vehicles-shacl.ttl",
     "OrganizationShape":             "shacl/organization-shacl.ttl",
     "EducationRecordShape":          "other/shacl/education-shacl.ttl",
+    "MarriageRecordShape":           "other/shacl/marriages-shacl.ttl",
     "DirectoryProfileShape":         "persona-ext/shacl/directory-profile-shacl.ttl",
     "MemberShape":                   "pod-category-ext/shacl/boston-hub-society-shacl.ttl",
 }
@@ -199,7 +202,7 @@ BASE_ONTOLOGY_FILES = [
     "other/pets.ttl", "other/vehicles.ttl", "other/identity-documents.ttl",
     "other/medical-appointments.ttl", "other/service-accounts.ttl",
     "other/banking.ttl", "other/residences.ttl", "other/itineraries.ttl",
-    "other/education.ttl",
+    "other/education.ttl", "other/marriages.ttl",
     "persona-ext/directory-profile.ttl",
     "organization.ttl", "service.ttl",
 ] + sorted(glob.glob("pod-category-ext/*.ttl"))

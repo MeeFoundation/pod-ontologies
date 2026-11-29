@@ -15,6 +15,7 @@ Throughout this document we use these short-hands, in addition to those [README.
 - `residences:` for the `other/residences.ttl` namespace (`http://mee.foundation/ontologies/residences#`) — see [Residences Ontology](#residences-ontology)
 - `itineraries:` for the `other/itineraries.ttl` namespace (`http://mee.foundation/ontologies/itineraries#`) — see [Itineraries Ontology](#itineraries-ontology)
 - `education:` for the `other/education.ttl` namespace (`http://mee.foundation/ontologies/education#`) — see [Education Ontology](#education-ontology)
+- `marriages:` for the `other/marriages.ttl` namespace (`http://mee.foundation/ontologies/marriages#`) — see [Marriages Ontology](#marriages-ontology)
 - `sources:` for the `other/sources.ttl` namespace (`http://mee.foundation/ontologies/sources#`) — see [Sources Ontology](#sources-ontology)
 
 For worked examples of these ontologies in use, see [example.md](example.md).
@@ -350,6 +351,58 @@ Throughout this section, `education:` is both the file's real Turtle prefix and 
 ### Education Ontology Validation
 
 `other/shacl/education-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation).
+
+## Marriages Ontology
+
+The Marriages ontology (`other/marriages.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — the record of a marriage — rather than *is*. Like `education:EducationRecord` and `ma:MedicalAppointmentRecord`, its class is a reified record individual, not a property of either spouse. `p:hasMarriage` (`persona.ttl`) is the thin link into it.
+
+The record models the document as it is issued in the United States. A marriage license is issued under the law of one state, usually by a county clerk on the state's behalf. Once the marriage is solemnized and the signed license returned, the registrar records it, and the same document — or a certified copy of it — is the marriage certificate; many states print both on one form. So a single `marriages:MarriageRecord` carries the license fields, the ceremony fields and the recording fields together, rather than there being a license class and a certificate class to keep in step.
+
+The marriage itself is a CCO Married stasis (`cco:ont00000895`) and the ceremony a CCO Wedding act (`cco:ont00000725`). Neither is instantiated: the record carries what the document says as flat values, the same choice `ma:MedicalAppointmentRecord` makes for an appointment. A scan of the paper license or certificate belongs in the pod's attachments (`pod:attachment`), not in the graph.
+
+It backs `podcat:MarriageLicense`, narrower than `podcat:State`, whose template declares a form tool governed by `marriageshapes:MarriageRecordShape`.
+
+Throughout this section, `marriages:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/marriages#`).
+
+### Marriage-Related Classes and Properties
+
+**Classes:**
+
+- `marriages:MarriageRecord` — the record of one marriage: who the two spouses are, when and where the marriage was solemnized, who issued the license and under which state's law, and when it was recorded. An independent template type label class, asserted via `rdf:type` directly on the record individual and targeted directly by its own SHACL shape. Either spouse may link to the same record with `p:hasMarriage`.
+- `marriages:MarriageParty` — one spouse *as the record records them*: a part of the record, not the person. It names the `p:Person` who married and carries the details the license asked of that applicant. These are claims of the document, which is why they sit here rather than on the person — a birth date on a marriage license is the license's statement, the same way an `idoc:Passport` carries its own date of birth.
+
+**Properties of `marriages:MarriageRecord`:**
+
+- `marriages:party` — links the record to a `marriages:MarriageParty`. Exactly two.
+- `marriages:marriageDate` — the date the marriage was solemnized, an `xsd:date`. Required.
+- `marriages:issuingState` — the US state under whose law the license was issued, as its two-letter USPS code (e.g. `"TX"`). Required. Marriage licensing is state law, so the state, not the county, is the jurisdiction the record belongs to.
+- `marriages:issuingCounty` — the county, or the city or town in a state that licenses by municipality, whose clerk issued the license.
+- `marriages:licenseNumber`, `marriages:licenseIssueDate`, `marriages:licenseExpirationDate` — the license's number, the date it was issued, and the last date it could be used.
+- `marriages:ceremonyLocation` — where the marriage was solemnized, as written on the license. A bare string: it locates the ceremony for a reader and is not anyone's address.
+- `marriages:officiantName`, `marriages:officiantTitle` — who solemnized the marriage, and in what capacity (e.g. `"Judge"`, `"Minister"`).
+- `marriages:witnessName` — a witness who signed the license. Repeat for each; how many a state requires, if any, varies.
+- `marriages:recordedDate` — the date the registrar recorded the returned license.
+- `marriages:certificateNumber` — the file number the state vital records office gave the recorded marriage, where it differs from the license number.
+
+**Properties of `marriages:MarriageParty`:**
+
+- `marriages:spouse` — the `p:Person` this party is (range referenced by name only, no `owl:imports`). Exactly one.
+- `marriages:nameBeforeMarriage`, `marriages:nameAfterMarriage` — the applicant's full name as entered on the application, and the name they declared they would take.
+- `marriages:birthDate`, `marriages:birthPlace` — the applicant's date and place of birth as stated on the license.
+- `marriages:residence` — the applicant's residence at the time of application.
+- `marriages:parentName` — the name of one of the applicant's parents. At most two.
+- `marriages:previousMarriages` — how many times the applicant had been married before, an `xsd:nonNegativeInteger`.
+
+Every name on the record — the spouses', the officiant's, the witnesses', the parents' — is a bare string rather than a CCO name designator. It records what the document says, not how anyone is designated, and makes no claim that the person named is a party known to the user: the same reasoning as `dp:spousePartnerName`. The one exception is `marriages:spouse`, which links each party to the actual `p:Person`, so a marriage is found from either spouse.
+
+### Marriages Ontology Files
+
+- **`other/marriages.ttl`** — Defines the classes and properties above. Carries no `owl:imports`.
+- **`other/shacl/marriages-shacl.ttl`** — `:MarriageRecordShape` requires exactly two parties, one marriage date and one issuing state (a two-letter code), caps every other field at one value except the witnesses, and validates each party through `:MarriagePartyShape`, which requires exactly one spouse and allows at most two parent names.
+
+### Marriages Ontology Validation
+
+`other/shacl/marriages-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked marriage record, see [example.md](example.md#marriage-license).
 
 ## Sources Ontology
 

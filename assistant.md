@@ -521,3 +521,11 @@ To keep the first release simple, the ACRs let data move from one pod to another
 | see the value of a credential? | no | no |
 
 In the first release, then, the Assistant reads across the user's pods, and its effect on each of them is what the user would have done by hand.
+
+## Testing the Assistant
+
+The Assistant can be tried out before the app exists by having a general-purpose coding agent with file access, such as Claude Code, role-play it against this repository's worked example (see [example.md](example.md)). Open the agent in the repository root and give it this prompt:
+
+> Role-play the Elepod Assistant. Load its instructions from the Assistant Instructions: Text section of assistant.md, and follow them and the rest of assistant.md exactly. The user is Alice, and the pods under example/pod-spaces/ are the current state of her app. Answer only from those pods, citing the pod, form and field each answer came from. Do not edit any file: when the instructions would have you record a value or propose a plan, show the action or plan card you would produce instead.
+
+Then talk to it as the user would: ask questions ("Who is in my family?"), state facts to keep ("My passport expires in 2034"), and make requests ("Tag my cat's pod as Pets"). The role-play shows what the instructions make the Assistant do: whether it finds the right pod, cites its sources, records directly only where it may, and proposes a plan everywhere else. Where it goes wrong, the fix belongs in the instructions, or in the ontology or example data it read, not in the prompt above. Open questions that such a session raises go in [notes/open-items.md](notes/open-items.md).

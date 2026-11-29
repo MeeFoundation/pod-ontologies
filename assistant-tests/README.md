@@ -1,0 +1,3 @@
+# Assistant Tests
+
+Each file here records one test from a role-play of the Assistant against the example pods, run with the prompt in assistant.md's [Testing the Assistant](../assistant.md#testing-the-assistant). A test is the user's opening prompt and every follow-up that answers the Assistant's reply, such as confirming a plan or answering a question: each prompt goes under `## Prompt` and the Assistant's whole reply under `## Response`, the pair repeating in order. Files are named `YYYY-MM-DD-<description>.md`, where the description shortens the opening prompt to at most four lowercase, hyphenated words.

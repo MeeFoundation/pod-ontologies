@@ -214,7 +214,7 @@ pod:owner rdf:type owl:ObjectProperty ;
 #    podcat:Organization for an organization's, podcat:Pet for a
 #    pet's. Within a space the whole branch beneath that root is
 #    available again, so a space for Alice's mother reuses Things,
-#    Travel, People and the rest exactly as Alice's own space does,
+#    Travel, Family and the rest exactly as Alice's own space does,
 #    and a space for her cat has its own Health, Care & Feeding and
 #    Records.
 #

@@ -14,7 +14,8 @@ Alice keeps nine persistent views. A view is scoped to all spaces unless she nar
 
 | View | Query | Pods it gathers |
 |---|---|---|
-| People | category tag `podcat:People` | Sophia Walker and Paula Walker (via `podcat:ImmediateFamily`), Bob Johnson and Fred Flintstone (both via `podcat:Others`) |
+| Family | category tag `podcat:Family` | Sophia Walker and Paula Walker (via `podcat:ImmediateFamily`) and Ginger (via `podcat:Pets`) |
+| Friends & Others | category tag `podcat:Others` | Bob Johnson and Fred Flintstone |
 | Government | category tag `podcat:Government` | Passport and SSN (via `podcat:Federal`), Birth Certificate, Drivers License and Marriage License (via `podcat:State`) |
 | Companies | category tag `podcat:Companies` | Google, ATT, Arca and Facenook directly, and PRIVO via `podcat:IdVerification` |
 | Vehicles | category tag `podcat:Vehicles`, all spaces | RAV4, and Honda in her space for Paula |
@@ -26,7 +27,7 @@ Alice keeps nine persistent views. A view is scoped to all spaces unless she nar
 
 The user-tag views gather what no category can. Sophia's four pods carry four different category tags — `podcat:ImmediateFamily`, `podcat:HealthWellness`, `podcat:PrimaryCarePhysician`, `podcat:MedicalAppointment` — whose nearest common ancestor is the top concept `podcat:Person`, which would gather nearly everything Alice has. The "Acme" view likewise picks out one employer's pods. Both are left at all spaces, because their pods sit in more than one: the Sophia view's in her default space and her space for Sophia, the Acme view's in her default space and her space for Acme.
 
-In the People, Sophia, Ginger and Acme views, the *Sophia Walker*, *Paula Walker*, *Ginger* and *Acme* pods each carry a [space link](app-behavior.md#space-links) to the space Alice keeps for that party ("Open space: Sophia Walker" and so on), while the pods already inside those spaces carry none.
+In the Family, Sophia, Ginger and Acme views, the *Sophia Walker*, *Paula Walker*, *Ginger* and *Acme* pods each carry a [space link](app-behavior.md#space-links) to the space Alice keeps for that party ("Open space: Sophia Walker" and so on), while the pods already inside those spaces carry none.
 
 The Vehicles and Primary Care Physicians views are left at all spaces for the opposite reason: to put side by side pods a category tag alone cannot tell apart, which is the case for pod spaces that the [next section](#pod-spaces) makes.
 
@@ -85,7 +86,7 @@ Alice holds thirty-three pods in all. Every one carries one category tag, and ea
 
 ### Bob and Fred
 
-Alice knows two people, Bob and Fred. She has created a two-member pod for each, tagged `podcat:Others`, sharing one with Bob and the other with Fred. Both turn up in her People view, since `podcat:Others` is narrower than `podcat:People`.
+Alice knows two people, Bob and Fred. She has created a two-member pod for each, tagged `podcat:Others`, sharing one with Bob and the other with Fred. Both turn up in her Friends & Others view; neither turns up in her Family view, since `podcat:Others` sits beside `podcat:Family`, not beneath it.
 
 In her shared [*Bob Johnson*](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md>) pod Alice has included some claims about herself ([graph 12](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md#graph-12>)), such as her given name "Alice" and her family name "Walker", and her claim that Bob's favorite drink is an oat milk cappuccino ([graph 4](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md#graph-04>)). Bob has claimed some contact information about himself ([graph 2](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md#graph-02>)), and he claims that Alice's favorite drink is Pepsi ([graph 8](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md#graph-08>)). Alice keeps her own view of that in the pod's [meta note](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.meta.md>), her personal note about the pod, which Bob never sees: Pepsi isn't her favorite, and she has decided not to tell him. It also links to her Boston Hub Society pod, where Bob is a member too, and carries a to-do for her before the next meeting (see [Meta Note Permissions](app-behavior.md#meta-note-permissions) in app-behavior.md).
 
@@ -95,7 +96,7 @@ Both are bare two-member pods, so each pod's name is its member's own rather tha
 
 Alice syncs both pods with her Apple Contacts address book through a `pod:Contacts` connector on her own copy of each, and Bob and Fred sit in her Apple Contacts group "Christmas List". Each pod therefore carries a hidden module tag in namespace `foundation.mee.applecontacts`, key `group`, value `Christmas List`, which is how the connector can carry a later edit back to the right group (see app-behavior.md's [Apple Contacts](app-behavior.md#apple-contacts)). Neither the tag nor the connector reaches Bob or Fred.
 
-<p align="center"><img src="example/images/people.png" alt="People pods"></p>
+<p align="center"><img src="example/images/people.png" alt="Friends & Others pods"></p>
 
 ### Taking Care of Sophia
 
@@ -225,7 +226,7 @@ Paula has a car too, and Alice keeps track of it in a [*Honda*](<example/pod-spa
 
 ### Caring for Ginger
 
-Alice also has a cat, Ginger, and three pods about her, all three carrying her user tag #Ginger, which her all-spaces Ginger view searches for. The first is a [*Ginger*](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md>) pod for this specific pet, in Alice's default space and tagged `podcat:Pets`, the Person-branch concept for a pet in its owner's life, as `podcat:ImmediateFamily` is for a family member. The other two belong to Ginger's own life, so Alice keeps them in her pod space for Ginger, rooted at `podcat:Pet` (see [Pod Spaces](#pod-spaces) above). Tagging it `podcat:Pets` gave it the form tool that concept's template declares, whose graph ([graph 37](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md#graph-37>)) records Ginger as a real `pets:Pet` individual rather than a bare label: her name, species (*Felis catus*, an NCBITaxon class IRI), breed (VBO's own "Mixed Breed (Cat)" class), birth date, and current body weight. Its required `member` entry ([graph 36](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md#graph-36>)) is the usual given-name stub.
+Alice also has a cat, Ginger, and three pods about her, all three carrying her user tag #Ginger, which her all-spaces Ginger view searches for. The first is a [*Ginger*](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md>) pod for this specific pet, in Alice's default space and tagged `podcat:Pets`, the Person-branch concept for a pet in its owner's life. `podcat:Pets` sits under `podcat:Family` beside `podcat:ImmediateFamily`, so Alice's Family view, and a question to her Assistant about her family, finds Ginger along with Sophia and Paula. The other two belong to Ginger's own life, so Alice keeps them in her pod space for Ginger, rooted at `podcat:Pet` (see [Pod Spaces](#pod-spaces) above). Tagging it `podcat:Pets` gave it the form tool that concept's template declares, whose graph ([graph 37](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md#graph-37>)) records Ginger as a real `pets:Pet` individual rather than a bare label: her name, species (*Felis catus*, an NCBITaxon class IRI), breed (VBO's own "Mixed Breed (Cat)" class), birth date, and current body weight. Its required `member` entry ([graph 36](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md#graph-36>)) is the usual given-name stub.
 
 <p align="center"><img src="example/images/pets.png" alt="Pets pods"></p>
 

@@ -402,7 +402,7 @@ Every name on the record — the spouses', the officiant's, the witnesses', the 
 
 ### Marriages Ontology Validation
 
-`other/shacl/marriages-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked marriage record, see [example.md](example.md#marriage-license).
+`other/shacl/marriages-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked marriage record, see [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
 
 ## Sources Ontology
 

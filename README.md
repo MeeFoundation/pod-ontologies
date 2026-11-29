@@ -836,14 +836,14 @@ Throughout this section, `dp:` is the doc alias; the file's own real Turtle pref
 *Membership*
 
 - `dp:memberSince` — the date the person joined, an `xsd:date`. Which organization is settled by the pod the graph sits in, not by the property.
-- `dp:sponsoredBy` — the name of the member who sponsored or nominated them, where the organization admits members that way. A bare string: the sponsor is named on a form, and the directory makes no claim they are a user of this app.
+- `dp:sponsoredBy` — the member who sponsored or nominated them, where the organization admits members that way, as a [`mention:PersonMention`](other-ontologies.md#mentions-ontology): the name given on the form, and the `p:Person` it is only once the user has confirmed the match.
 
 *Professional*
 
 - `dp:industry` — the industry the person works in; repeat for several. Deliberately left unenumerated in the ontology, since every directory has its own list — the permitted values are fixed by the asking organization's shape.
 - `dp:industryOther` — the free-text industry given when none of an organization's listed industries fits. Separate from `dp:industry` precisely because that property's values are constrained to a list.
 - `dp:jobFunction` — the broad functional area of the person's work. Where `dp:industry` says what the employer does, this says what the person does inside it. Optional, at most one value, and constrained by SHACL to the 23 job families of the 2018 US Standard Occupational Classification, as O*NET publishes them: `Management`, `Business and Financial Operations`, `Computer and Mathematical`, `Architecture and Engineering`, `Life, Physical, and Social Science`, `Community and Social Service`, `Legal`, `Educational Instruction and Library`, `Arts, Design, Entertainment, Sports, and Media`, `Healthcare Practitioners and Technical`, `Healthcare Support`, `Protective Service`, `Food Preparation and Serving Related`, `Building and Grounds Cleaning and Maintenance`, `Personal Care and Service`, `Sales and Related`, `Office and Administrative Support`, `Farming, Fishing, and Forestry`, `Construction and Extraction`, `Installation, Maintenance, and Repair`, `Production`, `Transportation and Material Moving`, `Military Specific`. Unlike `dp:industry`, whose list each directory sets for itself, this one is a published national standard and so is frozen once in this ontology's own shape rather than in each asking organization's. There is no companion `Other` property either: the 23 families partition the entire civilian and military labor force, so a value outside them means the person was mis-classified, not that the list is short.
-- `dp:assistantName`, `dp:assistantEmail` — the person's work assistant, where a directory routes contact through one. `dp:assistantEmail` is a bare string rather than a CCO `EmailAddress` designator: it designates the assistant, not the member.
+- `dp:assistant`, `dp:assistantEmail` — the person's work assistant, where a directory routes contact through one: the assistant as a `mention:PersonMention`, and their email on the member beside it. `dp:assistantEmail` is a bare string rather than a CCO `EmailAddress` designator: it designates the assistant, not the member.
 - `dp:previousPositions` — previous work and life positions, including military service, with years.
 - `dp:directorships` — board directorships, past and present.
 - `dp:nonProfitPositions` — positions held with non-profit organizations.
@@ -851,8 +851,8 @@ Throughout this section, `dp:` is the doc alias; the file's own real Turtle pref
 
 *Family*
 
-- `dp:spousePartnerName` — the spouse or partner's name. A bare string rather than a link to a `p:Person` or a `p:hasSocialNetwork` membership: a directory prints the name it was given. Where a real modeled relationship is wanted, that belongs in a pod of its own tagged `podcat:ImmediateFamily`.
-- `dp:spousePartnerBirthDate` — their birth date, an `xsd:date`. Both are single-valued, so no reification is needed to keep the name and the date together.
+- `dp:spousePartner` — the spouse or partner, as a `mention:PersonMention`: the name the directory prints, and the `p:Person` it is only once the user has confirmed the match. The link says who is named, not how the two are related: where a real modeled relationship is wanted, that belongs in a pod of its own tagged `podcat:ImmediateFamily`.
+- `dp:spousePartnerBirthDate` — their birth date, an `xsd:date`, on the member beside the mention. Both are single-valued, so the two stay paired.
 - `dp:family` — children and other family, with years of birth.
 
 *Background and personal*

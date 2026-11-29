@@ -1,5 +1,6 @@
 @prefix directoryprofile: <http://mee.foundation/ontologies/directory-profile#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -8,9 +9,9 @@
 @base <http://mee.foundation/ontologies/directory-profile> .
 
 <http://mee.foundation/ontologies/directory-profile> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/directory-profile/1.3.0> ;
-    dc:date "2026-09-21"^^xsd:date ;
-    owl:versionInfo "Version 1.3.0 - added jobFunction, on a CCO Occupation Role"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/directory-profile/2.0.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionInfo "Version 2.0.0 - sponsoredBy, assistant and spousePartner are mention:PersonMention nodes, each a name as written with an optional link to the person"@en ;
     rdfs:label "Directory Profile Ontology"@en ;
     rdfs:comment """The first persona-ext/ peer ontology: the fields a membership directory asks of
                     its members — when they joined, who sponsored them, what industry they work in
@@ -38,6 +39,12 @@
                     what is "reused across every category's member graph". These fields are asked
                     by membership directories and the like, so they are a shared extension rather
                     than core.
+
+                    The other people a directory entry names — the sponsor, the work assistant, the
+                    spouse or partner — are each a mention:PersonMention (other/mentions.ttl): the
+                    name as given, and optionally, once the claimant has confirmed the match, the
+                    persona:Person it refers to. The property's subject is still the member; only
+                    its value is a mention.
 
                     No individual organization's requirements appear here. Which of these fields a
                     given organization requires and caps is a SHACL matter, carried by that
@@ -80,14 +87,15 @@ directoryprofile:memberSince rdf:type owl:DatatypeProperty ;
     rdfs:domain persona:Person ;
     rdfs:range xsd:date .
 
-directoryprofile:sponsoredBy rdf:type owl:DatatypeProperty ;
+directoryprofile:sponsoredBy rdf:type owl:ObjectProperty ;
     rdfs:label "sponsored by"@en ;
-    rdfs:comment """The name of the existing member who sponsored or nominated this person for
-                    membership, where the organization admits members that way. A bare string, not
-                    a link to a persona:Person: the sponsor is named on a form, and the directory
-                    has no claim that they are a user of this app."""@en ;
+    rdfs:comment """The existing member who sponsored or nominated this person for membership,
+                    where the organization admits members that way, as a mention:PersonMention
+                    (other/mentions.ttl, referenced by name with no owl:imports): the name as given
+                    on the form, and optionally the persona:Person it is, once the claimant has
+                    confirmed the match."""@en ;
     rdfs:domain persona:Person ;
-    rdfs:range xsd:string .
+    rdfs:range mention:PersonMention .
 
 
 #################################################################
@@ -140,18 +148,19 @@ directoryprofile:jobFunction rdf:type owl:DatatypeProperty ;
     rdfs:domain <https://w3id.org/cco-domains/cco/ont00000984> ;
     rdfs:range xsd:string .
 
-directoryprofile:assistantName rdf:type owl:DatatypeProperty ;
-    rdfs:label "assistant name"@en ;
-    rdfs:comment """The name of the person's work assistant, where a directory routes contact
-                    through one."""@en ;
+directoryprofile:assistant rdf:type owl:ObjectProperty ;
+    rdfs:label "assistant"@en ;
+    rdfs:comment """The person's work assistant, where a directory routes contact through one, as a
+                    mention:PersonMention: the name as given on the form, and optionally the
+                    persona:Person it is, once the claimant has confirmed the match."""@en ;
     rdfs:domain persona:Person ;
-    rdfs:range xsd:string .
+    rdfs:range mention:PersonMention .
 
 directoryprofile:assistantEmail rdf:type owl:DatatypeProperty ;
     rdfs:label "assistant email"@en ;
     rdfs:comment """The work assistant's email address. A bare string on the member rather than a
                     cco:ent00000024 (EmailAddress) designator: it designates the assistant, not the
-                    member, and the assistant has no individual of their own here."""@en ;
+                    member, and a mention carries only a name and a person link."""@en ;
     rdfs:domain persona:Person ;
     rdfs:range xsd:string .
 
@@ -191,21 +200,21 @@ directoryprofile:recognitions rdf:type owl:DatatypeProperty ;
 #  3. Family
 #################################################################
 
-directoryprofile:spousePartnerName rdf:type owl:DatatypeProperty ;
-    rdfs:label "spouse or partner name"@en ;
-    rdfs:comment """The name of the person's spouse or partner. A bare string rather than a link to
-                    a persona:Person or a persona:hasSocialNetwork membership: a directory prints
-                    the name it was given, and makes no claim that the spouse is a user of this
-                    app. Where a real modeled relationship is wanted, that belongs in a pod of its
-                    own under podcat:ImmediateFamily, not in a directory entry."""@en ;
+directoryprofile:spousePartner rdf:type owl:ObjectProperty ;
+    rdfs:label "spouse or partner"@en ;
+    rdfs:comment """The person's spouse or partner, as a mention:PersonMention: the name the
+                    directory prints, and optionally the persona:Person it is, once the claimant has
+                    confirmed the match. The link identifies who is named; it is not itself a
+                    modeled relationship, which belongs in a pod of its own tagged
+                    podcat:ImmediateFamily, not in a directory entry."""@en ;
     rdfs:domain persona:Person ;
-    rdfs:range xsd:string .
+    rdfs:range mention:PersonMention .
 
 directoryprofile:spousePartnerBirthDate rdf:type owl:DatatypeProperty ;
     rdfs:label "spouse or partner birth date"@en ;
     rdfs:comment """The birth date of the person's spouse or partner, where the directory asks for
-                    it. Paired with directoryprofile:spousePartnerName; both are single-valued, so
-                    no reification is needed to keep the name and the date together."""@en ;
+                    it. Paired with directoryprofile:spousePartner; both are single-valued, so the
+                    date sits on the member beside the mention rather than on it."""@en ;
     rdfs:domain persona:Person ;
     rdfs:range xsd:date .
 

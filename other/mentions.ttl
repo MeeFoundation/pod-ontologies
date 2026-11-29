@@ -8,9 +8,9 @@
 @base <http://mee.foundation/ontologies/mention> .
 
 <http://mee.foundation/ontologies/mention> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/mention/1.0.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/mention/1.0.1> ;
     dc:date "2026-11-29"^^xsd:date ;
-    owl:versionInfo "Version 1.0.0 - person mentions: a name as a document writes it, optionally linked to the person it names"@en ;
+    owl:versionInfo "Version 1.0.1 - a property whose subject is the person may take a mention as its value (the directory profile does)"@en ;
     rdfs:label "Mentions Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for one thing every record or document ontology needs: a
@@ -24,6 +24,10 @@
                     properties never have rdfs:domain persona:Person. persona:Person is the range
                     of mention:person, referenced by name with no owl:imports in either direction,
                     the same pattern marriages:spouse uses.
+
+                    A property whose subject is the person rather than a record may take a mention
+                    as its value too (directoryprofile:spousePartner): only the domain of the
+                    mention's own properties is restricted.
 
                     Another ontology uses it by declaring an object property whose range is
                     mention:PersonMention (marriages:witness, for example) and reaching

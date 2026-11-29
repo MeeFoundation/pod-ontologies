@@ -6,12 +6,14 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix directoryprofile: <http://mee.foundation/ontologies/directory-profile#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/directory-profile/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/directory-profile> ;
-    owl:versionIRI <http://mee.foundation/ontologies/directory-profile/shapes/1.2.0> ;
-    dc:date "2026-09-21"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/directory-profile/shapes/2.0.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
     rdfs:label "Directory Profile SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for persona-ext/directory-profile.ttl, the ontology they validate.
 
@@ -59,9 +61,10 @@
     ] ;
     sh:property [
         sh:path directoryprofile:sponsoredBy ;
-        sh:datatype xsd:string ;
+        sh:class mention:PersonMention ;
+        sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
-        sh:message "A directory profile may have at most one sponsoredBy."@en
+        sh:message "A directory profile may have at most one sponsoredBy, a PersonMention."@en
     ] ;
 
     # ── Professional ─────────────────────────────────────────────────────────
@@ -127,10 +130,11 @@
         sh:message "A job function must sit on a cco:ont00000984 (Occupation Role) the person bears via BFO_0000196 — never on the person directly."@en
     ] ;
     sh:property [
-        sh:path directoryprofile:assistantName ;
-        sh:datatype xsd:string ;
+        sh:path directoryprofile:assistant ;
+        sh:class mention:PersonMention ;
+        sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
-        sh:message "A directory profile may have at most one assistantName."@en
+        sh:message "A directory profile may have at most one assistant, a PersonMention."@en
     ] ;
     sh:property [
         sh:path directoryprofile:assistantEmail ;
@@ -165,10 +169,11 @@
 
     # ── Family ───────────────────────────────────────────────────────────────
     sh:property [
-        sh:path directoryprofile:spousePartnerName ;
-        sh:datatype xsd:string ;
+        sh:path directoryprofile:spousePartner ;
+        sh:class mention:PersonMention ;
+        sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
-        sh:message "A directory profile may have at most one spousePartnerName."@en
+        sh:message "A directory profile may have at most one spousePartner, a PersonMention."@en
     ] ;
     sh:property [
         sh:path directoryprofile:spousePartnerBirthDate ;

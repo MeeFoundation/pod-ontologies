@@ -113,16 +113,11 @@ Raised in the same session. The direct-recording rule names "a field of a form t
 
 ## Person mentions
 
-Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentions.md](2026-11-29-person-mentions.md)): a person a document names is a `mention:PersonMention`, the name as written plus an optional `mention:person` link confirmed by the user. Only the marriage record uses it so far.
+Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentions.md](2026-11-29-person-mentions.md)): a person a document names is a `mention:PersonMention`, the name as written plus an optional `mention:person` link confirmed by the user. The marriage record and the directory profile use it.
 
-### 1. Which other names should become mentions
+### 1. Parents' names on identity documents
 
-Other string-valued names that name a person someone may already track:
-
-- `dp:sponsoredBy`, `dp:spousePartnerName` and `dp:assistantName` in `persona-ext/directory-profile.ttl`, whose subject is the person rather than a document, so it is open whether a mention fits there or whether those should link to a `p:Person` some other way;
-- parents' names, should a birth certificate form gain them.
-
-To decide, case by case, whether each becomes a mention and what that means for `bhsshapes:MemberShape`.
+Should a birth certificate form gain the parents' names, decide whether they become mentions as they are on a marriage record.
 
 ### 2. A mention that is not a person
 

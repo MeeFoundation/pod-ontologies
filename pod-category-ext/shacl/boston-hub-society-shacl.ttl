@@ -7,13 +7,15 @@
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix directoryprofile: <http://mee.foundation/ontologies/directory-profile#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix education: <http://mee.foundation/ontologies/education#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes/1.4.0> ;
-    dc:date "2026-11-07"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes/2.0.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
     rdfs:label "Boston Hub Society Member SHACL Shapes"@en ;
     rdfs:comment """The Boston Hub Society's own member shape — the second half of the category
                     extension in pod-category-ext/boston-hub-society.ttl, and the shape that template's
@@ -142,9 +144,10 @@
     ] ;
     sh:property [
         sh:path directoryprofile:sponsoredBy ;
-        sh:datatype xsd:string ;
+        sh:class mention:PersonMention ;
+        sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
-        sh:message "A BHS member may name at most one sponsor."@en
+        sh:message "A BHS member may name at most one sponsor, a PersonMention."@en
     ] ;
 
     # ── Industry ─────────────────────────────────────────────────────────────
@@ -213,9 +216,9 @@
 
     # ── The remaining directory questions, one answer each ────────────────────
     sh:property [
-        sh:path directoryprofile:assistantName ;
-        sh:datatype xsd:string ; sh:maxCount 1 ;
-        sh:message "At most one work assistant name."@en
+        sh:path directoryprofile:assistant ;
+        sh:class mention:PersonMention ; sh:node mentionshapes:PersonMentionShape ; sh:maxCount 1 ;
+        sh:message "At most one work assistant, a PersonMention."@en
     ] ;
     sh:property [
         sh:path directoryprofile:assistantEmail ;
@@ -243,9 +246,9 @@
         sh:message "At most one non-profit positions answer."@en
     ] ;
     sh:property [
-        sh:path directoryprofile:spousePartnerName ;
-        sh:datatype xsd:string ; sh:maxCount 1 ;
-        sh:message "At most one spouse/partner name."@en
+        sh:path directoryprofile:spousePartner ;
+        sh:class mention:PersonMention ; sh:node mentionshapes:PersonMentionShape ; sh:maxCount 1 ;
+        sh:message "At most one spouse/partner, a PersonMention."@en
     ] ;
     sh:property [
         sh:path directoryprofile:spousePartnerBirthDate ;

@@ -19,3 +19,7 @@ A record ontology uses it by declaring an object property per role, with range `
 ## In the example
 
 On Alice's marriage record (graph 115), the witnesses "Paula Walker" and "Bob Johnson" are linked to `:Paula_Walker` and `:Bob_Johnson`. The officiant "Rev. Thomas Okafor" is a name only, since he is not someone Alice keeps track of.
+
+## Directory profiles
+
+The directory profile (`persona-ext/directory-profile.ttl`, 2.0.0) uses it too: `dp:sponsoredBy`, `dp:assistant` and `dp:spousePartner` take a mention as their value. Their subject is still the member, which keeps them in `persona-ext/`; only the value is a mention. `dp:assistantEmail` and `dp:spousePartnerBirthDate` stay on the member beside it. In graph 14, Alice's spouse links to `:Dave`, while her sponsor, Marcy Chen, is a name only, since nothing confirms she is the `:Marcy` of the neighborhood association.

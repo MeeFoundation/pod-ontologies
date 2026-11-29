@@ -176,6 +176,8 @@ SHAPE_TO_FILE = {
 # validation, so the dependency is listed here instead.
 SHAPE_DEPENDENCIES = {
     "other/shacl/marriages-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
+    "persona-ext/shacl/directory-profile-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
+    "pod-category-ext/shacl/boston-hub-society-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
 }
 
 

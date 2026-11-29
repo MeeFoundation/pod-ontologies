@@ -147,6 +147,8 @@ The vocabulary is entirely shared: names, birth date, employer, job title, addre
 
 Her job function is the one answer whose permitted values the society does not set. `dp:jobFunction` hangs off an Occupation Role (`cco:ont00000984`) that Alice bears via `BFO_0000196`, rather than off `:Self` directly, and its 23 values are the job families of the US Standard Occupational Classification — frozen once in `dpshapes:DirectoryProfileShape`, since a national standard is nobody's to vary. `bhsshapes:MemberShape` caps the answer at one and refuses it on the member directly, but leaves the list alone. Note that "Computer and Mathematical" classifies the same employment her `p:JobTitle` of "Software Engineer" names; the two are independent, and a member may carry either, both, or neither.
 
+Her sponsor and her spouse are each a `mention:PersonMention`: the name she gave on the form, plus, where she has confirmed who it is, the person. Her spouse's mention links to `:Dave`. Her sponsor, Marcy Chen, is a name only: nothing confirms she is the `:Marcy` Alice knows from her neighborhood association, so no link is made.
+
 #### Graph
 
 ```turtle
@@ -155,6 +157,7 @@ Her job function is the one answer whose permitted values the society does not s
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix directoryprofile: <http://mee.foundation/ontologies/directory-profile#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix education: <http://mee.foundation/ontologies/education#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -163,6 +166,9 @@ Her job function is the one answer whose permitted values the society does not s
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :Self rdf:type owl:NamedIndividual ,
+               persona:Person .
+
+:Dave rdf:type owl:NamedIndividual ,
                persona:Person .
 
 :Self rdfs:comment "Alice Walker's persona for her BHS directory profile."@en ;
@@ -238,7 +244,10 @@ Her job function is the one answer whose permitted values the society does not s
 
     # ── Membership (BHS form, pages 1 and 2) ─────────────────────────────────
     directoryprofile:memberSince "2021-09-15"^^xsd:date ;
-    directoryprofile:sponsoredBy "Marcy Chen" ;
+    directoryprofile:sponsoredBy [  # a name only: not confirmed as anyone Alice tracks
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Marcy Chen"
+    ] ;
 
     # ── Industry — constrained by MemberShape to the society's own 19 values ─
     directoryprofile:industry "Technology" ;
@@ -262,7 +271,11 @@ Her job function is the one answer whose permitted values the society does not s
     directoryprofile:nonProfitPositions "Volunteer instructor, Boston Coding Outreach (present)." ;
 
     # ── Family ───────────────────────────────────────────────────────────────
-    directoryprofile:spousePartnerName "Dave Walker" ;
+    directoryprofile:spousePartner [
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Dave Walker" ;
+        mention:person :Dave
+    ] ;
     directoryprofile:spousePartnerBirthDate "1983-06-04"^^xsd:date ;
     directoryprofile:family "Sophia Walker (2012)" ;
 

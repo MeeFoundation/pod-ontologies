@@ -197,7 +197,7 @@ marriages:nameBeforeMarriage rdf:type owl:DatatypeProperty ;
     rdfs:label "name before marriage"@en ;
     rdfs:comment """The applicant's full name as entered on the license application. A bare string
                     rather than a CCO name designator: it records what the document says, not how
-                    the person is designated, the same reasoning as directoryprofile:spousePartnerName."""@en ;
+                    the person is designated, the same reasoning as mention:nameAsWritten."""@en ;
     rdfs:domain marriages:MarriageParty ;
     rdfs:range xsd:string .
 

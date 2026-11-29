@@ -395,7 +395,7 @@ DIAGRAM = {
     'companies':   ['ATT', 'Arca', 'Facenook', 'Google', 'PRIVO'],
     'finances':    ['Citibank'],
     'gov-federal': ['Passport', 'SSN'],
-    'gov-state':   ['Birth Certificate', 'Drivers License'],
+    'gov-state':   ['Birth Certificate', 'Drivers License', 'Marriage License'],
     'home':        ['Boston', 'Paradise'],
     'pets':        ['Ginger', 'Medical', 'Untitled-1'],
     'vehicles':    ['Honda', 'RAV4'],
@@ -408,9 +408,7 @@ DIAGRAM = {
 SPLIT = {'people': ['people', 'people2']}   # pod sets drawn across more than one diagram
 # Pods no diagram draws, deliberately: no persistent view of Alice's needs them.
 # The Things pod's graph 22 is documented in example.md's Possessions section.
-# The Marriage License pod belongs in gov-state.png's Government view but is not
-# yet drawn there; its graphs are documented in example.md's Marriage License section.
-UNDRAWN_OK = {'Things', 'Marriage License'}
+UNDRAWN_OK = {'Things'}
 DRAWN_IN = {}                                 # a pod may be drawn in several diagrams
 for d, pods in DIAGRAM.items():
     for pod in pods:

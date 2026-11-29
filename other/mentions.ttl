@@ -1,5 +1,6 @@
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -8,31 +9,59 @@
 @base <http://mee.foundation/ontologies/mention> .
 
 <http://mee.foundation/ontologies/mention> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/mention/1.0.1> ;
+    owl:versionIRI <http://mee.foundation/ontologies/mention/1.1.0> ;
     dc:date "2026-11-29"^^xsd:date ;
-    owl:versionInfo "Version 1.0.1 - a property whose subject is the person may take a mention as its value (the directory profile does)"@en ;
+    owl:versionInfo "Version 1.1.0 - organization mentions: mention:Mention as the common superclass, with mention:OrganizationMention and mention:organization beside the person mention"@en ;
     rdfs:label "Mentions Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for one thing every record or document ontology needs: a
-                    person the document names. A record states a name — a witness, an officiant, a
-                    parent — exactly as it was written, and that name may or may not be someone the
-                    user already keeps track of. mention:PersonMention keeps the two apart: the name
-                    as written is always recorded, and the link to the persona:Person it names is
-                    added only once the claimant has confirmed the match.
+                    person or organization the document names. A record states a name — a witness,
+                    a parent, a school, an insurer — exactly as it was written, and that name may or
+                    may not be someone or something the user already keeps track of. A
+                    mention:Mention keeps the two apart: the name as written is always recorded,
+                    and the link to the party it names is added only once the claimant has
+                    confirmed the match.
 
-                    A mention is a part of the record that carries it, not the person, so its
-                    properties never have rdfs:domain persona:Person. persona:Person is the range
-                    of mention:person, referenced by name with no owl:imports in either direction,
-                    the same pattern marriages:spouse uses.
+                    mention:Mention is abstract and carries the name. Its two kinds differ only in
+                    what the link points at: a mention:PersonMention links to a persona:Person
+                    through mention:person, a mention:OrganizationMention to an o:Organization
+                    through mention:organization. Both ranges are referenced by name with no
+                    owl:imports in either direction, the same pattern marriages:spouse uses.
 
-                    A property whose subject is the person rather than a record may take a mention
-                    as its value too (directoryprofile:spousePartner): only the domain of the
-                    mention's own properties is restricted.
+                    A mention is a part of the record that carries it, not the party, so its
+                    properties never have rdfs:domain persona:Person or o:Organization. A property
+                    whose subject is the person rather than a record may take a mention as its
+                    value too (directoryprofile:spousePartner): only the domain of the mention's own
+                    properties is restricted.
 
-                    Another ontology uses it by declaring an object property whose range is
-                    mention:PersonMention (marriages:witness, for example) and reaching
-                    :PersonMentionShape in other/shacl/mentions-shacl.ttl through sh:node from its
-                    own shape."""@en .
+                    Another ontology uses it by declaring an object property whose range is one of
+                    the two kinds (marriages:witness, education:school, for example) and reaching
+                    :PersonMentionShape or :OrganizationMentionShape in
+                    other/shacl/mentions-shacl.ttl through sh:node from its own shape."""@en .
+
+
+#################################################################
+#    Mention
+#################################################################
+
+mention:Mention rdf:type owl:Class ;
+    rdfs:label "Mention"@en ;
+    rdfs:comment """A party as a record or document names them: the name exactly as written, and
+                    optionally a link to the party that name refers to. Abstract: every mention is
+                    either a mention:PersonMention or a mention:OrganizationMention, the kind
+                    saying what its link may point at. A part of the record that carries it,
+                    reached by one of that record's own object properties, and usually a blank
+                    node."""@en .
+
+mention:nameAsWritten rdf:type owl:DatatypeProperty ;
+    rdfs:label "name as written"@en ;
+    rdfs:comment """The party's name exactly as the document gives it, titles and any address
+                    included (e.g. 'Rev. Thomas Okafor', 'CVS Pharmacy, 123 Main St'). A bare string
+                    rather than a CCO name designator: it records what the document says, not how
+                    the party is designated. other/shacl/mentions-shacl.ttl requires exactly one
+                    value."""@en ;
+    rdfs:domain mention:Mention ;
+    rdfs:range xsd:string .
 
 
 #################################################################
@@ -40,21 +69,12 @@
 #################################################################
 
 mention:PersonMention rdf:type owl:Class ;
+    rdfs:subClassOf mention:Mention ;
+    owl:disjointWith mention:OrganizationMention ;
     rdfs:label "Person Mention"@en ;
     rdfs:comment """One person as a record or document names them: the name exactly as written, and
-                    optionally the persona:Person that name refers to. A part of the record that
-                    carries it, reached by one of that record's own object properties, and usually
-                    a blank node. Validated by :PersonMentionShape in
-                    other/shacl/mentions-shacl.ttl."""@en .
-
-mention:nameAsWritten rdf:type owl:DatatypeProperty ;
-    rdfs:label "name as written"@en ;
-    rdfs:comment """The person's name exactly as the document gives it, titles included (e.g.
-                    'Rev. Thomas Okafor'). A bare string rather than a CCO name designator: it
-                    records what the document says, not how the person is designated.
-                    other/shacl/mentions-shacl.ttl requires exactly one value."""@en ;
-    rdfs:domain mention:PersonMention ;
-    rdfs:range xsd:string .
+                    optionally the persona:Person that name refers to. Validated by
+                    :PersonMentionShape in other/shacl/mentions-shacl.ttl."""@en .
 
 mention:person rdf:type owl:ObjectProperty ;
     rdfs:label "person"@en ;
@@ -64,3 +84,26 @@ mention:person rdf:type owl:ObjectProperty ;
                     claim either way. other/shacl/mentions-shacl.ttl allows at most one value."""@en ;
     rdfs:domain mention:PersonMention ;
     rdfs:range persona:Person .
+
+
+#################################################################
+#    OrganizationMention
+#################################################################
+
+mention:OrganizationMention rdf:type owl:Class ;
+    rdfs:subClassOf mention:Mention ;
+    rdfs:label "Organization Mention"@en ;
+    rdfs:comment """One organization as a record or document names it — a school, an insurer, a
+                    pharmacy: the name exactly as written, and optionally the o:Organization that
+                    name refers to. Validated by :OrganizationMentionShape in
+                    other/shacl/mentions-shacl.ttl."""@en .
+
+mention:organization rdf:type owl:ObjectProperty ;
+    rdfs:label "organization"@en ;
+    rdfs:comment """The o:Organization the mention's name refers to. Stated only once the claimant
+                    has confirmed that the name on the document is that organization; a name never
+                    gains this link merely because it matches an organization's name. Leaving it
+                    out makes no claim either way. other/shacl/mentions-shacl.ttl allows at most
+                    one value."""@en ;
+    rdfs:domain mention:OrganizationMention ;
+    rdfs:range o:Organization .

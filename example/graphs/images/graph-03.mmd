@@ -10,25 +10,27 @@ flowchart TD
         ctx_meta["claimant: :Bob_Johnson\nsubject: :Bob_Johnson\nshape: bhsshapes:MemberShape"]:::meta
     end
 
-    n0699203bf0c8[":Bob_College\n(EducationRecord)"]
-    n97d212577de9("college"):::lit
-    n24ed84422da3("Brown University"):::lit
-    n0c786a8253ba("1998"):::lit
-    ncec7d6304e56[":Bob_Johnson\n(Person)"]:::person
-    n94853aa883da("Bob"):::lit
-    n509384f962be("Johnson"):::lit
-    n73b0fb556cba("bob.johnson@example.com"):::lit
-    nc32061e1c940("2019-04-02"):::lit
-    n4c6d84778b68("Finance"):::lit
-    nd935a647c06b("Providence, Rhode Island, USA"):::lit
+    n497e87cf09ed[":Bob_College\n(EducationRecord)"]
+    n7ad2af5248a6("college"):::lit
+    n1875ce924b7d{"OrganizationMention"}
+    n481997caf76b("Brown University"):::lit
+    nc676bcf69418("1998"):::lit
+    n4404ad7c4d94[":Bob_Johnson\n(Person)"]:::person
+    nd7110c2dc074("Bob"):::lit
+    n94e526954b1a("Johnson"):::lit
+    n6168d3ee1602("bob.johnson@example.com"):::lit
+    n3e3bf28d3e78("2019-04-02"):::lit
+    n968d5149e374("Finance"):::lit
+    n9966fb014b0f("Providence, Rhode Island, USA"):::lit
 
-    n0699203bf0c8 -->|"educationLevel"| n97d212577de9
-    n0699203bf0c8 -->|"schoolName"| n24ed84422da3
-    n0699203bf0c8 -->|"yearGraduated"| n0c786a8253ba
-    ncec7d6304e56 -->|"GivenName"| n94853aa883da
-    ncec7d6304e56 -->|"FamilyName"| n509384f962be
-    ncec7d6304e56 -->|"EmailAddress"| n73b0fb556cba
-    ncec7d6304e56 -->|"memberSince"| nc32061e1c940
-    ncec7d6304e56 -->|"industry"| n4c6d84778b68
-    ncec7d6304e56 -->|"hometown"| nd935a647c06b
-    ncec7d6304e56 -->|"hasEducation"| n0699203bf0c8
+    n497e87cf09ed -->|"educationLevel"| n7ad2af5248a6
+    n497e87cf09ed -->|"school"| n1875ce924b7d
+    n1875ce924b7d -->|"nameAsWritten"| n481997caf76b
+    n497e87cf09ed -->|"yearGraduated"| nc676bcf69418
+    n4404ad7c4d94 -->|"GivenName"| nd7110c2dc074
+    n4404ad7c4d94 -->|"FamilyName"| n94e526954b1a
+    n4404ad7c4d94 -->|"EmailAddress"| n6168d3ee1602
+    n4404ad7c4d94 -->|"memberSince"| n3e3bf28d3e78
+    n4404ad7c4d94 -->|"industry"| n968d5149e374
+    n4404ad7c4d94 -->|"hometown"| n9966fb014b0f
+    n4404ad7c4d94 -->|"hasEducation"| n497e87cf09ed

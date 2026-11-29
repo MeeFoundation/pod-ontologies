@@ -9,12 +9,13 @@
 @prefix directoryprofile: <http://mee.foundation/ontologies/directory-profile#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
+@prefix educationshapes: <http://mee.foundation/ontologies/education/shapes#> .
 @prefix education: <http://mee.foundation/ontologies/education#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes/2.0.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes/2.1.0> ;
     dc:date "2026-11-29"^^xsd:date ;
     rdfs:label "Boston Hub Society Member SHACL Shapes"@en ;
     rdfs:comment """The Boston Hub Society's own member shape — the second half of the category
@@ -37,9 +38,11 @@
                     member graph carrying no persona:Person at all (the society's own member stub,
                     graph-01) conforms vacuously.
 
-                    Apply in addition to shacl/persona-shacl.ttl,
-                    persona-ext/shacl/directory-profile-shacl.ttl, and
-                    other/shacl/education-shacl.ttl, which carry the datatype and structural
+                    Each schooling row is validated through educationshapes:EducationRecordShape
+                    (sh:node), and each mention through other/shacl/mentions-shacl.ttl, so a
+                    validator loads those two files beside this one. Apply in addition to
+                    shacl/persona-shacl.ttl and persona-ext/shacl/directory-profile-shacl.ttl,
+                    which carry the datatype and structural
                     baselines this shape layers the society's own requirements on top of."""@en .
 
 
@@ -195,6 +198,14 @@
     # The form has one High School row and one College row, so at most one
     # education:EducationRecord of each level. Further qualifications go in a
     # record at level 'other', which is uncapped — the form's 'Other degrees'.
+    # Each record is also checked against educationshapes:EducationRecordShape,
+    # so its school (an organization mention) is validated with the member.
+    sh:property [
+        sh:path persona:hasEducation ;
+        sh:class education:EducationRecord ;
+        sh:node educationshapes:EducationRecordShape ;
+        sh:message "Each BHS member education record must conform to EducationRecordShape."@en
+    ] ;
     sh:property [
         sh:path persona:hasEducation ;
         sh:class education:EducationRecord ;

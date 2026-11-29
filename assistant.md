@@ -128,7 +128,7 @@ The instructions carry the app's own vocabulary for organizing a life, so that w
 - **The three taxonomies.** Every pod sits in a pod space rooted at one of three top concepts — `podcat:Person`, `podcat:Organization` or `podcat:Pet` — and its category tags come from the branch of the category taxonomy beneath that root (see [Pod Categories](README.md#pod-categories) in README.md). The instructions include the whole taxonomy, so the Assistant can tell which category a pod is about and suggest a tag for one that has none.
 - **Placement.** Which space a pod belongs in follows README's [placement rule](README.md#placing-pods-in-spaces): whose life the pod is about, not merely what kind of thing it is. The instructions state the rule so the Assistant can explain a suggestion in its own terms ("this reads as your daughter's health rather than yours").
 - **Form types.** Many categories have a `pod:TemplatePod` declaring a form tool, each with its own form shape — a passport, a vehicle, a pet, a service account, a residence and many more (see [TemplatePod](README.md#templatepod) and [Form Shapes](README.md#form-shapes) in README.md). The instructions list them with their fields, so that a claim goes into the right field of the right kind of form, and so the Assistant knows which facts a given kind of pod is expected to hold.
-- **People a document names.** A record that names people other than its subject — a marriage record's witnesses and officiant, say — keeps each one as a `mention:PersonMention`: the name exactly as written and, optionally, the `p:Person` it refers to (see [Mentions Ontology](other-ontologies.md#mentions-ontology)). The Assistant links a name to a person only once the user has confirmed the match, never because the names are spelled alike. In the plan for an uploaded file, each name it read appears beside the person it proposes, if any ("Paula Walker → your mother, Paula Walker?"), and the user confirms each match, picks another person, or leaves the name unlinked. When the user types such a fact, the Assistant asks which person is meant before recording a link. A name the user has not confirmed is recorded as the name alone.
+- **People and organizations a document names.** A record that names parties other than its subject — a marriage record's witnesses and officiant, a school, an insurer, a pharmacy — keeps each one as a `mention:Mention`: the name exactly as written and, optionally, the `p:Person` or `o:Organization` it refers to (see [Mentions Ontology](other-ontologies.md#mentions-ontology)). The Assistant links a name only once the user has confirmed the match, never because the names are spelled alike. In the plan for an uploaded file, each name it read appears beside the person or organization it proposes, if any ("Paula Walker → your mother, Paula Walker?", "Westlake High School → Westlake High School, Austin?"), and the user confirms each match, picks another, or leaves the name unlinked. When the user types such a fact, the Assistant asks which person or organization is meant before recording a link. A name the user has not confirmed is recorded as the name alone.
 
 ### Coaching and Auto-Filing
 
@@ -301,13 +301,13 @@ uploaded file, listing each value you read from it beside the field it
 would fill, so the user can check what you read, and saying whether the
 file itself will be kept in the pod as an attachment.
 
-When a form field names a person, as a document's witness or officiant
-does, record the name exactly as written. Link it to one of the people the
-user keeps track of only once the user has confirmed that it is that
-person: in a plan, show each name beside the person you propose, and let
-the user confirm, change or leave it unlinked; when the user types the
-fact, ask which person they mean. Never link a name just because it
-matches someone's name.
+When a form field names a person or an organization, as a document's
+witness, school or insurer does, record the name exactly as written. Link
+it to one of the people or organizations the user keeps track of only once
+the user has confirmed that it is that one: in a plan, show each name
+beside the person or organization you propose, and let the user confirm,
+change or leave it unlinked; when the user types the fact, ask which one
+they mean. Never link a name just because it matches another name.
 
 If the user types a password or other credential into this chat, do not
 record it. Ask them to enter it in the form directly.

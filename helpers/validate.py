@@ -177,7 +177,11 @@ SHAPE_TO_FILE = {
 SHAPE_DEPENDENCIES = {
     "other/shacl/marriages-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "persona-ext/shacl/directory-profile-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
-    "pod-category-ext/shacl/boston-hub-society-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
+    "pod-category-ext/shacl/boston-hub-society-shacl.ttl": [
+        "other/shacl/mentions-shacl.ttl", "other/shacl/education-shacl.ttl",
+    ],
+    "other/shacl/education-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
+    "other/shacl/medical-appointments-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
 }
 
 

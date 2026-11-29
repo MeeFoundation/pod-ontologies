@@ -111,14 +111,10 @@ Raised in the same session. A fact about a relationship itself — when two peop
 
 Raised in the same session. The direct-recording rule names "a field of a form the pod already carries", and `record_value` writes to "the user's own entry in a form". The user's own member entry has a shape (`pod:memberShape`) but is not a form tool, and it is visible to every member, so a write there would need a plan anyway. Undecided: whether the Assistant may write into the user's member entry at all — directly in a one-member pod, by plan otherwise — and if so, whether the instructions, the `record_value` row and the ACR table should say so.
 
-## Person mentions
+## Mentions
 
-Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentions.md](2026-11-29-person-mentions.md)): a person a document names is a `mention:PersonMention`, the name as written plus an optional `mention:person` link confirmed by the user. The marriage record and the directory profile use it.
+Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentions.md](2026-11-29-person-mentions.md)): a party a document names is a `mention:Mention` — a `mention:PersonMention` or a `mention:OrganizationMention` — the name as written plus an optional link confirmed by the user. The marriage, education and medical-appointment records and the directory profile use it.
 
 ### 1. Parents' names on identity documents
 
 Should a birth certificate form gain the parents' names, decide whether they become mentions as they are on a marriage record.
-
-### 2. A mention that is not a person
-
-A document can name an organization in the same way (a hospital on a birth certificate, an issuing agency). To decide whether `mention:` should gain an organization mention, or a single mention class whose link may be either a `p:Person` or an `o:Organization`.

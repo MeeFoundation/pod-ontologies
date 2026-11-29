@@ -12,9 +12,9 @@
     owl:imports <http://mee.foundation/ontologies/dron-upper-subset> ,
                 <http://mee.foundation/ontologies/ncbitaxon-subset> ,
                 <http://mee.foundation/ontologies/vbo-subset> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pets/1.14.0> ;
-    dc:date "2026-10-16"^^xsd:date ;
-    owl:versionInfo "Version 1.14.0 - pets:DosageAmount re-parented from Ratio Measurement ICE (wrong IRI cco:ont00001283) to Quality Specification, with value/unit on a separate bearer; pets:BodyWeight corrected to cco:ont00001022 with a bearer"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/pets/1.15.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionInfo "Version 1.15.0 - pets:medicationManufacturer explained on its own terms, as a fact printed on the product label"@en ;
     persona:usesDrOnClass <http://purl.obolibrary.org/obo/DRON_00000074> ,  # drug product
                     <http://purl.obolibrary.org/obo/DRON_00000028> ,  # active ingredient (role)
                     <http://purl.obolibrary.org/obo/DRON_00000022> ,  # drug tablet
@@ -296,7 +296,7 @@ pets:medicationBrandName rdf:type owl:DatatypeProperty ;
 pets:medicationManufacturer rdf:type owl:DatatypeProperty ;
     rdfs:domain pets:Medication ;
     rdfs:label "medication manufacturer"@en ;
-    rdfs:comment """The name of the medication's manufacturer, as a free-text string (e.g. 'Zoetis') — not a linked o:Organization, matching medicalappointments:insuranceProvider's identical flat-string treatment. Kept as a flat string — DrOn has no manufacturer/labeler class at all, so there is no external term to reuse here."""@en ;
+    rdfs:comment """The name of the medication's manufacturer, as a free-text string (e.g. 'Zoetis'). A fact printed on the product label rather than a party in the user's life, so it is not a mention:OrganizationMention and carries no link to an o:Organization. DrOn has no manufacturer/labeler class at all, so there is no external term to reuse here."""@en ;
     rdfs:range xsd:string .
 
 pets:medicationDuration rdf:type owl:DatatypeProperty ;

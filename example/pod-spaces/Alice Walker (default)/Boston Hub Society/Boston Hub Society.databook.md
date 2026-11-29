@@ -84,7 +84,7 @@ This graph captures the identity the Boston Hub Society presents as one of the p
 
 #### Overview
 
-This graph captures Bob Johnson's BHS profile as transmitted from Bob's own instance of the app to Alice's over the PDN. It records the name Bob presents to the Boston Hub Society, along with the handful of directory answers he chose to fill in. Like graph 14 it is validated against `bhsshapes:MemberShape`, and it shows what that shape does *not* demand: every field on the society's form except a first and last name is optional, so a member who answers four questions conforms exactly as well as one who answers all of them. Bob is the claimant.
+This graph captures Bob Johnson's BHS profile as transmitted from Bob's own instance of the app to Alice's over the PDN. It records the name Bob presents to the Boston Hub Society, along with the handful of directory answers he chose to fill in. Like graph 14 it is validated against `bhsshapes:MemberShape`, and it shows what that shape does *not* demand: every field on the society's form except a first and last name is optional, so a member who answers four questions conforms exactly as well as one who answers all of them. His college is a `mention:OrganizationMention` carrying the name alone. Bob is the claimant.
 
 #### Graph
 
@@ -95,6 +95,7 @@ This graph captures Bob Johnson's BHS profile as transmitted from Bob's own inst
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix directoryprofile: <http://mee.foundation/ontologies/directory-profile#> .
 @prefix education: <http://mee.foundation/ontologies/education#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -132,7 +133,10 @@ This graph captures Bob Johnson's BHS profile as transmitted from Bob's own inst
                       education:EducationRecord ;
     rdfs:label "Bob Johnson's college"@en ;
     education:educationLevel "college" ;
-    education:schoolName "Brown University" ;
+    education:school [
+        rdf:type mention:OrganizationMention ;
+        mention:nameAsWritten "Brown University"
+    ] ;
     education:yearGraduated "1998"^^xsd:gYear .
 ```
 
@@ -147,7 +151,7 @@ The vocabulary is entirely shared: names, birth date, employer, job title, addre
 
 Her job function is the one answer whose permitted values the society does not set. `dp:jobFunction` hangs off an Occupation Role (`cco:ont00000984`) that Alice bears via `BFO_0000196`, rather than off `:Self` directly, and its 23 values are the job families of the US Standard Occupational Classification — frozen once in `dpshapes:DirectoryProfileShape`, since a national standard is nobody's to vary. `bhsshapes:MemberShape` caps the answer at one and refuses it on the member directly, but leaves the list alone. Note that "Computer and Mathematical" classifies the same employment her `p:JobTitle` of "Software Engineer" names; the two are independent, and a member may carry either, both, or neither.
 
-Her sponsor and her spouse are each a `mention:PersonMention`: the name she gave on the form, plus, where she has confirmed who it is, the person. Her spouse's mention links to `:Dave`. Her sponsor, Marcy Chen, is a name only: nothing confirms she is the `:Marcy` Alice knows from her neighborhood association, so no link is made.
+Her sponsor and her spouse are each a `mention:PersonMention`: the name she gave on the form, plus, where she has confirmed who it is, the person. Her spouse's mention links to `:Dave`. Her sponsor, Marcy Chen, is a name only: nothing confirms she is the `:Marcy` Alice knows from her neighborhood association, so no link is made. Her two schools are `mention:OrganizationMention`s in the same way, each the school's name alone, since Alice keeps track of neither as an organization.
 
 #### Graph
 
@@ -368,7 +372,10 @@ Her sponsor and her spouse are each a `mention:PersonMention`: the name she gave
                            education:EducationRecord ;
     rdfs:label "Alice Walker's high school"@en ;
     education:educationLevel "high school" ;
-    education:schoolName "Westlake High School" ;
+    education:school [
+        rdf:type mention:OrganizationMention ;
+        mention:nameAsWritten "Westlake High School"
+    ] ;
     education:schoolCity "Austin" ;
     education:schoolState "TX" ;
     education:yearGraduated "2003"^^xsd:gYear .
@@ -377,7 +384,10 @@ Her sponsor and her spouse are each a `mention:PersonMention`: the name she gave
                         education:EducationRecord ;
     rdfs:label "Alice Walker's college"@en ;
     education:educationLevel "college" ;
-    education:schoolName "University of Texas at Austin" ;
+    education:school [
+        rdf:type mention:OrganizationMention ;
+        mention:nameAsWritten "University of Texas at Austin"
+    ] ;
     education:schoolCity "Austin" ;
     education:schoolState "TX" ;
     education:yearGraduated "2007"^^xsd:gYear ;

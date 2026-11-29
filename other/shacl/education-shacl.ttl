@@ -5,12 +5,14 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix education: <http://mee.foundation/ontologies/education#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/education/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/education> ;
-    owl:versionIRI <http://mee.foundation/ontologies/education/shapes/1.2.0> ;
-    dc:date "2026-09-19"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/education/shapes/2.0.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
     rdfs:label "Education Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
                     educationshapes:EducationRecordShape. Paired with other/education.ttl, the
@@ -18,7 +20,9 @@
 
                     This is a structural baseline only: it fixes each property's datatype, caps the
                     single-valued ones, requires the one property without which the record says
-                    nothing (education:schoolName), and freezes the education:educationLevel value
+                    nothing (education:school, an organization mention validated through
+                    mentionshapes:OrganizationMentionShape in other/shacl/mentions-shacl.ttl, which a
+                    validator loads beside this file), and freezes the education:educationLevel value
                     list. It deliberately requires nothing else. Which stages a person must supply,
                     and how many of each, is the asking organization's business and belongs in that
                     organization's own shape — see pod-category-ext/shacl/boston-hub-society-shacl.ttl,
@@ -29,7 +33,7 @@
 #################################################################
 #  EducationRecord Shape
 #  Targets education:EducationRecord individuals.
-#  Required: schoolName (1..1)
+#  Required: school (1..1, an OrganizationMention)
 #  Optional: educationLevel (0..1, enumerated), schoolCity (0..1),
 #            schoolState (0..1), yearGraduated (0..1), degree (0..N)
 #################################################################
@@ -40,11 +44,12 @@
     sh:message "An EducationRecord must name exactly one institution."@en ;
 
     sh:property [
-        sh:path education:schoolName ;
-        sh:datatype xsd:string ;
+        sh:path education:school ;
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "An EducationRecord must have exactly one education:schoolName."@en
+        sh:message "An EducationRecord must have exactly one education:school, an OrganizationMention."@en
     ] ;
 
     # ── Optional fields ──────────────────────────────────────────────────────

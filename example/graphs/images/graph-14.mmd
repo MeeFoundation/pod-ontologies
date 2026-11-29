@@ -12,28 +12,30 @@ flowchart TD
 
     n3cbbecfdbca3[":Address_BHS_Home\n(PostalAddress)"]
     n49e907ece2d2("home"):::lit
-    n6a309a9130cf("123 Sleepy Hollow"):::lit
-    n5e7a0e1d038d("Paradise"):::lit
-    n217932313f3d("CA"):::lit
-    n666523d1c801("95969"):::lit
-    nb08f876f8de4("USA"):::lit
+    n8797bfc229c5("123 Sleepy Hollow"):::lit
+    n57c8c6ee2d62("Paradise"):::lit
+    n7843b956ed42("CA"):::lit
+    ne1c099c6b701("95969"):::lit
+    n6dc3aa84e94f("USA"):::lit
     n416da52f0ddf[":Address_BHS_Work\n(PostalAddress)"]
     n5962f854ec00("work"):::lit
-    n32144813a980("2200 Zanker Road"):::lit
-    n8772393b6f6d("San Jose"):::lit
-    n6085b239fcf0("CA"):::lit
-    n1ace049922d7("95131"):::lit
-    n8f8370cebab1("USA"):::lit
+    n845d23554768("2200 Zanker Road"):::lit
+    nd5d256da351a("San Jose"):::lit
+    n99d0e070d96c("CA"):::lit
+    nd0573d7e071a("95131"):::lit
+    n9086b6379c06("USA"):::lit
     n1407a590fc7d[":Alice_College\n(EducationRecord)"]
     n24811b08c19d("college"):::lit
-    n26f03b08c89c("University of Texas at Austin"):::lit
+    n4a8aa2f90d46{"OrganizationMention"}
+    ne4b8014e4137("University of Texas at Austin"):::lit
     n9759351a6509("Austin"):::lit
     n9b9f2a223809("TX"):::lit
     n273398f9e2c3("2007"):::lit
     n3e6236272927("BS Computer Science"):::lit
     n9d1e21d08b41[":Alice_HighSchool\n(EducationRecord)"]
     ncf95eefe6bca("high school"):::lit
-    n675d8a2b50d2("Westlake High School"):::lit
+    n62398ea1a57b{"OrganizationMention"}
+    ne3518cbb2439("Westlake High School"):::lit
     n87b0cbfaf4a2("Austin"):::lit
     na5ed2fa0f336("TX"):::lit
     n9c9f26cd7364("2003"):::lit
@@ -47,30 +49,30 @@ flowchart TD
     n61a8e87382f0[":Self\n(Person)"]:::person
     n5e80923dd1da[":BHS_WorkAddressDesignation\n(AddressDesignation)"]
     n5385e460d2e9[":Dave\n(Person)"]:::person
-    n613af036ea8b("Alice"):::lit
-    n33dba6fe85cc("Walker"):::lit
-    n53c8b58689a8("M"):::lit
-    n171a2d9ce85e("Ali"):::lit
-    n2f77772c8549("1985-03-12"):::lit
-    ne2db81e7f90e("Acme"):::lit
-    n1ce3ff511b59("Software Engineer"):::lit
-    n19b0a453d1f5("+14085550143"):::lit
-    ndff40d5c5a22("+15108149999"):::lit
-    n80abe0362a32("alice@acme.com"):::lit
-    n64f2bb482725("awalker@gmail.com"):::lit
+    n6d7ec806f07c("Alice"):::lit
+    n52203c13fabb("Walker"):::lit
+    nf905f63ad9ed("M"):::lit
+    n34c2916d000d("Ali"):::lit
+    n9c6b5a8d96cb("1985-03-12"):::lit
+    n5814ee427669("Acme"):::lit
+    na2e0b6454247("Software Engineer"):::lit
+    n118826a1db82("+14085550143"):::lit
+    n9e3506b7f5d9("+15108149999"):::lit
+    nf0de90aa022c("alice@acme.com"):::lit
+    n0bfffc2e8210("awalker@gmail.com"):::lit
     na41b41fc1c89("2021-09-15"):::lit
-    nd319ec8daf42{"PersonMention"}
-    nc58c443988dd("Marcy Chen"):::lit
+    n397cb4d3852d{"PersonMention"}
+    n7282462c9b6e("Marcy Chen"):::lit
     n6d9913cab169("Technology"):::lit
     nec6312b2580a("Non-Profit"):::lit
-    nd516586951ea{"OccupationRole"}
-    n6191122203e8("Computer and Mathematical"):::lit
+    n79c83a96c769{"OccupationRole"}
+    n04405ad006b4("Computer and Mathematical"):::lit
     n1e7e93232a8a("Software engineer at Northbridge Systems (2008-2014); staff engineer at Vireo Labs (2014-2019)."):::lit
     n38460f625d10("Acme Engineering Excellence Award (2023)."):::lit
     nd9891876d988("Present: Chestnut Hill Village Association. Past: Vireo Labs technical advisory board."):::lit
     na75c636c9489("Volunteer instructor, Boston Coding Outreach (present)."):::lit
-    nd1d505c4fcfd{"PersonMention"}
-    n071ac3b93366("Dave Walker"):::lit
+    n3ac8ae575e66{"PersonMention"}
+    n705cd300c249("Dave Walker"):::lit
     n954b8c96a8f7("1983-06-04"):::lit
     nae2650e1077f("Sophia Walker (2012)"):::lit
     n84f5b291d5bd("Austin, Texas, USA"):::lit
@@ -79,25 +81,27 @@ flowchart TD
     nf2c9d7f71de4("Cycled from Boston to Portland over six weeks in 2019, mostly on gravel."):::lit
 
     n3cbbecfdbca3 -->|"contactContext"| n49e907ece2d2
-    n3cbbecfdbca3 -->|"hasContinuantPart"| n6a309a9130cf
-    n3cbbecfdbca3 -->|"hasContinuantPart"| n5e7a0e1d038d
-    n3cbbecfdbca3 -->|"hasContinuantPart"| n217932313f3d
-    n3cbbecfdbca3 -->|"hasContinuantPart"| n666523d1c801
-    n3cbbecfdbca3 -->|"hasContinuantPart"| nb08f876f8de4
+    n3cbbecfdbca3 -->|"hasContinuantPart"| n8797bfc229c5
+    n3cbbecfdbca3 -->|"hasContinuantPart"| n57c8c6ee2d62
+    n3cbbecfdbca3 -->|"hasContinuantPart"| n7843b956ed42
+    n3cbbecfdbca3 -->|"hasContinuantPart"| ne1c099c6b701
+    n3cbbecfdbca3 -->|"hasContinuantPart"| n6dc3aa84e94f
     n416da52f0ddf -->|"contactContext"| n5962f854ec00
-    n416da52f0ddf -->|"hasContinuantPart"| n32144813a980
-    n416da52f0ddf -->|"hasContinuantPart"| n8772393b6f6d
-    n416da52f0ddf -->|"hasContinuantPart"| n6085b239fcf0
-    n416da52f0ddf -->|"hasContinuantPart"| n1ace049922d7
-    n416da52f0ddf -->|"hasContinuantPart"| n8f8370cebab1
+    n416da52f0ddf -->|"hasContinuantPart"| n845d23554768
+    n416da52f0ddf -->|"hasContinuantPart"| nd5d256da351a
+    n416da52f0ddf -->|"hasContinuantPart"| n99d0e070d96c
+    n416da52f0ddf -->|"hasContinuantPart"| nd0573d7e071a
+    n416da52f0ddf -->|"hasContinuantPart"| n9086b6379c06
     n1407a590fc7d -->|"educationLevel"| n24811b08c19d
-    n1407a590fc7d -->|"schoolName"| n26f03b08c89c
+    n1407a590fc7d -->|"school"| n4a8aa2f90d46
+    n4a8aa2f90d46 -->|"nameAsWritten"| ne4b8014e4137
     n1407a590fc7d -->|"schoolCity"| n9759351a6509
     n1407a590fc7d -->|"schoolState"| n9b9f2a223809
     n1407a590fc7d -->|"yearGraduated"| n273398f9e2c3
     n1407a590fc7d -->|"degree"| n3e6236272927
     n9d1e21d08b41 -->|"educationLevel"| ncf95eefe6bca
-    n9d1e21d08b41 -->|"schoolName"| n675d8a2b50d2
+    n9d1e21d08b41 -->|"school"| n62398ea1a57b
+    n62398ea1a57b -->|"nameAsWritten"| ne3518cbb2439
     n9d1e21d08b41 -->|"schoolCity"| n87b0cbfaf4a2
     n9d1e21d08b41 -->|"schoolState"| na5ed2fa0f336
     n9d1e21d08b41 -->|"yearGraduated"| n9c9f26cd7364
@@ -109,35 +113,35 @@ flowchart TD
     ndfa8ef95ef46 -->|"ent00000324"| n3cbbecfdbca3
     n5e80923dd1da -->|"hasParticipant"| n61a8e87382f0
     n5e80923dd1da -->|"ent00000324"| n416da52f0ddf
-    n61a8e87382f0 -->|"GivenName"| n613af036ea8b
-    n61a8e87382f0 -->|"FamilyName"| n33dba6fe85cc
-    n61a8e87382f0 -->|"AdditionalName"| n53c8b58689a8
-    n61a8e87382f0 -->|"AlternateName"| n171a2d9ce85e
-    n61a8e87382f0 -->|"ent00000046"| n2f77772c8549
-    n61a8e87382f0 -->|"OrganizationName"| ne2db81e7f90e
-    n61a8e87382f0 -->|"JobTitle"| n1ce3ff511b59
-    n61a8e87382f0 -->|"TelephoneNumber"| n19b0a453d1f5
-    n61a8e87382f0 -->|"TelephoneNumber"| ndff40d5c5a22
-    n61a8e87382f0 -->|"EmailAddress"| n80abe0362a32
-    n61a8e87382f0 -->|"EmailAddress"| n64f2bb482725
+    n61a8e87382f0 -->|"GivenName"| n6d7ec806f07c
+    n61a8e87382f0 -->|"FamilyName"| n52203c13fabb
+    n61a8e87382f0 -->|"AdditionalName"| nf905f63ad9ed
+    n61a8e87382f0 -->|"AlternateName"| n34c2916d000d
+    n61a8e87382f0 -->|"ent00000046"| n9c6b5a8d96cb
+    n61a8e87382f0 -->|"OrganizationName"| n5814ee427669
+    n61a8e87382f0 -->|"JobTitle"| na2e0b6454247
+    n61a8e87382f0 -->|"TelephoneNumber"| n118826a1db82
+    n61a8e87382f0 -->|"TelephoneNumber"| n9e3506b7f5d9
+    n61a8e87382f0 -->|"EmailAddress"| nf0de90aa022c
+    n61a8e87382f0 -->|"EmailAddress"| n0bfffc2e8210
     n61a8e87382f0 -->|"ent00000324"| n416da52f0ddf
     n61a8e87382f0 -->|"ent00000324"| n3cbbecfdbca3
     n61a8e87382f0 -->|"memberSince"| na41b41fc1c89
-    n61a8e87382f0 -->|"sponsoredBy"| nd319ec8daf42
-    nd319ec8daf42 -->|"nameAsWritten"| nc58c443988dd
+    n61a8e87382f0 -->|"sponsoredBy"| n397cb4d3852d
+    n397cb4d3852d -->|"nameAsWritten"| n7282462c9b6e
     n61a8e87382f0 -->|"industry"| n6d9913cab169
     n61a8e87382f0 -->|"industry"| nec6312b2580a
-    n61a8e87382f0 -->|"bearerOf"| nd516586951ea
-    nd516586951ea -->|"jobFunction"| n6191122203e8
+    n61a8e87382f0 -->|"bearerOf"| n79c83a96c769
+    n79c83a96c769 -->|"jobFunction"| n04405ad006b4
     n61a8e87382f0 -->|"hasEducation"| n9d1e21d08b41
     n61a8e87382f0 -->|"hasEducation"| n1407a590fc7d
     n61a8e87382f0 -->|"previousPositions"| n1e7e93232a8a
     n61a8e87382f0 -->|"recognitions"| n38460f625d10
     n61a8e87382f0 -->|"directorships"| nd9891876d988
     n61a8e87382f0 -->|"nonProfitPositions"| na75c636c9489
-    n61a8e87382f0 -->|"spousePartner"| nd1d505c4fcfd
-    nd1d505c4fcfd -->|"nameAsWritten"| n071ac3b93366
-    nd1d505c4fcfd -->|"person"| n5385e460d2e9
+    n61a8e87382f0 -->|"spousePartner"| n3ac8ae575e66
+    n3ac8ae575e66 -->|"nameAsWritten"| n705cd300c249
+    n3ac8ae575e66 -->|"person"| n5385e460d2e9
     n61a8e87382f0 -->|"spousePartnerBirthDate"| n954b8c96a8f7
     n61a8e87382f0 -->|"family"| nae2650e1077f
     n61a8e87382f0 -->|"hometown"| n84f5b291d5bd

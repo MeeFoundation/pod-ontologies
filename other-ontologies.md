@@ -68,7 +68,7 @@ This section describes the classes and properties, all defined in `other/pets.tt
 - `pets:hasAdministration` — links a `pets:Medication` to its `pets:MedicationAdministration` (domain `pets:Medication`, range `pets:MedicationAdministration`).
 - `pets:medicationFrequencyPerDay` — free-text frequency, e.g. `"2"` or `"as needed"` (domain `pets:MedicationAdministration`).
 - `pets:medicationBrandName` — free-text marketed brand name, e.g. `"Clavamox"` (domain `pets:Medication`) — kept as a plain string since DrOn embeds brand names only inside auto-generated RxNorm product-class labels, not as a reusable property.
-- `pets:medicationManufacturer` — free-text manufacturer name, e.g. `"Zoetis"` (domain `pets:Medication`) — kept as a plain string since DrOn has no manufacturer/labeler class.
+- `pets:medicationManufacturer` — free-text manufacturer name, e.g. `"Zoetis"` (domain `pets:Medication`) — kept as a plain string since DrOn has no manufacturer/labeler class, and not a `mention:OrganizationMention`: it is a fact printed on the product label, not a party in the user's life.
 - `pets:medicationDuration` — free-text alternative to a fixed end date, e.g. `"10 days"` (domain `pets:Medication`), for courses with no fixed calendar end date.
 
 `pets:DosageAmount`'s bearer carries exactly one of CCO's `cco:ont00001769` ("has decimal value") or `cco:ont00001773` ("has integer value"), and optionally `cco:ont00001863` ("uses measurement unit") pointing at a CCO Measurement Unit individual (e.g. "Teaspoon Measurement Unit", `cco:ont00001573`) — omitted for a count of discrete dose-form units. `pets:MedicationAdministration` carries `pets:medicationFrequencyPerDay` plus exactly one `BFO_0000199` ("occupies temporal region") link to a `BFO_0000038` temporal-interval individual carrying `cco:ent00000017`/`cco:ent00000018` ("has start/end date") — the same `AddressDesignation` temporal-interval pattern used for address history (see [Modeling Details](README.md#modeling-details) in README.md); an absent end date means the medication is ongoing.
@@ -208,13 +208,13 @@ Throughout this section, `ma:` is short for the `medicalappointments:` namespace
 - `ma:currentMedication` — a medication the patient currently takes, as free text; repeatable.
 - `ma:allergy` — an allergy the patient has, as free text; repeatable.
 - `ma:medicalHistoryNote` — free-text summary of relevant history or ongoing conditions.
-- `ma:insuranceProvider`, `ma:insurancePolicyNumber`, `ma:insuranceGroupNumber` — the patient's health insurance details.
-- `ma:preferredPharmacy` — the patient's preferred pharmacy, as a free-text name and/or address.
+- `ma:insurer`, `ma:insurancePolicyNumber`, `ma:insuranceGroupNumber` — the patient's health insurance details, the insurer as a [`mention:OrganizationMention`](#mentions-ontology).
+- `ma:preferredPharmacy` — the patient's preferred pharmacy, as a `mention:OrganizationMention` whose name as written may include its address.
 
 ### Medical Appointments Ontology Files
 
 - **`other/medical-appointments.ttl`** — Defines the class and properties above. Carries no `owl:imports`.
-- **`other/shacl/medical-appointments-shacl.ttl`** — `:MedicalAppointmentRecordShape` (`pod:shape mashapes:MedicalAppointmentRecordShape`), linked from the tool `podcat:MedicalAppointment`'s template pod declares, via its `pod:formShape`. Enforces: exactly one `ma:forPatient`, `ma:insuranceProvider`, and `ma:insurancePolicyNumber`; `ma:hasPrimaryCarePhysician`, `ma:medicalHistoryNote`, `ma:insuranceGroupNumber`, `ma:preferredPharmacy` optional; `ma:currentMedication` and `ma:allergy` repeatable.
+- **`other/shacl/medical-appointments-shacl.ttl`** — `:MedicalAppointmentRecordShape` (`pod:shape mashapes:MedicalAppointmentRecordShape`), linked from the tool `podcat:MedicalAppointment`'s template pod declares, via its `pod:formShape`. Enforces: exactly one `ma:forPatient`, `ma:insurer`, and `ma:insurancePolicyNumber`; `ma:hasPrimaryCarePhysician`, `ma:medicalHistoryNote`, `ma:insuranceGroupNumber`, `ma:preferredPharmacy` optional; `ma:currentMedication` and `ma:allergy` repeatable. The insurer and pharmacy are validated through `mentionshapes:OrganizationMentionShape`, so `other/shacl/mentions-shacl.ttl` is loaded beside it.
 
 ### Medical Appointments Ontology Validation
 
@@ -337,7 +337,7 @@ Throughout this section, `education:` is both the file's real Turtle prefix and 
 
 **Properties** (every one with domain `education:EducationRecord`, never `p:Person` — that is what keeps this file in `other/` rather than `persona-ext/`):
 
-- `education:schoolName` — the name of the school, college, or awarding institution. The one required property: a record naming no institution records nothing.
+- `education:school` — the school, college, or awarding institution, as a [`mention:OrganizationMention`](#mentions-ontology): its name as given, and the `o:Organization` it is only once the user has confirmed the match. The one required property: a record naming no institution records nothing.
 - `education:educationLevel` — which stage this record represents. A controlled vocabulary enumerated in the shapes file rather than the ontology (the same pattern `v:fuelType` and `pets:sex` use): `"high school"`, `"college"`, `"other"`. Carrying the stage as a value rather than as a property per stage is deliberate — it lets a form asking for exactly one high school and one college express that as a cardinality constraint in its own shape instead of as vocabulary.
 - `education:schoolCity` — the city the institution is in. A bare string: this locates the institution for a reader, it is not part of anyone's postal address.
 - `education:schoolState` — the state, province, or region — or the country, where no smaller subdivision applies.
@@ -347,7 +347,7 @@ Throughout this section, `education:` is both the file's real Turtle prefix and 
 ### Education Ontology Files
 
 - **`other/education.ttl`** — Defines the class and properties above. Carries no `owl:imports`.
-- **`other/shacl/education-shacl.ttl`** — `:EducationRecordShape`. A structural baseline only: datatypes, single-value caps, `education:schoolName` required, and the `education:educationLevel` value list. It requires nothing else — which stages a person must supply, and how many of each, is the asking organization's business and belongs in that organization's own shape.
+- **`other/shacl/education-shacl.ttl`** — `:EducationRecordShape`. A structural baseline only: datatypes, single-value caps, `education:school` required (validated through `mentionshapes:OrganizationMentionShape`, so `other/shacl/mentions-shacl.ttl` is loaded beside it), and the `education:educationLevel` value list. It requires nothing else — which stages a person must supply, and how many of each, is the asking organization's business and belongs in that organization's own shape.
 
 ### Education Ontology Validation
 
@@ -407,9 +407,9 @@ Every person the record names other than the spouses — the officiant, each wit
 
 ## Mentions Ontology
 
-The Mentions ontology (`other/mentions.ttl`) is a small `other/` peer ontology for one thing every record or document ontology needs: a person the document names. A record states a name — a witness, an officiant, a parent — exactly as it was written, and that name may or may not be someone the user already keeps track of. A `mention:PersonMention` keeps the two apart. The name as written is always recorded. The link to the `p:Person` it names is added only once the claimant has confirmed the match, never because two names happen to be spelled the same.
+The Mentions ontology (`other/mentions.ttl`) is a small `other/` peer ontology for one thing every record or document ontology needs: a person or organization the document names. A record states a name — a witness, a parent, a school, an insurer — exactly as it was written, and that name may or may not be someone or something the user already keeps track of. A `mention:Mention` keeps the two apart. The name as written is always recorded. The link to the party it names is added only once the claimant has confirmed the match, never because two names happen to be spelled the same.
 
-A mention is a part of the record that carries it, not the person, which is what puts the file in `other/` rather than `persona-ext/`: none of its properties has the `p:Person` as subject. `p:Person` is the range of `mention:person`, referenced by name with no `owl:imports`. An ontology uses it by declaring an object property whose range is `mention:PersonMention`, one property per role the document gives a person (`marriages:witness` on a marriage record, or `dp:spousePartner` on a directory entry), and reaching `mentionshapes:PersonMentionShape` through `sh:node` from its own shape. A node per mention, rather than a string property beside a person property, keeps each name tied to its own person when a record names several people in the same role.
+A mention is a part of the record that carries it, not the party, which is what puts the file in `other/` rather than `persona-ext/`: none of its properties has the `p:Person` or the `o:Organization` as subject. Both are referenced by name with no `owl:imports`. An ontology uses it by declaring an object property whose range is one of the two kinds of mention, one property per role the document gives a party (`marriages:witness` or `education:school` on a record, `dp:spousePartner` on a directory entry), and reaching the matching shape through `sh:node` from its own shape. A node per mention, rather than a string property beside a link property, keeps each name tied to its own party when a record names several in the same role.
 
 Throughout this section, `mention:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/mention#`).
 
@@ -417,23 +417,28 @@ Throughout this section, `mention:` is both the file's real Turtle prefix and it
 
 **Classes:**
 
-- `mention:PersonMention` — one person as a record or document names them. A part of that record, usually a blank node, reached by one of the record's own object properties.
+- `mention:Mention` — a party as a record or document names them. Abstract: every mention is one of the two kinds below, the kind saying what its link may point at. A part of that record, usually a blank node, reached by one of the record's own object properties.
+- `mention:PersonMention` — a person as a document names them. A subclass of `mention:Mention`, disjoint with `mention:OrganizationMention`.
+- `mention:OrganizationMention` — an organization as a document names it: a school, an insurer, a pharmacy. A subclass of `mention:Mention`.
 
-**Properties of `mention:PersonMention`:**
+**Properties:**
 
-- `mention:nameAsWritten` — the person's name exactly as the document gives it, titles included (e.g. `"Rev. Thomas Okafor"`). A bare string rather than a CCO name designator: it records what the document says, not how the person is designated. Exactly one.
-- `mention:person` — the `p:Person` the name refers to. Stated only once the claimant has confirmed the match; leaving it out makes no claim either way. At most one.
+- `mention:nameAsWritten` — the party's name exactly as the document gives it, titles and any address included (e.g. `"Rev. Thomas Okafor"`, `"CVS Pharmacy, 123 Main St"`). Domain `mention:Mention`. A bare string rather than a CCO name designator: it records what the document says, not how the party is designated. Exactly one.
+- `mention:person` — on a `mention:PersonMention`, the `p:Person` the name refers to. At most one.
+- `mention:organization` — on a `mention:OrganizationMention`, the `o:Organization` the name refers to. At most one.
 
-How the Assistant proposes these links for the user to confirm is described in assistant.md's [How to Organize Information](assistant.md#how-to-organize-information).
+Either link is stated only once the claimant has confirmed the match; leaving it out makes no claim either way. How the Assistant proposes these links for the user to confirm is described in assistant.md's [How to Organize Information](assistant.md#how-to-organize-information).
+
+A name on a record is made a mention only where the party is one the user could plausibly keep track of. A medication's manufacturer (`pets:medicationManufacturer`) stays a string, as a fact printed on a product label; so do places such as `marriages:issuingCounty`, `marriages:ceremonyLocation` and `education:schoolCity`, and free-text answers that may name several organizations at once, such as `dp:directorships`.
 
 ### Mentions Ontology Files
 
-- **`other/mentions.ttl`** — Defines the class and properties above. Carries no `owl:imports`.
-- **`other/shacl/mentions-shacl.ttl`** — `:PersonMentionShape` requires exactly one `mention:nameAsWritten` and allows at most one `mention:person`, a `p:Person`. A companion shape, not a form shape: a record's own shape reaches it through `sh:node`, and a validator loads this file beside that record's shapes file.
+- **`other/mentions.ttl`** — Defines the classes and properties above. Carries no `owl:imports`.
+- **`other/shacl/mentions-shacl.ttl`** — `:PersonMentionShape` and `:OrganizationMentionShape`, each requiring exactly one `mention:nameAsWritten` and allowing at most one link of its own kind (`mention:person` to a `p:Person`, `mention:organization` to an `o:Organization`). Companion shapes, not form shapes: a record's own shape reaches them through `sh:node`, and a validator loads this file beside that record's shapes file.
 
 ### Mentions Ontology Validation
 
-`other/shacl/mentions-shacl.ttl` runs only alongside the shapes file of a record that uses it (`helpers/validate.py` lists the pairing in `SHAPE_DEPENDENCIES`). See [Validation](example.md#validation). For a worked example, see the witnesses and officiant on the marriage record in [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
+`other/shacl/mentions-shacl.ttl` runs only alongside the shapes file of a record that uses it (`helpers/validate.py` lists the pairing in `SHAPE_DEPENDENCIES`). See [Validation](example.md#validation). For worked examples, see the witnesses and officiant on the marriage record in [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
 
 ## Sources Ontology
 

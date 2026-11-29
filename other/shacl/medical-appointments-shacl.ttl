@@ -6,40 +6,45 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix medicalappointments: <http://mee.foundation/ontologies/medical-appointments#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/medical-appointments/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/medical-appointments> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical-appointments/shapes/1.3.0> ;
-    dc:date "2026-09-18"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical-appointments/shapes/2.0.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
     rdfs:label "Medical Appointments Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape mashapes:MedicalAppointmentRecordShape.
                     Apply in addition to shacl/persona-shacl.ttl when validating a medical appointment graph file.
                     Targets medicalappointments:MedicalAppointmentRecord individuals directly — the claims needed
                     to arrange the appointment are properties of the record, not of the patient's persona:Person
-                    individual. Paired with other/medical-appointments.ttl, the ontology it validates."""@en .
+                    individual. Paired with other/medical-appointments.ttl, the ontology it validates. The insurer and
+                    the preferred pharmacy are organization mentions, validated through
+                    mentionshapes:OrganizationMentionShape in other/shacl/mentions-shacl.ttl, which a
+                    validator loads beside this file."""@en .
 
 
 #################################################################
 #  Medical Appointment Record Shape
 #  Targets medicalappointments:MedicalAppointmentRecord individuals.
 #  Required: forPatient (medicalappointments:forPatient, 1..1)
-#            InsuranceProvider (medicalappointments:insuranceProvider, 1..1)
+#            Insurer (medicalappointments:insurer, 1..1, an OrganizationMention)
 #            InsurancePolicyNumber (medicalappointments:insurancePolicyNumber, 1..1)
 #  Optional: PrimaryCarePhysician (medicalappointments:hasPrimaryCarePhysician, 0..1)
 #            CurrentMedication (medicalappointments:currentMedication, 0..n)
 #            Allergy (medicalappointments:allergy, 0..n)
 #            MedicalHistoryNote (medicalappointments:medicalHistoryNote, 0..1)
 #            InsuranceGroupNumber (medicalappointments:insuranceGroupNumber, 0..1)
-#            PreferredPharmacy (medicalappointments:preferredPharmacy, 0..1)
+#            PreferredPharmacy (medicalappointments:preferredPharmacy, 0..1, an OrganizationMention)
 #################################################################
 
 :MedicalAppointmentRecordShape
     a sh:NodeShape ;
     sh:targetClass medicalappointments:MedicalAppointmentRecord ;
-    sh:message "Medical Appointment record validation: patient, insurance provider, and policy number are required."@en ;
+    sh:message "Medical Appointment record validation: patient, insurer, and policy number are required."@en ;
 
-    # ── Required: patient, insurance provider, insurance policy number ──────
+    # ── Required: patient, insurer, insurance policy number ──────
     sh:property [
         sh:path medicalappointments:forPatient ;
         sh:minCount 1 ;
@@ -49,11 +54,12 @@
     ] ;
 
     sh:property [
-        sh:path medicalappointments:insuranceProvider ;
+        sh:path medicalappointments:insurer ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:message "A Medical Appointment record must record exactly one insurance provider."@en
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:message "A Medical Appointment record must record exactly one insurer, an OrganizationMention."@en
     ] ;
 
     sh:property [
@@ -89,8 +95,9 @@
     sh:property [
         sh:path medicalappointments:preferredPharmacy ;
         sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:message "A Medical Appointment record may have at most one preferred pharmacy."@en
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:message "A Medical Appointment record may have at most one preferred pharmacy, an OrganizationMention."@en
     ] .
     # ── Multi-valued claims (no upper bound) ─────────────────────────────────
     # currentMedication, allergy — no sh:maxCount constraint; repeatable.

@@ -6,19 +6,21 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/mention/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/mention> ;
-    owl:versionIRI <http://mee.foundation/ontologies/mention/shapes/1.0.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/mention/shapes/1.1.0> ;
     dc:date "2026-11-29"^^xsd:date ;
     rdfs:label "Mentions SHACL Shapes"@en ;
-    rdfs:comment """SHACL shapes for mention:PersonMention nodes. Paired with other/mentions.ttl, the
-                    ontology it validates. :PersonMentionShape is not tied to any one template: a
-                    record's own shape reaches it through sh:node on whichever property of that
-                    record takes a mention (e.g. marriageshapes:MarriageRecordShape on
-                    marriages:witness), so a validator loading that record's shapes file loads this
-                    one beside it."""@en .
+    rdfs:comment """SHACL shapes for mention:PersonMention and mention:OrganizationMention nodes.
+                    Paired with other/mentions.ttl, the ontology it validates. Neither shape is tied
+                    to any one template: a record's own shape reaches them through sh:node on
+                    whichever property of that record takes a mention (e.g.
+                    marriageshapes:MarriageRecordShape on marriages:witness,
+                    educationshapes:EducationRecordShape on education:school), so a validator
+                    loading that record's shapes file loads this one beside it."""@en .
 
 
 #################################################################
@@ -47,4 +49,33 @@
         sh:class persona:Person ;
         sh:maxCount 1 ;
         sh:message "A PersonMention may have at most one mention:person, a persona:Person."@en
+    ] .
+
+
+#################################################################
+#  OrganizationMention Shape
+#  Targets mention:OrganizationMention individuals; also reached via
+#  sh:node from any record shape whose property takes one.
+#  Required: nameAsWritten (1..1)
+#  Optional: organization (0..1, an o:Organization)
+#################################################################
+
+:OrganizationMentionShape
+    a sh:NodeShape ;
+    sh:targetClass mention:OrganizationMention ;
+    sh:message "An OrganizationMention must carry exactly one name as written, and may name at most one organization."@en ;
+
+    sh:property [
+        sh:path mention:nameAsWritten ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An OrganizationMention must have exactly one mention:nameAsWritten, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path mention:organization ;
+        sh:class o:Organization ;
+        sh:maxCount 1 ;
+        sh:message "An OrganizationMention may have at most one mention:organization, an o:Organization."@en
     ] .

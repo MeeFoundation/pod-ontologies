@@ -1,5 +1,6 @@
 @prefix medicalappointments: <http://mee.foundation/ontologies/medical-appointments#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -8,9 +9,9 @@
 @base <http://mee.foundation/ontologies/medical-appointments> .
 
 <http://mee.foundation/ontologies/medical-appointments> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical-appointments/1.5.0> ;
-    dc:date "2026-09-19"^^xsd:date ;
-    owl:versionInfo "Version 1.5.0 - the category ontology renamed to pod-categories, with the cat: prefix becoming podcat:"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical-appointments/2.0.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionInfo "Version 2.0.0 - the insurer (medicalappointments:insurer) and preferred pharmacy are mention:OrganizationMention nodes, each a name as written with an optional link to the organization"@en ;
     rdfs:label "Medical Appointments Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for a domain a person merely *has* — a coordinated medical
@@ -93,11 +94,14 @@ medicalappointments:medicalHistoryNote rdf:type owl:DatatypeProperty ;
     rdfs:comment "A free-text summary of relevant medical history or ongoing conditions."@en ;
     rdfs:range xsd:string .
 
-medicalappointments:insuranceProvider rdf:type owl:DatatypeProperty ;
+medicalappointments:insurer rdf:type owl:ObjectProperty ;
     rdfs:domain medicalappointments:MedicalAppointmentRecord ;
-    rdfs:label "insurance provider"@en ;
-    rdfs:comment "The name of the patient's health insurance provider (e.g. 'Medicare')."@en ;
-    rdfs:range xsd:string .
+    rdfs:label "insurer"@en ;
+    rdfs:comment """The patient's health insurance provider (e.g. 'Medicare'), as a
+                    mention:OrganizationMention (other/mentions.ttl, referenced by name with no
+                    owl:imports): its name as given, and optionally the o:Organization it is, once
+                    the claimant has confirmed the match."""@en ;
+    rdfs:range mention:OrganizationMention .
 
 medicalappointments:insurancePolicyNumber rdf:type owl:DatatypeProperty ;
     rdfs:domain medicalappointments:MedicalAppointmentRecord ;
@@ -111,8 +115,10 @@ medicalappointments:insuranceGroupNumber rdf:type owl:DatatypeProperty ;
     rdfs:comment "The patient's health insurance group number, if applicable."@en ;
     rdfs:range xsd:string .
 
-medicalappointments:preferredPharmacy rdf:type owl:DatatypeProperty ;
+medicalappointments:preferredPharmacy rdf:type owl:ObjectProperty ;
     rdfs:domain medicalappointments:MedicalAppointmentRecord ;
     rdfs:label "preferred pharmacy"@en ;
-    rdfs:comment "The patient's preferred pharmacy, as a free-text name and/or address."@en ;
-    rdfs:range xsd:string .
+    rdfs:comment """The patient's preferred pharmacy, as a mention:OrganizationMention: its name,
+                    and address where given, exactly as written, and optionally the o:Organization
+                    it is, once the claimant has confirmed the match."""@en ;
+    rdfs:range mention:OrganizationMention .

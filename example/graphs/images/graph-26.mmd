@@ -7,36 +7,40 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\ntoolTopic: :Sophia_Walker\nformShape: mashapes:MedicalAppointmentRecordShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Sophia_Walker\nshape: mashapes:MedicalAppointmentRecordShape"]:::meta
     end
 
-    n4dbd21bb0803[":Jane_Starostina\n(Person)"]:::person
-    n9735333c1dd7("Jane"):::lit
-    nbcfb842f8570("Starostina"):::lit
-    necb2c7eab708("Sophia Walker's primary care physician"):::lit
-    nc27e896d068a[":Sophia_Medical_Appointment\n(MedicalAppointmentRecord)"]
-    ndcbfaa4fbe46[":Sophia_Walker\n(Person)"]:::person
-    ncd4bff506011("Albuterol inhaler, 2 puffs as needed"):::lit
-    n43c32795f380("Cetirizine 5mg daily"):::lit
-    na6911bfc974b("Penicillin"):::lit
-    n2a6ad4b350c1("Mild persistent asthma; seasonal allergies."):::lit
-    n1766b7d3a8a1("Acme Health Plan (BlueShield of California)"):::lit
-    n25da0cf21db3("XZC-884210773"):::lit
-    n9748d9e7ec3d("CVS Pharmacy, 123 Main St, Paradise, CA"):::lit
-    n1030478af740("Sophia"):::lit
-    n42193d6f0d39("Walker"):::lit
+    nd6df54e03adf[":Jane_Starostina\n(Person)"]:::person
+    n5c9688edff7c("Jane"):::lit
+    n32dbea04ff92("Starostina"):::lit
+    n4d52d4747537("Sophia Walker's primary care physician"):::lit
+    n43d6f878b64e[":Sophia_Medical_Appointment\n(MedicalAppointmentRecord)"]
+    n5c342cd9b178[":Sophia_Walker\n(Person)"]:::person
+    n28f62cb781db("Albuterol inhaler, 2 puffs as needed"):::lit
+    naf15cd922325("Cetirizine 5mg daily"):::lit
+    n03377f1dc43f("Penicillin"):::lit
+    nf74890f82b0a("Mild persistent asthma; seasonal allergies."):::lit
+    n8c134904a7ae{"OrganizationMention"}
+    n9ac873788ef8("Acme Health Plan (BlueShield of California)"):::lit
+    n035f086dd34d("XZC-884210773"):::lit
+    n496367ee55a8{"OrganizationMention"}
+    n91d5db2d3b7e("CVS Pharmacy, 123 Main St, Paradise, CA"):::lit
+    n63508f60f8d2("Sophia"):::lit
+    n1021ca40da5b("Walker"):::lit
 
-    n4dbd21bb0803 -->|"GivenName"| n9735333c1dd7
-    n4dbd21bb0803 -->|"FamilyName"| nbcfb842f8570
-    n4dbd21bb0803 -->|"ont00001917"| necb2c7eab708
-    nc27e896d068a -->|"forPatient"| ndcbfaa4fbe46
-    nc27e896d068a -->|"hasPrimaryCarePhysician"| n4dbd21bb0803
-    nc27e896d068a -->|"currentMedication"| ncd4bff506011
-    nc27e896d068a -->|"currentMedication"| n43c32795f380
-    nc27e896d068a -->|"allergy"| na6911bfc974b
-    nc27e896d068a -->|"medicalHistoryNote"| n2a6ad4b350c1
-    nc27e896d068a -->|"insuranceProvider"| n1766b7d3a8a1
-    nc27e896d068a -->|"insurancePolicyNumber"| n25da0cf21db3
-    nc27e896d068a -->|"preferredPharmacy"| n9748d9e7ec3d
-    ndcbfaa4fbe46 -->|"GivenName"| n1030478af740
-    ndcbfaa4fbe46 -->|"FamilyName"| n42193d6f0d39
+    nd6df54e03adf -->|"GivenName"| n5c9688edff7c
+    nd6df54e03adf -->|"FamilyName"| n32dbea04ff92
+    nd6df54e03adf -->|"ont00001917"| n4d52d4747537
+    n43d6f878b64e -->|"forPatient"| n5c342cd9b178
+    n43d6f878b64e -->|"hasPrimaryCarePhysician"| nd6df54e03adf
+    n43d6f878b64e -->|"currentMedication"| n28f62cb781db
+    n43d6f878b64e -->|"currentMedication"| naf15cd922325
+    n43d6f878b64e -->|"allergy"| n03377f1dc43f
+    n43d6f878b64e -->|"medicalHistoryNote"| nf74890f82b0a
+    n43d6f878b64e -->|"insurer"| n8c134904a7ae
+    n8c134904a7ae -->|"nameAsWritten"| n9ac873788ef8
+    n43d6f878b64e -->|"insurancePolicyNumber"| n035f086dd34d
+    n43d6f878b64e -->|"preferredPharmacy"| n496367ee55a8
+    n496367ee55a8 -->|"nameAsWritten"| n91d5db2d3b7e
+    n5c342cd9b178 -->|"GivenName"| n63508f60f8d2
+    n5c342cd9b178 -->|"FamilyName"| n1021ca40da5b

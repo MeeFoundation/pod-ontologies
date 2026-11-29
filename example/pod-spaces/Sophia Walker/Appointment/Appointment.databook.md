@@ -44,7 +44,7 @@ tpod:
 
 #### Overview
 
-This graph captures Alice's shared record of the claims needed to arrange a medical appointment on behalf of their daughter, Sophia Walker. Alice maintains this record on her own instance of the app and syncs it to Dave's over the PDN so both parents can coordinate Sophia's care. Because each graph's named graph must be self-contained for p2p sync to work, the claims about Sophia and about her primary care physician, Dr. Jane Starostina, are copied directly into this graph rather than merely linked — Alice already holds Dr. Jane's information in her own instance, so it is Alice's own app that copies it over. Validated by the `MedicalAppointment` per-template SHACL shapes. Alice is the claimant.
+This graph captures Alice's shared record of the claims needed to arrange a medical appointment on behalf of their daughter, Sophia Walker. Alice maintains this record on her own instance of the app and syncs it to Dave's over the PDN so both parents can coordinate Sophia's care. Because each graph's named graph must be self-contained for p2p sync to work, the claims about Sophia and about her primary care physician, Dr. Jane Starostina, are copied directly into this graph rather than merely linked — Alice already holds Dr. Jane's information in her own instance, so it is Alice's own app that copies it over. The insurer and the preferred pharmacy are each a `mention:OrganizationMention` carrying the name as written and nothing more, since neither is an organization Alice keeps track of. Validated by the `MedicalAppointment` per-template SHACL shapes. Alice is the claimant.
 
 #### Graph
 
@@ -59,6 +59,7 @@ This graph captures Alice's shared record of the claims needed to arrange a medi
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix medicalappointments: <http://mee.foundation/ontologies/medical-appointments#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 
 # ── Copied third-party individuals (self-containment for p2p sync) ──────────
 
@@ -112,10 +113,16 @@ This graph captures Alice's shared record of the claims needed to arrange a medi
 
     medicalappointments:medicalHistoryNote "Mild persistent asthma; seasonal allergies." ;
 
-    medicalappointments:insuranceProvider "Acme Health Plan (BlueShield of California)" ;
+    medicalappointments:insurer [
+        rdf:type mention:OrganizationMention ;
+        mention:nameAsWritten "Acme Health Plan (BlueShield of California)"
+    ] ;
     medicalappointments:insurancePolicyNumber "XZC-884210773" ;
 
-    medicalappointments:preferredPharmacy "CVS Pharmacy, 123 Main St, Paradise, CA" .
+    medicalappointments:preferredPharmacy [
+        rdf:type mention:OrganizationMention ;
+        mention:nameAsWritten "CVS Pharmacy, 123 Main St, Paradise, CA"
+    ] .
 ```
 
 <a id="graph-28"></a>

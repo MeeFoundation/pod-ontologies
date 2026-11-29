@@ -96,7 +96,7 @@ Both are bare two-member pods, so each pod's name is its member's own rather tha
 
 Alice syncs both pods with her Apple Contacts address book through a `pod:Contacts` connector on her own copy of each, and Bob and Fred sit in her Apple Contacts group "Christmas List". Each pod therefore carries a hidden module tag in namespace `foundation.mee.applecontacts`, key `group`, value `Christmas List`, which is how the connector can carry a later edit back to the right group (see app-behavior.md's [Apple Contacts](app-behavior.md#apple-contacts)). Neither the tag nor the connector reaches Bob or Fred.
 
-<p align="center"><img src="example/images/people.png" alt="Friends & Others pods"></p>
+<p align="center"><img src="example/images/friends-others.png" alt="Friends & Others pods"></p>
 
 ### Taking Care of Sophia
 
@@ -110,7 +110,7 @@ Alice's husband Dave is involved in taking care of their daughter. The two paren
 
 Three of these pods — *Sophia's Health*, *Jane Starostina* and *Appointment* — belong to Sophia's life rather than to Alice's own, so Alice keeps them in a pod space for Sophia (see [Pod Spaces](#pod-spaces) below). Their tags mean what they would in Alice's own space — Health & Wellness, a primary care physician, a medical appointment — but Sophia's. Dave received the *Appointment* pod with no word of Alice's space, and where it sits on his side is his own choice. Its name, though, is shared: like *Sophia Walker*, it is a two-member pod whose form tool is about a third party, Sophia, so it is not a bare two-member pod, and its one name is kept in sync on both sides and renamable by either parent (see app-behavior.md's [Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing)). Were Alice to record Sophia's Social Security number, it would go there too, in a pod of its own tagged `podcat:SSN` like her own *SSN* pod: it is Sophia's government record, not Alice's immediate family, so it does not belong in the *Sophia Walker* pod, and if Dave should hold it as well, Alice shares the SSN pod with him.
 
-<p align="center"><img src="example/images/people2.png" alt="Sophia's pods — Sophia Walker, Sophia's Health, Jane Starostina, and Appointment"></p>
+<p align="center"><img src="example/images/sophia.png" alt="Sophia's pods — Sophia Walker, Sophia's Health, Jane Starostina, and Appointment"></p>
 
 ### Working for Acme
 

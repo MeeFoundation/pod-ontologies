@@ -98,3 +98,15 @@ Every pod the Assistant reads sends its members' graphs and its shared note to t
 ### 2. Which values besides credentials are withheld from the model
 
 Passwords and other credentials never reach the model. Undecided: whether government identity numbers (a Social Security number, a passport number) should be withheld the same way, at the cost of the Assistant being unable to answer a query for one.
+
+### 3. Naming a value in a member entry
+
+Raised 2026-11-28 while emulating the Assistant against the example pods. An answer must say where it came from — "the pod, and the form and field or which note" — but a value can sit in the user's own member entry (a `pod:MemberGraph`), which is not a form tool and has no form name. The example's Sophia Walker pod holds Alice's "has daughter" and family-network values there, beyond what its `pshapes:ContactInfoShape` names, and the emulated Assistant invented a "Family form" to cite them. To decide: what `read_pod` calls a member entry and its values (e.g. "your entry › Daughter"), how it labels a value its entry's shape does not name, and whether the instructions' wording about sources and recording should mention member entries explicitly.
+
+### 4. Relationship facts with no form
+
+Raised in the same session. A fact about a relationship itself — a wedding date, when two people met — fits no form type, and `podcat:ImmediateFamily`'s template declares no form, so the recording rule sends it to the user's meta note (or, by plan, the shared note) as unstructured text that later queries cannot read as a date. To decide: whether relationship categories should declare a form (a relationship record with start date and kind), whether such a fact belongs in the user's member entry instead, or whether a note is the intended home.
+
+### 5. Whether a member entry is a home for direct recording
+
+Raised in the same session. The direct-recording rule names "a field of a form the pod already carries", and `record_value` writes to "the user's own entry in a form". The user's own member entry has a shape (`pod:memberShape`) but is not a form tool, and it is visible to every member, so a write there would need a plan anyway. Undecided: whether the Assistant may write into the user's member entry at all — directly in a one-member pod, by plan otherwise — and if so, whether the instructions, the `record_value` row and the ACR table should say so.

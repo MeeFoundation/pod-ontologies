@@ -1,5 +1,6 @@
 @prefix marriages: <http://mee.foundation/ontologies/marriages#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -8,9 +9,9 @@
 @base <http://mee.foundation/ontologies/marriages> .
 
 <http://mee.foundation/ontologies/marriages> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/marriages/1.0.0> ;
-    dc:date "2026-11-28"^^xsd:date ;
-    owl:versionInfo "Version 1.0.0 - marriage records: a combined US marriage license and certificate, with one party node per spouse"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/marriages/2.0.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionInfo "Version 2.0.0 - officiant, witnesses and parents are mention:PersonMention nodes, each a name as written with an optional link to the person"@en ;
     rdfs:label "Marriages Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for a domain a person merely *has* — the record of a marriage —
@@ -27,6 +28,14 @@
                     Many states print both on one form. One marriages:MarriageRecord therefore
                     carries the license fields, the ceremony fields, and the recording fields
                     together.
+
+                    Every person the record names other than the spouses — the officiant, each
+                    witness, each party's parents — is a mention:PersonMention (other/mentions.ttl):
+                    the name exactly as the document gives it, and optionally, once the claimant has
+                    confirmed the match, the persona:Person that name refers to. The spouses are the
+                    one exception: each marriages:MarriageParty always names its persona:Person
+                    through marriages:spouse, since a marriage record says nothing without saying who
+                    married. mention:PersonMention is referenced by name with no owl:imports.
 
                     The marriage itself is a CCO Married stasis (cco:ont00000895) and the ceremony a
                     CCO Wedding act (cco:ont00000725). Neither is instantiated here: the record
@@ -121,13 +130,14 @@ marriages:ceremonyLocation rdf:type owl:DatatypeProperty ;
     rdfs:domain marriages:MarriageRecord ;
     rdfs:range xsd:string .
 
-marriages:officiantName rdf:type owl:DatatypeProperty ;
-    rdfs:label "officiant name"@en ;
-    rdfs:comment """The name of the person who solemnized the marriage, as they signed the license.
-                    A bare string, like every name on this record: it records what the document
-                    says, and makes no claim that the officiant is a party known to this user."""@en ;
+marriages:officiant rdf:type owl:ObjectProperty ;
+    rdfs:label "officiant"@en ;
+    rdfs:comment """The person who solemnized the marriage, as a mention:PersonMention: the name as
+                    they signed the license, and optionally the persona:Person they are, once the
+                    claimant has confirmed it. other/shacl/marriages-shacl.ttl allows at most one
+                    value."""@en ;
     rdfs:domain marriages:MarriageRecord ;
-    rdfs:range xsd:string .
+    rdfs:range mention:PersonMention .
 
 marriages:officiantTitle rdf:type owl:DatatypeProperty ;
     rdfs:label "officiant title"@en ;
@@ -136,12 +146,14 @@ marriages:officiantTitle rdf:type owl:DatatypeProperty ;
     rdfs:domain marriages:MarriageRecord ;
     rdfs:range xsd:string .
 
-marriages:witnessName rdf:type owl:DatatypeProperty ;
-    rdfs:label "witness name"@en ;
-    rdfs:comment """The name of a witness who signed the license. Repeat the property for each
-                    witness; how many a state requires, if any, varies."""@en ;
+marriages:witness rdf:type owl:ObjectProperty ;
+    rdfs:label "witness"@en ;
+    rdfs:comment """A witness who signed the license, as a mention:PersonMention: the name as
+                    written, and optionally the persona:Person it is, once the claimant has
+                    confirmed it. Repeat the property for each witness; how many a state requires,
+                    if any, varies, and a node per witness keeps each name with its own person."""@en ;
     rdfs:domain marriages:MarriageRecord ;
-    rdfs:range xsd:string .
+    rdfs:range mention:PersonMention .
 
 marriages:recordedDate rdf:type owl:DatatypeProperty ;
     rdfs:label "recorded date"@en ;
@@ -218,13 +230,14 @@ marriages:residence rdf:type owl:DatatypeProperty ;
     rdfs:domain marriages:MarriageParty ;
     rdfs:range xsd:string .
 
-marriages:parentName rdf:type owl:DatatypeProperty ;
-    rdfs:label "parent name"@en ;
-    rdfs:comment """The name of one of the applicant's parents as stated on the license. Repeat the
-                    property for a second parent; other/shacl/marriages-shacl.ttl allows at most
-                    two."""@en ;
+marriages:parent rdf:type owl:ObjectProperty ;
+    rdfs:label "parent"@en ;
+    rdfs:comment """One of the applicant's parents as stated on the license, as a
+                    mention:PersonMention: the name as written, and optionally the persona:Person
+                    it is, once the claimant has confirmed it. Repeat the property for a second
+                    parent; other/shacl/marriages-shacl.ttl allows at most two."""@en ;
     rdfs:domain marriages:MarriageParty ;
-    rdfs:range xsd:string .
+    rdfs:range mention:PersonMention .
 
 marriages:previousMarriages rdf:type owl:DatatypeProperty ;
     rdfs:label "previous marriages"@en ;

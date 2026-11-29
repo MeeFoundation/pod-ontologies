@@ -6,12 +6,14 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix marriages: <http://mee.foundation/ontologies/marriages#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/marriages/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/marriages> ;
-    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/1.0.0> ;
-    dc:date "2026-11-28"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/2.0.0> ;
+    dc:date "2026-11-29"^^xsd:date ;
     rdfs:label "Marriages Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
                     marriageshapes:MarriageRecordShape. Paired with other/marriages.ttl, the
@@ -20,7 +22,9 @@
                     state whose law it was made under — and validates each party node through
                     :MarriagePartyShape, which requires only the person that party is. Every other
                     field is optional and capped at one value, except the witnesses (any number) and
-                    a party's parents (at most two)."""@en .
+                    a party's parents (at most two). The officiant, each witness and each parent is
+                    a mention:PersonMention, validated through mentionshapes:PersonMentionShape in
+                    other/shacl/mentions-shacl.ttl, which a validator loads beside this file."""@en .
 
 
 #################################################################
@@ -29,9 +33,9 @@
 #  Required: party (2..2, each conforming to :MarriagePartyShape),
 #            marriageDate (1..1), issuingState (1..1, two-letter USPS code)
 #  Optional: issuingCounty, licenseNumber, licenseIssueDate,
-#            licenseExpirationDate, ceremonyLocation, officiantName,
-#            officiantTitle, recordedDate, certificateNumber (each 0..1),
-#            witnessName (0..N)
+#            licenseExpirationDate, ceremonyLocation, officiant
+#            (a PersonMention), officiantTitle, recordedDate,
+#            certificateNumber (each 0..1), witness (0..N PersonMentions)
 #################################################################
 
 :MarriageRecordShape
@@ -102,10 +106,11 @@
     ] ;
 
     sh:property [
-        sh:path marriages:officiantName ;
-        sh:datatype xsd:string ;
+        sh:path marriages:officiant ;
+        sh:class mention:PersonMention ;
+        sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
-        sh:message "A MarriageRecord may have at most one marriages:officiantName."@en
+        sh:message "A MarriageRecord may have at most one marriages:officiant, a PersonMention."@en
     ] ;
 
     sh:property [
@@ -117,9 +122,10 @@
 
     # No sh:maxCount — how many witnesses sign, if any, varies by state.
     sh:property [
-        sh:path marriages:witnessName ;
-        sh:datatype xsd:string ;
-        sh:message "Each marriages:witnessName value must be a string."@en
+        sh:path marriages:witness ;
+        sh:class mention:PersonMention ;
+        sh:node mentionshapes:PersonMentionShape ;
+        sh:message "Each marriages:witness value must be a PersonMention."@en
     ] ;
 
     sh:property [
@@ -143,7 +149,8 @@
 #  :MarriageRecordShape via sh:node on marriages:party.
 #  Required: spouse (1..1, a persona:Person)
 #  Optional: nameBeforeMarriage, nameAfterMarriage, birthDate, birthPlace,
-#            residence, previousMarriages (each 0..1), parentName (0..2)
+#            residence, previousMarriages (each 0..1),
+#            parent (0..2 PersonMentions)
 #################################################################
 
 :MarriagePartyShape
@@ -195,10 +202,11 @@
     ] ;
 
     sh:property [
-        sh:path marriages:parentName ;
-        sh:datatype xsd:string ;
+        sh:path marriages:parent ;
+        sh:class mention:PersonMention ;
+        sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 2 ;
-        sh:message "A MarriageParty may have at most two marriages:parentName values."@en
+        sh:message "A MarriageParty may have at most two marriages:parent values, each a PersonMention."@en
     ] ;
 
     sh:property [

@@ -57,6 +57,10 @@
          uri="other/marriages.ttl"/>
     <uri id="marriages-shacl"             name="http://mee.foundation/ontologies/marriages/shapes"
          uri="other/shacl/marriages-shacl.ttl"/>
+    <uri id="mentions"                    name="http://mee.foundation/ontologies/mention"
+         uri="other/mentions.ttl"/>
+    <uri id="mentions-shacl"              name="http://mee.foundation/ontologies/mention/shapes"
+         uri="other/shacl/mentions-shacl.ttl"/>
     <uri id="sources"                     name="http://mee.foundation/ontologies/sources"
          uri="other/sources.ttl"/>
     <uri id="sources-shacl"               name="http://mee.foundation/ontologies/sources/shapes"

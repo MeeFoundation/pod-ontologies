@@ -63,7 +63,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph records Alice's marriage to Dave — this pod's tool content. Alice self-enters it from the certified copy of her Texas marriage license and certificate: the license issued by the Travis County Clerk under Texas law, the ceremony and its officiant and witnesses, and the date the county recorded it. Each spouse is a `marriages:MarriageParty` node naming the `persona:Person` they are, with the names and details the license recorded for them; Alice's name before marriage matches the maiden name on her birth certificate (graph 78). Validated by `MarriageRecordShape` (`other/shacl/marriages-shacl.ttl`). Alice is the claimant.
+This graph records Alice's marriage to Dave — this pod's tool content. Alice self-enters it from the certified copy of her Texas marriage license and certificate: the license issued by the Travis County Clerk under Texas law, the ceremony and its officiant and witnesses, and the date the county recorded it. The officiant and each witness is a `mention:PersonMention`: the name as the license gives it, plus, for the two witnesses Alice confirmed are her mother and her friend Bob, the `persona:Person` each one is (`:Paula_Walker`, `:Bob_Johnson`). The officiant is not someone Alice keeps track of, so his mention carries his name alone. Each spouse is a `marriages:MarriageParty` node naming the `persona:Person` they are, with the names and details the license recorded for them; Alice's name before marriage matches the maiden name on her birth certificate (graph 78). Validated by `MarriageRecordShape` (`other/shacl/marriages-shacl.ttl`). Alice is the claimant.
 
 #### Graph
 
@@ -73,6 +73,7 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix marriages: <http://mee.foundation/ontologies/marriages#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -83,6 +84,12 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 
 :Dave rdf:type owl:NamedIndividual ,
                persona:Person .
+
+:Paula_Walker rdf:type owl:NamedIndividual ,
+                       persona:Person .
+
+:Bob_Johnson rdf:type owl:NamedIndividual ,
+                      persona:Person .
 
 :Self persona:hasMarriage :Alice_Dave_Marriage .
 
@@ -98,9 +105,20 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 
     marriages:marriageDate "2012-06-16"^^xsd:date ;
     marriages:ceremonyLocation "Laguna Gloria, Austin, Texas" ;
-    marriages:officiantName "Rev. Thomas Okafor" ;
+    marriages:officiant [
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Rev. Thomas Okafor"
+    ] ;
     marriages:officiantTitle "Minister" ;
-    marriages:witnessName "Paula Walker" , "Bob Johnson" ;
+    marriages:witness [
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Paula Walker" ;
+        mention:person :Paula_Walker
+    ] , [
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Bob Johnson" ;
+        mention:person :Bob_Johnson
+    ] ;
 
     marriages:recordedDate "2012-06-25"^^xsd:date ;
     marriages:certificateNumber "TX-2012-0193377" ;

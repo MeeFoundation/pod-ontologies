@@ -22,6 +22,7 @@ The following **domain ontologies** model claims about people, organizations, an
   - **Banking ontology** (`other/banking.ttl`) — models a debit card and the checking account it draws on. See [Banking Ontology](other-ontologies.md#banking-ontology).
   - **Education ontology** (`other/education.ttl`) — models one stage of a person's schooling: school name, city, state, year graduated, degrees. See [Education Ontology](other-ontologies.md#education-ontology).
   - **Marriages ontology** (`other/marriages.ttl`) — models the record of a marriage, as a US marriage license and the certificate it becomes: the two spouses, the marriage date, the issuing state and county, the ceremony, and its recording. See [Marriages Ontology](other-ontologies.md#marriages-ontology).
+  - **Mentions ontology** (`other/mentions.ttl`) — models a person a record or document names: the name exactly as written, plus an optional link to the person it refers to, made once the user confirms the match. Used by other ontologies' records, such as a marriage record's witnesses. See [Mentions Ontology](other-ontologies.md#mentions-ontology).
   - **Sources ontology** (`other/sources.ttl`) — models unstructured content a person brings in — images, documents, pasted text, videos — and the extractions that turn it into structured pod data, so a structured record can say what it came from. See [Sources Ontology](other-ontologies.md#sources-ontology).
   - **Residences ontology** (`other/residences.ttl`) — models a place a person has lived, current or past. See [Residences Ontology](other-ontologies.md#residences-ontology).
   - **Itineraries ontology** (`other/itineraries.ttl`) — models a specific trip a person is planning or taking. See [Itineraries Ontology](other-ontologies.md#itineraries-ontology).
@@ -47,6 +48,7 @@ Throughout this document we use these shorthands:
 - `itineraries:` for the `other/itineraries.ttl` namespace (`http://mee.foundation/ontologies/itineraries#`) — see [Itineraries Ontology](other-ontologies.md#itineraries-ontology)
 - `education:` for the `other/education.ttl` namespace (`http://mee.foundation/ontologies/education#`) — see [Education Ontology](other-ontologies.md#education-ontology)
 - `marriages:` for the `other/marriages.ttl` namespace (`http://mee.foundation/ontologies/marriages#`) — see [Marriages Ontology](other-ontologies.md#marriages-ontology)
+- `mention:` for the `other/mentions.ttl` namespace (`http://mee.foundation/ontologies/mention#`) — see [Mentions Ontology](other-ontologies.md#mentions-ontology)
 - `sources:` for the `other/sources.ttl` namespace (`http://mee.foundation/ontologies/sources#`) — see [Sources Ontology](other-ontologies.md#sources-ontology)
 - `dp:` for the `persona-ext/directory-profile.ttl` namespace (`http://mee.foundation/ontologies/directory-profile#`) — see [Directory Profile Ontology](#directory-profile-ontology)
 - `bhscat:` for the `pod-category-ext/boston-hub-society.ttl` namespace (`http://mee.foundation/ontologies/pod-category-ext/boston-hub-society#`) — see [Category Extensions](#category-extensions)

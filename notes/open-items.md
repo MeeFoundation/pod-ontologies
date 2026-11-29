@@ -110,3 +110,20 @@ Raised in the same session. A fact about a relationship itself — when two peop
 ### 5. Whether a member entry is a home for direct recording
 
 Raised in the same session. The direct-recording rule names "a field of a form the pod already carries", and `record_value` writes to "the user's own entry in a form". The user's own member entry has a shape (`pod:memberShape`) but is not a form tool, and it is visible to every member, so a write there would need a plan anyway. Undecided: whether the Assistant may write into the user's member entry at all — directly in a one-member pod, by plan otherwise — and if so, whether the instructions, the `record_value` row and the ACR table should say so.
+
+## Person mentions
+
+Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentions.md](2026-11-29-person-mentions.md)): a person a document names is a `mention:PersonMention`, the name as written plus an optional `mention:person` link confirmed by the user. Only the marriage record uses it so far.
+
+### 1. Which other names should become mentions
+
+Other string-valued names that name a person someone may already track:
+
+- `dp:sponsoredBy`, `dp:spousePartnerName` and `dp:assistantName` in `persona-ext/directory-profile.ttl`, whose subject is the person rather than a document, so it is open whether a mention fits there or whether those should link to a `p:Person` some other way;
+- parents' names, should a birth certificate form gain them.
+
+To decide, case by case, whether each becomes a mention and what that means for `bhsshapes:MemberShape`.
+
+### 2. A mention that is not a person
+
+A document can name an organization in the same way (a hospital on a birth certificate, an issuing agency). To decide whether `mention:` should gain an organization mention, or a single mention class whose link may be either a `p:Person` or an `o:Organization`.

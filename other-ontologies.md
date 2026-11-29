@@ -16,6 +16,7 @@ Throughout this document we use these short-hands, in addition to those [README.
 - `itineraries:` for the `other/itineraries.ttl` namespace (`http://mee.foundation/ontologies/itineraries#`) — see [Itineraries Ontology](#itineraries-ontology)
 - `education:` for the `other/education.ttl` namespace (`http://mee.foundation/ontologies/education#`) — see [Education Ontology](#education-ontology)
 - `marriages:` for the `other/marriages.ttl` namespace (`http://mee.foundation/ontologies/marriages#`) — see [Marriages Ontology](#marriages-ontology)
+- `mention:` for the `other/mentions.ttl` namespace (`http://mee.foundation/ontologies/mention#`) — see [Mentions Ontology](#mentions-ontology)
 - `sources:` for the `other/sources.ttl` namespace (`http://mee.foundation/ontologies/sources#`) — see [Sources Ontology](#sources-ontology)
 
 For worked examples of these ontologies in use, see [example.md](example.md).
@@ -379,8 +380,8 @@ Throughout this section, `marriages:` is both the file's real Turtle prefix and 
 - `marriages:issuingCounty` — the county, or the city or town in a state that licenses by municipality, whose clerk issued the license.
 - `marriages:licenseNumber`, `marriages:licenseIssueDate`, `marriages:licenseExpirationDate` — the license's number, the date it was issued, and the last date it could be used.
 - `marriages:ceremonyLocation` — where the marriage was solemnized, as written on the license. A bare string: it locates the ceremony for a reader and is not anyone's address.
-- `marriages:officiantName`, `marriages:officiantTitle` — who solemnized the marriage, and in what capacity (e.g. `"Judge"`, `"Minister"`).
-- `marriages:witnessName` — a witness who signed the license. Repeat for each; how many a state requires, if any, varies.
+- `marriages:officiant`, `marriages:officiantTitle` — who solemnized the marriage, as a `mention:PersonMention`, and in what capacity (e.g. `"Judge"`, `"Minister"`).
+- `marriages:witness` — a witness who signed the license, as a `mention:PersonMention`. Repeat for each; how many a state requires, if any, varies.
 - `marriages:recordedDate` — the date the registrar recorded the returned license.
 - `marriages:certificateNumber` — the file number the state vital records office gave the recorded marriage, where it differs from the license number.
 
@@ -390,19 +391,49 @@ Throughout this section, `marriages:` is both the file's real Turtle prefix and 
 - `marriages:nameBeforeMarriage`, `marriages:nameAfterMarriage` — the applicant's full name as entered on the application, and the name they declared they would take.
 - `marriages:birthDate`, `marriages:birthPlace` — the applicant's date and place of birth as stated on the license.
 - `marriages:residence` — the applicant's residence at the time of application.
-- `marriages:parentName` — the name of one of the applicant's parents. At most two.
+- `marriages:parent` — one of the applicant's parents, as a `mention:PersonMention`. At most two.
 - `marriages:previousMarriages` — how many times the applicant had been married before, an `xsd:nonNegativeInteger`.
 
-Every name on the record — the spouses', the officiant's, the witnesses', the parents' — is a bare string rather than a CCO name designator. It records what the document says, not how anyone is designated, and makes no claim that the person named is a party known to the user: the same reasoning as `dp:spousePartnerName`. The one exception is `marriages:spouse`, which links each party to the actual `p:Person`, so a marriage is found from either spouse.
+Every person the record names other than the spouses — the officiant, each witness, each parent — is a [`mention:PersonMention`](#mentions-ontology): the name exactly as the document gives it, and, only once the user has confirmed the match, the `p:Person` that name refers to. A name on its own makes no claim that the person named is someone the user knows. The spouses' names before and after the marriage stay bare strings on the `marriages:MarriageParty`, because each party always names its `p:Person` through `marriages:spouse`: a marriage record says nothing without saying who married, so a marriage is found from either spouse.
 
 ### Marriages Ontology Files
 
 - **`other/marriages.ttl`** — Defines the classes and properties above. Carries no `owl:imports`.
-- **`other/shacl/marriages-shacl.ttl`** — `:MarriageRecordShape` requires exactly two parties, one marriage date and one issuing state (a two-letter code), caps every other field at one value except the witnesses, and validates each party through `:MarriagePartyShape`, which requires exactly one spouse and allows at most two parent names.
+- **`other/shacl/marriages-shacl.ttl`** — `:MarriageRecordShape` requires exactly two parties, one marriage date and one issuing state (a two-letter code), caps every other field at one value except the witnesses, and validates each party through `:MarriagePartyShape`, which requires exactly one spouse and allows at most two parents. The officiant, witnesses and parents are each validated through `mentionshapes:PersonMentionShape`, so `other/shacl/mentions-shacl.ttl` is loaded beside this file.
 
 ### Marriages Ontology Validation
 
 `other/shacl/marriages-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked marriage record, see [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
+
+## Mentions Ontology
+
+The Mentions ontology (`other/mentions.ttl`) is a small `other/` peer ontology for one thing every record or document ontology needs: a person the document names. A record states a name — a witness, an officiant, a parent — exactly as it was written, and that name may or may not be someone the user already keeps track of. A `mention:PersonMention` keeps the two apart. The name as written is always recorded. The link to the `p:Person` it names is added only once the claimant has confirmed the match, never because two names happen to be spelled the same.
+
+A mention is a part of the record that carries it, not the person, which is what puts the file in `other/` rather than `persona-ext/`: none of its properties has the `p:Person` as subject. `p:Person` is the range of `mention:person`, referenced by name with no `owl:imports`. An ontology uses it by declaring an object property whose range is `mention:PersonMention`, one property per role the document gives a person (`marriages:witness`, for example), and reaching `mentionshapes:PersonMentionShape` through `sh:node` from its own shape. A node per mention, rather than a string property beside a person property, keeps each name tied to its own person when a record names several people in the same role.
+
+Throughout this section, `mention:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/mention#`).
+
+### Mention-Related Classes and Properties
+
+**Classes:**
+
+- `mention:PersonMention` — one person as a record or document names them. A part of that record, usually a blank node, reached by one of the record's own object properties.
+
+**Properties of `mention:PersonMention`:**
+
+- `mention:nameAsWritten` — the person's name exactly as the document gives it, titles included (e.g. `"Rev. Thomas Okafor"`). A bare string rather than a CCO name designator: it records what the document says, not how the person is designated. Exactly one.
+- `mention:person` — the `p:Person` the name refers to. Stated only once the claimant has confirmed the match; leaving it out makes no claim either way. At most one.
+
+How the Assistant proposes these links for the user to confirm is described in assistant.md's [How to Organize Information](assistant.md#how-to-organize-information).
+
+### Mentions Ontology Files
+
+- **`other/mentions.ttl`** — Defines the class and properties above. Carries no `owl:imports`.
+- **`other/shacl/mentions-shacl.ttl`** — `:PersonMentionShape` requires exactly one `mention:nameAsWritten` and allows at most one `mention:person`, a `p:Person`. A companion shape, not a form shape: a record's own shape reaches it through `sh:node`, and a validator loads this file beside that record's shapes file.
+
+### Mentions Ontology Validation
+
+`other/shacl/mentions-shacl.ttl` runs only alongside the shapes file of a record that uses it (`helpers/validate.py` lists the pairing in `SHAPE_DEPENDENCIES`). See [Validation](example.md#validation). For a worked example, see the witnesses and officiant on the marriage record in [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
 
 ## Sources Ontology
 

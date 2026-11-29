@@ -57,6 +57,10 @@
          uri="file:/Users/paul/GitHub/pod-ontologies/other/marriages.ttl"/>
     <uri id="marriages-shacl"             name="http://mee.foundation/ontologies/marriages/shapes"
          uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/marriages-shacl.ttl"/>
+    <uri id="mentions"                    name="http://mee.foundation/ontologies/mention"
+         uri="file:/Users/paul/GitHub/pod-ontologies/other/mentions.ttl"/>
+    <uri id="mentions-shacl"              name="http://mee.foundation/ontologies/mention/shapes"
+         uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/mentions-shacl.ttl"/>
     <uri id="sources"                     name="http://mee.foundation/ontologies/sources"
          uri="file:/Users/paul/GitHub/pod-ontologies/other/sources.ttl"/>
     <uri id="sources-shacl"               name="http://mee.foundation/ontologies/sources/shapes"

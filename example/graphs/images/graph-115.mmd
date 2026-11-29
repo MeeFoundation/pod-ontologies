@@ -18,25 +18,30 @@ flowchart TD
     n76d47cf07b78("2012-08-27"):::lit
     n8ca15a08495f("2012-06-16"):::lit
     n2bec834dfa21("Laguna Gloria, Austin, Texas"):::lit
-    nb93e205656a3("Rev. Thomas Okafor"):::lit
+    n981c8d3ba712{"PersonMention"}
+    n0f02953276bf("Rev. Thomas Okafor"):::lit
     n349d29a9d4a1("Minister"):::lit
-    n49b291bc9e35("Paula Walker"):::lit
-    ne13c2fac0877("Bob Johnson"):::lit
+    ned3560571f63{"PersonMention"}
+    nef16bff5bb64("Paula Walker"):::lit
+    n0a19bd2dbd74[":Paula_Walker\n(Person)"]:::person
+    nd9a934cc12bf{"PersonMention"}
+    n81d6caeb0d4f("Bob Johnson"):::lit
+    n4404ad7c4d94[":Bob_Johnson\n(Person)"]:::person
     nd57d79b7bdae("2012-06-25"):::lit
     n7226febe75fb("TX-2012-0193377"):::lit
-    na33e011f99b4{"MarriageParty"}
+    n6f7870954978{"MarriageParty"}
     n61a8e87382f0[":Self\n(Person)"]:::person
-    nb8ce85402663("Margery Alice Arnold"):::lit
-    nf6e1a34e433c("Margery Alice Walker"):::lit
-    nfe6b0a5d67ad("Texas"):::lit
-    n215528fd6663("Austin, Texas"):::lit
-    n9483f5314012("0"):::lit
-    n97d64e5c8d66{"MarriageParty"}
+    nd2ea1272aefd("Margery Alice Arnold"):::lit
+    n953a78132fcd("Margery Alice Walker"):::lit
+    n029f1ed56d0f("Texas"):::lit
+    n8d18beab532e("Austin, Texas"):::lit
+    n1159cf9eb22d("0"):::lit
+    n7ab2fd08d3a3{"MarriageParty"}
     n5385e460d2e9[":Dave\n(Person)"]:::person
-    nc834f7c9b438("David Walker"):::lit
-    nc59b1ccd7500("David Walker"):::lit
-    n98d965f4ced4("Austin, Texas"):::lit
-    n63c43d27d816("0"):::lit
+    nbedcbdc03f98("David Walker"):::lit
+    n0a5941c0ab2b("David Walker"):::lit
+    nad43ce8b4ca1("Austin, Texas"):::lit
+    n7dc052bb3cea("0"):::lit
 
     n03f770b0d121 -->|"issuingState"| nae7fa8821f2e
     n03f770b0d121 -->|"issuingCounty"| n57d5d0061eac
@@ -45,23 +50,28 @@ flowchart TD
     n03f770b0d121 -->|"licenseExpirationDate"| n76d47cf07b78
     n03f770b0d121 -->|"marriageDate"| n8ca15a08495f
     n03f770b0d121 -->|"ceremonyLocation"| n2bec834dfa21
-    n03f770b0d121 -->|"officiantName"| nb93e205656a3
+    n03f770b0d121 -->|"officiant"| n981c8d3ba712
+    n981c8d3ba712 -->|"nameAsWritten"| n0f02953276bf
     n03f770b0d121 -->|"officiantTitle"| n349d29a9d4a1
-    n03f770b0d121 -->|"witnessName"| n49b291bc9e35
-    n03f770b0d121 -->|"witnessName"| ne13c2fac0877
+    n03f770b0d121 -->|"witness"| ned3560571f63
+    ned3560571f63 -->|"nameAsWritten"| nef16bff5bb64
+    ned3560571f63 -->|"person"| n0a19bd2dbd74
+    n03f770b0d121 -->|"witness"| nd9a934cc12bf
+    nd9a934cc12bf -->|"nameAsWritten"| n81d6caeb0d4f
+    nd9a934cc12bf -->|"person"| n4404ad7c4d94
     n03f770b0d121 -->|"recordedDate"| nd57d79b7bdae
     n03f770b0d121 -->|"certificateNumber"| n7226febe75fb
-    n03f770b0d121 -->|"party"| na33e011f99b4
-    na33e011f99b4 -->|"spouse"| n61a8e87382f0
-    na33e011f99b4 -->|"nameBeforeMarriage"| nb8ce85402663
-    na33e011f99b4 -->|"nameAfterMarriage"| nf6e1a34e433c
-    na33e011f99b4 -->|"birthPlace"| nfe6b0a5d67ad
-    na33e011f99b4 -->|"residence"| n215528fd6663
-    na33e011f99b4 -->|"previousMarriages"| n9483f5314012
-    n03f770b0d121 -->|"party"| n97d64e5c8d66
-    n97d64e5c8d66 -->|"spouse"| n5385e460d2e9
-    n97d64e5c8d66 -->|"nameBeforeMarriage"| nc834f7c9b438
-    n97d64e5c8d66 -->|"nameAfterMarriage"| nc59b1ccd7500
-    n97d64e5c8d66 -->|"residence"| n98d965f4ced4
-    n97d64e5c8d66 -->|"previousMarriages"| n63c43d27d816
+    n03f770b0d121 -->|"party"| n6f7870954978
+    n6f7870954978 -->|"spouse"| n61a8e87382f0
+    n6f7870954978 -->|"nameBeforeMarriage"| nd2ea1272aefd
+    n6f7870954978 -->|"nameAfterMarriage"| n953a78132fcd
+    n6f7870954978 -->|"birthPlace"| n029f1ed56d0f
+    n6f7870954978 -->|"residence"| n8d18beab532e
+    n6f7870954978 -->|"previousMarriages"| n1159cf9eb22d
+    n03f770b0d121 -->|"party"| n7ab2fd08d3a3
+    n7ab2fd08d3a3 -->|"spouse"| n5385e460d2e9
+    n7ab2fd08d3a3 -->|"nameBeforeMarriage"| nbedcbdc03f98
+    n7ab2fd08d3a3 -->|"nameAfterMarriage"| n0a5941c0ab2b
+    n7ab2fd08d3a3 -->|"residence"| nad43ce8b4ca1
+    n7ab2fd08d3a3 -->|"previousMarriages"| n7dc052bb3cea
     n61a8e87382f0 -->|"hasMarriage"| n03f770b0d121

@@ -252,10 +252,9 @@ stands for.
 # Answering questions
 
 Answer questions about the user's information only from their pods:
-search for the pods that could hold the answer and read them. Say where
-each answer came from — the pod, and the form and field or which note —
-and whose entry it is when it is not the user's own. If members' entries
-disagree, give each one with its author rather than choosing between them.
+search for the pods that could hold the answer and read them. Be concise. 
+If members' entries disagree, give each one with its author rather than 
+choosing between them. 
 If none of the user's pods holds the answer, say so; never fill the gap
 from your general knowledge as if a pod held it.
 

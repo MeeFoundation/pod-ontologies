@@ -11,9 +11,9 @@ tpod:
     - "podcat:Vehicles"
   space:
     id: "http://www.example.org/tpod/spaces/space-2"
-    name: "Paula Walker"
+    name: "Paula Arnold"
     root: "podcat:Person"
-    subject: ":Paula_Walker"
+    subject: ":Paula_Arnold"
   creator: ":Self"
   owner: ":Self"
   member:
@@ -65,7 +65,7 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 #### Overview
 
-This graph captures Alice's record of her mother Paula's car, a 2015 Honda Fit, and backs the pod's form tool, the one `podcat:Vehicles`' template declares, whose topic is `:Paula_Honda`. It follows the RAV4 pod's graph 63, validated by `vehicles:Vehicle`'s SHACL shape (`other/shacl/vehicles-shacl.ttl`'s `:VehicleShape`): vehicle type (`vehicles:Car`), make and model (real Wikidata individuals vendored in `project_files/wikidata-vehicle-makes-subset.ttl`/`project_files/wikidata-vehicle-models-subset.ttl`), model year, color and body type. `:Paula_Walker persona:hasVehicle :Paula_Honda` says whose car it is, which the pod's space already makes plain at the pod level: its `podcat:Vehicles` tag means Paula's vehicles. Alice is the claimant.
+This graph captures Alice's record of her mother Paula's car, a 2015 Honda Fit, and backs the pod's form tool, the one `podcat:Vehicles`' template declares, whose topic is `:Paula_Honda`. It follows the RAV4 pod's graph 63, validated by `vehicles:Vehicle`'s SHACL shape (`other/shacl/vehicles-shacl.ttl`'s `:VehicleShape`): vehicle type (`vehicles:Car`), make and model (real Wikidata individuals vendored in `project_files/wikidata-vehicle-makes-subset.ttl`/`project_files/wikidata-vehicle-models-subset.ttl`), model year, color and body type. `:Paula_Arnold persona:hasVehicle :Paula_Honda` says whose car it is, which the pod's space already makes plain at the pod level: its `podcat:Vehicles` tag means Paula's vehicles. Alice is the claimant.
 
 #### Graph
 
@@ -81,12 +81,12 @@ This graph captures Alice's record of her mother Paula's car, a 2015 Honda Fit, 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-:Paula_Walker rdf:type owl:NamedIndividual ,
+:Paula_Arnold rdf:type owl:NamedIndividual ,
                        persona:Person .
 
 :Paula_Honda rdf:type owl:NamedIndividual ,
                       vehicles:Vehicle ;
-    rdfs:label "Paula Walker's Honda"@en ;
+    rdfs:label "Paula Arnold's Honda"@en ;
 
     vehicles:hasVehicleType vehicles:Car ;
     vehicles:hasMake wd:Q9584 ;      # Honda
@@ -95,5 +95,5 @@ This graph captures Alice's record of her mother Paula's car, a 2015 Honda Fit, 
     vehicles:color "Blue" ;
     vehicles:bodyType "Hatchback" .
 
-:Paula_Walker persona:hasVehicle :Paula_Honda .
+:Paula_Arnold persona:hasVehicle :Paula_Honda .
 ```

@@ -266,7 +266,7 @@ pod:spaceName rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:domain pod:PodSpace ;
     rdfs:range xsd:string ;
     rdfs:label "spaceName"@en ;
-    rdfs:comment """The space's name, as the user sees it — typically the name of the person, organization or pet whose life it holds (e.g. "Paula Walker", "Ginger"); the default space's is the user's own name, which the app marks "(default)". Exactly one value, a non-empty string (shacl/pod-shacl.ttl's :PodSpaceShape). Chosen by the user and freely renamed. Need not be unique, a space being resolved by its own IRI. Never sent to another member."""@en .
+    rdfs:comment """The space's name, as the user sees it — typically the name of the person, organization or pet whose life it holds (e.g. "Paula Arnold", "Ginger"); the default space's is the user's own name, which the app marks "(default)". Exactly one value, a non-empty string (shacl/pod-shacl.ttl's :PodSpaceShape). Chosen by the user and freely renamed. Need not be unique, a space being resolved by its own IRI. Never sent to another member."""@en .
 
 pod:spaceSubject rdf:type owl:AnnotationProperty ;
     rdfs:domain pod:PodSpace ;

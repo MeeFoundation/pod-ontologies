@@ -101,7 +101,7 @@ Passwords and other credentials never reach the model. Undecided: whether govern
 
 ### 3. Naming a value in a member entry
 
-Raised 2026-11-28 while emulating the Assistant against the example pods. An answer must say where it came from — "the pod, and the form and field or which note" — but a value can sit in the user's own member entry (a `pod:MemberGraph`), which is not a form tool and has no form name. The example's Sophia Walker pod holds Alice's "has daughter" and family-network values there, beyond what its `pshapes:ContactInfoShape` names, and the emulated Assistant invented a "Family form" to cite them. To decide: what `read_pod` calls a member entry and its values (e.g. "your entry › Daughter"), how it labels a value its entry's shape does not name, and whether the instructions' wording about sources and recording should mention member entries explicitly.
+Raised 2026-11-28 while emulating the Assistant against the example pods. When the Assistant names where a value is — in a saved notice, a plan step, or an answer the user has asked the source of — it names the pod and the form and field, but a value can sit in the user's own member entry (a `pod:MemberGraph`), which is not a form tool and has no form name. The example's Sophia Walker pod holds Alice's "has daughter" and family-network values there, beyond what its `pshapes:ContactInfoShape` names, and the emulated Assistant invented a "Family form" to cite them. To decide: what `read_pod` calls a member entry and its values (e.g. "your entry › Daughter"), how it labels a value its entry's shape does not name, and whether the instructions' wording about sources and recording should mention member entries explicitly.
 
 ### 4. Relationship facts with no form
 

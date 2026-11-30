@@ -7,12 +7,12 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\nsubject: :Paula_Walker\nshape: pshapes:ContactInfoShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Paula_Arnold\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n0a19bd2dbd74[":Paula_Walker\n(Person)"]:::person
-    ne0affd573d44("Paula"):::lit
+    ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
+    n9cb687a981ea("Paula"):::lit
     n61a8e87382f0[":Self\n(Person)"]:::person
 
-    n0a19bd2dbd74 -->|"GivenName"| ne0affd573d44
-    n0a19bd2dbd74 -->|"isMotherOf"| n61a8e87382f0
+    ne59288a374b5 -->|"GivenName"| n9cb687a981ea
+    ne59288a374b5 -->|"isMotherOf"| n61a8e87382f0

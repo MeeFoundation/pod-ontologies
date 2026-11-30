@@ -5,7 +5,7 @@ type: pod-databook
 version: 1.7.0
 created: 2026-08-22
 description: >
-  Pod DataBook for the "Ginger" pod (category tag: podcat:Pets; user tag: "Ginger"). A pod for Alice's specific cat, Ginger, named by Alice but tagged with the generic Pets category rather than being Custom. It is a one-member pod with one member entry about :Self and one graph about :Ginger (the pod's subject), typed pets:Pet and carrying her name, species, breed, birth date, current body weight, sex, and spay/neuter status.
+  Pod DataBook for the "Ginger" pod (category tag: podcat:Pets; user tag: "Ginger"). A pod for Alice's specific cat, Ginger, named by Alice but tagged with the generic Pets category rather than being Custom. It is a one-member pod with one member entry about :Self and one graph about :Ginger (the pod's subject), typed pets:Pet and carrying his name, species, breed, birth date, current body weight, sex, and spay/neuter status.
 tpod:
   categoryTag:
     - "podcat:Pets"
@@ -35,7 +35,7 @@ tpod:
 
 #### Overview
 
-This graph is the pod's one required `member` entry — a pod with a single `member` entry always has `:Self` as that member (see YAML-6), regardless of what the pod's `subject` is — here, Ginger herself. Alice is both the claimant and the subject. It carries her given name, plus a minimal organization name and email, so `:Self` satisfies the `ContactInfoShape` the pod's category template names as `pod:memberShape`.
+This graph is the pod's one required `member` entry — a pod with a single `member` entry always has `:Self` as that member (see YAML-6), regardless of what the pod's `subject` is — here, Ginger himself. Alice is both the claimant and the subject. It carries her given name, plus a minimal organization name and email, so `:Self` satisfies the `ContactInfoShape` the pod's category template names as `pod:memberShape`.
 
 #### Graph
 
@@ -70,7 +70,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph captures Alice's basic claim about Ginger herself — just enough to back the pod's `subject: ":Ginger"` with a real graph (see YAML-4) — and, validated by `pets:Pet`'s SHACL shape (`other/shacl/pets-shacl.ttl`'s `:PetShape`), identifies her name, what kind of pet she is (species — a real NCBITaxon class IRI — and breed — a real VBO class IRI, here VBO's own "Mixed Breed (Cat)" class, since Ginger isn't a purebred), her birth date (a real `xsd:date`; `pets:birthDate` also accepts a bare `xsd:gYear` when only the approximate year is known, e.g. for an adopted/rescue pet), her current body weight (a `pets:BodyWeight` measurement whose decimal value and unit sit on a separate CCO Information Bearing Entity that is carrier of it, the same two-individual pattern `pets:DosageAmount` uses), her sex, and her spay/neuter status. `:Self persona:hasPet :Ginger` closes the loop from the Person side. Ginger's actual medical care and her day-to-day care & feeding instructions live in the separate Medical and Untitled-1 pods in Alice's pod space for Ginger instead, all three sharing her user tag "Ginger"; this is a minimal, standalone identification.
+This graph captures Alice's basic claim about Ginger himself — just enough to back the pod's `subject: ":Ginger"` with a real graph (see YAML-4) — and, validated by `pets:Pet`'s SHACL shape (`other/shacl/pets-shacl.ttl`'s `:PetShape`), identifies his name, what kind of pet he is (species — a real NCBITaxon class IRI — and breed — a real VBO class IRI, here VBO's own "Mixed Breed (Cat)" class, since Ginger isn't a purebred), his birth date (a real `xsd:date`; `pets:birthDate` also accepts a bare `xsd:gYear` when only the approximate year is known, e.g. for an adopted/rescue pet), his current body weight (a `pets:BodyWeight` measurement whose decimal value and unit sit on a separate CCO Information Bearing Entity that is carrier of it, the same two-individual pattern `pets:DosageAmount` uses), his sex, and his spay/neuter status. `:Self persona:hasPet :Ginger` closes the loop from the Person side. Ginger's actual medical care and his day-to-day care & feeding instructions live in the separate Medical and Untitled-1 pods in Alice's pod space for Ginger instead, all three sharing the user tag "Ginger"; this is a minimal, standalone identification.
 
 #### Graph
 
@@ -99,12 +99,12 @@ This graph captures Alice's basic claim about Ginger herself — just enough to 
     pets:hasBreed <http://purl.obolibrary.org/obo/VBO_0100262> ;  # Mixed Breed (Cat)
     pets:birthDate "2020-06-15"^^xsd:date ;
     pets:hasBodyWeight :Ginger_Weight ;
-    pets:sex "Female" ;
-    pets:isSpayedOrNeutered true .
+    pets:sex "Male" ;
+    pets:isSpayedOrNeutered false .
 
 :Ginger_Weight rdf:type owl:NamedIndividual ,
                pets:BodyWeight ;
-    rdfs:comment "Ginger's weight at her most recent vet visit."@en .
+    rdfs:comment "Ginger's weight at his most recent vet visit."@en .
 
 :Ginger_Weight_Bearer rdf:type owl:NamedIndividual ,
                cco:ont00000253 ;                 # Information Bearing Entity

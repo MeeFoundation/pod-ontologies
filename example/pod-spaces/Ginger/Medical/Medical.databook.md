@@ -5,7 +5,7 @@ type: pod-databook
 version: 2.6.0
 created: 2026-08-21
 description: >
-  Pod DataBook for the "Medical" pod (category tag: podcat:PetsMedical; user tag: "Ginger"). It is a two-member pod, shared by Alice with Paula, with two members (about :Self and :Paula_Walker) and one graph about :Ginger, Alice's cat (the pod's subject). It sits in Alice's pod space for Ginger, rooted at podcat:Pet.
+  Pod DataBook for the "Medical" pod (category tag: podcat:PetsMedical; user tag: "Ginger"). It is a two-member pod, shared by Alice with Paula, with two members (about :Self and :Paula_Arnold) and one graph about :Ginger, Alice's cat (the pod's subject). It sits in Alice's pod space for Ginger, rooted at podcat:Pet.
 tpod:
   categoryTag:
     - "podcat:PetsMedical"
@@ -24,8 +24,8 @@ tpod:
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
     - id: "http://www.example.org/tpod/graphs/graph-57"
-      claimant: ":Paula_Walker"
-      subject: ":Paula_Walker"
+      claimant: ":Paula_Arnold"
+      subject: ":Paula_Arnold"
       shape: "pshapes:ContactInfoShape"
   tool:
     - id: "http://www.example.org/tpod/tools/tool-27"
@@ -92,7 +92,7 @@ This pod was created by Alice and later shared with Paula, making the pod a two-
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
-:Paula_Walker rdf:type owl:NamedIndividual ,
+:Paula_Arnold rdf:type owl:NamedIndividual ,
                persona:Person ;
     cco:ont00001879 [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName
@@ -115,7 +115,7 @@ This pod was created by Alice and later shared with Paula, making the pod a two-
 
 #### Overview
 
-This graph captures Alice's record of her cat Ginger's medications — an amoxicillin/clavulanate course prescribed after a minor infection, and an ongoing daily joint supplement. Validated by the `PetMedications` per-template SHACL shapes (`other/shacl/pets-shacl.ttl`). Alice is the claimant; Ginger is the pod's `subject` but, since she has no `p:Person` individual of her own, her graph is held by the pod's form tool rather than being one of the required `member` entries (graphs 33 and 57, above, fill those slots instead). Each medication's active ingredient(s) are cited by real ChEBI class IRIs, its tablet/liquid dosage form and amount by DrOn/CCO terms, and its schedule by a DrOn drug-administration individual carrying a BFO temporal interval — see `pets:Medication`'s `rdfs:comment` (`other/pets.ttl`) for the full reuse rationale.
+This graph captures Alice's record of her cat Ginger's medications — an amoxicillin/clavulanate course prescribed after a minor infection, and an ongoing daily joint supplement. Validated by the `PetMedications` per-template SHACL shapes (`other/shacl/pets-shacl.ttl`). Alice is the claimant; Ginger is the pod's `subject` but, since he has no `p:Person` individual of his own, his graph is held by the pod's form tool rather than being one of the required `member` entries (graphs 33 and 57, above, fill those slots instead). Each medication's active ingredient(s) are cited by real ChEBI class IRIs, its tablet/liquid dosage form and amount by DrOn/CCO terms, and its schedule by a DrOn drug-administration individual carrying a BFO temporal interval — see `pets:Medication`'s `rdfs:comment` (`other/pets.ttl`) for the full reuse rationale.
 
 #### Graph
 

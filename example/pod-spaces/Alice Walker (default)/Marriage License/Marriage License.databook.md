@@ -63,7 +63,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph records Alice's marriage to Dave — this pod's tool content. Alice self-enters it from the certified copy of her Texas marriage license and certificate: the license issued by the Travis County Clerk under Texas law, the ceremony and its officiant and witnesses, and the date the county recorded it. The officiant and each witness is a `mention:PersonMention`: the name as the license gives it, plus, for the two witnesses Alice confirmed are her mother and her friend Bob, the `persona:Person` each one is (`:Paula_Walker`, `:Bob_Johnson`). The officiant is not someone Alice keeps track of, so his mention carries his name alone. Each spouse is a `marriages:MarriageParty` node naming the `persona:Person` they are, with the names and details the license recorded for them; Alice's name before marriage matches the maiden name on her birth certificate (graph 78). Validated by `MarriageRecordShape` (`other/shacl/marriages-shacl.ttl`). Alice is the claimant.
+This graph records Alice's marriage to Dave — this pod's tool content. Alice self-enters it from the certified copy of her Texas marriage license and certificate: the license issued by the Travis County Clerk under Texas law, the ceremony and its officiant and witnesses, and the date the county recorded it. The officiant and each witness is a `mention:PersonMention`: the name as the license gives it, plus, for the two witnesses Alice confirmed are her mother and her friend Bob, the `persona:Person` each one is (`:Paula_Arnold`, `:Bob_Johnson`). The officiant is not someone Alice keeps track of, so his mention carries his name alone. Each spouse is a `marriages:MarriageParty` node naming the `persona:Person` they are, with the names and details the license recorded for them; Alice's name before marriage matches the maiden name on her birth certificate (graph 78). Validated by `MarriageRecordShape` (`other/shacl/marriages-shacl.ttl`). Alice is the claimant.
 
 #### Graph
 
@@ -85,7 +85,7 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 :Dave rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Paula_Walker rdf:type owl:NamedIndividual ,
+:Paula_Arnold rdf:type owl:NamedIndividual ,
                        persona:Person .
 
 :Bob_Johnson rdf:type owl:NamedIndividual ,
@@ -112,8 +112,8 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
     marriages:officiantTitle "Minister" ;
     marriages:witness [
         rdf:type mention:PersonMention ;
-        mention:nameAsWritten "Paula Walker" ;
-        mention:person :Paula_Walker
+        mention:nameAsWritten "Paula Arnold" ;
+        mention:person :Paula_Arnold
     ] , [
         rdf:type mention:PersonMention ;
         mention:nameAsWritten "Bob Johnson" ;

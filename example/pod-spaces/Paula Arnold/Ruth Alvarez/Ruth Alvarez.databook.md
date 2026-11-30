@@ -11,9 +11,9 @@ tpod:
     - "podcat:PrimaryCarePhysician"
   space:
     id: "http://www.example.org/tpod/spaces/space-2"
-    name: "Paula Walker"
+    name: "Paula Arnold"
     root: "podcat:Person"
-    subject: ":Paula_Walker"
+    subject: ":Paula_Arnold"
   creator: ":Self"
   owner: ":Self"
   member:
@@ -97,7 +97,7 @@ This graph captures Alice's record of Dr. Ruth Alvarez, her mother Paula's prima
 
     <https://w3id.org/cco-domains/cco/ont00001917> [  # described by → Person Note
         rdf:type cco:ent00000048 ;
-        <https://w3id.org/cco-domains/cco/ont00001765> "Paula Walker's primary care physician"
+        <https://w3id.org/cco-domains/cco/ont00001765> "Paula Arnold's primary care physician"
     ] ;
 
     persona:specialty "Geriatrics" .

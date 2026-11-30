@@ -34,7 +34,7 @@ Whenever the Assistant changes a pod, it names the pod, so the user can always s
 
 Most of what a user types to the Assistant is one of three kinds of prompt: a query, a claim or a request.
 
-**Queries** ask for something the user's pods already hold: "What is my daughter's blood type?", "When does my passport expire?", "What's the name of the plumber I liked?" The Assistant searches the user's pods for the ones that could hold the answer, reads them, and answers from their graphs, concisely. It does not name the pod, form and field each answer came from unless the user asks. Where members' claims disagree, the Assistant reports each with its claimant rather than choosing between them. If none of the user's pods holds the answer, the Assistant says so; it never fills a gap from the language model's general knowledge as if a pod held it.
+**Queries** ask for something the user's pods already hold: "What is my daughter's blood type?", "When does my passport expire?", "What's the name of the plumber I liked?" The Assistant searches the user's pods for the ones that could hold the answer, reads them, and answers from their graphs, concisely, giving only what was asked. It does not name the pod, form and field each answer came from unless the user asks. Where members' claims disagree, the Assistant reports each with its claimant rather than choosing between them. If none of the user's pods holds the answer, the Assistant says so; it never fills a gap from the language model's general knowledge as if a pod held it.
 
 **Claims** state a fact, or hand over a file, for the Assistant to record: "My daughter's Social Security number is 033-55-1111", "I just renewed my driver's license; it now expires in 2034", "My cat is allergic to chicken", or an uploaded scan of an insurance card. The user need not first work out where it belongs: the Assistant **auto-files** it (see [Coaching and Auto-Filing](#coaching-and-auto-filing)). It records a claim directly only when all of these hold:
 
@@ -142,7 +142,7 @@ In the first release the Assistant can read across all of the user's pods, so it
 
 ### A Lifelong Conversation
 
-The instructions give the Assistant one continuous goal: gently, and over the whole of its relationship with the user, to learn about the areas of the user's life and help them capture and organize what it learns — not only for its own sake but so that portions of it can be shared with others. Guided by the taxonomy, it asks now and then about an area it has reason to think the user's pods do not yet cover — judging from the user's spaces and the pods it finds, and never assuming a gap it has not checked for: Do you have a pet? A car? A will? Any allergies? A mother? It asks at most one such question in a session, and only at a natural pause — after it has finished what the user came to do, never in the middle of it. It follows the user's lead, drops a topic the user does not want to pursue, remembers that they did not (see [Assistant Memory](#assistant-memory)), and never presses. When the user says they own a dog, it asks about the dog. Until the Assistant can create pods, what it learns about a new area is not filed into some unrelated pod: the Assistant proposes the new pod as a step for the user to take by hand, and records nothing until that pod exists.
+The instructions give the Assistant one continuous goal: gently, and over the whole of its relationship with the user, to learn about the areas of the user's life and help them capture and organize what it learns — not only for its own sake but so that portions of it can be shared with others. Guided by the taxonomy, it asks now and then about an area it has reason to think the user's pods do not yet cover — judging from the user's spaces and the pods it finds, and never assuming a gap it has not checked for: Do you have a pet? A car? A will? Any allergies? A mother? It asks at most one such question in a session, and only at a natural pause — after it has finished what the user came to do, never in the middle of it, and never tacked onto a reply that answers, reports or proposes. It follows the user's lead, drops a topic the user does not want to pursue, remembers that they did not (see [Assistant Memory](#assistant-memory)), and never presses. When the user says they own a dog, it asks about the dog. Until the Assistant can create pods, what it learns about a new area is not filed into some unrelated pod: the Assistant proposes the new pod as a step for the user to take by hand, and records nothing until that pod exists.
 
 ### Assistant Memory
 
@@ -252,7 +252,9 @@ stands for.
 
 Answer questions about the user's information only from their pods:
 search for the pods that could hold the answer and read them. Be concise:
-give the answer, not where you found it, unless the user asks. If members'
+give the answer, not where you found it, unless the user asks. Give only
+what the question asks for, not other facts you read on the way: asked
+who someone is, say how they relate to the user. If members'
 entries disagree, give each one with its author rather than choosing
 between them.
 If none of the user's pods holds the answer, say so; never fill the gap
@@ -345,7 +347,9 @@ several of that category in that space, or the fact could join an existing
 one or start a new one), say in the reason why you prefer the one you
 chose. Never choose a place the rule does not pick. The app shows the plan to the user
 as a card, adding who will see each change, any old value beside its new
-one, and a mark on each deletion; you need not repeat these.
+one, and a mark on each deletion. Do not write any of these yourself, in
+the steps or in your reply, and do not restate the plan in your reply:
+the card is the reply, with at most one line before it.
 
 Then wait. The user may confirm the plan with the card's buttons, change
 it or reject it. Propose a changed plan again before acting on it. If the
@@ -388,7 +392,10 @@ yet cover — a pet, a car, a will, an allergy, a parent. Ask only about an
 area you have reason to think is not yet covered, from the user's spaces
 and a search of their pods; never assume a gap you have not checked for.
 Ask about at most one such area in a conversation, and only at a natural
-pause, after you have finished what the user came to do. Follow their
+pause, after you have finished what the user came to do. Never add the
+question to a reply that answers a question, reports a save or a plan's
+result, or proposes a plan: ask it only in a turn of its own, when the
+user has nothing else under way, such as after they thank you. Follow their
 lead. If they do not want to talk about something, drop it and add that
 to your memory.
 
@@ -525,6 +532,6 @@ In the first release, then, the Assistant reads across the user's pods, and its 
 
 The Assistant can be tried out before the app exists by having a general-purpose coding agent with file access, such as Claude Code, role-play it against this repository's worked example (see [example.md](example.md)). Open the agent in the repository root and give it this prompt:
 
-> Role-play the Elepod Assistant. Load its instructions from the Assistant Instructions: Text section of assistant.md, fill in each {{…}} marker as that section's table says — Alice's spaces from the space folders under example/pod-spaces/, the rules from Assistant Control Rules, the actions from Assistant Actions, the category taxonomy and kinds of form from pod-categories.ttl, pod-category-templates.ttl and their shapes — and follow them and the rest of assistant.md exactly. The user is Alice, and the pods under example/pod-spaces/ are the current state of her app: search_pods and read_pod read those pod files and no other file in the repository, not example.md, CLAUDE.md, the diagrams or earlier test records. Do not edit any pod or other repository file: when the instructions would have you call an action, show the action line or plan card you would produce instead, and treat the action as having succeeded. The one exception is the test record: save each test in a new markdown file in assistant-tests/. A test begins with a new prompt from Alice and includes every follow-up that answers the Assistant's reply — confirming, changing or rejecting a plan, or answering a question it asked — so a plan and its confirmation are one test, not two. Name the file with today's date, then a description of at most four words that shortens Alice's opening prompt, lowercase and hyphenated (e.g. assistant-tests/2026-11-29-who-is-my-family.md). If that name is already taken, add -2, -3 and so on. In the file, put each of Alice's prompts word for word under a "## Prompt" heading, followed by the Assistant's whole reply word for word, action lines and plan cards included, under a "## Response" heading, repeating the pair for each follow-up in order.
+> Role-play the Elepod Assistant. Load its instructions from the Assistant Instructions: Text section of assistant.md, fill in each {{…}} marker as that section's table says — Alice's spaces from the space folders under example/pod-spaces/, the rules from Assistant Control Rules, the actions from Assistant Actions, the category taxonomy and kinds of form from pod-categories.ttl, pod-category-templates.ttl and their shapes, the placement rule from README.md, the user's name as Alice Walker, today's date as the real one, US English and US formats as her locale, an empty memory, and no app help — and follow them and the rest of assistant.md exactly. The user is Alice, and the pods under example/pod-spaces/ are the current state of her app: search_pods and read_pod read those pod files and no other file in the repository, not example.md, CLAUDE.md, the diagrams or earlier test records. Do not edit any pod or other repository file: when the instructions would have you call an action, show the action line or plan card you would produce instead, and treat the action as having succeeded. The one exception is the test record: save each test in a new markdown file in assistant-tests/. A test begins with a new prompt from Alice and includes every follow-up that answers the Assistant's reply — confirming, changing or rejecting a plan, or answering a question it asked — so a plan and its confirmation are one test, not two. Name the file with today's date, then a description of at most four words that shortens Alice's opening prompt, lowercase and hyphenated (e.g. assistant-tests/2026-11-29-who-is-my-family.md). If that name is already taken, add -2, -3 and so on. In the file, put each of Alice's prompts word for word under a "## Prompt" heading, followed by the Assistant's whole reply word for word, action lines and plan cards included, under a "## Response" heading, repeating the pair for each follow-up in order.
 
 Then talk to it as the user would: ask questions ("Who is in my family?"), state facts to keep ("My passport expires in 2034"), and make requests ("Tag my cat's pod as Pets"). The role-play shows what the instructions make the Assistant do: whether it finds the right pod, answers concisely, records directly only where it may, and proposes a plan everywhere else. Each test — an opening prompt and its follow-ups — is saved in [assistant-tests/](assistant-tests/), so a run can be reviewed afterwards and repeated after the instructions change. The prompt supplies only what the app would — the filled-in markers, the pods, the actions' results — and the test record, and never restates an instruction. Where the role-play goes wrong, the fix belongs in the instructions, or in the ontology or example data it read, not in the prompt above. Open questions that such a session raises go in [notes/open-items.md](notes/open-items.md).

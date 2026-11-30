@@ -4,7 +4,8 @@ when was I married?
 
 ## Response
 
-`search_pods(category: MarriageLicense)` → Marriage License, in your Alice Walker space
+`search_pods(category tag: Marriage License)` → Marriage License (Alice Walker space)
+
 `read_pod(Marriage License)`
 
-You and Dave were married on **June 16, 2012**.
+June 16, 2012.

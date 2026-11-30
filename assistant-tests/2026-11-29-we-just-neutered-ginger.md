@@ -4,19 +4,20 @@ We just neutered Ginger
 
 ## Response
 
-`search_pods(name: Ginger)` → Ginger, in your Alice Walker space; Medical and Untitled-1, in your Ginger space
-`read_pod(Ginger)`
-`read_pod(Medical)`
-`read_pod(Untitled-1)`
+`search_pods(name: "Ginger")` → Ginger (pod-41, space: Alice Walker, tags: Pets)
+`search_pods(space: "Ginger")` → Medical (pod-40, tags: Medical), Untitled-1 (pod-42, tags: Care & Feeding)
+`read_pod(pod-41)` → Pet form (tool-26), your entry: … Sex: Male; Spayed or neutered: No
+`read_pod(pod-42)` → Care & Feeding form (tool-25), your entry: Spayed or neutered: empty; members: you, Paula Arnold
 
-Ginger's form says he hasn't been neutered, so this changes a value you entered earlier. Please confirm:
+This replaces a value, so here is a plan:
 
-`propose_plan`
+`propose_plan(summary: "Mark Ginger as neutered", steps: [set value — pod-41, tool-26, Spayed or neutered, expected: No, new: Yes; reason: "Spayed or neutered is a field of Ginger's pet profile, the form in the Ginger pod about him; the Care & Feeding pod is for day-to-day care instructions."])`
 
-> **Plan: Record that Ginger has been neutered**
+> **Plan: Mark Ginger as neutered**
 >
-> 1. **Set value**: Ginger › Pet › Spayed or neutered: No → Yes
->    *Reason: you told me Ginger has just been neutered. This is the only form of yours that records it.*
+> 1. **Ginger › Pet › Spayed or neutered:** ~~No~~ → **Yes**
+>    *Spayed or neutered is a field of Ginger's pet profile, the form in the Ginger pod about him; the Care & Feeding pod is for day-to-day care instructions.*
+>    Only you will see this.
 >
 > [Confirm] [Change] [Reject]
 
@@ -26,6 +27,6 @@ Confirm
 
 ## Response
 
-`execute_plan(Record that Ginger has been neutered)` → step 1 succeeded
+`execute_plan(plan-1)` → step 1 succeeded; log id log-1
 
-Done. In the Ginger pod, Spayed or neutered is now Yes.
+Done: in the Ginger pod, Pet › Spayed or neutered is now Yes.

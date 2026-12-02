@@ -82,7 +82,7 @@ Run through README's [Placement Rules](README.md#the-placement-rules), the pods 
 
 | Pod | Parties | Matter | Tag kind | Principals | Space |
 |---|---|---|---|---|---|
-| *Bob Johnson* | Alice, Bob | their relationship (step 2: no form topic outside the members, relationship tag) | relationship (Others) | Alice, Bob | default, since Alice is a principal |
+| *Bob Johnson* | Alice, Bob | their relationship (step 3: no form topic outside the members, relationship tag) | relationship (Others) | Alice, Bob | default, since Alice is a principal |
 | *Sophia Walker* | Alice, Dave | Sophia (step 1) | relationship (Immediate Family) | Alice | default |
 | *Sophia's Health* | Alice | Sophia | life-aspect (Health & Wellness) | Sophia | Sophia's: Alice is a steward |
 | *Appointment* | Alice, Dave | Sophia, the topic of its form (step 1) | life-aspect (Medical Appointment), describing her own medical life | Sophia, the patient | Sophia's: Alice and Dave are stewards |
@@ -90,8 +90,8 @@ Run through README's [Placement Rules](README.md#the-placement-rules), the pods 
 | *Marriage License* | Alice | the marriage of Alice and Dave (step 1) | life-aspect (Marriage License) | Alice, Dave, since the marriage is theirs | default |
 | *Marcus Bell* | Alice | Marcus, as a provider (step 1) | life-aspect (Primary Care Physician) | Alice, whom he treats | default |
 | *Ruth Alvarez* | Alice | Ruth, as a provider (step 1) | life-aspect (Primary Care Physician) | Paula, whom she treats, as the user says | Paula's: Alice is a steward |
-| *Citibank* | Alice, Citibank | Alice's accounts with the bank (step 3: the form topic is Alice herself, a party) | life-aspect (Banking & Payments) | Alice, Citibank | default, since Alice is a principal |
-| *Alice Walker* in Acme's space | Alice | Alice's employment record (step 3) | life-aspect (Employees, from the Organization branch) | Acme, whose life the tag names | Acme's: the Organization-branch tag leaves only Organization-rooted candidates |
+| *Citibank* | Alice, Citibank | Alice's accounts with the bank (step 4: the form topic is Alice herself, a party) | life-aspect (Banking & Payments) | Alice, Citibank | default, since Alice is a principal |
+| *Alice Walker* in Acme's space | Alice | Alice's employment record (step 4) | life-aspect (Employees, from the Organization branch) | Acme, whose life the tag names | Acme's: the Organization-branch tag leaves only Organization-rooted candidates |
 | *Medical* | Alice, Paula | Ginger (step 1) | life-aspect (Pets Medical, from the Pet branch) | Ginger, whose life the tag names | Ginger's: the only Pet-rooted space |
 
 Two of these show the matter at work. *Sophia Walker* and *Sophia's Health* have the same matter, Sophia, and different principals, because one tag is a relationship and the other names her own life. And *Kyoto Trip 2027* and a pod holding only the Alice–Dave relationship have the same two parties and different matters: the trip has a form whose topic is the trip. Without that form, the trip pod tagged Trips would still be about the trip, by the third step; untagged, or tagged with a relationship such as Immediate Family, it would be about the two of them. Either way the principals include Alice, so the pod sits in her default space. *Alice Walker* in Acme's space is the one pod M is not a principal of: the tag comes from the Organization branch, so its principal is Acme, and Acme's space is the only candidate whose subject is Acme.

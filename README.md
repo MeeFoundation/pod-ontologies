@@ -191,7 +191,7 @@ What follows from this:
 
 - **Each party's relationship pod goes in the default space.** For a party the user deals with, there is typically one pod tagged with what that party is to the user — Immediate Family, Pets, Friends & Others, Work, a group, a company — with the party as its form topic or as one of its members. It holds whatever the user chooses to keep about them: name, contact details, birthday, preferences, notes and anything else. It is the one pod most parties ever need, and it stays in the default space even after the user creates a space for that party.
 - **Pods about a party's own life go in that party's space**, whatever kind of information they hold: their health and the providers who care for them, their possessions, their finances and accounts, their schooling, their travel, their identity documents. A child's passport is the child's Government record, not the parent's, and a parent's car is the parent's Things. The same holds in the other branches: a pet's medical care and feeding go in the pet's space, an organization's employees and customers in the organization's.
-- **Who a pod is about does not decide; whose life it is part of does.** A pod can be about another party and still be part of the user's life: a pod planning a friend's birthday party is the user's Events, and a pod about the user's own doctor is the user's Primary Care Physician. Both go in the default space. Conversely, the same party can be the topic of a pod in each space — once as the user's relation, once in their own life.
+- **Who a pod is about does not decide; whose life it is part of does.** A pod can be about another party and still be part of the user's life: a pod planning a friend's birthday party is the user's Occasions, and a pod about the user's own doctor is the user's Primary Care Physician. Both go in the default space. Conversely, the same party can be the topic of a pod in each space — once as the user's relation, once in their own life.
 - **A space is for a life the user helps run, not for everyone the user knows.** A space for a party is worth creating once the user keeps pods about that party's own life — typically a child, an aging parent, a pet or an employer — and not before. Everything else the user knows about a party goes in the relationship pod, so most parties never need a space.
 - **Placement is of pods, not claims.** The same claim about a party may be made in their relationship pod, in a pod in their space, or in both: the relationship pod holds whatever the user chooses to keep about them, and a pod about the party's own life holds what that pod is for. Each claim is made separately, in its own graph, and the model keeps no link between them. This latitude is the user's: the user's Assistant files each claim only in the pod placement picks (see [Coaching and Auto-Filing](assistant.md#coaching-and-auto-filing) in assistant.md). How the app helps the user update all, some or none of them is described in [Editing a Claim Made in Several Pods](app-behavior.md#editing-a-claim-made-in-several-pods) in app-behavior.md.
 - **A pod with no category tag has no category to read.** Its principals come from its matter alone: the parties themselves when the matter is their relationship, otherwise whoever the matter serves, the user by default (see [The Placement Rules](#the-placement-rules)). Any space accepts it.
@@ -212,7 +212,7 @@ Everything below is read from the copy of the pod held by the member doing the p
 |---|---|---|---|
 | F1 | **Parties among the members** — the members that are people or organizations; a service member (a backup service, a website, a provider's service) is never a party itself, though the organization behind a provider service is one in its place | one (M alone), two, three or more | Not by itself. It is evidence for the matter (F2) when nothing else, the Note, Chat and other tools' content included, says. |
 | F2 | **Matter** — what the pod is about (defined above) | one of four: a party outside the pod's own parties, a thing, an (arrangement or event), or the relationship of the pod's own parties | Yes |
-| F3 | **Tag kind** of M's category tags | *relationship* (under Family (Pets included), Friends & Others, Work, Groups and Companies, which hold the parties the user deals with; an extension concept counts by the core concept its `skos:broadMatch` names), or *life-aspect* (every other tag: Health & Wellness, Finances, Government, Things, Vehicles, Trips, Events and the like), or none | Yes: it says how the matter is read, and signals the matter when no form topic does |
+| F3 | **Tag kind** of M's category tags | *relationship* (under Family (Pets included), Friends & Others, Work, Groups and Companies, which hold the parties the user deals with; an extension concept counts by the core concept its `skos:broadMatch` names), or *life-aspect* (every other tag: Health & Wellness, Finances, Government, Things, Vehicles, Trips, Occasions and the like), or none | Yes: it says how the matter is read, and signals the matter when no form topic does |
 | F4 | **Principals** of the matter — the parties whose lives it is part of (defined above) | M, one other party, or several | **The deciding factor** |
 | F5 | **M's standing**, which follows from F4 | a *principal* when M is among the principals, otherwise a *steward* running someone else's affair (a parent, a caregiver) | Yes: a steward's pod is not part of the steward's own life |
 | F6 | **Tag root** — `podcat:Person`, `podcat:Organization` or `podcat:Pet` | one per tag | Filters the candidate spaces; the app enforces it |
@@ -236,7 +236,7 @@ The matter is not `pod:formTopic` (one form's topic, though the first thing it i
 
 What the Note, Chat and other tools hold is evidence the Assistant reads (see [assistant.md](assistant.md)), never a stored field, and it never overrides a form topic outside the parties. A Note about what the parties will cook, buy and eat for a holiday dinner makes the matter an event, so an untagged two-party pod is an event pod rather than a relationship pod.
 
-So a two-party pod with no outside form topic is a relationship pod when it is untagged or tagged with a relationship, and a pod about a project the two share when it is tagged with a life-aspect tag such as Trips or Events, carries a form whose topic is the project, or has a Note or Chat that says so: the same two parties, a different matter, and so potentially a different space.
+So a two-party pod with no outside form topic is a relationship pod when it is untagged or tagged with a relationship, and a pod about a project the two share when it is tagged with a life-aspect tag such as Trips or Occasions, carries a form whose topic is the project, or has a Note or Chat that says so: the same two parties, a different matter, and so potentially a different space.
 
 **Finding the principals.** A principal is a party, not a space: a space is the container M files a pod in, and its `pod:spaceSubject` names one party. Placement matches a pod's principals to a space whose subject is one of them; the default space's subject is M. A principal is also not a `pod:owner` (a pod's administrators) and not necessarily a member: a principal may hold no copy of the pod, and a member who only helps may be no principal. Principals are derived from the matter and the tag kind:
 
@@ -542,7 +542,28 @@ As we've mentioned, the user is free to create pods that fit none of the pre-def
 1. **Education** (`podcat:Education`) — educational history and ongoing learning — schools, degrees, certifications, transcripts, and enrolled courses.
 1. **Legal** (`podcat:Legal`) — legal matters, contracts, agreements, trusts, wills, and professional legal relationships. Includes durable power of attorney and healthcare proxy agreements.
 1. **Projects** (`podcat:Projects`) — involvement in a specific project or initiative.
-1. **Events** (`podcat:Events`) — participation in or relationship to a specific event or gathering. This is the catch-all category. Sporting events, concerts, etc. would be in `podcat:SportsEntertainment`. Events put on by clubs, faith groups, and other groups would be in `podcat:Groups`.
+1. **Occasions** (`podcat:Occasions`) — participation in or relationship to a specific occasion or gathering. This is the catch-all category. Sporting events, concerts, etc. would be in `podcat:SportsEntertainment`. Events put on by clubs, faith groups, and other groups would be in `podcat:Groups`.
+    - **Holidays** (`podcat:Holidays`) — a holiday celebrated or observed, one pod per holiday.
+        - **New Year's** (`podcat:NewYears`) — New Year's Day, the first day of the calendar year.
+        - **Valentine's Day** (`podcat:ValentinesDay`) — February 14, a day for romantic partners and loved ones.
+        - **Easter** (`podcat:Easter`) — the Christian celebration of the resurrection of Jesus.
+        - **Christmas** (`podcat:Christmas`) — December 25, the Christian celebration of the birth of Jesus, widely observed as a secular holiday.
+        - **Ramadan** (`podcat:Ramadan`) — the Islamic holy month of fasting from dawn to sunset.
+        - **Divali** (`podcat:Divali`) — the Hindu festival of lights (also spelled Diwali), also observed by Sikhs and Jains.
+        - **Hanukkah** (`podcat:Hanukkah`) — the eight-day Jewish festival of lights.
+        - **Thanksgiving** (`podcat:Thanksgiving`) — the fall harvest holiday and family meal.
+        - **Halloween** (`podcat:Halloween`) — October 31, with costumes, trick-or-treating, and parties.
+        - **Eid al-Fitr** (`podcat:EidAlFitr`) — the Islamic festival marking the end of Ramadan.
+        - **Lunar New Year** (`podcat:LunarNewYear`) — the new year of the lunisolar calendar, celebrated across East and Southeast Asia.
+        - **Independence Day** (`podcat:IndependenceDay`) — July 4, the US national holiday.
+        - **Passover** (`podcat:Passover`) — the Jewish festival commemorating the Exodus from Egypt, with the Seder meal.
+        - **Eid al-Adha** (`podcat:EidAlAdha`) — the Islamic festival of sacrifice, at the end of the Hajj.
+        - **Mother's Day** (`podcat:MothersDay`) — a day honoring mothers.
+        - **Father's Day** (`podcat:FathersDay`) — a day honoring fathers.
+    - **Birthdays** (`podcat:Birthdays`) — a birthday celebration, your own or someone else's.
+    - **Anniversaries** (`podcat:Anniversaries`) — a wedding, relationship, or other anniversary being marked.
+    - **Weddings** (`podcat:Weddings`) — a wedding you are part of or attending.
+    - **Funerals** (`podcat:Funerals`) — a funeral, memorial, or wake you are part of or attending.
 1. **Information** (`podcat:Information`) — information about anything; articles, web links, documents, images. Includes topics that interest and inspire you (e.g. drawing, painting, dancing, religion, gaming, music). See `podcat:SportsEntertainment` for sports and entertainment, and `podcat:Groups` for formal memberships tied to a hobby or interest.
 1. **Government** (`podcat:Government`) — government-issued credentials, tax records, and civic relationships.
     - **Federal** (`podcat:Federal`) — federal government topic (e.g. passport, federal tax records).

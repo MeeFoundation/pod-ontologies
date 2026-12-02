@@ -62,11 +62,7 @@ Once decided, fix the wording in `app-behavior.md`.
 
 Raised 2026-11-25 when the space-placement rule was written into README.md's [Placing Pods in Spaces](../README.md#placing-pods-in-spaces): a pod sits in the space of the party whose life its category tag describes.
 
-### 1. Things belonging to two lives at once
-
-A joint bank account, or a family trip taken with a child, passes the "⟨space subject⟩'s ⟨category⟩" test in two spaces. Proposed tiebreak: the default space whenever the user is themselves a party to it (the example's Kyoto Trip, taken with Dave, stays in Alice's default space). Not yet decided, and not yet stated in README.md.
-
-### 2. A proactive mode for the Assistant
+### 1. A proactive mode for the Assistant
 
 Placement coaching (assistant.md's [Coaching and Auto-Filing](../assistant.md#coaching-and-auto-filing)) now reads the user's spaces, which the Assistant instructions list on every turn, and any of the user's pods. Undecided: whether a proactive mode, in which the Assistant reacts to the user's pod actions and not only to their messages, needs an ACR of its own.
 

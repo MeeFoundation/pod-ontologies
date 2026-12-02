@@ -179,20 +179,67 @@ For the worked example — a space for the user's daughter, one for their mother
 
 ### Placing Pods in Spaces
 
-**The rule.** A pod belongs in the space of the party whose life it is part of, and its category tag is what says whose. Every category is implicitly possessive: Things, Health & Wellness, Employees and Immediate Family are always *someone's*. So the test is to put a space's subject in front of the pod's tag — "⟨subject⟩'s ⟨category⟩" — and the pod belongs in the space where that reads true. A pod recording a child's height, tagged Health & Wellness, reads as *the child's* health, so it goes in the child's space. A pod about the child, tagged Immediate Family, reads as *the user's* immediate family, so it goes in the user's default space.
+**The test.** A pod belongs in the space of the party whose life it is part of, and its category tag is what usually says whose. Every category is implicitly possessive: Things, Health & Wellness, Employees and Immediate Family are always *someone's*. So the test is to put a space's subject in front of the pod's tag — "⟨subject⟩'s ⟨category⟩" — and the pod belongs in the space where that reads true. A pod recording a child's height, tagged Health & Wellness, reads as *the child's* health, so it goes in the child's space. A pod about the child, tagged Immediate Family, reads as *the user's* immediate family, so it goes in the user's default space.
 
-**What each space holds.** The default space is the user's own life, and that life includes the user's relationships: the parties in it are kept under the Family, Friends & Others and Work branches of `podcat:Person`. A space for another party holds that party's life as the user keeps it, read the same way: their own doctor is *their* Primary Care Physician, their car *their* Things. The user can appear in another party's space too, where they figure in that life — as an organization's employee, for instance.
+**What each space holds.** The default space is the user's own life, and that life includes the user's relationships: the parties in it are kept under the Family, Friends & Others, Work, Groups and Companies branches of `podcat:Person`. A space for another party holds that party's life as the user keeps it, read the same way: their own doctor is *their* Primary Care Physician, their car *their* Things. The user can appear in another party's space too, where they figure in that life — as an organization's employee, for instance.
 
 From this:
 
-- **Each party's relationship pod goes in the default space.** For a party the user deals with, there is typically one pod tagged with what that party is to the user — Immediate Family, Pets, Friends & Others, Work — with the party as its form topic or as one of its members. It holds whatever the user chooses to keep about them: name, contact details, birthday, preferences, notes and anything else. It is the one pod most parties ever need, and it stays in the default space even after the user creates a space for that party.
+- **Each party's relationship pod goes in the default space.** For a party the user deals with, there is typically one pod tagged with what that party is to the user — Immediate Family, Pets, Friends & Others, Work, a group, a company — with the party as its form topic or as one of its members. It holds whatever the user chooses to keep about them: name, contact details, birthday, preferences, notes and anything else. It is the one pod most parties ever need, and it stays in the default space even after the user creates a space for that party.
 - **Pods about a party's own life go in that party's space**, whatever kind of information they hold: their health and the providers who care for them, their possessions, their finances and accounts, their schooling, their travel, their identity documents. A child's passport is the child's Government record, not the parent's, and a parent's car is the parent's Things. The same holds in the other branches: a pet's medical care and feeding go in the pet's space, an organization's employees and customers in the organization's.
 - **Who a pod is about does not decide; whose life it is part of does.** A pod can be about another party and still be part of the user's life: a pod planning a friend's birthday party is the user's Events, and a pod about the user's own doctor is the user's Primary Care Physician. Both go in the default space. Conversely, the same party can be the topic of a pod in each space — once as the user's relation, once in their own life.
 - **A space is for a life the user helps run, not for everyone the user knows.** A space for a party is worth creating once the user keeps pods about that party's own life — typically a child, an aging parent, a pet or an employer — and not before. Everything else the user knows about a party goes in the relationship pod, so most parties never need a space.
 - **The rule places pods, not claims.** The same claim about a party may be made in their relationship pod, in a pod in their space, or in both: the relationship pod holds whatever the user chooses to keep about them, and a pod about the party's own life holds what that pod is for. Each is made separately, in its own graph, and the model keeps no link between them. This latitude is the user's: the user's Assistant files each claim only in the pod the rule picks (see [Coaching and Auto-Filing](assistant.md#coaching-and-auto-filing) in assistant.md). How the app helps the user update all, some or none of them is described in [Editing a Claim Made in Several Pods](app-behavior.md#editing-a-claim-made-in-several-pods) in app-behavior.md.
-- **A pod with no category tag has no tag to read.** It goes in the space of the party whose life its content is part of, and any space accepts it.
+- **A pod with no category tag has no tag to read.** Its principals are those of its matter, read as a relationship when it has no form topic outside its parties, and otherwise whoever the user says, the user by default (see [The Placement Rules](#the-placement-rules)). Any space accepts it.
 
-The app enforces only part of this rule — that every tag falls under its space's root — and helps with the rest; see [Pod Spaces](app-behavior.md#pod-spaces) in app-behavior.md. For the rule applied to a worked example, see [example.md](example.md#placing-pods-in-spaces).
+The app enforces only part of this test — that every tag falls under its space's root — and helps with the rest; see [Pod Spaces](app-behavior.md#pod-spaces) in app-behavior.md. The rule is stated in full, with the factors it weighs, in [The Placement Rules](#the-placement-rules) below. For the rule applied to a worked example, see [example.md](example.md#placing-pods-in-spaces).
+
+#### The Placement Rules
+
+Everything below is read from the copy of the pod held by the member doing the placing, called **M** here, since placement is per-member exactly as tags are. Nothing in it is stored: every factor is derived from data a pod already carries, and the word *factor* is used so that none is mistaken for a claim, a property or a field.
+
+**The factors.**
+
+| # | Factor | Values | Decides? |
+|---|---|---|---|
+| F1 | **Parties among the members** — the members that are people or organizations; a service member (a backup service, a website, a provider's service) is never a party | one (M alone), two, three or more | Not by itself. It is evidence for the matter (F2) when nothing else says. |
+| F2 | **Matter** — what the pod is about (defined below) | the relationship of the parties, a party outside the members, or a thing, arrangement or event | Yes |
+| F3 | **Tag kind** of M's category tags | *relationship* (under Family, Pets included, Friends & Others, Work, Groups and Companies, which hold the parties the user deals with), or *life-aspect* (every other tag: Health & Wellness, Finances, Government, Things, Vehicles, Trips, Events and the like), or none | Yes: it says how the matter is read, and signals the matter when no form topic does |
+| F4 | **Principals** of the matter — the parties whose lives it is part of (defined below) | M, one other party, or several | **The deciding factor** |
+| F5 | **M's standing**, which follows from F4 | a *party* when M is among the principals, otherwise a *steward* running someone else's affair (a parent, a caregiver) | Yes: a steward's pod is not part of the steward's own life |
+| F6 | **Tag root** — `podcat:Person`, `podcat:Organization` or `podcat:Pet` | one per tag | Filters the candidate spaces; the app enforces it |
+| F7 | **M's spaces and their subjects** | the default space and any M created | Supplies the candidates |
+
+Not factors: who created the pod, who owns it, who claimed its graphs, how many tools it carries, who it is shared with, and M's own user tags. Two pods that differ only in these are placed alike.
+
+**Matter.** A pod's **matter** is the one thing it is about, or one per form topic, taken as a whole: a *party* (a person, an organization or a pet), a *thing, arrangement or event* (a trip, a vehicle, a document, an account, a marriage, an appointment), or the **relationship** among the pod's own parties. Every pod has one, because every pod is about something: a two-party pod with an empty note is about the relationship between its two parties. A pod whose forms have different topics has one matter per topic, and its principals are those of all of them together. The matter answers *what is this pod about?*; the principals answer *whose life is it part of?*, and the two come apart: a pod holding a child's relationship data and a pod holding the child's health both have the child as matter, with different principals. The matter is not `pod:formTopic`, which is one form's topic, though form topics are what it is derived from first; it is not the pod's name or its category tag, though the tag helps read it; and it is not the derived subject that links a pod to a space (see [Space Links](app-behavior.md#space-links) in app-behavior.md), which is a pod's form topics, or failing those its members' subjects, instead of one chosen matter. It is derived, first match winning:
+
+1. **Form topic.** If a form tool's `pod:formTopic` is not one of the pod's parties, the matter is that topic.
+2. **Relationship tag, or no tag.** Otherwise, if M's category tags are all of the *relationship* kind, or there are none, the matter is the **relationship** of the parties: M's own matter for one party, the parties' relationship for two, the group for three or more.
+3. **Anything else.** Otherwise the matter is the thing the tag names, shared by the parties.
+
+So a two-party pod with no outside form topic is a relationship pod when it is untagged or tagged with a relationship, and a pod about a project the two share when it is tagged with a life-aspect tag such as Trips or Events or carries a form whose topic is the project: the same two parties, a different matter, and so potentially a different space.
+
+**Principal.** A matter's **principals** are the parties — people, organizations or pets — whose own lives it is part of: the ones it is *for* or *belongs to*, as opposed to the ones merely helping to run it. A principal is not a pod space: a space is the container M files a pod in, and a space's `pod:spaceSubject` names one party; the rule's whole job is to match a pod's principals to a space whose subject is one of them, M being always the principal of the default space. A principal is not a `pod:owner` (a pod's administrators) and not necessarily a member: a pod's principal may hold no copy of it, and a member who only helps may be no principal. Principals are derived from the matter and the tag kind:
+
+| Matter | Principals |
+|---|---|
+| anything under a tag from the **Organization or Pet branch** | **the organization or pet whose life the tag names**: the matter itself when it is that party, otherwise the one the user says (an employee record of M is part of the employer's life) |
+| a relationship, a group, or the thing a step-3 matter names (no form topic outside the parties) | the parties themselves, **M included** |
+| a party outside the members, under a *relationship* tag | **M** — the party is in M's life ("M's Immediate Family") |
+| a party outside the members, under a *life-aspect* tag describing that party's own life (Health & Wellness, Government) | **that party** |
+| a thing or a role a party plays for someone else (a vehicle, a doctor, an account, a document, an appointment, a trip), or a party under no tag | whoever it serves or belongs to: **M**, unless the user says another party; a thing the user says the pod's other parties share with M (a trip, a marriage) has them as principals too. A field such as `ma:forPatient` is evidence of this; the placement hint and the Assistant surface it |
+
+The last row, and the first when the matter is not itself the organization or pet, are the one input the data cannot always supply, and the single judgment the rules leave: *whose is this?*
+
+**The rule.** A pod sits in the space of the party whose life its matter is part of. If M is among the principals, that is M's default space. As a procedure:
+
+1. **Candidates.** The candidate spaces are M's spaces whose root is the root of the pod's tags (F6). An untagged pod may go in any space.
+2. **M is a principal.** The pod goes in the **default space**, whenever the default is a candidate. This settles a matter that belongs to several lives at once — a joint account, a trip with a child, a marriage — in favor of the default space, even when another principal has a space of their own.
+3. **Otherwise** — M is only a steward, or the default cannot hold the tag, as a tag from the Organization or Pet branch cannot sit in a Person-rooted default space — the pod goes in the candidate whose subject is a principal: a child's space for a steward's pod about the child's health, an employer's space for the employee record of M.
+4. **No candidate's subject is a principal.** The pod is misplaced, and the user is offered a new space for the principal — worth creating only for a life the user helps run (see above). If several principals each have a space and M is none of them, the user picks one.
+
+The plain-language test above — "⟨subject⟩'s ⟨category⟩" — is steps 2 and 3 read aloud. For the factors and steps applied to every pod of a worked example, see [example.md](example.md#placing-pods-in-spaces).
 
 ### TemplatePod
 

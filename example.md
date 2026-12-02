@@ -51,7 +51,7 @@ A category tag says what kind of thing a pod is about, never whose (see README's
 
 | Space | Root | Subject | Pods in it |
 |---|---|---|---|
-| Alice Walker (default) | `podcat:Person` | `:Self` | the other 25 pods, Sophia Walker, Paula Arnold, Acme and Ginger included |
+| Alice Walker (default) | `podcat:Person` | `:Self` | 26 pods, *Sophia Walker*, *Paula Arnold*, *Acme* and *Ginger* included |
 | Sophia Walker | `podcat:Person` | `:Sophia_Walker` | Sophia's Health, Jane Starostina, Appointment |
 | Paula Arnold | `podcat:Person` | `:Paula_Arnold` | Honda, Ruth Alvarez |
 | Acme | `podcat:Organization` | `:Acme` | Alice Walker |
@@ -70,19 +70,37 @@ Two of Alice's views show why spaces are needed: in each, a category tag says wh
 
 ### Placing Pods in Spaces
 
-Every one of Alice's pods is placed by README's [rule](README.md#placing-pods-in-spaces): a pod belongs in the space of the party whose life it is part of, and its category tag says whose. Reading each tag with a space's subject in front of it settles where the pod goes:
+Every one of Alice's pods is placed by README's [test](README.md#placing-pods-in-spaces) and [rules](README.md#the-placement-rules): a pod belongs in the space of the party whose life it is part of, and its category tag says whose. Reading each tag with a space's subject in front of it settles where the pod goes:
 
 - **Relationship pods stay in her default space.** *Sophia Walker* and *Paula Arnold* are Alice's Immediate Family, *Ginger* her Pets and *Acme* her Work, so all four sit in her default space even though Alice also keeps a space for each of those parties. So do *Bob Johnson* and *Fred Flintstone*, tagged Others.
 - **Pods about another party's own life go in that party's space.** *Sophia's Health* is Sophia's Health & Wellness, *Jane Starostina* her Primary Care Physician and *Appointment* her Medical Appointment. *Honda* is Paula's Vehicles and *Ruth Alvarez* her Primary Care Physician. *Medical* and *Untitled-1* are Ginger's medical care and her care & feeding. Were Alice to record Sophia's Social Security number, it would join Sophia's pods, tagged `podcat:SSN` (see [Taking Care of Sophia](#taking-care-of-sophia)).
 - **Who a pod is about does not decide.** *Sophia Walker* and *Sophia's Health* both have Sophia as their form topic, yet sit in different spaces. *Marcus Bell* is about Marcus but is Alice's own Primary Care Physician, so it sits in her default space. And Alice's *Alice Walker* pod, about nobody but herself, is one of Acme's Employees, so it sits in Acme's space.
 - **Spaces only for lives Alice helps run.** She has spaces for her daughter, her mother, her cat and her employer, the four parties whose own affairs she keeps pods about. Bob and Fred have relationship pods and no space, and need none.
-- **No untagged pods.** Every one of Alice's thirty-three pods carries a category tag, so the rule's case for an untagged pod never arises.
+- **No untagged pods.** Every one of Alice's thirty-four pods carries a category tag, so the rule's case for an untagged pod never arises.
+
+Run through README's [Placement Rules](README.md#the-placement-rules), the pods whose placement the possessive reading alone does not settle — those with more than one party, and those whose matter is a thing rather than a person — come out as follows. Alice is M throughout; "parties" are the people and organizations among a pod's members, never a service.
+
+| Pod | Parties | Matter | Tag kind | Principals | Space |
+|---|---|---|---|---|---|
+| *Bob Johnson* | Alice, Bob | their relationship (step 2: no form topic outside the members, relationship tag) | relationship (Others) | Alice, Bob | default, since Alice is a principal |
+| *Sophia Walker* | Alice, Dave | Sophia (step 1) | relationship (Immediate Family) | Alice | default |
+| *Sophia's Health* | Alice | Sophia | life-aspect (Health & Wellness) | Sophia | Sophia's: Alice is a steward |
+| *Appointment* | Alice, Dave | Sophia's appointment (step 1) | life-aspect (Medical Appointment) | Sophia, the patient, as the user says | Sophia's: Alice and Dave are stewards |
+| *Kyoto Trip 2027* | Alice, Dave | the trip (step 1: a form topic outside the members) | life-aspect (Trips) | Alice, Dave, since the user shares the trip with Dave | default, since Alice is a principal |
+| *Marriage License* | Alice | the marriage of Alice and Dave (step 1) | life-aspect (Marriage License) | Alice, Dave, since the marriage is theirs | default |
+| *Marcus Bell* | Alice | Marcus, as a provider (step 1) | life-aspect (Primary Care Physician) | Alice, whom he treats | default |
+| *Ruth Alvarez* | Alice | Ruth, as a provider (step 1) | life-aspect (Primary Care Physician) | Paula, whom she treats, as the user says | Paula's: Alice is a steward |
+| *Citibank* | Alice, Citibank | Alice's accounts with the bank (step 3: the form topic is Alice herself, a party) | life-aspect (Banking & Payments) | Alice, Citibank | default, since Alice is a principal |
+| *Alice Walker* in Acme's space | Alice | Alice's employment record (step 3) | life-aspect (Employees, from the Organization branch) | Acme, whose life the tag names | Acme's: the Organization-branch tag leaves only Organization-rooted candidates |
+| *Medical* | Alice, Paula | Ginger (step 1) | life-aspect (Pets Medical, from the Pet branch) | Ginger, whose life the tag names | Ginger's: the only Pet-rooted space |
+
+Two of these show the matter at work. *Sophia Walker* and *Sophia's Health* have the same matter, Sophia, and different principals, because one tag is a relationship and the other names her own life. And *Kyoto Trip 2027* and a pod holding only the Alice–Dave relationship have the same two parties and different matters: the trip has a form whose topic is the trip. Without that form, the trip pod tagged Trips would still be about the trip, by the third step; untagged, or tagged with a relationship such as Immediate Family, it would be about the two of them. Either way the principals include Alice, so the pod sits in her default space. *Alice Walker* in Acme's space is the one pod M is not a principal of: the tag comes from the Organization branch, so its principal is Acme, and Acme's space is the only candidate whose subject is Acme.
 
 The rule places pods, not claims, and Alice uses that latitude once: Paula is also one of Acme's employees. A pod recording that would belong in Acme's space, tagged `podcat:Employees`, but Alice keeps no such pod. She keeps that claim in her *Paula Arnold* relationship pod instead, which holds whatever she chooses to keep about Paula, and gathers it with her #Acme user tag. A claim can also be made in more than one pod: the name of Sophia's doctor is in *Jane Starostina* and, copied, in *Appointment*.
 
 ## Alice's Pods and Spaces
 
-Alice holds thirty-three pods in all. Every one carries one category tag, and each sits in one of her pod spaces (see [Pod Spaces](#pod-spaces)). The sections below walk through them one group at a time; [Pods Mentioned](#pods-mentioned) lists them all.
+Alice holds thirty-four pods in all. Every one carries one category tag, and each sits in one of her pod spaces (see [Pod Spaces](#pod-spaces)). The sections below walk through them one group at a time; [Pods Mentioned](#pods-mentioned) lists them all.
 
 ### Bob and Fred
 

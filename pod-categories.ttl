@@ -167,13 +167,25 @@ podcat:LendingCredit rdf:type skos:Concept ;
     skos:prefLabel "Lending & Credit Firms"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that lend you money when you need to buy something expensive that you cannot pay for all at once. These include Mortgage Lenders, banks or specialized companies that give you loans specifically to buy a home; Consumer Finance Companies, which give out personal loans, auto loans, or student loans; and Credit Card Issuers, banks that give you a plastic card to borrow money on the spot for daily purchases."@en .
+    rdfs:comment "Firms that lend you money when you need to buy something expensive that you cannot pay for all at once. These include Mortgage Lenders, banks or specialized companies that give you loans specifically to buy a home; Consumer Finance Companies, which give out personal loans, auto loans (see podcat:AutoLoans), or student loans; and Credit Card Issuers, banks that give you a plastic card to borrow money on the spot for daily purchases."@en .
+
+podcat:AutoLoans rdf:type skos:Concept ;
+    skos:prefLabel "Auto Loans"@en ;
+    skos:broader podcat:LendingCredit ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Loans taken out to buy a vehicle, one pod per loan — the lender, the lien, the payment schedule, and the payoff. See podcat:Vehicles for the vehicle itself and its title and lien paperwork."@en .
 
 podcat:Insurance rdf:type skos:Concept ;
     skos:prefLabel "Insurance Firms"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that protect you and your family from financial ruin if something bad happens. These include Life & Health Insurance firms that cover medical bills or provide money to your family if you pass away, and Property & Casualty Insurance firms that insure your car, home, or apartment against accidents and theft."@en .
+    rdfs:comment "Firms that protect you and your family from financial ruin if something bad happens. These include Life & Health Insurance firms that cover medical bills or provide money to your family if you pass away, and Property & Casualty Insurance firms that insure your car (see podcat:AutoInsurance), home, or apartment against accidents and theft."@en .
+
+podcat:AutoInsurance rdf:type skos:Concept ;
+    skos:prefLabel "Auto Insurance"@en ;
+    skos:broader podcat:Insurance ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "A car insurance policy — its coverage, claims, and proof of insurance. See podcat:Vehicles for the vehicle it insures."@en .
 
 podcat:Advisory rdf:type skos:Concept ;
     skos:prefLabel "Advisory Firms"@en ;
@@ -480,13 +492,13 @@ podcat:Vehicles rdf:type skos:Concept ;
     skos:prefLabel "Vehicles"@en ;
     skos:broader podcat:Things ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Related to owning and maintaining a vehicle. Registration, title, maintenance and repair history. See podcat:VehiclesProvider for the firms and shops that service a vehicle, and podcat:Insurance for vehicle insurance."@en .
+    rdfs:comment "Related to owning and maintaining a vehicle. Each pod tagged with it holds one particular vehicle, with its registration, title, maintenance and repair history. The vehicle's paperwork — title and lien applications, odometer disclosure, purchase agreement, arbitration agreement, insurance acknowledgment, powertrain warranty and service agreement — is kept as the pod's attachments. See podcat:VehiclesProvider for the firms and shops that service a vehicle, podcat:AutoLoans for its financing, and podcat:AutoInsurance for its insurance."@en .
 
 podcat:VehiclesProvider rdf:type skos:Concept ;
     skos:prefLabel "Provider"@en ;
     skos:broader podcat:Vehicles ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors, and repair shops. See podcat:Insurance for vehicle insurance."@en .
+    rdfs:comment "Firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors, and repair shops. See podcat:AutoInsurance for vehicle insurance."@en .
 
 podcat:Home rdf:type skos:Concept ;
     skos:prefLabel "Home"@en ;

@@ -202,9 +202,9 @@ Everything below is read from the copy of the pod held by the member doing the p
 
 | # | Factor | Values | Decides? |
 |---|---|---|---|
-| F1 | **Parties among the members** — the members that are people or organizations; a service member (a backup service, a website, a provider's service) is never a party | one (M alone), two, three or more | Not by itself. It is evidence for the matter (F2) when nothing else says. |
+| F1 | **Parties among the members** — the members that are people or organizations; a service member (a backup service, a website, a provider's service) is never a party itself, though the organization behind a provider service is one in its place | one (M alone), two, three or more | Not by itself. It is evidence for the matter (F2) when nothing else says. |
 | F2 | **Matter** — what the pod is about (defined below) | the relationship of the parties, a party outside the members, or a thing, arrangement or event | Yes |
-| F3 | **Tag kind** of M's category tags | *relationship* (under Family, Pets included, Friends & Others, Work, Groups and Companies, which hold the parties the user deals with), or *life-aspect* (every other tag: Health & Wellness, Finances, Government, Things, Vehicles, Trips, Events and the like), or none | Yes: it says how the matter is read, and signals the matter when no form topic does |
+| F3 | **Tag kind** of M's category tags | *relationship* (under Family, Pets included, Friends & Others, Work, Groups and Companies, which hold the parties the user deals with; an extension concept counts by the core concept its `skos:broadMatch` names), or *life-aspect* (every other tag: Health & Wellness, Finances, Government, Things, Vehicles, Trips, Events and the like), or none | Yes: it says how the matter is read, and signals the matter when no form topic does |
 | F4 | **Principals** of the matter — the parties whose lives it is part of (defined below) | M, one other party, or several | **The deciding factor** |
 | F5 | **M's standing**, which follows from F4 | a *party* when M is among the principals, otherwise a *steward* running someone else's affair (a parent, a caregiver) | Yes: a steward's pod is not part of the steward's own life |
 | F6 | **Tag root** — `podcat:Person`, `podcat:Organization` or `podcat:Pet` | one per tag | Filters the candidate spaces; the app enforces it |
@@ -225,10 +225,10 @@ So a two-party pod with no outside form topic is a relationship pod when it is u
 | Matter | Principals |
 |---|---|
 | anything under a tag from the **Organization or Pet branch** | **the organization or pet whose life the tag names**: the matter itself when it is that party, otherwise the one the user says (an employee record of M is part of the employer's life) |
-| a relationship, a group, or the thing a step-3 matter names (no form topic outside the parties) | the parties themselves, **M included** |
+| a relationship, a group, or the thing a matter derived by step 3 names (no form topic outside the parties) | the parties themselves, **M included** |
 | a party outside the members, under a *relationship* tag | **M** — the party is in M's life ("M's Immediate Family") |
 | a party outside the members, under a *life-aspect* tag describing that party's own life (Health & Wellness, Government) | **that party** |
-| a thing or a role a party plays for someone else (a vehicle, a doctor, an account, a document, an appointment, a trip), or a party under no tag | whoever it serves or belongs to: **M**, unless the user says another party; a thing the user says the pod's other parties share with M (a trip, a marriage) has them as principals too. A field such as `ma:forPatient` is evidence of this; the placement hint and the Assistant surface it |
+| a thing or a role a party plays for someone else (a vehicle, a doctor, an account, a document, an appointment, a trip), or a party under no tag | whoever it serves or belongs to: **M**, unless the user says another party; a thing the user says other parties share with M (a trip with the pod's other member, a marriage to someone who is no member) has them as principals too. A field such as `ma:forPatient` is evidence of this; the placement hint and the Assistant surface it |
 
 The last row, and the first when the matter is not itself the organization or pet, are the one input the data cannot always supply, and the single judgment the rules leave: *whose is this?*
 

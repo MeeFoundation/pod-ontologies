@@ -78,14 +78,14 @@ Every one of Alice's pods is placed by README's [test](README.md#placing-pods-in
 - **Spaces only for lives Alice helps run.** She has spaces for her daughter, her mother, her cat and her employer, the four parties whose own affairs she keeps pods about. Bob and Fred have relationship pods and no space, and need none.
 - **No untagged pods.** Every one of Alice's thirty-four pods carries a category tag, so the rule's case for an untagged pod never arises.
 
-Run through README's [Placement Rules](README.md#the-placement-rules), the pods whose placement the possessive reading alone does not settle — those with more than one party, and those whose matter is a thing rather than a person — come out as follows. Alice is M throughout; "parties" are the people and organizations among a pod's members, never a service.
+Run through README's [Placement Rules](README.md#the-placement-rules), the pods whose placement the possessive reading alone does not settle — those with more than one party, and those whose matter is a thing rather than a person — come out as follows. Alice is M throughout; "parties" are the people and organizations among a pod's members, never a service, though a provider service stands for the organization behind it; "step" in the Matter column is a step of the matter derivation.
 
 | Pod | Parties | Matter | Tag kind | Principals | Space |
 |---|---|---|---|---|---|
 | *Bob Johnson* | Alice, Bob | their relationship (step 2: no form topic outside the members, relationship tag) | relationship (Others) | Alice, Bob | default, since Alice is a principal |
 | *Sophia Walker* | Alice, Dave | Sophia (step 1) | relationship (Immediate Family) | Alice | default |
 | *Sophia's Health* | Alice | Sophia | life-aspect (Health & Wellness) | Sophia | Sophia's: Alice is a steward |
-| *Appointment* | Alice, Dave | Sophia's appointment (step 1) | life-aspect (Medical Appointment) | Sophia, the patient, as the user says | Sophia's: Alice and Dave are stewards |
+| *Appointment* | Alice, Dave | Sophia, the topic of its form (step 1) | life-aspect (Medical Appointment), describing her own medical life | Sophia, the patient | Sophia's: Alice and Dave are stewards |
 | *Kyoto Trip 2027* | Alice, Dave | the trip (step 1: a form topic outside the members) | life-aspect (Trips) | Alice, Dave, since the user shares the trip with Dave | default, since Alice is a principal |
 | *Marriage License* | Alice | the marriage of Alice and Dave (step 1) | life-aspect (Marriage License) | Alice, Dave, since the marriage is theirs | default |
 | *Marcus Bell* | Alice | Marcus, as a provider (step 1) | life-aspect (Primary Care Physician) | Alice, whom he treats | default |

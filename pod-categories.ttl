@@ -8,8 +8,8 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.7.0> ;
-    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.8.0> ;
+    dc:date "2026-12-01"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
 
@@ -479,18 +479,22 @@ podcat:Information rdf:type skos:Concept ;
     rdfs:comment "Information about anything; articles, web links, documents, images. Includes topics that interest and inspire you (e.g. drawing, painting, dancing, religion, gaming, music). See podcat:SportsEntertainment for sports and entertainment, and podcat:Groups for formal memberships tied to a hobby or interest."@en .
 
 #################################################################
-#    podcat:Things and narrower concepts
+#    podcat:Things
 #################################################################
 
 podcat:Things rdf:type skos:Concept ;
     skos:prefLabel "Things"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Owned assets, property, vehicles, and other possessions."@en .
+    rdfs:comment "Owned assets, property, and other possessions. See podcat:Vehicles for cars and other vehicles."@en .
+
+#################################################################
+#    podcat:Vehicles and narrower concepts
+#################################################################
 
 podcat:Vehicles rdf:type skos:Concept ;
     skos:prefLabel "Vehicles"@en ;
-    skos:broader podcat:Things ;
+    skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Related to owning and maintaining a vehicle. Each pod tagged with it holds one particular vehicle, with its registration, title, maintenance and repair history. The vehicle's paperwork — title and lien applications, odometer disclosure, purchase agreement, arbitration agreement, insurance acknowledgment, powertrain warranty and service agreement — is kept as the pod's attachments. See podcat:VehiclesProvider for the firms and shops that service a vehicle, podcat:AutoLoans for its financing, and podcat:AutoInsurance for its insurance."@en .
 

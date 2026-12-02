@@ -413,7 +413,7 @@ podcat:Occasions rdf:type skos:Concept ;
     skos:prefLabel "Occasions"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Participation in or relationship to a specific occasion or gathering. This is the catch-all category. Sporting events, concerts, etc. would be in podcat:SportsEntertainment. Events put on by clubs, faith groups, and other groups would be in podcat:Groups."@en .
+    rdfs:comment "Participation in or relationship to a specific occasion or gathering. Sporting events, concerts, etc. would be in podcat:SportsEntertainment. Events put on by clubs, faith groups, and other groups would be in podcat:Groups."@en .
 
 podcat:Holidays rdf:type skos:Concept ;
     skos:prefLabel "Holidays"@en ;

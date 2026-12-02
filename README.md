@@ -542,7 +542,7 @@ As we've mentioned, the user is free to create pods that fit none of the pre-def
 1. **Education** (`podcat:Education`) — educational history and ongoing learning — schools, degrees, certifications, transcripts, and enrolled courses.
 1. **Legal** (`podcat:Legal`) — legal matters, contracts, agreements, trusts, wills, and professional legal relationships. Includes durable power of attorney and healthcare proxy agreements.
 1. **Projects** (`podcat:Projects`) — involvement in a specific project or initiative.
-1. **Occasions** (`podcat:Occasions`) — participation in or relationship to a specific occasion or gathering. This is the catch-all category. Sporting events, concerts, etc. would be in `podcat:SportsEntertainment`. Events put on by clubs, faith groups, and other groups would be in `podcat:Groups`.
+1. **Occasions** (`podcat:Occasions`) — participation in or relationship to a specific occasion or gathering. Sporting events, concerts, etc. would be in `podcat:SportsEntertainment`. Events put on by clubs, faith groups, and other groups would be in `podcat:Groups`.
     - **Holidays** (`podcat:Holidays`) — a holiday celebrated or observed, one pod per holiday.
         - **New Year's** (`podcat:NewYears`) — New Year's Day, the first day of the calendar year.
         - **Valentine's Day** (`podcat:ValentinesDay`) — February 14, a day for romantic partners and loved ones.

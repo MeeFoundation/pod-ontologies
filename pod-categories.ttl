@@ -874,15 +874,15 @@ podcat:Customers rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Customer organizations. Can be renamed, e.g. to 'Clients'."@en .
 
-podcat:Marketing rdf:type skos:Concept ;
-    skos:prefLabel "Marketing"@en ;
+podcat:SalesMarketing rdf:type skos:Concept ;
+    skos:prefLabel "Sales & Marketing"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Marketing activities, campaigns, and related organizations."@en .
+    rdfs:comment "Sales and marketing activities, campaigns, and related organizations."@en .
 
 podcat:Prospects rdf:type skos:Concept ;
     skos:prefLabel "Prospects"@en ;
-    skos:broader podcat:Marketing ;
+    skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Customer prospects. Can be renamed, e.g. to 'Client prospects'."@en .
 

@@ -886,6 +886,24 @@ podcat:Prospects rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Customer prospects. Can be renamed, e.g. to 'Client prospects'."@en .
 
+podcat:ProductsServices rdf:type skos:Concept ;
+    skos:prefLabel "Products & Services"@en ;
+    skos:broader podcat:Organization ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "The products and services the organization offers."@en .
+
+podcat:Research rdf:type skos:Concept ;
+    skos:prefLabel "Research"@en ;
+    skos:broader podcat:ProductsServices ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Research behind the organization's products or services. Most relevant to product companies, though a services firm may research its own service offerings."@en .
+
+podcat:Development rdf:type skos:Concept ;
+    skos:prefLabel "Development"@en ;
+    skos:broader podcat:ProductsServices ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Development of the organization's products or services. Most relevant to product companies, though a services firm may develop specific service offerings."@en .
+
 podcat:Partners rdf:type skos:Concept ;
     skos:prefLabel "Partners"@en ;
     skos:broader podcat:Organization ;

@@ -539,7 +539,7 @@ As we've mentioned, the user is free to create pods that fit none of the pre-def
     - **Provider** (`podcat:TravelProvider`) — travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines, and travel agencies, including the loyalty program accounts and preferences held with each.
 1. **Food** (`podcat:Food`) — food preferences, dietary restrictions, favorite restaurants, recipes, shopping lists, and other food-related interests.
 1. **Sports & Entertainment** (`podcat:SportsEntertainment`) — sports events (watching or participating) and entertainment (movies, plays, jazz clubs). Favorite teams/groups, venues, streaming services, ticketing. See `podcat:Information` for other interests.
-1. **Education** (`podcat:Education`) — educational history and ongoing learning — schools, degrees, certifications, transcripts, and enrolled courses.
+1. **Education** (`podcat:Education`) — educational history and ongoing learning — schools, degrees, certifications, transcripts, enrolled courses, and conferences attended for professional development or life-long learning.
 1. **Legal** (`podcat:Legal`) — legal matters, contracts, agreements, trusts, wills, and professional legal relationships. Includes durable power of attorney and healthcare proxy agreements.
 1. **Projects** (`podcat:Projects`) — involvement in a specific project or initiative.
 1. **Occasions** (`podcat:Occasions`) — participation in or relationship to a specific occasion or gathering. Sporting events, concerts, etc. would be in `podcat:SportsEntertainment`. Events put on by clubs, faith groups, and other groups would be in `podcat:Groups`.

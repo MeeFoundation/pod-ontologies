@@ -710,7 +710,7 @@ podcat:Education rdf:type skos:Concept ;
     skos:prefLabel "Education"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Educational history and ongoing learning — schools, degrees, certifications, transcripts, and enrolled courses."@en .
+    rdfs:comment "Educational history and ongoing learning — schools, degrees, certifications, transcripts, enrolled courses, and conferences attended for professional development or life-long learning."@en .
 
 #################################################################
 #    podcat:SportsEntertainment

@@ -890,7 +890,7 @@ podcat:ProductsServices rdf:type skos:Concept ;
     skos:prefLabel "Products & Services"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The products and services the organization offers."@en .
+    rdfs:comment "Pods about a specific product or service the organization offers. Work in progress toward one is Research or Development."@en .
 
 podcat:Research rdf:type skos:Concept ;
     skos:prefLabel "Research"@en ;

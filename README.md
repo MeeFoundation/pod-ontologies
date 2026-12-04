@@ -583,7 +583,7 @@ As we've mentioned, the user is free to create pods that fit none of the pre-def
 1. **Customers** (`podcat:Customers`) — customer organizations. Can be renamed, e.g. to "Clients".
 1. **Marketing** (`podcat:Marketing`) — marketing activities, campaigns, and related organizations.
     - **Prospects** (`podcat:Prospects`) — customer prospects. Can be renamed, e.g. to "Client prospects".
-1. **Products & Services** (`podcat:ProductsServices`) — the products and services the organization offers.
+1. **Products & Services** (`podcat:ProductsServices`) — pods about a specific product or service the organization offers. Work in progress toward one is Research or Development.
     - **Research** (`podcat:Research`) — research behind the organization's products or services. Most relevant to product companies, though a services firm may research its own service offerings.
     - **Development** (`podcat:Development`) — development of the organization's products or services. Most relevant to product companies, though a services firm may develop specific service offerings.
 1. **Partners** (`podcat:Partners`) — firms that provide goods and services.

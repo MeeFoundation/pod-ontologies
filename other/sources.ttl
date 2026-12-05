@@ -10,9 +10,9 @@
 @base <http://mee.foundation/ontologies/sources> .
 
 <http://mee.foundation/ontologies/sources> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/sources/1.1.9> ;
+    owl:versionIRI <http://mee.foundation/ontologies/sources/1.2.0> ;
     dc:date "2026-12-05"^^xsd:date ;
-    owl:versionInfo "Version 1.1.9 - a source item is the range of pod:attachment and of pod:file"@en ;
+    owl:versionInfo "Version 1.2.0 - sources:authoritativeSource and the carrier pattern linking a record to its paper original, its scan and its verifiable credential; a graph's files are the source items asserted in it"@en ;
     rdfs:label "Sources Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for content a person merely *has* in unstructured form — a
@@ -23,7 +23,8 @@
                     confirmation email, and the structured record is something that can in
                     principle be read out of it afterwards, by them or by an agent. This file names
                     that unstructured starting point (sources:SourceItem and its four concrete
-                    kinds) and the act of reading structure out of it (sources:Extraction), so
+                    kinds), the act of reading structure out of it (sources:Extraction), and
+                    which source wins when they disagree (sources:authoritativeSource), so
                     that a structured record can say what it came from.
 
                     Two halves:
@@ -59,10 +60,29 @@
                     it would need reconciling with persona.ttl's persona:WebURL designator (a
                     person's own web address, not a source) before it is minted.
 
-                    sources:SourceItem is the range of two pod.ttl properties: pod:attachment, by
-                    which a pod links to each of the unclaimed files every member receives, and
-                    pod:file, by which a graph links to each of its files, the file being a claim by
-                    that graph's pod:claimant.
+                    A source item reaches a pod in one of two ways. Asserted in a graph's own
+                    content, it is one of that graph's files, a claim by the graph's pod:claimant
+                    (pod.ttl's pod:CGraph). Linked from the pod by pod:attachment, whose range it
+                    is, it is one of the unclaimed files every member receives.
+
+                    Records, paper originals, scans and credentials. A structured record such as
+                    an identitydocuments:DriversLicense or a marriages:MarriageRecord is an
+                    Information Content Entity: the set of claims itself, which BFO lets many
+                    carriers bear at once. Three kinds of carrier can bear one record, all
+                    Information Bearing Artifacts linked to it by BFO's is carrier of
+                    (BFO_0000101). The paper document or card is one (a persona:PhysicalCard, or a
+                    CCO Certificate, cco:ont00000189), modelled as its own individual so that facts
+                    about the object, such as where it is kept, have somewhere to go. A verifiable
+                    credential file is another: a sources:Document that encodes the record's content
+                    directly. A scan is related differently, since what it carries is a picture of
+                    the paper: it is carrier of a Representational ICE (cco:ont00001069) that
+                    represents (cco:ont00001938) the paper object, the CCO relation for content
+                    about an entity by visual isomorphism. A scan is therefore never itself the
+                    record's carrier. How the record's values were read is a sources:Extraction
+                    (method 'ocr' or 'manual' from a scan, 'parser' from a credential), and which
+                    carrier wins when they disagree is sources:authoritativeSource: the paper
+                    original when the person has only paper, the credential when an authority
+                    issued one alongside a paper copy.
                     persona.ttl carries no thin
                     hasX-link property for this file, for the same reason residences.ttl needs
                     none: a source item is reached from the pod it is attached to, or from the
@@ -98,14 +118,17 @@ sources:SourceItem rdf:type owl:Class ;
                     CCO's own Image, Document and Video already sit under — what a source item is,
                     is the bearer of some information, not the information itself, and the
                     structured record read out of it is a second, separate individual linked back
-                    by sources:derivedBy and sources:extractedFrom.
+                    by sources:derivedBy and sources:extractedFrom. A credential file is carrier of
+                    (BFO_0000101) the record it encodes; a scan is carrier of a Representational ICE
+                    that represents (cco:ont00001938) the paper original it pictures (this file's
+                    own ontology-level comment).
 
                     Immutable, like the pod file or attachment it describes: a source item's content is
                     never updated in place, so its sources:contentHash never changes, and a
                     corrected file is a new source item (app-behavior.md's File Permissions and Attachment Permissions;
-                    mia-docs' cells immutable-document record kind). Whether the file it describes
-                    is attached to a pod is a fact about the pod, not about the item, and is not
-                    recorded here.
+                    mia-docs' cells immutable-document record kind). Which graph it is a file of is
+                    settled by the graph it is asserted in, and whether it is attached to a pod is a
+                    fact about the pod; neither is recorded on the item.
 
                     The one subclass this version deliberately does not define is
                     sources:WebLink — a URL or saved web page brought as a source. See this
@@ -336,3 +359,25 @@ sources:derivedBy rdf:type owl:ObjectProperty ;
                     (the same reason persona:hasPhoto has none). No existing form shape is closed,
                     so adding this property to an existing record leaves it valid under that
                     record's own shape."""@en .
+
+sources:authoritativeSource rdf:type owl:ObjectProperty ;
+    rdfs:range <https://w3id.org/cco-domains/cco/ont00000798> ;  # Information Bearing Artifact
+    rdfs:label "authoritative source"@en ;
+    rdfs:comment """Links a structured record — an identitydocuments:DriversLicense, a
+                    marriages:MarriageRecord — to the one carrier of it that wins when the record's
+                    carriers disagree, or when the record's own values disagree with them. Its value
+                    is always one of the record's carriers (BFO_0000101, is carrier of), never a
+                    scan, which carries only a picture of the paper (this file's ontology-level
+                    comment). The paper original is authoritative when the person has only paper,
+                    whether its values were typed in by hand or read off a scan of it; a signed
+                    verifiable credential is authoritative when an authority issued one alongside a
+                    paper copy, the copy and its scan being corroboration only. At most one value;
+                    none means no carrier is recorded, as for a record entered with no source.
+                    Separate from sources:derivedBy, which records what a record's values were read
+                    from rather than what decides between them: a record may be read from a scan of a
+                    paper copy whose credential is still the authority.
+
+                    Range CCO's Information Bearing Artifact (cco:ont00000798), referenced by name,
+                    which covers both a persona:PhysicalCard or CCO Certificate and a
+                    sources:SourceItem. Deliberately left without an rdfs:domain, for the reason
+                    sources:derivedBy has none."""@en .

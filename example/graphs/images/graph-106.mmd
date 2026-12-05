@@ -15,10 +15,19 @@ flowchart TD
     nbbf4a1049ebe("awalker@gmail.com"):::lit
     n5cc49098b114("https://www.facenook.com"):::lit
     n5cd4d482031a("Alice#Facenook2026!"):::lit
+    n19407df6c648[":Alice_Facenook_Age_Credential_Copy\n(Document)"]
+    n03ee5bf9cfd6("privo-age-credential.json"):::lit
+    nf4ba36202ee5("application/json"):::lit
+    n95c7c571e5b6("886"):::lit
+    nb3e0c3723241("2026-10-02T19:12:00+00:00"):::lit
     n61a8e87382f0[":Self\n(Person)"]:::person
 
     na02c4d2885a1 -->|"serviceName"| n95cc66a82a5b
     na02c4d2885a1 -->|"userHandle"| nbbf4a1049ebe
     na02c4d2885a1 -->|"serviceURI"| n5cc49098b114
     na02c4d2885a1 -->|"hasPassword"| n5cd4d482031a
+    n19407df6c648 -->|"fileName"| n03ee5bf9cfd6
+    n19407df6c648 -->|"mediaType"| nf4ba36202ee5
+    n19407df6c648 -->|"byteSize"| n95c7c571e5b6
+    n19407df6c648 -->|"addedAt"| nb3e0c3723241
     n61a8e87382f0 -->|"holdsUserAccount"| na02c4d2885a1

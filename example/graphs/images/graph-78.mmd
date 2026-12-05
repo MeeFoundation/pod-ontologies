@@ -10,15 +10,40 @@ flowchart TD
         ctx_meta["claimant: :Self\nformTopic: :Self\nshape: idocshapes:BirthCertificateShape"]:::meta
     end
 
-    n17aa1f732f0f[":Alice_TX_Birth_Certificate\n(BirthCertificate)"]
-    n49462276aee4("Margery"):::lit
-    nc1361bc56e2e("Alice"):::lit
-    nc72969d22338("Walker"):::lit
-    n64cef6747d95("Margery Alice Arnold"):::lit
+    nbba99c6196d5[":Alice_BirthCertificate_Extraction\n(Extraction)"]
+    n8ec82aae7292[":Alice_BirthCertificate_Scan\n(Document)"]
     n61a8e87382f0[":Self\n(Person)"]:::person
+    naf3c69b73e01("ocr"):::lit
+    n5055d3068c04("2026-07-10T09:01:00-05:00"):::lit
+    ne0fa0685bfa0("0.96"):::lit
+    n80031e02f72c[":Alice_BirthCertificate_Paper\n(Certificate)"]
+    n17aa1f732f0f[":Alice_TX_Birth_Certificate\n(BirthCertificate)"]
+    n86b3273fc426("birth-certificate.pdf"):::lit
+    n2511070b342a("application/pdf"):::lit
+    n49b4b6eafd6f("112185"):::lit
+    n6cd155dca053("2026-07-10T09:00:00-05:00"):::lit
+    n03ea70881c4e{"RepresentationalICE"}
+    nc9017d6a4326("Margery"):::lit
+    nf9ee9c816558("Alice"):::lit
+    n09a88930e3d3("Walker"):::lit
+    ncefe26617801("Margery Alice Arnold"):::lit
 
-    n17aa1f732f0f -->|"GivenName"| n49462276aee4
-    n17aa1f732f0f -->|"AdditionalName"| nc1361bc56e2e
-    n17aa1f732f0f -->|"FamilyName"| nc72969d22338
-    n17aa1f732f0f -->|"AlternateName"| n64cef6747d95
+    nbba99c6196d5 -->|"extractedFrom"| n8ec82aae7292
+    nbba99c6196d5 -->|"extractedBy"| n61a8e87382f0
+    nbba99c6196d5 -->|"extractionMethod"| naf3c69b73e01
+    nbba99c6196d5 -->|"extractedAt"| n5055d3068c04
+    nbba99c6196d5 -->|"confidence"| ne0fa0685bfa0
+    n80031e02f72c -->|"isCarrierOf"| n17aa1f732f0f
+    n8ec82aae7292 -->|"fileName"| n86b3273fc426
+    n8ec82aae7292 -->|"mediaType"| n2511070b342a
+    n8ec82aae7292 -->|"byteSize"| n49b4b6eafd6f
+    n8ec82aae7292 -->|"addedAt"| n6cd155dca053
+    n8ec82aae7292 -->|"isCarrierOf"| n03ea70881c4e
+    n03ea70881c4e -->|"represents"| n80031e02f72c
+    n17aa1f732f0f -->|"GivenName"| nc9017d6a4326
+    n17aa1f732f0f -->|"AdditionalName"| nf9ee9c816558
+    n17aa1f732f0f -->|"FamilyName"| n09a88930e3d3
+    n17aa1f732f0f -->|"AlternateName"| ncefe26617801
+    n17aa1f732f0f -->|"derivedBy"| nbba99c6196d5
+    n17aa1f732f0f -->|"authoritativeSource"| n80031e02f72c
     n61a8e87382f0 -->|"hasIdentityDocument"| n17aa1f732f0f

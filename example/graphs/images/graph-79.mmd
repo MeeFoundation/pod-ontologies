@@ -11,23 +11,56 @@ flowchart TD
     end
 
     n66d60d54b3ec[":Alice_CA_DriversLicense\n(DriversLicense)"]
-    n2b66ffeb9081("Margery"):::lit
-    n3f860e06731f("Alice"):::lit
-    n6aef227b8b58("Walker"):::lit
-    n7a306ea39bd5("1985-07-04"):::lit
-    nfe9aa8b813ae("CA"):::lit
-    ndb22000cc02b("2031-07-04"):::lit
+    n51bbf8cda43c("Margery"):::lit
+    n5351fc3f5d74("Alice"):::lit
+    n15f3ad0fde52("Walker"):::lit
+    n13ab8e9439a2("1985-07-04"):::lit
+    na12755fc599b("CA"):::lit
+    n61193d5c2f89("2031-07-04"):::lit
     ndb1706c31a30[":Alice_DL_Number\n(DriversLicenseNumber)"]
     n05fbe8035383("https://example.org/alice-dl-photo.jpg"):::lit
+    nb4526564c37d[":Alice_DL_Extraction\n(Extraction)"]
+    n296884b0283c[":Alice_DL_Credential\n(Document)"]
+    n7850360f8139("ca-dmv-license-credential.json"):::lit
+    nd5d4f88588f5("application/json"):::lit
+    n1f6cd50fd57f("1124"):::lit
+    n6cb084e186a7("2025-08-20T10:15:00-07:00"):::lit
     n61a8e87382f0[":Self\n(Person)"]:::person
+    n9c08c16b3091("parser"):::lit
+    n5fc6cda53bd1("2025-08-20T10:15:05-07:00"):::lit
+    nffbe45d5d4b6[":Alice_DL_Front_Image\n(Image)"]
+    n2b997e2b284b("drivers-license-front.png"):::lit
+    nea59011bb473("image/png"):::lit
+    n298c9606b5ee("54580"):::lit
+    n03dc5112f3ff("2025-08-22T18:40:00-07:00"):::lit
+    n06f8fe7c11af{"RepresentationalICE"}
+    n0c2d12bba2cb[":Alice_DriversLicense_Card\n(PhysicalDriversLicense)"]
 
-    n66d60d54b3ec -->|"GivenName"| n2b66ffeb9081
-    n66d60d54b3ec -->|"AdditionalName"| n3f860e06731f
-    n66d60d54b3ec -->|"FamilyName"| n6aef227b8b58
-    n66d60d54b3ec -->|"ent00000046"| n7a306ea39bd5
-    n66d60d54b3ec -->|"IssuingJurisdiction"| nfe9aa8b813ae
-    n66d60d54b3ec -->|"ExpirationDate"| ndb22000cc02b
+    n66d60d54b3ec -->|"GivenName"| n51bbf8cda43c
+    n66d60d54b3ec -->|"AdditionalName"| n5351fc3f5d74
+    n66d60d54b3ec -->|"FamilyName"| n15f3ad0fde52
+    n66d60d54b3ec -->|"ent00000046"| n13ab8e9439a2
+    n66d60d54b3ec -->|"IssuingJurisdiction"| na12755fc599b
+    n66d60d54b3ec -->|"ExpirationDate"| n61193d5c2f89
     n66d60d54b3ec -->|"isCarrierOf"| ndb1706c31a30
     n66d60d54b3ec -->|"hasPhoto"| n05fbe8035383
+    n66d60d54b3ec -->|"derivedBy"| nb4526564c37d
+    n66d60d54b3ec -->|"authoritativeSource"| n296884b0283c
+    n296884b0283c -->|"fileName"| n7850360f8139
+    n296884b0283c -->|"mediaType"| nd5d4f88588f5
+    n296884b0283c -->|"byteSize"| n1f6cd50fd57f
+    n296884b0283c -->|"addedAt"| n6cb084e186a7
+    n296884b0283c -->|"isCarrierOf"| n66d60d54b3ec
+    nb4526564c37d -->|"extractedFrom"| n296884b0283c
+    nb4526564c37d -->|"extractedBy"| n61a8e87382f0
+    nb4526564c37d -->|"extractionMethod"| n9c08c16b3091
+    nb4526564c37d -->|"extractedAt"| n5fc6cda53bd1
+    nffbe45d5d4b6 -->|"fileName"| n2b997e2b284b
+    nffbe45d5d4b6 -->|"mediaType"| nea59011bb473
+    nffbe45d5d4b6 -->|"byteSize"| n298c9606b5ee
+    nffbe45d5d4b6 -->|"addedAt"| n03dc5112f3ff
+    nffbe45d5d4b6 -->|"isCarrierOf"| n06f8fe7c11af
+    n06f8fe7c11af -->|"represents"| n0c2d12bba2cb
+    n0c2d12bba2cb -->|"isCarrierOf"| n66d60d54b3ec
     n61a8e87382f0 -->|"hasIdentityDocument"| n66d60d54b3ec
     n61a8e87382f0 -->|"designated by"| ndb1706c31a30

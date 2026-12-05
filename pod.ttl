@@ -13,7 +13,7 @@
 @base <http://mee.foundation/ontologies/pod> .
 
 <http://mee.foundation/ontologies/pod> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod/10.11.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod/10.12.0> ;
     dc:date "2026-12-05"^^xsd:date ;
     rdfs:label "Pod Ontology"@en ;
     rdfs:comment """Pod Ontology for the Elepod App. A pod is the atomic unit the app manages and holds entirely in its own store — Elepod persists nothing in the user's filesystem (see storage.md). A user's pods form a flat set: pods do not nest, and no pod has a parent. They are gathered instead by tags and by persistent views (stored tag queries), the SKOS hierarchy of pod-categories.ttl supplying the one hierarchy there is. Each pod also sits in exactly one pod:PodSpace (pod:space), the life it belongs to — the user's own, or that of a person, organization or pet the user keeps pods about — rooted at podcat:Person, podcat:Organization or podcat:Pet (pod:spaceRoot), carrying a name (pod:spaceName) and optionally the party it is for (pod:spaceSubject); spaces form a flat set and never nest. Defines pod:Pod — the self-contained content facet of a pod. pod:Pod splits into two disjoint kinds: pod:TemplatePod (a reusable, class-level template) and pod:SharedPod (an actual pod, carrying what every one of its members holds alike) — a pod is always exactly one of the two, never both. pod:SharedPod has one subclass, pod:SecretPod, adding what one member holds of the pod that no other member ever sees; every pod a user holds is typed pod:SecretPod. There are no further kinds of pod: shared content an actual pod carries beyond its pod:member baseline is a pod:Tool — its note, a chat, a form, a calendar, a drawing canvas or a map, each with its own data format and its own contribution to the app's UI (pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas, pod:Map), one or more per pod on pod:SharedPod, rather than in a subclass of its own. The note is the one tool every pod carries, exactly once; every other tool, the chat included, is optional. A link from one member's copy of a pod to a capability on that member's own device — an address-book sync or a connection to a standalone web browser — is not a tool but a pod:Connector (pod:Contacts, pod:Browser), zero or more on pod:SecretPod. pod:SecretPod carries pod:space, pod:connector and the three tag properties — pod:categoryTag, whose values are category concepts (skos:Concept), pod:userTag, a plain xsd:string, and pod:moduleTag, whose values are pod:ModuleTag nodes (also defined here) carrying a namespace, a key and a label — each zero or more values, and each per-member state that is never shared as pod content. Also defines the graph-DataBook classes pod:member/pod:formGraph link to — pod:Graph, its abstract pod:CGraph subclass, and that class's two disjoint leaves pod:MemberGraph (pod:member's range) and pod:FormGraph (pod:formGraph's range) — along with their pod:shape/pod:claimant/pod:subject annotation properties, since a graph DataBook only ever exists to be linked from a pod. pod:MemberGraph and pod:FormGraph are split apart because a pod:subject value always maps to a PDN node subject identity while a pod:formTopic value — the tool-level statement of what the tool's content is about — need not."""@en .
@@ -53,8 +53,9 @@ pod:abstract rdf:type owl:AnnotationProperty ;
 #    pod:Pod itself carries only what's common to every pod
 #    regardless of kind: the unclaimed files every member receives
 #    (pod:attachment). A pod's other files are claims, not a pod-level
-#    dimension — each is a value of pod:file in a graph, so it has a
-#    claimant like every other claim (see the Graph section below).
+#    dimension — each is a sources:SourceItem asserted in a graph's
+#    own content, so it has a claimant like every other claim (see the
+#    Graph section below).
 #    Classification is kind-specific: a
 #    pod:TemplatePod names the one concept it is a template for
 #    (pod:category), and a pod:SecretPod carries zero or more
@@ -80,7 +81,7 @@ pod:abstract rdf:type owl:AnnotationProperty ;
 pod:Pod rdf:type owl:Class ;
     pod:abstract true ;
     rdfs:label "Pod"@en ;
-    rdfs:comment """Superclass of every pod individual, carrying only what's common regardless of kind: the pod's attachments (pod:attachment, each a sources:SourceItem no one claims). A pod's other files are not a pod-level dimension: each is a value of pod:file in one of its graphs and is claimed by that graph's pod:claimant. Pods do not nest: a pod has no parent and no tree position, so there is nothing of the kind for pod:Pod to record. Classification is kind-specific — pod:category on pod:TemplatePod names the single concept a template is for, while pod:categoryTag on pod:SecretPod carries zero or more category concepts as one member's own tags. What every member of a pod holds alike — creator and ownership metadata (pod:creator, pod:owner), the graph link pod:member and the tool link pod:tool — lives on pod:SharedPod; what one member alone holds — pod:space, pod:connector and the tag properties (pod:categoryTag, pod:userTag, pod:moduleTag) — lives on its subclass pod:SecretPod. Validation shape is not stored on any kind of pod — each graph records its own pod:shape (see pod:SharedPod's own comment)."""@en .
+    rdfs:comment """Superclass of every pod individual, carrying only what's common regardless of kind: the pod's attachments (pod:attachment, each a sources:SourceItem no one claims). A pod's other files are not a pod-level dimension: each is a sources:SourceItem asserted in the content of one of its graphs and is claimed by that graph's pod:claimant. Pods do not nest: a pod has no parent and no tree position, so there is nothing of the kind for pod:Pod to record. Classification is kind-specific — pod:category on pod:TemplatePod names the single concept a template is for, while pod:categoryTag on pod:SecretPod carries zero or more category concepts as one member's own tags. What every member of a pod holds alike — creator and ownership metadata (pod:creator, pod:owner), the graph link pod:member and the tool link pod:tool — lives on pod:SharedPod; what one member alone holds — pod:space, pod:connector and the tag properties (pod:categoryTag, pod:userTag, pod:moduleTag) — lives on its subclass pod:SecretPod. Validation shape is not stored on any kind of pod — each graph records its own pod:shape (see pod:SharedPod's own comment)."""@en .
 
 
 #################################################################
@@ -635,7 +636,7 @@ pod:Contacts rdf:type owl:Class ;
 pod:Browser rdf:type owl:Class ;
     rdfs:subClassOf pod:Connector ;
     rdfs:label "Browser"@en ;
-    rdfs:comment """A connector to a standalone web browser on the member's own device, through an Elepod browser extension that must be installed in that browser, letting the app act as the person's digital wallet for credentials of any format (e.g. a W3C verifiable credential or a KERI ACDC). When the person visits a site that issues a credential by that format's own issuance protocol, the extension offers to store it in the app, which files it in the pod that has a service:WebsiteService member whose service:siteDomain matches the issuing site — offering to add it there, or, when no pod has one, creating a pod holding the person and a newly minted website service for that domain. When a site later asks for a credential from issuers it trusts, the app finds or creates the pod for the requesting site the same way, copies the credential bit for bit into it from whichever pod holds it if it is not already there, and hands it through the extension to the site. The connector holds no content of its own: each credential is a pod:file value in a graph its issuer claims (or an attachment), kept exactly as received, so that its signature still verifies; what the connector contributes is the link to the extension and that member's view of the pod's credentials (app-behavior.md's Browser Extension). The app puts a pod:Browser connector on the person's own copy of each pod the two flows find or create. Defined with no properties at all. It is a connector rather than a service because the extension never joins the pod as a member: the party in such a pod is the site, as its service:WebsiteService member, not the extension that carries credentials to and from it."""@en .
+    rdfs:comment """A connector to a standalone web browser on the member's own device, through an Elepod browser extension that must be installed in that browser, letting the app act as the person's digital wallet for credentials of any format (e.g. a W3C verifiable credential or a KERI ACDC). When the person visits a site that issues a credential by that format's own issuance protocol, the extension offers to store it in the app, which files it in the pod that has a service:WebsiteService member whose service:siteDomain matches the issuing site — offering to add it there, or, when no pod has one, creating a pod holding the person and a newly minted website service for that domain. When a site later asks for a credential from issuers it trusts, the app finds or creates the pod for the requesting site the same way, copies the credential bit for bit into it from whichever pod holds it if it is not already there, and hands it through the extension to the site. The connector holds no content of its own: each credential is a file — a sources:Document asserted in a graph its issuer claims, or in the holding member's own graph for a copy — or an attachment, kept exactly as received, so that its signature still verifies; what the connector contributes is the link to the extension and that member's view of the pod's credentials (app-behavior.md's Browser Extension). The app puts a pod:Browser connector on the person's own copy of each pod the two flows find or create. Defined with no properties at all. It is a connector rather than a service because the extension never joins the pod as a member: the party in such a pod is the site, as its service:WebsiteService member, not the extension that carries credentials to and from it."""@en .
 
 pod:connector rdf:type owl:ObjectProperty ;
     rdfs:domain pod:SecretPod ;
@@ -652,10 +653,10 @@ pod:connector rdf:type owl:ObjectProperty ;
 #    properties live here in pod.ttl rather than in a separate
 #    ontology/file.
 #
-#    Five properties across three levels of the graph hierarchy:
+#    Three properties across three levels of the graph hierarchy:
 #    pod:shape on pod:Graph (every graph DataBook), pod:claimant
-#    and pod:file on pod:CGraph (every graph a pod actually links to), and then
-#    one property apiece on the two disjoint leaves below it —
+#    on pod:CGraph (every graph a pod actually links to), and then
+#    on the two disjoint leaves below it —
 #    pod:subject on pod:MemberGraph, and nothing of its own on
 #    pod:FormGraph, whose about-ness lives one level up on the tool
 #    holding it (pod:formTopic). That split is the whole point of the
@@ -715,12 +716,6 @@ pod:subject rdf:type owl:AnnotationProperty ;
                     own comment and the "Pod Graph and Tool Links" section below."""@en ;
     rdfs:domain pod:MemberGraph ;
     rdfs:range xsd:anyURI .
-
-pod:file rdf:type owl:AnnotationProperty ;
-    rdfs:label "file"@en ;
-    rdfs:comment """Annotates a graph DataBook with one of its files — a file the claimant is claiming, such as an image of a driver's license Alice attaches, or an age credential a provider issues. Each value is a sources:SourceItem (other/sources.ttl) — in practice one of its concrete kinds, sources:Image, sources:Document, sources:TextBlob or sources:Video — describing the file by its media type, file name, size, content hash and any text read off it. Zero or more values, no fixed upper bound, and no required one: a graph with no file is the ordinary case. A file is a claim like any other value in the graph, so its claimant is the graph's pod:claimant and no attribution property of its own exists; a file no party stands behind is a pod:attachment instead. It sits in the pod:FormGraph of the tool whose pod:formTopic it is about, or, in a pod with no form tool, in the claimant's pod:MemberGraph. It travels with the graph that holds it, to whoever holds that graph. A file is immutable, exactly as a sources:SourceItem is: a correction is a new item, never an update in place (app-behavior.md's File Permissions). The pod's note and its chat stream are not files. Applied to the graph DataBook's own IRI (its plain `id`), not the `#graph`-suffixed `graph.named_graph` IRI — matching pod:claimant, pod:subject and pod:shape. Domain pod:CGraph, not pod:MemberGraph: both leaves may hold files, each as its claimant's claim. Range sources:SourceItem is referenced by name without owl:imports, the same by-name pattern pod:category and pod:categoryTag use for skos:Concept."""@en ;
-    rdfs:domain pod:CGraph ;
-    rdfs:range sources:SourceItem .
 
 pod:shape rdf:type owl:AnnotationProperty ;
     rdfs:label "template"@en ;
@@ -791,7 +786,7 @@ pod:CGraph rdf:type owl:Class ;
     pod:abstract true ;
     rdfs:subClassOf pod:Graph ;
     rdfs:label "CGraph"@en ;
-    rdfs:comment """Claimant graph: a graph DataBook that carries a pod:claimant — i.e. every graph reachable from a pod, since a pod links a graph only via pod:member or via a tool's own pod:formGraph and both kinds record who is making the claim. Abstract: no graph is ever typed pod:CGraph directly, because every real one is either a pod:MemberGraph or a pod:FormGraph, and those two are owl:disjointWith one another. This class exists so that pod:claimant and pod:file are declared once, at the level where it is genuinely common, instead of twice on the two leaves — leaving pod:MemberGraph to carry the one property that distinguishes it (pod:subject) and pod:FormGraph to carry none, its about-ness having moved up onto the tool."""@en .
+    rdfs:comment """Claimant graph: a graph DataBook that carries a pod:claimant — i.e. every graph reachable from a pod, since a pod links a graph only via pod:member or via a tool's own pod:formGraph and both kinds record who is making the claim. Abstract: no graph is ever typed pod:CGraph directly, because every real one is either a pod:MemberGraph or a pod:FormGraph, and those two are owl:disjointWith one another. This class exists so that pod:claimant is declared once, at the level where it is genuinely common, instead of twice on the two leaves — leaving pod:MemberGraph to carry the one property that distinguishes it (pod:subject) and pod:FormGraph to carry none, its about-ness having moved up onto the tool. It is also the class whose graphs hold files. A graph's files are the sources:SourceItem individuals (other/sources.ttl) asserted in its own content — in practice one of the concrete kinds, sources:Image, sources:Document, sources:TextBlob or sources:Video — each described by its media type, file name, size, content hash and any text read off it; no property on the graph lists them, since asserting the item in the graph is what puts the file there. A file is a claim like any other value in the graph, so its claimant is the graph's pod:claimant and no attribution property of its own exists; a file no party stands behind is a pod:attachment instead. A file about a form's topic is asserted in that tool's pod:FormGraph, a file in a pod with no form tool in the claimant's pod:MemberGraph, and it travels with the graph that holds it, to whoever holds that graph. A file is immutable, exactly as a sources:SourceItem is: a correction is a new item, never an update in place (app-behavior.md's File Permissions). The pod's note and its chat stream are not files."""@en .
 
 pod:MemberGraph rdf:type owl:Class ;
     rdfs:subClassOf pod:CGraph ;
@@ -868,8 +863,8 @@ pod:member rdf:type owl:ObjectProperty ;
 #    the part of a pod's content that belongs to the pod as a whole
 #    and travels with it when it is shared; they are flat, like email
 #    attachments, and no party stands behind them. A pod's files,
-#    shown in the Files area, are claims: each is a value of
-#    pod:file in a graph (see the Graph section below) and carries
+#    shown in the Files area, are claims: each is a sources:SourceItem
+#    asserted in a graph (see pod:CGraph in the Graph section below) and carries
 #    that graph's pod:claimant, so a file Alice adds is a claim Alice
 #    makes. A file travels with the graph that holds it. A file about
 #    a form's topic sits in that tool's pod:FormGraph; a file in a pod
@@ -884,9 +879,9 @@ pod:member rdf:type owl:ObjectProperty ;
 #    included — which is why it sits on pod:SecretPod rather than
 #    on pod:Pod beside the note.
 #    pod:attachment, below, links a pod to each of its attachments,
-#    and pod:file, in the Graph section, links a graph to each of its
-#    files, every one described as a sources:SourceItem
-#    (other/sources.ttl).
+#    each described as a sources:SourceItem (other/sources.ttl). A
+#    graph needs no such link to its files: each is a source item
+#    asserted in the graph itself.
 #    The diagram
 #    (images/pod-ontology/pod.png) additionally sketches pod:metaNote
 #    and pod:toolData as arrows off SecretPod, for documentation
@@ -928,7 +923,7 @@ pod:attachment rdf:type owl:ObjectProperty ;
     rdfs:domain pod:Pod ;
     rdfs:range sources:SourceItem ;
     rdfs:label "attachment"@en ;
-    rdfs:comment """One of the pod's attachments — the unclaimed files every member of the pod receives, shown in the app's Attachments area and travelling with the pod when it is shared. Each value is a sources:SourceItem (other/sources.ttl) — in practice one of its concrete kinds, sources:Image, sources:Document, sources:TextBlob or sources:Video — describing the file by its media type, file name, size, content hash and any text read off it. Zero or more values, no fixed upper bound. The set is flat, like email attachments. No party stands behind an attachment: it carries no claimant, which is what separates it from a pod:file value, a file claimed by its graph's pod:claimant. An attachment is immutable, exactly as a sources:SourceItem is: a correction is a new item, never an update in place (app-behavior.md's Attachment Permissions). The pod's note and its chat stream are not attachments. Domain pod:Pod, matching pod.png's attachment arrow off Pod. Range sources:SourceItem is referenced by name without owl:imports, the same by-name pattern pod:category and pod:categoryTag use for skos:Concept."""@en .
+    rdfs:comment """One of the pod's attachments — the unclaimed files every member of the pod receives, shown in the app's Attachments area and travelling with the pod when it is shared. Each value is a sources:SourceItem (other/sources.ttl) — in practice one of its concrete kinds, sources:Image, sources:Document, sources:TextBlob or sources:Video — describing the file by its media type, file name, size, content hash and any text read off it. Zero or more values, no fixed upper bound. The set is flat, like email attachments. No party stands behind an attachment: it carries no claimant, which is what separates it from a file, a sources:SourceItem asserted in a graph and claimed by that graph's pod:claimant. An attachment is immutable, exactly as a sources:SourceItem is: a correction is a new item, never an update in place (app-behavior.md's Attachment Permissions). The pod's note and its chat stream are not attachments. Domain pod:Pod, matching pod.png's attachment arrow off Pod. Range sources:SourceItem is referenced by name without owl:imports, the same by-name pattern pod:category and pod:categoryTag use for skos:Concept."""@en .
 
 pod:category rdf:type owl:ObjectProperty ;
     rdfs:domain pod:TemplatePod ;

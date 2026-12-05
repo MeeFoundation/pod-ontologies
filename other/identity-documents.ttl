@@ -8,9 +8,9 @@
 @base <http://mee.foundation/ontologies/identity-documents> .
 
 <http://mee.foundation/ontologies/identity-documents> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/identity-documents/1.7.1> ;
+    owl:versionIRI <http://mee.foundation/ontologies/identity-documents/1.8.0> ;
     dc:date "2026-12-05"^^xsd:date ;
-    owl:versionInfo "Version 1.7.1 - a scan or image of an identity document is a pod:file value or a pod:attachment"@en ;
+    owl:versionInfo "Version 1.8.0 - an identity document is a Descriptive ICE, borne by its paper original or credential and pictured by a scan"@en ;
     rdfs:label "Identity Documents Ontology"@en ;
     rdfs:comment """The third of this project's other/ peer ontologies (after other/pets.ttl and
                     other/vehicles.ttl) — government-issued identity document classes for what a
@@ -20,9 +20,15 @@
                     persona:hasIdentityDocument (persona.ttl), the same thin hasX-link
                     pattern persona:hasPet/persona:hasVehicle already establish for
                     other/pets.ttl/other/vehicles.ttl, referenced by name with no owl:imports in
-                    either direction. A scan or image of the paper document or card belongs in a
-                    graph's files (pod:file), not among the document's values, or in the pod's
-                    attachments (pod:attachment) when no party claims it."""@en .
+                    either direction. An identity document here is the record, the set of claims,
+                    not the paper or plastic that carries it: the paper original or card, and a
+                    verifiable credential file when an authority issues one, are each its carrier
+                    (BFO_0000101), and a scan of the paper is a file that represents the paper
+                    rather than carrying the record. Which carrier is authoritative is
+                    sources:authoritativeSource (other/sources.ttl, whose ontology-level comment
+                    sets out the pattern). A scan or a credential sits in a graph as one of its
+                    files, a sources:SourceItem asserted there, or in the pod's attachments
+                    (pod:attachment) when no party claims it."""@en .
 
 
 #################################################################
@@ -30,9 +36,13 @@
 #################################################################
 
 identitydocuments:IdentityDocument rdf:type owl:Class ;
+    rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00000853> ;  # Descriptive Information Content Entity
     rdfs:label "Identity Document"@en ;
     rdfs:comment """A government-issued document that formally identifies a person,
                     such as a birth certificate, driver's license, or passport.
+                    A Descriptive Information Content Entity (cco:ont00000853): the
+                    record's content, which its paper original and any verifiable
+                    credential carry (BFO_0000101), not the artifact itself.
                     Subclasses (idoc:BirthCertificate, idoc:DriversLicense, idoc:Passport)
                     are each also the sh:targetClass of its own SHACL shape. Instances are
                     linked from persona:Person via persona:hasIdentityDocument
@@ -74,7 +84,7 @@ identitydocuments:DriversLicense rdf:type owl:Class ;
                     http://mee.foundation/ontologies/identity-documents/shapes/driverslicense — for validation.
                     Note: p:PhysicalDriversLicense (in persona.ttl) models the physical card
                     object carried in a wallet; this class models the identity data the
-                    license claims. Shares a local name with the unrelated podcat:DriversLicense
+                    license claims, which the card is carrier of (BFO_0000101). Shares a local name with the unrelated podcat:DriversLicense
                     concept (pod-categories.ttl), which classifies a pod rather than describing a
                     document — the two are told apart by namespace alone."""@en .
 

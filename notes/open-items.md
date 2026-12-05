@@ -121,11 +121,11 @@ Should a birth certificate form gain the parents' names, decide whether they bec
 
 ## Files and attachments
 
-Raised 2026-12-05 with the split between a graph's claimed `pod:file` values and a pod's unclaimed `pod:attachment` values ([2026-12-05-file-valued-claims-vs-attachments.md](2026-12-05-file-valued-claims-vs-attachments.md)).
+Raised 2026-12-05 with the split between a graph's claimed files (source items asserted in it) and a pod's unclaimed `pod:attachment` values, and the carrier pattern for records, paper originals, scans and credentials ([2026-12-05-files-scans-and-credentials.md](2026-12-05-files-scans-and-credentials.md)).
 
 ### 1. Choosing a file or an attachment for a loose file
 
-When a user, or the Assistant, adds a file that no form is asking for, something has to decide whether it is a claim (a `pod:file` in the claimant's `pod:MemberGraph`) or an unclaimed `pod:attachment`. To decide: the rule of thumb, the default the app offers, and whether the Assistant asks or chooses.
+When a user, or the Assistant, adds a file that no form is asking for, something has to decide whether it is a claim (a source item asserted in the claimant's `pod:MemberGraph`) or an unclaimed `pod:attachment`. To decide: the rule of thumb, the default the app offers, and whether the Assistant asks or chooses.
 
 ### 2. The two scaffolding folder names
 
@@ -133,12 +133,16 @@ When a user, or the Assistant, adds a file that no form is asking for, something
 
 ### 3. A note's block link to a file or an attachment
 
-A note's block link resolves by the target's own IRI. To settle how that IRI is scoped: to its graph for a file, and to the pod for an attachment, and what a link shows once the graph holding a file has been deleted.
+A note's block link resolves by the target's own IRI. A file's IRI is its source item's own locally minted IRI, and an attachment's the IRI of its source item. To settle what a link to a file shows once the graph holding it has been deleted, and whether an attachment's IRI is scoped to the pod.
 
 ### 4. A tool's backing blobs
 
 A tool's own binary content (a canvas's image, say) is neither a file nor an attachment. Its disposition needs stating against both.
 
-### 5. Typed source records in the examples
+### 5. Typed source records for attachments, and content hashes
 
-Each file and attachment in the example pods is named only. To decide whether the examples should carry a typed `sources:SourceItem` record for each one (media type, size, content hash), so that the shapes have something to validate.
+Every file in the example pods is now a typed `sources:SourceItem` in its graph, but attachments are still named only by the `_attachment-files` folder, and no example file carries a `sources:contentHash` (computing BLAKE3 needs a tool the repo does not yet use). To decide whether the examples should carry `pod:attachment` triples with typed source records, and content hashes for both.
+
+### 6. Where a paper original is kept
+
+A paper original or card is now its own individual, so where it is kept has somewhere to go. Today only a wallet can be said, by `continuant part of` (`BFO_0000176`). To decide how a safe, a drawer or a room is said: which CCO or BFO relation, and whether a place in the home becomes an individual of its own.

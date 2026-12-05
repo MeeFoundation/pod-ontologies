@@ -25,7 +25,7 @@ tpod:
 
 #### Overview
 
-This graph captures Alice Walker's day-to-day physical possessions. Her wallet holds her driver's license and payment card. Her health insurance card is carried separately (not in the wallet). Her Social Security card is stored at home for safety. Alice is the claimant.
+This graph captures Alice Walker's day-to-day physical possessions. Her wallet holds her driver's license and payment card; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Her health insurance card is carried separately (not in the wallet). Her Social Security card is stored at home for safety. Alice is the claimant.
 
 #### Graph
 
@@ -38,7 +38,6 @@ This graph captures Alice Walker's day-to-day physical possessions. Her wallet h
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
@@ -51,7 +50,7 @@ This graph captures Alice Walker's day-to-day physical possessions. Her wallet h
     persona:hasWallet :Alice_Wallet ;
     persona:hasPhysicalCard :Alice_HealthInsuranceCard ;   # not in wallet — carried separately
     persona:hasPhysicalCard :Alice_SSNCard ;               # not in wallet — stored at home for safety
-    persona:hasPhysicalCard :Alice_DriversLicense ;        # in wallet
+    persona:hasPhysicalCard :Alice_DriversLicense_Card ;   # in wallet
     persona:hasPhysicalCard :Alice_PaymentCard .           # in wallet
 
 
@@ -60,12 +59,11 @@ This graph captures Alice Walker's day-to-day physical possessions. Her wallet h
     rdfs:label "Alice Walker's Wallet"@en .
 
 
-:Alice_DriversLicense rdf:type owl:NamedIndividual ,
-                               persona:PhysicalDriversLicense ;
+:Alice_DriversLicense_Card rdf:type owl:NamedIndividual ,
+                                    persona:PhysicalDriversLicense ;
     rdfs:label "Alice Walker's Driver's License"@en ;
-    rdfs:comment "Alice Walker's physical Texas driver's license card."@en ;
-    <http://purl.obolibrary.org/obo/BFO_0000176> :Alice_Wallet ;            # continuant part of → in wallet
-    persona:hasImageScan "file:///scans/alice-drivers-license.png"^^xsd:anyURI .
+    rdfs:comment "Alice Walker's physical California driver's license card."@en ;
+    <http://purl.obolibrary.org/obo/BFO_0000176> :Alice_Wallet .            # continuant part of → in wallet
 
 
 :Alice_PaymentCard rdf:type owl:NamedIndividual ,
@@ -78,8 +76,7 @@ This graph captures Alice Walker's day-to-day physical possessions. Her wallet h
 :Alice_HealthInsuranceCard rdf:type owl:NamedIndividual ,
                                     persona:PhysicalHealthInsuranceCard ;
     rdfs:label "Alice Walker's Health Insurance Card"@en ;
-    rdfs:comment "Alice Walker's physical health insurance membership card."@en ;
-    persona:hasImageScan "file:///scans/alice-health-insurance-card.png"^^xsd:anyURI .
+    rdfs:comment "Alice Walker's physical health insurance membership card."@en .
 
 
 :Alice_SSNCard rdf:type owl:NamedIndividual ,

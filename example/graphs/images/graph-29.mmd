@@ -10,15 +10,33 @@ flowchart TD
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
+    n3a4a1ded31a5[":Alice_Fred_File_1\n(Document)"]
+    nb959cfd0179a("file 1.md"):::lit
+    n270a80b354b7("text/markdown"):::lit
+    n45b87d5df9b0("0"):::lit
+    nc988ce078208("2026-12-05T10:00:00-05:00"):::lit
+    n7fd08b4bf8fa[":Alice_Fred_File_2\n(Document)"]
+    n2696295f3f14("file 2.md"):::lit
+    n88a6aabc066c("text/markdown"):::lit
+    nb1e32ab6c3ac("0"):::lit
+    n793adaecf998("2026-12-05T10:00:00-05:00"):::lit
     n466a2be54903[":Alice_Fred_Network\n(SocialNetwork)"]
     n3bc20fff52c4[":Fred_Flintstone"]
     n61a8e87382f0[":Self\n(Person)"]:::person
-    n985d811b882e("Alice Walker"):::lit
-    nc63a400ac665("Alice"):::lit
-    n6713b7542744("Walker"):::lit
+    n5ee62ea14028("Alice Walker"):::lit
+    n52f299035657("Alice"):::lit
+    nd51d20ddcc87("Walker"):::lit
 
+    n3a4a1ded31a5 -->|"fileName"| nb959cfd0179a
+    n3a4a1ded31a5 -->|"mediaType"| n270a80b354b7
+    n3a4a1ded31a5 -->|"byteSize"| n45b87d5df9b0
+    n3a4a1ded31a5 -->|"addedAt"| nc988ce078208
+    n7fd08b4bf8fa -->|"fileName"| n2696295f3f14
+    n7fd08b4bf8fa -->|"mediaType"| n88a6aabc066c
+    n7fd08b4bf8fa -->|"byteSize"| nb1e32ab6c3ac
+    n7fd08b4bf8fa -->|"addedAt"| n793adaecf998
     n466a2be54903 -->|"hasMemberPart"| n3bc20fff52c4
-    n61a8e87382f0 -->|"AlternateName"| n985d811b882e
-    n61a8e87382f0 -->|"GivenName"| nc63a400ac665
-    n61a8e87382f0 -->|"FamilyName"| n6713b7542744
+    n61a8e87382f0 -->|"AlternateName"| n5ee62ea14028
+    n61a8e87382f0 -->|"GivenName"| n52f299035657
+    n61a8e87382f0 -->|"FamilyName"| nd51d20ddcc87
     n61a8e87382f0 -->|"hasSocialNetwork"| n466a2be54903

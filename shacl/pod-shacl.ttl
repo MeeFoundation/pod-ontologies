@@ -14,7 +14,7 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/pod/shapes> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod/shapes/10.11.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod/shapes/10.12.0> ;
     dc:date "2026-12-05"^^xsd:date ;
     rdfs:label "Pod Ontology SHACL Validation Shapes"@en ;
     rdfs:comment "SHACL validation shapes for pod:Pod DataBook instances (the content facet of a pod) the pod:Tool nodes a pod carries, and the graph DataBook instances a pod links to — pod:MemberGraph via pod:member, pod:FormGraph via a tool's own pod:formGraph — and the pod:PodSpace each pod sits in, in the Pod Ontology."@en .
@@ -563,7 +563,7 @@
 #  alongside the pod shapes rather than in a separate file.
 #
 #  Three shapes, mirroring pod.ttl's three levels. :CGraphShape
-#  carries the pod:claimant and pod:file constraints common to both
+#  carries the pod:claimant constraint common to both
 #  kinds;
 #  :MemberGraphShape carries pod:subject, the one about-ness property
 #  a leaf still defines, and :FormGraphShape asserts that a tool graph
@@ -578,7 +578,7 @@
 #  reasoner — helpers/databook_graphs.py emits the leaf type alone
 #  (pod:MemberGraph or pod:FormGraph, never a bare pod:CGraph), so
 #  targeting the abstract superclass would silently match nothing.
-#  Listing both leaves keeps the claimant and file constraints declared once
+#  Listing both leaves keeps the claimant constraint declared once
 #  while still firing on real data.
 #################################################################
 
@@ -602,20 +602,6 @@
         sh:maxCount 1 ;
         sh:or ( [ sh:class p:Person ] [ sh:class o:Organization ] [ sh:class service:Service ] ) ;
         sh:message "pod:claimant must have exactly one value, and it must be a p:Person, o:Organization, or service:Service."@en
-    ] ;
-
-    # pod:file — zero or more values, no upper bound, on either kind of
-    # graph. Each value is a source item (other/sources.ttl), identified
-    # by an IRI. Its type is not checked here: a source item is typed
-    # through one of sources:Image, sources:Document, sources:TextBlob
-    # or sources:Video in the data graph that describes it, and the
-    # example DataBooks carry the file list only, not the item's own
-    # triples. What the item itself must carry is :SourceItemShape's
-    # job (other/shacl/sources-shacl.ttl), not this shape's.
-    sh:property [
-        sh:path pod:file ;
-        sh:nodeKind sh:IRI ;
-        sh:message "Each pod:file value must be the IRI of a sources:SourceItem."@en
     ] .
 
 :MemberGraphShape

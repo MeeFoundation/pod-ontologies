@@ -81,7 +81,6 @@ LABELS = {
     str(PERSONA.hasWallet):                     "hasWallet",
     str(PERSONA.hasAnniversary):                "hasAnniversary",
     str(PERSONA.hasPhoto):                      "hasPhoto",
-    str(PERSONA.hasImageScan):                  "hasImageScan",
     # cco: entity classes (designators / identifiers)
     "https://w3id.org/cco-domains/cco/ent00000001":         "FullName",
     "https://w3id.org/cco-domains/cco/ent00000002":         "GivenName",
@@ -144,6 +143,9 @@ LABELS = {
     "https://w3id.org/cco-domains/cco/ont00001769":         "hasDecimalValue",
     "https://w3id.org/cco-domains/cco/ont00001863":         "usesMeasurementUnit",
     "https://w3id.org/cco-domains/cco/ont00001983":         "isRatioMeasurementOf",
+    "https://w3id.org/cco-domains/cco/ont00001938":         "represents",
+    "https://w3id.org/cco-domains/cco/ont00001069":         "RepresentationalICE",
+    "https://w3id.org/cco-domains/cco/ont00000189":         "Certificate",
     # BFO
     "http://purl.obolibrary.org/obo/BFO_0000038": "TemporalInterval",
     "http://purl.obolibrary.org/obo/BFO_0000115": "hasMemberPart",

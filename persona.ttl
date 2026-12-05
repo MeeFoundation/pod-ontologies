@@ -17,12 +17,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.28.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.29.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
-    dc:date "2026-11-28"^^xsd:date ;
-    owl:versionInfo "Version 4.28.0 - added p:hasMarriage, the thin link to other/marriages.ttl's marriages:MarriageRecord"@en ;
+    dc:date "2026-12-05"^^xsd:date ;
+    owl:versionInfo "Version 4.29.0 - p:PhysicalCard is an Information Bearing Artifact, carrier of the record it bears; removed p:hasImageScan"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -278,9 +278,14 @@ p:hasMarriage rdf:type owl:ObjectProperty ;
 #################################################################
 
 p:PhysicalCard rdf:type owl:Class ;
-    rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00000995> ;  # MaterialArtifact
+    rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00000798> ;  # Information Bearing Artifact (subclass of MaterialArtifact)
     rdfs:label "Physical Card"@en ;
-    rdfs:comment "A physical card (e.g. driver's license, health insurance card) carried in a wallet."@en .
+    rdfs:comment """A physical card (e.g. driver's license, health insurance card) carried in a wallet.
+                    An Information Bearing Artifact (cco:ont00000798): the card is the object, and the
+                    record printed on it — an identitydocuments:DriversLicense, say — is a separate
+                    individual the card is carrier of (BFO_0000101). A scan of the card is a
+                    sources:Image file that represents the card (other/sources.ttl's ontology-level
+                    comment), not a property of it."""@en .
 
 p:Wallet rdf:type owl:Class ;
     rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00000020> ;  # Container (subclass of MaterialArtifact)
@@ -318,12 +323,6 @@ p:hasWallet rdf:type owl:ObjectProperty ;
     rdfs:range p:Wallet ;
     rdfs:label "holds wallet"@en ;
     rdfs:comment "Links a Person to the physical wallet they carry."@en .
-
-p:hasImageScan rdf:type owl:DatatypeProperty ;
-    rdfs:domain p:PhysicalCard ;
-    rdfs:range xsd:anyURI ;
-    rdfs:label "has image scan"@en ;
-    rdfs:comment "A URI pointing to a scanned image of the physical (e.g. plastic, paper) card."@en .
 
 
 #################################################################

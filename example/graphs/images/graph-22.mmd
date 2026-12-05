@@ -10,23 +10,19 @@ flowchart TD
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n0303611a7c60[":Alice_DriversLicense\n(PhysicalDriversLicense)"]
-    nb98293d697a1[":Alice_Wallet\n(Wallet)"]
-    neecb76977951("file:///scans/alice-drivers-license.png"):::lit
-    nfe3c9ccef900[":Alice_HealthInsuranceCard\n(PhysicalHealthInsuranceCard)"]
-    nb1cfdd713e7a("file:///scans/alice-health-insurance-card.png"):::lit
-    n090977cab091[":Alice_PaymentCard\n(PhysicalPaymentCard)"]
-    n13a319213254[":Alice_SSNCard\n(PhysicalSocialSecurityCard)"]
-    n655e442e50be[":Self\n(Person)"]:::person
-    na70c13c4d01e("Alice"):::lit
+    n0c2d12bba2cb[":Alice_DriversLicense_Card\n(PhysicalDriversLicense)"]
+    n365b0586bf68[":Alice_Wallet\n(Wallet)"]
+    n35b73ad040a3[":Alice_HealthInsuranceCard\n(PhysicalHealthInsuranceCard)"]
+    n2762f0f0b529[":Alice_PaymentCard\n(PhysicalPaymentCard)"]
+    n0d00b883ca28[":Alice_SSNCard\n(PhysicalSocialSecurityCard)"]
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    nd5eb6d3eb5d9("Alice"):::lit
 
-    n0303611a7c60 -->|"continuantPartOf"| nb98293d697a1
-    n0303611a7c60 -->|"hasImageScan"| neecb76977951
-    nfe3c9ccef900 -->|"hasImageScan"| nb1cfdd713e7a
-    n090977cab091 -->|"continuantPartOf"| nb98293d697a1
-    n655e442e50be -->|"GivenName"| na70c13c4d01e
-    n655e442e50be -->|"hasWallet"| nb98293d697a1
-    n655e442e50be -->|"hasPhysicalCard"| nfe3c9ccef900
-    n655e442e50be -->|"hasPhysicalCard"| n13a319213254
-    n655e442e50be -->|"hasPhysicalCard"| n0303611a7c60
-    n655e442e50be -->|"hasPhysicalCard"| n090977cab091
+    n0c2d12bba2cb -->|"continuantPartOf"| n365b0586bf68
+    n2762f0f0b529 -->|"continuantPartOf"| n365b0586bf68
+    n61a8e87382f0 -->|"GivenName"| nd5eb6d3eb5d9
+    n61a8e87382f0 -->|"hasWallet"| n365b0586bf68
+    n61a8e87382f0 -->|"hasPhysicalCard"| n35b73ad040a3
+    n61a8e87382f0 -->|"hasPhysicalCard"| n0d00b883ca28
+    n61a8e87382f0 -->|"hasPhysicalCard"| n0c2d12bba2cb
+    n61a8e87382f0 -->|"hasPhysicalCard"| n2762f0f0b529

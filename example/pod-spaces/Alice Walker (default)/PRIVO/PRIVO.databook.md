@@ -13,7 +13,7 @@ description: >
   member is not one Alice's app mints on its behalf: :PRIVO_Site is typed service:ServiceProvider
   as well as service:WebsiteService, provided by the organization :PRIVO (PRIVO Inc.), which claims
   the member entry, as every service:ServiceProvider's organization does. The credential itself is
-  a file, privo-age-credential.json, listed on PRIVO's own graph (graph-103) and so claimed by
+  a file, privo-age-credential.json, held in PRIVO's own graph (graph-103) and so claimed by
   PRIVO Inc.; it is kept exactly as PRIVO Inc. issued and signed it. Alice's pod:Browser connector comes from podcat:IdVerification's
   template and holds no graph of its own.
 tpod:
@@ -28,8 +28,6 @@ tpod:
       shape: "pshapes:ContactInfoShape"
     - id: "http://www.example.org/tpod/graphs/graph-103"
       claimant: ":PRIVO"
-      file:
-        - "privo-age-credential.json"
       subject: ":PRIVO_Site"
       shape: "pshapes:ContactInfoShape"
   connector:
@@ -71,9 +69,9 @@ This graph is one of the pod's two required `member` entries — Alice's own bar
 
 #### Overview
 
-This graph is the other of the pod's two required `member` entries — PRIVO, the site that issued the credential, as `:PRIVO_Site`. It is typed two ways at once. As a `service:WebsiteService` it carries `service:siteDomain "privo.com"`, the key both credential flows match on: it is how the issuing flow found no existing pod for the site, and how the presenting flow later finds this one when it searches for a credential from a trusted issuer. As a `service:ServiceProvider` it carries `service:providedBy :PRIVO`, since PRIVO supports the Pod Interface natively, joining the pod and writing to it itself rather than having Alice's app mint a member on its behalf. Like every `service:ServiceProvider`, it is this entry's subject but not its claimant: the claims are PRIVO Inc.'s, the organization that also signed the credential this pod holds — the same pattern as `:BHS_Service` (graph 01) and `:Citibank_Service` (graph 27). No class in `service.ttl` is disjoint from any other, so the two types sit together without conflict.
+This graph is the other of the pod's two required `member` entries — PRIVO, the site that issued the credential, as `:PRIVO_Site`. It is typed two ways at once. As a `service:WebsiteService` it carries `service:siteDomain "privo.com"`, the key both credential flows match on: it is how the issuing flow found no existing pod for the site, and how the presenting flow later finds this one when it searches for a credential from a trusted issuer. As a `service:ServiceProvider` it carries `service:providedBy :PRIVO`, since PRIVO supports the Pod Interface natively, joining the pod and writing to it itself rather than having Alice's app mint a member on its behalf. Like every `service:ServiceProvider`, it is this entry's subject but not its claimant: the claims are PRIVO Inc.'s, the organization that also signed the credential this pod holds — the same pattern as `:BHS_Service` (graph 01) and `:Citibank_Service` (graph 27). No class in `service.ttl` is disjoint from any other, so the two types sit together without conflict. The credential itself is this graph's one file, `:PRIVO_Age_Credential` (`privo-age-credential.json`, in the pod's `_pod-files` folder), a `sources:Document` asserted here and so PRIVO Inc.'s claim, kept exactly as PRIVO Inc. issued and signed it.
 
-Like graph 96, this `member` graph declares `pshapes:ContactInfoShape` (required of every member graph by TTL-7) while carrying no `persona:Person` individual at all, so it is vacuously conformant; `shacl/service-shacl.ttl`'s `:WebsiteServiceShape` and `:ServiceProviderShape` are what validate its content.
+Like graph 96, this `member` graph declares `pshapes:ContactInfoShape` (required of every member graph by TTL-7) while carrying no `persona:Person` individual at all, so it is vacuously conformant; `shacl/service-shacl.ttl`'s `:WebsiteServiceShape` and `:ServiceProviderShape` are what validate its content, and `other/shacl/sources-shacl.ttl`'s `:SourceItemShape` its file.
 
 #### Graph
 
@@ -87,6 +85,7 @@ Like graph 96, this `member` graph declares `pshapes:ContactInfoShape` (required
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sources: <http://mee.foundation/ontologies/sources#> .
 
 :PRIVO_Site rdf:type owl:NamedIndividual ,
                      service:WebsiteService ,
@@ -99,4 +98,14 @@ Like graph 96, this `member` graph declares `pshapes:ContactInfoShape` (required
                 o:Organization ;
     rdfs:label "PRIVO Inc."@en ;
     o:hasWebsite "https://www.privo.com"^^xsd:anyURI .
+
+# ── The credential PRIVO issued: a file of this graph, so PRIVO Inc.'s claim ──
+
+:PRIVO_Age_Credential rdf:type owl:NamedIndividual ,
+                               sources:Document ;
+    rdfs:label "Alice Walker's PRIVO age-verification credential"@en ;
+    sources:fileName "privo-age-credential.json" ;
+    sources:mediaType "application/json" ;
+    sources:byteSize "886"^^xsd:nonNegativeInteger ;
+    sources:addedAt "2026-09-20T15:04:30Z"^^xsd:dateTime .
 ```

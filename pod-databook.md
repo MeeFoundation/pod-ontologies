@@ -40,9 +40,9 @@ a pod, and no pod folder sits inside another.
   `X.meta.md` is always hers: other members' meta notes never reach her copy, and so never appear.
   At runtime the meta note is app-internal, like the note, and projects into the member's own copy
   of the pod graph.
-- **A pod's files are the plain files inside its `_pod-files` folder, each listed by the graph that
-  claims it** (see [Files](#files)). At runtime they are app-internal, like the note, each a value
-  of `pod:file` in its graph.
+- **A pod's files are the plain files inside its `_pod-files` folder, each named by a source item
+  asserted in the graph that claims it** (see [Files](#files)). At runtime they are app-internal,
+  like the note, each a `sources:SourceItem` asserted in its graph.
 - **A pod's attachments are the plain files inside its optional `_attachment-files` folder,** present
   only in a pod that has attachments and listed nowhere (see [Attachments](#attachments)). Unlike a
   file, an attachment is no party's claim; it belongs to the pod and every member receives it. It is
@@ -101,9 +101,9 @@ the metadata about the pod itself; a pod's unstructured content sits beside it:
   written nothing in it. It is the holding member's own personal note about the pod and never
   reaches another member;
 - **the files** — the plain files inside the folder's own `_pod-files` subfolder, flat. Every pod
-  has that subfolder, empty or not. Each file is a claim by one graph, listed in that graph's entry
-  under `file:` (see [Files](#files)), so its claimant is that graph's `claimant`; a file travels
-  with the graph that holds it;
+  has that subfolder, empty or not. Each file is a claim by one graph, named by the source item
+  asserted in that graph's Turtle (see [Files](#files)), so its claimant is that graph's `claimant`;
+  a file travels with the graph that holds it;
 - **the attachments** — the plain files inside the folder's optional `_attachment-files` subfolder,
   flat, like email attachments. The subfolder is present only when the pod has attachments, and its
   contents are the part of a pod's folder that every member receives. No other subfolder is ever
@@ -115,10 +115,10 @@ Neither the note, the meta note nor the attachments are named or listed anywhere
 there is no note-filename field and no attachment manifest, the note is found by its name and the
 attachments by reading one optional folder, so attaching a file, so that every member gets it, is
 just putting it in `_attachment-files`. A file is different, because it is a claim and so belongs
-to a graph: it is listed in that graph's `file:` entry (see [Files](#files)), and adding one to a
-pod is putting the file in `_pod-files` and listing it. At runtime the same acts are ordinary app
-operations. `pod:file` is a real `pod.ttl` property, its values `sources:SourceItem`s, and
-`helpers/databook_graphs.py` emits one `pod:file` triple per listed name. `pod:attachment` is a real
+to a graph: a `sources:SourceItem` naming it is asserted in that graph's Turtle (see
+[Files](#files)), and adding one to a pod is putting the file in `_pod-files` and asserting its
+source item in the graph that claims it. At runtime the same acts are ordinary app operations.
+`pod:attachment` is a real
 `pod.ttl` property too, its values `sources:SourceItem`s, but the example DataBooks carry none of
 its triples: in this scaffolding the `_attachment-files` folder stands for it. `pod:Note` and `pod:Chat` are real
 `pod.ttl` tool classes, but no DataBook writes a tool node for either, and nothing writes a triple
@@ -340,7 +340,6 @@ a bare mapping rather than a one-item list. Sub-keys:
 | `claimant` | yes | Who is making the claim — see [`claimant` Vocabulary](#claimant-vocabulary) |
 | `subject` | yes | The party whose member entry this graph is — see [`subject` / `formTopic` Vocabulary](#subject--formtopic-vocabulary) |
 | `shape` | no | The `sh:NodeShape` CURIE the graph's content conforms to (`pod:shape`), e.g. `"pshapes:ContactInfoShape"`. May itself be a list where one graph's content satisfies several shapes at once. A graph with no `shape:` is skipped by the template validation pass |
-| `file` | no | A list of file names, each a file in the pod folder's `_pod-files` (`pod:file`) — see [Files](#files) |
 
 ### `tpod.tool` Entries
 
@@ -353,7 +352,7 @@ One entry per tool the pod carries; zero is the ordinary case. Always written as
 | `formTopic` | yes on a form | What the tool's content is about (`pod:formTopic`) — any resource IRI, stated once by the tool rather than repeated on each graph beneath it |
 | `graph` | yes on a form | A list of that tool's own graph entries, at least one |
 
-Each entry in `graph:` carries `id`, `claimant`, and optionally `shape` and `file`, exactly as a
+Each entry in `graph:` carries `id`, `claimant`, and optionally `shape`, exactly as a
 `tpod.member` entry does — but **never `subject`**: a tool graph's about-ness lives one level up, on the tool's
 single `formTopic`.
 
@@ -371,32 +370,38 @@ Always written as a list. Sub-keys, and no others — a connector holds no pod c
 
 ### Files
 
-A file is a claim, so it belongs to a graph: `pod:file` (domain `pod:CGraph`) links a graph to each
-file it holds, and the file's claimant is the graph's `claimant`. An attachment is the other kind of
-pod file: no party claims it, it belongs to the pod, and no graph lists it (see
-[Attachments](#attachments)). Both kinds of entry take the
-optional `file:` key, a YAML list of file names written exactly as they appear in the pod folder's
-`_pod-files`:
+A file is a claim, so it belongs to a graph: a graph's files are the `sources:SourceItem`
+individuals asserted in its own Turtle body, and each file's claimant is the graph's `claimant`.
+Nothing in the frontmatter lists them, and no `pod.ttl` property links a graph to its files:
+asserting the source item in the graph is what puts the file there, so a graph and its list of
+files can never disagree. An attachment is the other kind of pod file: no party claims it, it
+belongs to the pod, and no graph names it (see [Attachments](#attachments)).
 
-```yaml
-member:
-  - id: "http://www.example.org/tpod/graphs/graph-103"
-    claimant: ":PRIVO"
-    file:
-      - "privo-age-credential.json"
+```turtle
+:PRIVO_Age_Credential rdf:type owl:NamedIndividual ,
+                               sources:Document ;
+    sources:fileName "privo-age-credential.json" ;
+    sources:mediaType "application/json" ;
+    sources:byteSize "886"^^xsd:nonNegativeInteger ;
+    sources:addedAt "2026-09-20T15:04:30Z"^^xsd:dateTime .
 ```
 
-- **Which graph lists it.** A file about a form's topic is listed on that tool's graph; a file in a
-  pod with no form tool is listed on the claimant's member graph.
-- **One graph per file.** Every file in `_pod-files` is listed by exactly one graph in the pod's
-  DataBook, and every listed name exists there (integrity.md's YAML-12). The same file in two pods is
-  two files, one in each pod's folder, each claimed by the graph that lists it.
+- **Which graph holds it.** A file about a form's topic is asserted in that tool's graph; a file in
+  a pod with no form tool is asserted in the claimant's member graph.
+- **The bytes.** In this scaffolding the file's bytes sit in the pod folder's `_pod-files`, under
+  the name its `sources:fileName` gives. At runtime they are addressed by `sources:contentHash`.
+- **One graph per file.** Every file in `_pod-files` is named by exactly one source item in the pod's
+  DataBook, and every name a source item gives exists there (integrity.md's YAML-12). The same file
+  in two pods is two files, one in each pod's folder, each a separate source item in the graph that
+  claims it.
 - **Plain names.** A name is a file name with no path separator; `_pod-files` is flat. It holds no
   `.databook.md` and no subfolder.
-- **The IRI.** `helpers/databook_graphs.py` mints each listed file's IRI as
-  `<graph id>/file/<url-quoted name>`, scoped to the graph that lists it, and emits it as the
-  `pod:file` value. The `sources:SourceItem` individual carrying its metadata is not written in the
-  example DataBooks.
+- **The IRI.** A file's IRI is its source item's own locally minted IRI, like any other individual
+  in the graph (see [`:Self` and Locally-Minted IRIs](#self-and-locally-minted-iris)).
+- **Records and their carriers.** A scan of a paper document, or a verifiable credential, is a file
+  like any other; how it is linked to the record it pictures or carries is set out in
+  [Records, Paper Originals, Scans and Credentials](other-ontologies.md#records-paper-originals-scans-and-credentials)
+  in other-ontologies.md.
 
 ### Attachments
 
@@ -407,11 +412,11 @@ names it.
 - **Where it sits.** The plain files inside the pod folder's `_attachment-files`, flat. The folder is
   optional and present only when the pod has attachments; it is never the pod marker, and it holds no
   `.databook.md` and no subfolder.
-- **Unlisted.** There is no `file:` key and no manifest: the folder stands for `pod:attachment`, and
-  the example DataBooks carry none of its triples.
-- **Told apart from a file.** A file in `_pod-files` is listed by exactly one graph and so has a
-  claimant; a file in `_attachment-files` is listed by none and has none (integrity.md's YAML-12
-  covers `_pod-files` alone).
+- **Unlisted.** No graph names an attachment and there is no manifest: the folder stands for
+  `pod:attachment`, and the example DataBooks carry none of its triples.
+- **Told apart from a file.** A file in `_pod-files` is named by exactly one graph's source item and
+  so has a claimant; a file in `_attachment-files` is named by none and has none (integrity.md's
+  YAML-12 covers `_pod-files` alone).
 - **Block links.** A block link to an attachment resolves by the IRI of its `sources:SourceItem`.
 
 ## Graph Ids and Named Graphs
@@ -736,8 +741,8 @@ no example note contains one.
 
 What a block link resolves by is settled: every kind of target has an IRI of its own — a tool its
 `id` (see [Tool Ids](#tool-ids)), a graph its `id` (see
-[Graph Ids and Named Graphs](#graph-ids-and-named-graphs)), a file the IRI a `file:` entry mints
-under its graph (see [Files](#files)), and an attachment the IRI of its `sources:SourceItem`
+[Graph Ids and Named Graphs](#graph-ids-and-named-graphs)), a file the IRI of its source item,
+asserted in its graph (see [Files](#files)), and an attachment the IRI of its `sources:SourceItem`
 individual (see [Attachments](#attachments)). What is open is only whether the scaffolding should carry a
 block-link syntax of its own, so that an example note can exercise one; nothing needs it yet.
 
@@ -792,11 +797,11 @@ this repo a path relative to the pod's own folder is the scaffolding form of exa
 
 ### How a tool's own files are told apart from the user's
 
-A pod's files are the `pod:file` values in its graphs, each claimed by its graph's claimant and shown
+A pod's files are the source items asserted in its graphs, each claimed by its graph's claimant and shown
 in the Files area, and its attachments are the unclaimed files every member receives, shown in the
 Attachments area. That is the whole definition of both. But a canvas's backing image is not
 something the user added, and showing it alongside the files and attachments they did misrepresents
-it. So a tool's own files need a disposition of their own: neither `pod:file` values nor
+it. So a tool's own files need a disposition of their own: neither files of a graph nor
 attachments, and not shown in either area at all.
 
 Because a pod's content is app-internal, the app can simply hold a tool's blobs apart from the

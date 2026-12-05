@@ -85,7 +85,7 @@ them too.
 |---|---|
 | Every `*.ttl` ontology — `persona.ttl`, `pod.ttl`, `pod-categories.ttl`, `pod-category-templates.ttl`, `service.ttl`, `organization.ttl`, and every `other/`, `persona-ext/` and `pod-category-ext/` peer file (possibly expressed differently in the app) | Every `*.databook.md` file, and the whole format specified in [pod-databook.md](pod-databook.md) |
 | Every `**/shacl/*.ttl` shapes file | The `example/pod-spaces/` directory, and every folder in it |
-| The concepts the ontologies model — pods, members, owners, tools, graphs, categories, tags, notes, attachments, files, chat | Pods as folders, one per pod, grouped in one folder per pod space, no pod folder inside another; the `_pod-files` marker, each file listed by the graph that claims it; the optional `_attachment-files` folder, unlisted; folder notes named after their folder, with no file for an empty note; the filename convention |
+| The concepts the ontologies model — pods, members, owners, tools, graphs, categories, tags, notes, attachments, files, chat | Pods as folders, one per pod, grouped in one folder per pod space, no pod folder inside another; the `_pod-files` marker, each file named by a source item asserted in the graph that claims it; the optional `_attachment-files` folder, named by no graph; folder notes named after their folder, with no file for an empty note; the filename convention |
 | The app-level rules in [app-behavior.md](app-behavior.md) — lifecycle, sharing, permissions, naming, tagging | The `helpers/` scripts, and the [integrity.md](integrity.md) checks that read the files and folders on disk |
 
 The scaffolding is genuinely useful and is not going away before the app arrives: it is how the

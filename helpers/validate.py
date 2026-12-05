@@ -219,6 +219,7 @@ BASE_ONTOLOGY_FILES = [
     "other/medical-appointments.ttl", "other/service-accounts.ttl",
     "other/banking.ttl", "other/residences.ttl", "other/itineraries.ttl",
     "other/education.ttl", "other/marriages.ttl", "other/mentions.ttl",
+    "other/sources.ttl",
     "persona-ext/directory-profile.ttl",
     "organization.ttl", "service.ttl",
 ] + sorted(glob.glob("pod-category-ext/*.ttl"))
@@ -236,14 +237,18 @@ BASE_ONTOLOGY_FILES = [
 # pod-category-templates.ttl's 107.
 TEMPLATE_PASS_ONTOLOGY_FILES = BASE_ONTOLOGY_FILES + ["pod-category-templates.ttl"]
 
-# The four general shapes files the pod pass runs, all at once. The
+# The general shapes files the pod pass runs, all at once. The
 # per-template *-shacl.ttl files are deliberately absent: they target
 # document/account classes and are the template pass's business.
+# other/shacl/sources-shacl.ttl is here rather than there: its shapes are
+# companion shapes for the files (sources:SourceItem individuals) and
+# extractions any graph may carry, whatever its own form shape.
 POD_SHAPES_FILES = [
     "shacl/pod-shacl.ttl",
     "shacl/persona-shacl.ttl",
     "shacl/organization-shacl.ttl",
     "shacl/service-shacl.ttl",
+    "other/shacl/sources-shacl.ttl",
 ]
 
 TARGET_PROPS = [SH.targetClass, SH.targetNode, SH.targetObjectsOf, SH.targetSubjectsOf]
@@ -270,7 +275,7 @@ def build_base(out_path, files):
 
 
 def build_pod_shapes():
-    """Merge the four general shapes files into one, dropping owl:imports so
+    """Merge the general shapes files into one, dropping owl:imports so
     nothing tries to resolve an ontology IRI over the network (the same
     removal scope_shape already makes for a single per-template file)."""
     g = Graph()

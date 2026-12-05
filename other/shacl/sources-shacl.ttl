@@ -11,8 +11,8 @@
 
 <http://mee.foundation/ontologies/sources/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/sources> ;
-    owl:versionIRI <http://mee.foundation/ontologies/sources/shapes/1.0.0> ;
-    dc:date "2026-10-01"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/sources/shapes/1.1.0> ;
+    dc:date "2026-12-05"^^xsd:date ;
     rdfs:label "Sources SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating the source items and extractions defined in
                     other/sources.ttl, the ontology it validates.
@@ -237,4 +237,38 @@
         sh:path sources:derivedBy ;
         sh:class sources:Extraction ;
         sh:message "Every sources:derivedBy value must be a sources:Extraction."@en
+    ] .
+
+
+#################################################################
+#  AuthoritativeSource Shape
+#  Targets every subject of sources:authoritativeSource, whatever its
+#  class. At most one value, an IRI naming one of the subject's own
+#  carriers (BFO_0000101, is carrier of) — the paper original or card,
+#  or a credential file — never a scan, which carries only a picture of
+#  the paper. The carrier condition relates two paths, which core SHACL
+#  cannot express, so it is a SPARQL-based constraint.
+#################################################################
+
+:AuthoritativeSourceShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf sources:authoritativeSource ;
+    sh:message "A record has at most one sources:authoritativeSource, and it must be one of the record's own carriers."@en ;
+
+    sh:property [
+        sh:path sources:authoritativeSource ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "A record may have at most one sources:authoritativeSource, an IRI."@en
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A record's sources:authoritativeSource must be carrier of (BFO_0000101) that record."@en ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <http://mee.foundation/ontologies/sources#authoritativeSource> ?value .
+                FILTER NOT EXISTS { ?value <http://purl.obolibrary.org/obo/BFO_0000101> $this }
+            }
+        """
     ] .

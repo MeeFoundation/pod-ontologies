@@ -177,7 +177,7 @@ This section describes the classes defined in `other/identity-documents.ttl` tha
 
 One designator class rounds the ontology out: `idoc:GenderMarker` (subclass of CCO Designative Name) — the gender marker as it appears on a document (`'M'`, `'F'`, `'X'`), attached to an `idoc:Passport` via `designated by`. It is the only document designator this project mints itself; a driver's license number, passport number, place of birth, issuing jurisdiction, and issue date all reuse CCO's own `ent00000065`–`ent00000069` directly.
 
-A scan or image of the paper document or card belongs in a graph's files (`pod:file`), not among the document's values, or in the pod's attachments (`pod:attachment`) when no party claims it. This is distinct from `p:hasPhoto` on a driver's license or passport, which is one of the document's values: the URI of the holder's portrait printed on it.
+An `idoc:IdentityDocument` is a CCO Descriptive Information Content Entity (`cco:ont00000853`): the record, the set of claims, not the paper or plastic that carries it. The paper original or card and any verifiable credential carry it, a scan of the paper pictures the paper, and one of the carriers is the record's authoritative source; see [Records, Paper Originals, Scans and Credentials](#records-paper-originals-scans-and-credentials). A scan or a credential sits in a graph as one of its files, or in the pod's attachments (`pod:attachment`) when no party claims it. This is distinct from `p:hasPhoto` on a driver's license or passport, which is one of the document's values: the URI of the holder's portrait printed on it.
 
 ### Identity Documents Ontology Files
 
@@ -361,7 +361,7 @@ The Marriages ontology (`other/marriages.ttl`) is a small `other/` peer ontology
 
 The record models the document as it is issued in the United States. A marriage license is issued under the law of one state, usually by a county clerk on the state's behalf. Once the marriage is solemnized and the signed license returned, the registrar records it, and the same document — or a certified copy of it — is the marriage certificate; many states print both on one form. So a single `marriages:MarriageRecord` carries the license fields, the ceremony fields and the recording fields together, rather than there being a license class and a certificate class to keep in step.
 
-The marriage itself is a CCO Married stasis (`cco:ont00000895`) and the ceremony a CCO Wedding act (`cco:ont00000725`). Neither is instantiated: the record carries what the document says as flat values, the same choice `ma:MedicalAppointmentRecord` makes for an appointment. A scan of the paper license or certificate belongs in a graph's files (`pod:file`), not among the record's values, or in the pod's attachments (`pod:attachment`) when no party claims it.
+The marriage itself is a CCO Married stasis (`cco:ont00000895`) and the ceremony a CCO Wedding act (`cco:ont00000725`). Neither is instantiated: the record carries what the document says as flat values, the same choice `ma:MedicalAppointmentRecord` makes for an appointment. The record is itself a CCO Descriptive Information Content Entity (`cco:ont00000853`), carried by the certified paper copy and pictured by any scan of it, exactly as an identity document is (see [Records, Paper Originals, Scans and Credentials](#records-paper-originals-scans-and-credentials)). A scan sits in a graph as one of its files, or in the pod's attachments (`pod:attachment`) when no party claims it.
 
 It backs `podcat:MarriageLicense`, narrower than `podcat:State`, whose template declares a form tool governed by `marriageshapes:MarriageRecordShape`.
 
@@ -444,11 +444,11 @@ A name on a record is made a mention only where the party is one the user could 
 
 ## Sources Ontology
 
-The Sources ontology (`other/sources.ttl`) is a small `other/` peer ontology for content a person merely *has* in unstructured form — a photo, a scan, a PDF, a pasted block of text, a video — rather than *is*. Every other ontology here models data that is already structured. People rarely bring data that way: they bring a photo of a passport, a PDF of a lease, a pasted confirmation email, and the structured record is something that can in principle be read out of it afterwards, by them or by an agent. This file names that unstructured starting point, a **source item**, and the act of reading structure out of it, an **extraction**, so that a structured record can say what it came from.
+The Sources ontology (`other/sources.ttl`) is a small `other/` peer ontology for content a person merely *has* in unstructured form — a photo, a scan, a PDF, a pasted block of text, a video — rather than *is*. Every other ontology here models data that is already structured. People rarely bring data that way: they bring a photo of a passport, a PDF of a lease, a pasted confirmation email, and the structured record is something that can in principle be read out of it afterwards, by them or by an agent. This file names that unstructured starting point, a **source item**, the act of reading structure out of it, an **extraction**, and which source wins when they disagree, the **authoritative source**, so that a structured record can say what it came from.
 
 The metadata a source item carries is the metadata the app and the PDN already keep for any file: a pod file has a file name, a media type, and pre-extracted text that is either present or marked unread, and at the PDN layer it is an opaque, immutable payload addressed by its BLAKE3 content hash. Nothing here models OCR, transcription or document conversion themselves — only their result (`sources:extractedText`) and their record (`sources:Extraction`).
 
-`sources:SourceItem` is the range of two `pod.ttl` properties (see [Pod Properties](README.md#pod-properties) and [Graphs](README.md#graphs)): `pod:attachment`, by which a pod links to each of the unclaimed files every member receives, and `pod:file`, by which a graph links to each of its files, the file being a claim by that graph's `pod:claimant`. `persona.ttl` carries no thin `hasX` link into this file: a source item is reached from the pod or graph that holds it, or from the content derived from it, never from the person directly.
+A source item reaches a pod in one of two ways (see [Graphs](README.md#graphs) and [Pod Properties](README.md#pod-properties)). Asserted in a graph's own content, it is one of that graph's files, a claim by the graph's `pod:claimant`. Linked from the pod by `pod:attachment`, whose range it is, it is one of the unclaimed files every member receives. `persona.ttl` carries no thin `hasX` link into this file: a source item is reached from the pod or graph that holds it, or from the content derived from it, never from the person directly.
 
 Throughout this section, `sources:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/sources#`).
 
@@ -481,13 +481,35 @@ Throughout this section, `sources:` is both the file's real Turtle prefix and it
 - `sources:confidence` — how sure the extractor was of the result as a whole, an `xsd:decimal` from 0 to 1. Normally present only for `"ocr"` and `"llm"`.
 - `sources:derivedBy` — links **any** structured content individual (an `idoc:Passport`, a `pets:Pet`, a `p:Person`'s contact details) to the `sources:Extraction` that produced it, 0..N. No `rdfs:domain`, for the same reason `p:hasPhoto` has none. Pointing from the derived record to the extraction, rather than the reverse, lets an existing record gain a provenance link while the immutable source item never changes.
 
+**Authority property:**
+
+- `sources:authoritativeSource` — links a structured record to the one carrier of it that wins when its carriers disagree, or when the record's own values disagree with them. At most one value, always one of the record's own carriers (`is carrier of`), never a scan. Range CCO's Information Bearing Artifact (`cco:ont00000798`), which covers both a paper original or card and a source item; no `rdfs:domain`, as for `sources:derivedBy`. Separate from `sources:derivedBy`, which records what the values were read from rather than what decides between them.
+
 **Possible addition:** `sources:WebLink` — a URL or a saved web page brought as a source (`podcat:Information` already names web links among its contents). Not defined yet: nothing in the app ingests one, and it would first need reconciling with `p:WebURL`, which is a person's own web address rather than a source.
+
+### Records, Paper Originals, Scans and Credentials
+
+A government document reaches the app in one of two ways, and one pattern covers both. Every term in it is CCO or BFO except `sources:authoritativeSource`.
+
+| Node | Typed as | Linked by |
+|---|---|---|
+| The **record** — the set of claims, e.g. an `idoc:DriversLicense` or a `marriages:MarriageRecord` | a CCO Descriptive Information Content Entity (`cco:ont00000853`) | `sources:derivedBy` → its extraction; `sources:authoritativeSource` → one of its carriers |
+| The **paper original or card** | `p:PhysicalCard` or a CCO Certificate (`cco:ont00000189`), both Information Bearing Artifacts | `is carrier of` (`BFO_0000101`) → the record |
+| A **verifiable credential** file | `sources:Document` | `is carrier of` → the record |
+| A **scan** or photo of the paper | `sources:Image` or `sources:Document` | `is carrier of` → a Representational ICE (`cco:ont00001069`) that `represents` (`cco:ont00001938`) the paper |
+
+The record is generically dependent: BFO lets the same content be carried by many artifacts at once, which is exactly the relation between a license, its plastic card and the credential the issuer signed. A scan is related differently. What it carries is a picture, so it carries content that represents the paper by visual isomorphism, CCO's own case for `represents`, and it never carries the record itself. The paper is modelled as its own individual, not left implicit behind its scan, so that facts about the object, such as where it is kept, have somewhere to go.
+
+- **Paper is authoritative** when the person has only the paper. They scan or photograph it, and the app reads the record's values off the scan by OCR, or they type them in: a `sources:Extraction` with method `"ocr"` or `"manual"`, `sources:extractedFrom` the scan. The record's `sources:authoritativeSource` is the paper.
+- **The credential is authoritative** when an authority issues a signed verifiable credential and a paper copy. The credential file is kept bit for bit, so its signature still verifies, and the app parses the record's values from it: an extraction with method `"parser"`, `sources:extractedFrom` the credential. The record's `sources:authoritativeSource` is the credential; the paper copy and any scan of it corroborate it but decide nothing.
+
+The scan and the credential are both files of the graph holding the record, and so claims by that graph's claimant. For worked examples of both cases, see [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
 
 ### Sources Ontology Files
 
 - **`other/sources.ttl`** — Defines the classes and properties above. Carries no `owl:imports`; `p:Person`, `s:Service` and the CCO classes are referenced by name.
-- **`other/shacl/sources-shacl.ttl`** — `:SourceItemShape` (the constraints common to every kind, targeting all four concrete classes by name), `:ImageShape`, `:TextBlobShape` and `:VideoShape` (what each kind narrows), `:ExtractionShape`, and `:DerivedByShape` (every `sources:derivedBy` value is a `sources:Extraction`). None is a form shape — a source item describes a file, not a form a person fills in — so none appears in README.md's [Form Shapes](README.md#form-shapes).
+- **`other/shacl/sources-shacl.ttl`** — `:SourceItemShape` (the constraints common to every kind, targeting all four concrete classes by name), `:ImageShape`, `:TextBlobShape` and `:VideoShape` (what each kind narrows), `:ExtractionShape`, `:DerivedByShape` (every `sources:derivedBy` value is a `sources:Extraction`), and `:AuthoritativeSourceShape` (at most one `sources:authoritativeSource`, and it must be carrier of the record that names it, checked by a SPARQL constraint). None is a form shape — a source item describes a file, not a form a person fills in — so none appears in README.md's [Form Shapes](README.md#form-shapes).
 
 ### Sources Ontology Validation
 
-`other/shacl/sources-shacl.ttl` is a companion shape set: apply it in addition to a graph's own form shape whenever that graph also carries `sources:` individuals, the way `shacl/persona-shacl.ttl` is applied alongside the identity-document shapes. See [Validation](example.md#validation).
+`other/shacl/sources-shacl.ttl` is a companion shape set: apply it in addition to a graph's own form shape whenever that graph also carries `sources:` individuals, the way `shacl/persona-shacl.ttl` is applied alongside the identity-document shapes. `helpers/validate.py` runs it in every pod's pod pass. See [Validation](example.md#validation).

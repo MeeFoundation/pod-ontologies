@@ -5,7 +5,7 @@ type: pod-databook
 version: 1.4.0
 created: 2026-08-03
 description: >
-  Pod DataBook for the "Fred Flintstone" pod (category tag: podcat:Others). It is a two-member pod with two members about :Fred_Flintstone and :Self, and a pod:Contacts connector that syncs Fred with Alice's Apple Contacts. Alice's own graph (graph-29) lists two files, file 1.md and file 2.md, claims she makes; the pod also carries two attachments, attachment 1.md and attachment 2.md, which no party claims and every member receives.
+  Pod DataBook for the "Fred Flintstone" pod (category tag: podcat:Others). It is a two-member pod with two members about :Fred_Flintstone and :Self, and a pod:Contacts connector that syncs Fred with Alice's Apple Contacts. Alice's own graph (graph-29) holds two files, file 1.md and file 2.md, claims she makes; the pod also carries two attachments, attachment 1.md and attachment 2.md, which no party claims and every member receives.
 tpod:
   categoryTag:
     - "podcat:Others"
@@ -22,9 +22,6 @@ tpod:
       shape: "pshapes:ContactInfoShape"
     - id: "http://www.example.org/tpod/graphs/graph-29"
       claimant: ":Self"
-      file:
-        - "file 1.md"
-        - "file 2.md"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
   connector:
@@ -39,7 +36,7 @@ tpod:
 
 #### Overview
 
-This graph captures Alice Walker's self-claimed persona in her 1:1 relationship with Fred Flintstone. It records the name Alice presents to Fred and her social network link to him. Alice is the claimant.
+This graph captures Alice Walker's self-claimed persona in her 1:1 relationship with Fred Flintstone. It records the name Alice presents to Fred and her social network link to him, and holds two files, `file 1.md` and `file 2.md` (in the pod's `_pod-files` folder), each a `sources:Document` asserted here and so a claim Alice makes. Alice is the claimant.
 
 #### Graph
 
@@ -52,6 +49,8 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sources: <http://mee.foundation/ontologies/sources#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
@@ -80,6 +79,22 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
                              cco:ont00001183 ;  # Social Network
     rdfs:label "Alice Walker's Fred connection"@en ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Fred_Flintstone .  # has member part
+
+# ── Files: source items asserted in this graph, so claims Alice makes ───
+
+:Alice_Fred_File_1 rdf:type owl:NamedIndividual ,
+                            sources:Document ;
+    sources:fileName "file 1.md" ;
+    sources:mediaType "text/markdown" ;
+    sources:byteSize "0"^^xsd:nonNegativeInteger ;
+    sources:addedAt "2026-12-05T10:00:00-05:00"^^xsd:dateTime .
+
+:Alice_Fred_File_2 rdf:type owl:NamedIndividual ,
+                            sources:Document ;
+    sources:fileName "file 2.md" ;
+    sources:mediaType "text/markdown" ;
+    sources:byteSize "0"^^xsd:nonNegativeInteger ;
+    sources:addedAt "2026-12-05T10:00:00-05:00"^^xsd:dateTime .
 ```
 
 <a id="graph-31"></a>

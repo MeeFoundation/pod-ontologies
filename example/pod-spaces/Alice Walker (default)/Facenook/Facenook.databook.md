@@ -12,7 +12,7 @@ description: >
   pod had a member whose service:siteDomain was facenook.com, so her app created this one; its
   classifier was not confident what kind of company the site was, so it gave the pod the general
   category tag podcat:Companies. The app then found the credential PRIVO had issued in the PRIVO pod, copied
-  it here bit for bit as a file, privo-age-credential.json, listed on her own form-tool graph
+  it here bit for bit as a file, privo-age-credential.json, held in her own form-tool graph
   (graph-106) and so claimed by her, its issuer's signature still verifying, and presented it to
   facenook.com through the browser extension. A two-member pod: Alice (graph-104) and
   :Facenook_Site, the service:WebsiteService her app minted for the site (graph-105), claimed by
@@ -41,8 +41,6 @@ tpod:
       graph:
         - id: "http://www.example.org/tpod/graphs/graph-106"
           claimant: ":Self"
-          file:
-            - "privo-age-credential.json"
           shape: "sashapes:ServiceAccountShape"
   connector:
     - id: "http://www.example.org/tpod/connectors/connector-01"
@@ -109,7 +107,7 @@ Like graph 103, it declares `pshapes:ContactInfoShape` while carrying no `person
 
 #### Overview
 
-This graph captures Alice's basic claim about her Facenook account itself — the sole graph of the form tool `podcat:Companies`' template declares, whose `formTopic: ":Alice_Facenook_Account"` is what the pod's derived subject resolves to (see integrity.md's YAML-4). Typed `serviceaccounts:ServiceAccount`, also multi-typed `cco:ent00000033` (Online Service Account), and validated by `other/shacl/service-accounts-shacl.ttl`'s `:ServiceAccountShape` — the same pattern the Google, ATT and Arca pods use. It records the service name, her username, the service URI, and her password. `:Self` carries `cco:ent00000045` (holds user account) to `:Alice_Facenook_Account`, closing the loop from the Person side.
+This graph captures Alice's basic claim about her Facenook account itself — the sole graph of the form tool `podcat:Companies`' template declares, whose `formTopic: ":Alice_Facenook_Account"` is what the pod's derived subject resolves to (see integrity.md's YAML-4). Typed `serviceaccounts:ServiceAccount`, also multi-typed `cco:ent00000033` (Online Service Account), and validated by `other/shacl/service-accounts-shacl.ttl`'s `:ServiceAccountShape` — the same pattern the Google, ATT and Arca pods use. It records the service name, her username, the service URI, and her password. `:Self` carries `cco:ent00000045` (holds user account) to `:Alice_Facenook_Account`, closing the loop from the Person side. The graph also holds one file, `:Alice_Facenook_Age_Credential_Copy` (`privo-age-credential.json`, in the pod's `_pod-files` folder): the copy of PRIVO's credential the app made during the presenting flow, a `sources:Document` asserted here and so Alice's claim, bit for bit the same as the one in the PRIVO pod, its issuer's signature still verifying.
 
 #### Graph
 
@@ -124,6 +122,7 @@ This graph captures Alice's basic claim about her Facenook account itself — th
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix serviceaccounts: <http://mee.foundation/ontologies/service-accounts#> .
+@prefix sources: <http://mee.foundation/ontologies/sources#> .
 
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
@@ -138,4 +137,14 @@ This graph captures Alice's basic claim about her Facenook account itself — th
     serviceaccounts:hasPassword "Alice#Facenook2026!" .   # has password
 
 :Self <https://w3id.org/cco-domains/cco/ent00000045> :Alice_Facenook_Account .  # holds user account
+
+# ── Alice's copy of PRIVO's credential: a file of this graph, so her claim ──
+
+:Alice_Facenook_Age_Credential_Copy rdf:type owl:NamedIndividual ,
+                                             sources:Document ;
+    rdfs:label "Alice Walker's copy of her PRIVO age-verification credential"@en ;
+    sources:fileName "privo-age-credential.json" ;
+    sources:mediaType "application/json" ;
+    sources:byteSize "886"^^xsd:nonNegativeInteger ;
+    sources:addedAt "2026-10-02T19:12:00Z"^^xsd:dateTime .
 ```

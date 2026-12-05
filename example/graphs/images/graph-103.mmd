@@ -12,9 +12,18 @@ flowchart TD
 
     n24f574b83b2d[":PRIVO\n(Organization)"]:::org
     n9fb725062899("https://www.privo.com"):::lit
+    ne750276c5cbd[":PRIVO_Age_Credential\n(Document)"]
+    ncc10dc3c2f91("privo-age-credential.json"):::lit
+    nca3f1f20ecf5("application/json"):::lit
+    n465bda2a7dc1("886"):::lit
+    n5655480cfe92("2026-09-20T15:04:30+00:00"):::lit
     nc40f7431e445[":PRIVO_Site\n(WebsiteService)"]:::service
     n29a0d308068c("privo.com"):::lit
 
     n24f574b83b2d -->|"hasWebsite"| n9fb725062899
+    ne750276c5cbd -->|"fileName"| ncc10dc3c2f91
+    ne750276c5cbd -->|"mediaType"| nca3f1f20ecf5
+    ne750276c5cbd -->|"byteSize"| n465bda2a7dc1
+    ne750276c5cbd -->|"addedAt"| n5655480cfe92
     nc40f7431e445 -->|"siteDomain"| n29a0d308068c
     nc40f7431e445 -->|"providedBy"| n24f574b83b2d

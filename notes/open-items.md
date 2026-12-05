@@ -121,7 +121,7 @@ Should a birth certificate form gain the parents' names, decide whether they bec
 
 ## Files and attachments
 
-Raised 2026-12-05 with the split between a graph's claimed `pod:file` values and a pod's unclaimed `pod:attachment` values ([2026-12-05-files-and-attachments.md](2026-12-05-files-and-attachments.md)).
+Raised 2026-12-05 with the split between a graph's claimed `pod:file` values and a pod's unclaimed `pod:attachment` values ([2026-12-05-file-valued-claims-vs-attachments.md](2026-12-05-file-valued-claims-vs-attachments.md)).
 
 ### 1. Choosing a file or an attachment for a loose file
 

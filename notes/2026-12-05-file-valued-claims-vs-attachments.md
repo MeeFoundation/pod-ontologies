@@ -1,4 +1,4 @@
-# Files and Attachments
+# File-valued Claims vs. Attachments
 
 *Elepod pod ontology — concept summary, 2026-12-05*
 

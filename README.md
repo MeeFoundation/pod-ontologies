@@ -431,7 +431,7 @@ Every fact in a pod is a claim: a `pod:CGraph` carries one `pod:claimant`, and e
 | How it is held | a `sources:SourceItem` asserted in a `pod:CGraph` (a `pod:MemberGraph` or a `pod:FormGraph`) | `pod:attachment`, on `pod:Pod` |
 | Claimant | the graph's `pod:claimant` | none |
 | Who receives it | whoever holds the graph it is a value in | every member of the pod |
-| Shown in | the **Files area**, each file with its claimant | the **Attachments area** |
+| Shown in | the **Files area** | the **Attachments area** |
 | Described as | `sources:SourceItem` | `sources:SourceItem` |
 
 - **A file is a claim.** Its claimant is the claimant of the graph that holds it, so a file has no attribution property of its own. A file about a form's topic sits in that tool's `pod:FormGraph`, beside the values it backs, so the record and the image of the paper come from the same claimant and travel together. A file in a pod with no form tool sits in the claimant's own `pod:MemberGraph`.

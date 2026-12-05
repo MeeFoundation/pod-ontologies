@@ -15,7 +15,7 @@ A credential such as a driver's license, a passport, a birth certificate or a ma
 | How it is held | a `sources:SourceItem` asserted in a `pod:CGraph`'s own content (a `pod:MemberGraph` or a `pod:FormGraph`) | `pod:attachment` on `pod:Pod` |
 | Claimant | the graph's `pod:claimant` | none |
 | Who receives it | whoever holds the graph it is asserted in | every member of the pod |
-| Shown in | the Files area, each file with its claimant | the Attachments area |
+| Shown in | the Files area | the Attachments area |
 | Immutable | yes: a correction is a new item | yes: a correction is a new item |
 
 - **A file is a source item asserted in a graph.** No property lists a graph's files: asserting the item there is what makes it one, so a graph and its list of files can never disagree. There is no `pod:file` property. The graph's `pod:claimant` is the file's claimant. A file about a form's topic is asserted in that tool's `pod:FormGraph`; a file in a pod with no form tool in the claimant's `pod:MemberGraph`.

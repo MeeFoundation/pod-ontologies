@@ -63,7 +63,7 @@ The driver's license card is the same individual the Things pod (graph 22) puts 
 
 [Graph 79](<../example/pod-spaces/Alice Walker (default)/Drivers License/Drivers License.databook.md#graph-79>) shows every part of the pattern at once. The California DMV issued Alice's license twice over, as a signed verifiable credential and as a plastic card, and she also photographed the card.
 
-![Graph 79: Alice's driver's license, its credential, card and photo](../example/graphs/images/graph-79.png)
+<p align="center"><img src="../example/graphs/images/graph-79.png" alt="Graph 79: Alice's driver's license, its credential, card and photo"></p>
 
 Reading the diagram:
 

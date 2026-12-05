@@ -59,6 +59,61 @@ The record is a CCO Descriptive Information Content Entity (`idoc:IdentityDocume
 
 The driver's license card is the same individual the Things pod (graph 22) puts in Alice's wallet: graph 22 says where the card is kept, graph 79 what it carries. Every file in the example pods is now a typed source item in its graph: also PRIVO's credential (graph 103), Alice's copy of it (graph 106), and Fred's `file 1.md` and `file 2.md` (graph 29). Attachments are still named only by their folder.
 
+## The carrier pattern
+
+### Three kinds of thing
+
+The pattern is BFO's standard information-entity pattern, applied without change. It keeps apart three kinds of thing that ordinary speech calls "the driver's license":
+
+- **The content**: what the license says, its set of claims. In BFO this is a *generically dependent continuant*: it depends on some bearer to exist, but on no particular one, so the same content can be borne by many bearers at once and survives the loss of any one of them. CCO calls it an Information Content Entity. The record is a *Descriptive* ICE (`cco:ont00000853`), since it describes a person. `idoc:IdentityDocument` and `marriages:MarriageRecord` are now subclasses of it, which is what the existing comment on `idoc:DriversLicense` ("this class models the identity data the license claims") already meant.
+- **A bearer**: a thing the content is written on. CCO calls it an Information Bearing Artifact (`cco:ont00000798`). The plastic card is one (`p:PhysicalCard`, now a subclass of it), and so is a paper certificate (CCO's own Certificate, `cco:ont00000189`). A file is one too: `sources:SourceItem` was already a subclass.
+- **The link** between them is BFO's `is carrier of` (`BFO_0000101`), defined as "*c* generically depends on *b*".
+
+Given that, a verifiable credential is just another bearer of the same content. The card and the credential each carry the license, as two printed copies of a book each carry its text. Nothing new is needed to say so.
+
+### Why a scan is different
+
+A scan is a bearer too, but not of the license's content. Its pixels are a picture of the card, and what a picture carries is content *about* the thing photographed. CCO has a relation for exactly this: `represents` (`cco:ont00001938`). It holds between a Representational ICE (`cco:ont00001069`) and the entity it is about "in virtue of there existing an isomorphism between characteristics of [its carrier] and [the entity]", and CCO's own scope note names "encoding processes for images". So a scan is carrier of a Representational ICE that represents the paper or card, written as a blank node because nothing else refers to it.
+
+Two things follow:
+
+- **A scan never carries the record.** Text read off a scan is evidence of what the paper says, not the paper's content itself. That is why the scan is linked to the record only through an extraction (`sources:extractedFrom`), never by `is carrier of`.
+- **The paper has to be an individual of its own.** The scan's picture must represent *something*, and that something is the physical object. Modeling it also gives facts about the object somewhere to go: the wallet it sits in, by `continuant part of`, and in time a safe or a drawer (open item 6).
+
+### Provenance and authority are separate questions
+
+Two different questions get asked of a record, and each has its own property:
+
+| Question | Property | Points at |
+|---|---|---|
+| What were these values read from, how, by whom and when? | `sources:derivedBy` → `sources:Extraction` (`extractedFrom`, `extractionMethod`, `extractedBy`, `extractedAt`, `confidence`) | the scan or the credential the values came from |
+| If the carriers disagree, or the record disagrees with them, which one wins? | `sources:authoritativeSource` | one of the record's own carriers |
+
+They usually agree but need not. A record might be OCR'd from a scan of a paper copy while the issuer's signed credential is still the authority. Both properties point from the record outward, so an existing record can gain provenance or authority without any file, which is immutable, ever changing.
+
+The authority rule follows from what can be checked. A credential's signature can be verified, so when an issuer provides one it outranks paper. When there is only paper, the paper is the original, and the scan of it is only the app's evidence of it.
+
+### What is enforced
+
+`:AuthoritativeSourceShape` in `other/shacl/sources-shacl.ttl` checks two things:
+
+- **At most one authoritative source, and it must be an IRI** (`sh:maxCount 1`).
+- **The authoritative source must be carrier of the record that names it.** This is a SPARQL constraint, because core SHACL cannot compare two paths. It is what makes naming a scan as the authoritative source an error: a scan carries only a picture, so it is never carrier of the record.
+
+`helpers/validate.py` now runs the sources shapes in every pod's pod pass, and loads `other/sources.ttl` into the base ontologies so that `sh:class sources:SourceItem` resolves through the four concrete subclasses.
+
+## Changes to `other/sources.ttl` (1.1.9 → 1.2.0)
+
+- **New property `sources:authoritativeSource`.** An `owl:ObjectProperty` with range CCO's Information Bearing Artifact (`cco:ont00000798`), referenced by name, so that one property covers both a paper original or card and a file. It deliberately has no `rdfs:domain`, for the reason `sources:derivedBy` has none: any record class may carry it. At most one value, enforced in the shapes.
+- **Ontology header:**
+  - The opening paragraph now names three things the file provides: the source item, the extraction, and the authoritative source.
+  - The sentence making `sources:SourceItem` the range of `pod:attachment` and `pod:file` is replaced. A source item is now a graph's file when it is asserted in that graph, or an attachment when the pod links it by `pod:attachment`.
+  - A new paragraph, "Records, paper originals, scans and credentials", sets out the whole carrier pattern and the authority rule. It is the canonical statement that the comments in `identity-documents.ttl`, `marriages.ttl` and `persona.ttl` point to.
+- **`sources:SourceItem` comment:**
+  - A credential file is now described as carrier of the record it encodes, and a scan as carrier of a Representational ICE that represents the paper.
+  - The immutability passage now says which graph an item is a file of is settled by where it is asserted, so neither that nor its being an attachment is recorded on the item.
+- **Unchanged:** the four concrete kinds, every metadata property, and `sources:Extraction` and its properties. The pattern needed only one new term because CCO and BFO already supply every relation it uses.
+
 ## Open points
 
 Tracked in [open-items.md](open-items.md#files-and-attachments): how to choose a file or an attachment for a loose file, the two scaffolding folder names, how a note's block link to either is scoped, a tool's backing blobs, typed source records for attachments, and where a paper original is kept.

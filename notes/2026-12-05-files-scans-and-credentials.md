@@ -4,7 +4,7 @@
 
 ## The question
 
-Every fact in a pod is a claim: a `pod:CGraph` carries one `pod:claimant`, and everything in that graph is that party's assertion. A file brought into a pod is one of two things. Either some party stands behind it, as Alice stands behind a scan of her own birth certificate, or it is an unclaimed item the pod's members simply share. A second question sits on top of the first. A government document reaches a pod in two ways: as paper only, which the user scans and the app reads, or as a signed verifiable credential issued beside a paper copy. The record, the paper, the scan and the credential need linking in a way that says which of them is authoritative.
+A credential such as a driver's license, a passport, a birth certificate or a marriage license reaches a person in more than one form: a signed verifiable credential from the issuer, a paper or plastic original, and a scan or photo of that paper. Putting attachments aside, this work set out a rigorous way to think about all of them together: what the credential itself is, as distinct from the things that carry it; how a scan relates to the paper it pictures; and which form is the authoritative source when they disagree. Sometimes it is the paper, because there is nothing else, and sometimes the issuer's credential, because its signature can be checked. The answer is defined in README.md, set out in full in other-ontologies.md, and followed throughout example.md.
 
 ## What was decided
 

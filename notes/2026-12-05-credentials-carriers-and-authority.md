@@ -59,6 +59,46 @@ The record is a CCO Descriptive Information Content Entity (`idoc:IdentityDocume
 
 The driver's license card is the same individual the Things pod (graph 22) puts in Alice's wallet: graph 22 says where the card is kept, graph 79 what it carries. Every file in the example pods is now a typed source item in its graph: also PRIVO's credential (graph 103), Alice's copy of it (graph 106), and Fred's `file 1.md` and `file 2.md` (graph 29). Attachments are still named only by their folder.
 
+### Graph 79, the driver's license
+
+[Graph 79](<../example/pod-spaces/Alice Walker (default)/Drivers License/Drivers License.databook.md#graph-79>) shows every part of the pattern at once. The California DMV issued Alice's license twice over, as a signed verifiable credential and as a plastic card, and she also photographed the card.
+
+<p align="center"><img src="../example/graphs/images/graph-79.png" alt="Graph 79: Alice's driver's license, its credential, card and photo"></p>
+
+Reading the diagram:
+
+- **The record** is `:Alice_CA_DriversLicense` (center), typed `idoc:DriversLicense`. Its values — name, date of birth, license number, expiry, issuing jurisdiction, portrait photo — hang below it.
+- **Two carriers** point at the record with `isCarrierOf`: the credential file `:Alice_DL_Credential` (lower right), a `sources:Document`, and the plastic card `:Alice_DriversLicense_Card` (above the record), a `p:PhysicalDriversLicense`.
+- **The photo** `:Alice_DL_Front_Image` (top), a `sources:Image`, does not point at the record. It `isCarrierOf` a Representational ICE (the diamond), which `represents` the card.
+- **Provenance:** the record's `derivedBy` leads to `:Alice_DL_Extraction`, whose `extractedFrom` is the credential and whose `extractionMethod` is `parser`.
+- **Authority:** the record's `authoritativeSource` is the credential, because its signature can be checked. The card and the photo corroborate it but decide nothing.
+
+The core of it in Turtle:
+
+```turtle
+:Alice_CA_DriversLicense
+    sources:derivedBy :Alice_DL_Extraction ;
+    sources:authoritativeSource :Alice_DL_Credential .
+
+:Alice_DL_Credential a sources:Document ;
+    sources:fileName "ca-dmv-license-credential.json" ;
+    <http://purl.obolibrary.org/obo/BFO_0000101> :Alice_CA_DriversLicense .   # is carrier of
+
+:Alice_DriversLicense_Card a persona:PhysicalDriversLicense ;
+    <http://purl.obolibrary.org/obo/BFO_0000101> :Alice_CA_DriversLicense .   # is carrier of
+
+:Alice_DL_Front_Image a sources:Image ;
+    sources:fileName "drivers-license-front.png" ;
+    <http://purl.obolibrary.org/obo/BFO_0000101> [                            # is carrier of
+        a cco:ont00001069 ;                                                    # Representational ICE
+        cco:ont00001938 :Alice_DriversLicense_Card                            # represents
+    ] .
+
+:Alice_DL_Extraction a sources:Extraction ;
+    sources:extractedFrom :Alice_DL_Credential ;
+    sources:extractionMethod "parser" .
+```
+
 ## The carrier pattern
 
 ### Three kinds of thing

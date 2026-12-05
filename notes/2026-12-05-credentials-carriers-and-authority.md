@@ -1,4 +1,4 @@
-# Files, Scans and Credentials
+# Credentials, Their Carriers, and the Authoritative Source
 
 *Elepod pod ontology — concept summary, 2026-12-05*
 

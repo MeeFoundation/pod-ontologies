@@ -121,7 +121,7 @@ Should a birth certificate form gain the parents' names, decide whether they bec
 
 ## Files and attachments
 
-Raised 2026-12-05 with the split between a graph's claimed files (source items asserted in it) and a pod's unclaimed `pod:attachment` values, and the carrier pattern for records, paper originals, scans and credentials ([2026-12-05-files-scans-and-credentials.md](2026-12-05-files-scans-and-credentials.md)).
+Raised 2026-12-05 with the split between a graph's claimed files (source items asserted in it) and a pod's unclaimed `pod:attachment` values, and the carrier pattern for records, paper originals, scans and credentials ([2026-12-05-credentials-carriers-and-authority.md](2026-12-05-credentials-carriers-and-authority.md)).
 
 ### 1. Choosing a file or an attachment for a loose file
 

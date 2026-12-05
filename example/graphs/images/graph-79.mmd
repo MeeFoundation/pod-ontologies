@@ -7,27 +7,27 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\ntoolTopic: :Self\nformShape: idocshapes:DriversLicenseShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Self\nshape: idocshapes:DriversLicenseShape"]:::meta
     end
 
-    ndd245ccbe354[":Alice_CA_DriversLicense\n(DriversLicense)"]
-    nc3dfb8c8a2cd("Margery"):::lit
-    ne781625c3b8f("Alice"):::lit
-    na7880e6893aa("Walker"):::lit
-    n87e481f94914("1985-07-04"):::lit
-    n0f9f4fb13b88("CA"):::lit
-    n7891a884ae40("2031-07-04"):::lit
-    ne31ed13ce6e2[":Alice_DL_Number\n(DriversLicenseNumber)"]
-    na3d0899650d5("https://example.org/alice-dl-photo.jpg"):::lit
-    n655e442e50be[":Self\n(Person)"]:::person
+    n66d60d54b3ec[":Alice_CA_DriversLicense\n(DriversLicense)"]
+    n2b66ffeb9081("Margery"):::lit
+    n3f860e06731f("Alice"):::lit
+    n6aef227b8b58("Walker"):::lit
+    n7a306ea39bd5("1985-07-04"):::lit
+    nfe9aa8b813ae("CA"):::lit
+    ndb22000cc02b("2031-07-04"):::lit
+    ndb1706c31a30[":Alice_DL_Number\n(DriversLicenseNumber)"]
+    n05fbe8035383("https://example.org/alice-dl-photo.jpg"):::lit
+    n61a8e87382f0[":Self\n(Person)"]:::person
 
-    ndd245ccbe354 -->|"GivenName"| nc3dfb8c8a2cd
-    ndd245ccbe354 -->|"AdditionalName"| ne781625c3b8f
-    ndd245ccbe354 -->|"FamilyName"| na7880e6893aa
-    ndd245ccbe354 -->|"ent00000046"| n87e481f94914
-    ndd245ccbe354 -->|"IssuingJurisdiction"| n0f9f4fb13b88
-    ndd245ccbe354 -->|"ExpirationDate"| n7891a884ae40
-    ndd245ccbe354 -->|"isCarrierOf"| ne31ed13ce6e2
-    ndd245ccbe354 -->|"hasPhoto"| na3d0899650d5
-    n655e442e50be -->|"hasIdentityDocument"| ndd245ccbe354
-    n655e442e50be -->|"designated by"| ne31ed13ce6e2
+    n66d60d54b3ec -->|"GivenName"| n2b66ffeb9081
+    n66d60d54b3ec -->|"AdditionalName"| n3f860e06731f
+    n66d60d54b3ec -->|"FamilyName"| n6aef227b8b58
+    n66d60d54b3ec -->|"ent00000046"| n7a306ea39bd5
+    n66d60d54b3ec -->|"IssuingJurisdiction"| nfe9aa8b813ae
+    n66d60d54b3ec -->|"ExpirationDate"| ndb22000cc02b
+    n66d60d54b3ec -->|"isCarrierOf"| ndb1706c31a30
+    n66d60d54b3ec -->|"hasPhoto"| n05fbe8035383
+    n61a8e87382f0 -->|"hasIdentityDocument"| n66d60d54b3ec
+    n61a8e87382f0 -->|"designated by"| ndb1706c31a30

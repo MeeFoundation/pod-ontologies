@@ -12,9 +12,9 @@ point here rather than restating any of this.
 ## Where pod content lives
 
 A pod's entire content is app-internal: its members, tools, graphs, tags, name and id,
-together with its note, each member's own meta note, its attachments and its chat. None of it is
+together with its note, each member's own meta note, its attachments, the files in its graphs and its chat. None of it is
 written to the filesystem, in any form, at any point. There is no folder representing a pod, no
-file representing its note, and no directory holding its attachments.
+file representing its note, and no directory holding its attachments or files.
 
 The store holds each pod's **pod graph**, into which every tool projects its content, and from
 which the app reads that content into its UI (see [The Pod Graph](README.md#the-pod-graph) in
@@ -41,13 +41,13 @@ directly, end-to-end encrypted, with no corporate intermediary in the middle. Da
 built to that standard. Leaving the same content sitting as plaintext files in the user's
 filesystem — where any other process, sync client, backup agent or indexer on the machine can read
 it — undercuts exactly the guarantee the transport layer provides. The risk is not acceptable for
-notes, and it is not acceptable for attachments either. Encryption at rest is therefore a property
+notes, and it is not acceptable for attachments or files either. Encryption at rest is therefore a property
 of *all* Elepod data, with no carve-out for the unstructured parts.
 
 ## What follows from it
 
 - **What a pod is.** A pod is a unit the app manages, identified by its own stable id. Nothing
-  marks it in a filesystem, because it is not in one. The reserved `_pod-attachments` folder that
+  marks it in a filesystem, because it is not in one. The reserved `_pod-files` folder that
   marks a pod in this repo is a scaffolding convention only (see below).
 - **Per-member state.** What each member keeps for themselves is their tags — category tags, user tags, and the module tags their
   own modules write — and the pod space they place the pod in, all held in that member's own store
@@ -60,9 +60,10 @@ of *all* Elepod data, with no carve-out for the unstructured parts.
   since a pod is resolved by its stable id; a pod the user left unnamed is given `Untitled-N` by the
   app; and some pods share a name across members while others keep one per member (see
   [Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing) in app-behavior.md).
-- **Attachments.** Every attachment is content every member receives.
+- **Attachments.** Every attachment is content every member receives, and no party claims it.
+- **Files.** A file is a value in a graph, claimed by that graph's claimant, and it travels with the graph that holds it, to every member who holds that graph.
 - **The note.** Exactly one per pod. It supports links to other pods, resolved by target pod id,
-  and to the pod's own tools, graphs and attachments. It is a rich-text document with Markdown-like
+  and to the pod's own tools, graphs, files and attachments. It is a rich-text document with Markdown-like
   formatting, kept in a working format of the app's own — one suited to those links and to merging
   concurrent edits by several members — and projected into the pod graph like every tool's content.
   A member can export it as a Markdown file.
@@ -84,7 +85,7 @@ them too.
 |---|---|
 | Every `*.ttl` ontology — `persona.ttl`, `pod.ttl`, `pod-categories.ttl`, `pod-category-templates.ttl`, `service.ttl`, `organization.ttl`, and every `other/`, `persona-ext/` and `pod-category-ext/` peer file (possibly expressed differently in the app) | Every `*.databook.md` file, and the whole format specified in [pod-databook.md](pod-databook.md) |
 | Every `**/shacl/*.ttl` shapes file | The `example/pod-spaces/` directory, and every folder in it |
-| The concepts the ontologies model — pods, members, owners, tools, graphs, categories, tags, notes, attachments, chat | Pods as folders, one per pod, grouped in one folder per pod space, no pod folder inside another; the `_pod-attachments` marker; folder notes named after their folder, with no file for an empty note; the filename convention |
+| The concepts the ontologies model — pods, members, owners, tools, graphs, categories, tags, notes, attachments, files, chat | Pods as folders, one per pod, grouped in one folder per pod space, no pod folder inside another; the `_pod-files` marker, each file listed by the graph that claims it; the optional `_attachment-files` folder, unlisted; folder notes named after their folder, with no file for an empty note; the filename convention |
 | The app-level rules in [app-behavior.md](app-behavior.md) — lifecycle, sharing, permissions, naming, tagging | The `helpers/` scripts, and the [integrity.md](integrity.md) checks that read the files and folders on disk |
 
 The scaffolding is genuinely useful and is not going away before the app arrives: it is how the

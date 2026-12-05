@@ -23,6 +23,7 @@ so it lives here rather than in either script; `yaml-to-rdf.py`'s hyphenated
 filename is not an importable module name in any case.
 """
 import re
+from urllib.parse import quote
 
 FRONTMATTER_RE = re.compile(r"^(---\n)(.*?\n)(---\n?)(.*)$", re.DOTALL)
 
@@ -424,6 +425,13 @@ def process_embedded_graph(graph, triples, kind):
     emit_obj(triples, subj, POD + "claimant", resolve(claimant))
     if is_member:
         emit_obj(triples, subj, POD + "subject", resolve(about))
+
+    # pod:file — domain pod:CGraph, so it applies to both kinds, 0..N. The
+    # entry's `file:` list holds file names from the pod folder's
+    # _pod-files folder; each becomes an IRI minted under the graph's own id,
+    # since a file belongs to exactly the one graph that lists it.
+    for name in as_list(graph.get("file")):
+        emit_obj(triples, subj, POD + "file", subj + "/file/" + quote(str(name)))
 
     # pod:shape — domain pod:Graph, so it applies to both kinds, 0..N,
     # present only on graphs that contain instance(s) of a shape's own type

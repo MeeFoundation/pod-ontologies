@@ -13,8 +13,8 @@ description: >
   member is not one Alice's app mints on its behalf: :PRIVO_Site is typed service:ServiceProvider
   as well as service:WebsiteService, provided by the organization :PRIVO (PRIVO Inc.), which claims
   the member entry, as every service:ServiceProvider's organization does. The credential itself is
-  not in any graph: it is the pod's attachment privo-age-credential.json, kept exactly as PRIVO
-  Inc. issued and signed it. Alice's pod:Browser connector comes from podcat:IdVerification's
+  a file, privo-age-credential.json, listed on PRIVO's own graph (graph-103) and so claimed by
+  PRIVO Inc.; it is kept exactly as PRIVO Inc. issued and signed it. Alice's pod:Browser connector comes from podcat:IdVerification's
   template and holds no graph of its own.
 tpod:
   categoryTag:
@@ -28,6 +28,8 @@ tpod:
       shape: "pshapes:ContactInfoShape"
     - id: "http://www.example.org/tpod/graphs/graph-103"
       claimant: ":PRIVO"
+      file:
+        - "privo-age-credential.json"
       subject: ":PRIVO_Site"
       shape: "pshapes:ContactInfoShape"
   connector:

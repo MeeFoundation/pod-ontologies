@@ -7,18 +7,18 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\ntoolTopic: :Self\nformShape: idocshapes:BirthCertificateShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Self\nshape: idocshapes:BirthCertificateShape"]:::meta
     end
 
-    n054683d504ba[":Alice_TX_Birth_Certificate\n(BirthCertificate)"]
-    nec7d3df5d0fd("Margery"):::lit
-    na964da6f7bf0("Alice"):::lit
-    ncfb1e795d524("Walker"):::lit
-    nc5b8e2716229("Margery Alice Arnold"):::lit
-    n655e442e50be[":Self\n(Person)"]:::person
+    n17aa1f732f0f[":Alice_TX_Birth_Certificate\n(BirthCertificate)"]
+    n49462276aee4("Margery"):::lit
+    nc1361bc56e2e("Alice"):::lit
+    nc72969d22338("Walker"):::lit
+    n64cef6747d95("Margery Alice Arnold"):::lit
+    n61a8e87382f0[":Self\n(Person)"]:::person
 
-    n054683d504ba -->|"GivenName"| nec7d3df5d0fd
-    n054683d504ba -->|"AdditionalName"| na964da6f7bf0
-    n054683d504ba -->|"FamilyName"| ncfb1e795d524
-    n054683d504ba -->|"AlternateName"| nc5b8e2716229
-    n655e442e50be -->|"hasIdentityDocument"| n054683d504ba
+    n17aa1f732f0f -->|"GivenName"| n49462276aee4
+    n17aa1f732f0f -->|"AdditionalName"| nc1361bc56e2e
+    n17aa1f732f0f -->|"FamilyName"| nc72969d22338
+    n17aa1f732f0f -->|"AlternateName"| n64cef6747d95
+    n61a8e87382f0 -->|"hasIdentityDocument"| n17aa1f732f0f

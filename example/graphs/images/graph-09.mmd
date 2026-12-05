@@ -10,17 +10,17 @@ flowchart TD
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n9305b380464c[":Alice_CHVA_Network\n(SocialNetwork)"]
-    n6d365cdbdf56[":Marcy\n(Person)"]:::person
-    n0ea289853318[":Henry\n(Person)"]:::person
-    n655e442e50be[":Self\n(Person)"]:::person
-    n918f89ed2362("Alice"):::lit
-    n14d667235062("Alice Walker"):::lit
-    nb4570f4ab03d("awalker@gmail.com"):::lit
+    n1e1eadb53143[":Alice_CHVA_Network\n(SocialNetwork)"]
+    n4008df41e896[":Marcy\n(Person)"]:::person
+    na3fc0f8310d5[":Henry\n(Person)"]:::person
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    nf9d57d06a90d("Alice"):::lit
+    n428af92ec82c("Alice Walker"):::lit
+    nc726693ed2da("awalker@gmail.com"):::lit
 
-    n9305b380464c -->|"hasMemberPart"| n6d365cdbdf56
-    n9305b380464c -->|"hasMemberPart"| n0ea289853318
-    n655e442e50be -->|"GivenName"| n918f89ed2362
-    n655e442e50be -->|"AlternateName"| n14d667235062
-    n655e442e50be -->|"EmailAddress"| nb4570f4ab03d
-    n655e442e50be -->|"hasSocialNetwork"| n9305b380464c
+    n1e1eadb53143 -->|"hasMemberPart"| n4008df41e896
+    n1e1eadb53143 -->|"hasMemberPart"| na3fc0f8310d5
+    n61a8e87382f0 -->|"GivenName"| nf9d57d06a90d
+    n61a8e87382f0 -->|"AlternateName"| n428af92ec82c
+    n61a8e87382f0 -->|"EmailAddress"| nc726693ed2da
+    n61a8e87382f0 -->|"hasSocialNetwork"| n1e1eadb53143

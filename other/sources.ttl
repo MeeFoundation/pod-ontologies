@@ -10,9 +10,9 @@
 @base <http://mee.foundation/ontologies/sources> .
 
 <http://mee.foundation/ontologies/sources> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/sources/1.1.7> ;
-    dc:date "2026-11-28"^^xsd:date ;
-    owl:versionInfo "Version 1.1.7 - the user's AI agent renamed to the Assistant"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/sources/1.1.9> ;
+    dc:date "2026-12-05"^^xsd:date ;
+    owl:versionInfo "Version 1.1.9 - a source item is the range of pod:attachment and of pod:file"@en ;
     rdfs:label "Sources Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for content a person merely *has* in unstructured form — a
@@ -41,7 +41,7 @@
                       produced it with sources:derivedBy.
 
                     Grounded in what the app actually supports today (pdn-agent and mia-docs, as
-                    of this version): a pod attachment is a file with a filename, a content type
+                    of this version): a pod file is a file with a filename, a content type
                     and pre-extracted text that is either present or marked unread (pdn-agent's
                     Attachment type; its remaining-mee-tools design, D2); at the PDN layer every
                     such file is an opaque, immutable payload addressed by its BLAKE3 content hash,
@@ -59,8 +59,10 @@
                     it would need reconciling with persona.ttl's persona:WebURL designator (a
                     person's own web address, not a source) before it is minted.
 
-                    sources:SourceItem is the range of pod.ttl's pod:attachment: a pod links to
-                    each of the files every member receives with one pod:attachment triple.
+                    sources:SourceItem is the range of two pod.ttl properties: pod:attachment, by
+                    which a pod links to each of the unclaimed files every member receives, and
+                    pod:file, by which a graph links to each of its files, the file being a claim by
+                    that graph's pod:claimant.
                     persona.ttl carries no thin
                     hasX-link property for this file, for the same reason residences.ttl needs
                     none: a source item is reached from the pod it is attached to, or from the
@@ -98,9 +100,9 @@ sources:SourceItem rdf:type owl:Class ;
                     structured record read out of it is a second, separate individual linked back
                     by sources:derivedBy and sources:extractedFrom.
 
-                    Immutable, like the pod attachment it describes: a source item's content is
+                    Immutable, like the pod file or attachment it describes: a source item's content is
                     never updated in place, so its sources:contentHash never changes, and a
-                    corrected file is a new source item (app-behavior.md's Attachment Permissions;
+                    corrected file is a new source item (app-behavior.md's File Permissions and Attachment Permissions;
                     mia-docs' cells immutable-document record kind). Whether the file it describes
                     is attached to a pod is a fact about the pod, not about the item, and is not
                     recorded here.
@@ -160,7 +162,7 @@ sources:Video rdf:type owl:Class ;
     rdfs:label "Video"@en ;
     rdfs:comment """A source item that is a video file. Its sources:mediaType is always a
                     video/* type. Also typed under CCO's own Video (cco:ont00000874). The app
-                    previews video attachments (README.md's Introduction to Pods) and lists images
+                    previews video files (README.md's Introduction to Pods) and lists images
                     and videos among the claims a person shares (mia-docs' claim language), but
                     nothing reads structure out of a video yet, so a video's sources:extractedText
                     is normally absent. Asserted via rdf:type directly on the source-item

@@ -8,7 +8,8 @@ description: >
   Pod DataBook for the "Birth Certificate" pod (category tag: podcat:BirthCertificate). It is a
   one-member pod with one member entry about :Self and one tool graph about :Self (the pod's
   subject), typed identitydocuments:BirthCertificate, carrying Alice's Texas birth certificate
-  identity data.
+  identity data. The tool graph also lists a file, birth-certificate.pdf, a scan of the paper
+  certificate, so the scan is Alice's claim like every other value in the graph.
 tpod:
   categoryTag:
     - "podcat:BirthCertificate"
@@ -26,6 +27,8 @@ tpod:
       graph:
         - id: "http://www.example.org/tpod/graphs/graph-78"
           claimant: ":Self"
+          file:
+            - "birth-certificate.pdf"
           shape: "idocshapes:BirthCertificateShape"
 ---
 
@@ -63,7 +66,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph captures Alice Walker's Texas birth certificate identity data — this pod's tool content. Alice self-enters her legal name (Margery Alice Walker) and maiden name (Margery Alice Arnold) from her physical birth certificate. Validated by the `BirthCertificateShape` per-template SHACL shape (`other/shacl/identity-documents-shacl.ttl`). Alice is the claimant.
+This graph captures Alice Walker's Texas birth certificate identity data — this pod's tool content. Alice self-enters her legal name (Margery Alice Walker) and maiden name (Margery Alice Arnold) from her physical birth certificate, plus the graph's one file, `birth-certificate.pdf`, a scan of that certificate in the pod's `_pod-files` folder. The scan is a `pod:file` value, so Alice, the graph's claimant, is claiming it as she claims every other value here; it is a sample document carrying fictional data. Validated by the `BirthCertificateShape` per-template SHACL shape (`other/shacl/identity-documents-shacl.ttl`). Alice is the claimant.
 
 #### Graph
 

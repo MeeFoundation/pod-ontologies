@@ -177,6 +177,8 @@ This section describes the classes defined in `other/identity-documents.ttl` tha
 
 One designator class rounds the ontology out: `idoc:GenderMarker` (subclass of CCO Designative Name) — the gender marker as it appears on a document (`'M'`, `'F'`, `'X'`), attached to an `idoc:Passport` via `designated by`. It is the only document designator this project mints itself; a driver's license number, passport number, place of birth, issuing jurisdiction, and issue date all reuse CCO's own `ent00000065`–`ent00000069` directly.
 
+A scan or image of the paper document or card belongs in a graph's files (`pod:file`), not among the document's values, or in the pod's attachments (`pod:attachment`) when no party claims it. This is distinct from `p:hasPhoto` on a driver's license or passport, which is one of the document's values: the URI of the holder's portrait printed on it.
+
 ### Identity Documents Ontology Files
 
 - **`other/identity-documents.ttl`** — Defines `idoc:IdentityDocument` and its three subclasses (see above), each an independent template type label class in its own right. Carries no `owl:imports` — no external vocabulary is vendored for this domain.
@@ -359,7 +361,7 @@ The Marriages ontology (`other/marriages.ttl`) is a small `other/` peer ontology
 
 The record models the document as it is issued in the United States. A marriage license is issued under the law of one state, usually by a county clerk on the state's behalf. Once the marriage is solemnized and the signed license returned, the registrar records it, and the same document — or a certified copy of it — is the marriage certificate; many states print both on one form. So a single `marriages:MarriageRecord` carries the license fields, the ceremony fields and the recording fields together, rather than there being a license class and a certificate class to keep in step.
 
-The marriage itself is a CCO Married stasis (`cco:ont00000895`) and the ceremony a CCO Wedding act (`cco:ont00000725`). Neither is instantiated: the record carries what the document says as flat values, the same choice `ma:MedicalAppointmentRecord` makes for an appointment. A scan of the paper license or certificate belongs in the pod's attachments (`pod:attachment`), not in the graph.
+The marriage itself is a CCO Married stasis (`cco:ont00000895`) and the ceremony a CCO Wedding act (`cco:ont00000725`). Neither is instantiated: the record carries what the document says as flat values, the same choice `ma:MedicalAppointmentRecord` makes for an appointment. A scan of the paper license or certificate belongs in a graph's files (`pod:file`), not among the record's values, or in the pod's attachments (`pod:attachment`) when no party claims it.
 
 It backs `podcat:MarriageLicense`, narrower than `podcat:State`, whose template declares a form tool governed by `marriageshapes:MarriageRecordShape`.
 
@@ -444,9 +446,9 @@ A name on a record is made a mention only where the party is one the user could 
 
 The Sources ontology (`other/sources.ttl`) is a small `other/` peer ontology for content a person merely *has* in unstructured form — a photo, a scan, a PDF, a pasted block of text, a video — rather than *is*. Every other ontology here models data that is already structured. People rarely bring data that way: they bring a photo of a passport, a PDF of a lease, a pasted confirmation email, and the structured record is something that can in principle be read out of it afterwards, by them or by an agent. This file names that unstructured starting point, a **source item**, and the act of reading structure out of it, an **extraction**, so that a structured record can say what it came from.
 
-The metadata a source item carries is the metadata the app and the PDN already keep for any file: a pod attachment has a file name, a media type, and pre-extracted text that is either present or marked unread, and at the PDN layer it is an opaque, immutable payload addressed by its BLAKE3 content hash. Nothing here models OCR, transcription or document conversion themselves — only their result (`sources:extractedText`) and their record (`sources:Extraction`).
+The metadata a source item carries is the metadata the app and the PDN already keep for any file: a pod file has a file name, a media type, and pre-extracted text that is either present or marked unread, and at the PDN layer it is an opaque, immutable payload addressed by its BLAKE3 content hash. Nothing here models OCR, transcription or document conversion themselves — only their result (`sources:extractedText`) and their record (`sources:Extraction`).
 
-`sources:SourceItem` is the range of `pod:attachment` (see [Pod Properties](README.md#pod-properties)): a pod links to each file every member receives with one `pod:attachment` triple. `persona.ttl` carries no thin `hasX` link into this file: a source item is reached from the pod it is attached to, or from the content derived from it, never from the person directly.
+`sources:SourceItem` is the range of two `pod.ttl` properties (see [Pod Properties](README.md#pod-properties) and [Graphs](README.md#graphs)): `pod:attachment`, by which a pod links to each of the unclaimed files every member receives, and `pod:file`, by which a graph links to each of its files, the file being a claim by that graph's `pod:claimant`. `persona.ttl` carries no thin `hasX` link into this file: a source item is reached from the pod or graph that holds it, or from the content derived from it, never from the person directly.
 
 Throughout this section, `sources:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/sources#`).
 
@@ -454,7 +456,7 @@ Throughout this section, `sources:` is both the file's real Turtle prefix and it
 
 **Classes:**
 
-- `sources:SourceItem` — one piece of unstructured content a person brought into the app that could become structured pod data. A subclass of CCO's Information Bearing Artifact (`cco:ont00000798`): the bearer of some information, not the information itself, which is why the structured record read out of it is a separate individual. Abstract in intent — only ever asserted through one of its four subclasses. Immutable, like the attachment it describes: a corrected file is a new source item.
+- `sources:SourceItem` — one piece of unstructured content a person brought into the app that could become structured pod data. A subclass of CCO's Information Bearing Artifact (`cco:ont00000798`): the bearer of some information, not the information itself, which is why the structured record read out of it is a separate individual. Abstract in intent — only ever asserted through one of its four subclasses. Immutable, like the file it describes: a corrected file is a new source item.
 - `sources:Image` — a still image: a photo, a screenshot, a scan of a card or a page. Also under CCO's Image (`cco:ont00000702`). Its media type is always `image/*`.
 - `sources:Document` — a document file: a PDF, a word-processor file, a spreadsheet, a Markdown file. Also under CCO's Document (`cco:ont00001298`). A scan saved as a PDF is a `sources:Document`; saved as a picture, a `sources:Image` — the file's format decides, not what the page shows. Not an `idoc:IdentityDocument`, which is the identity record a `sources:Document` may be the source of.
 - `sources:TextBlob` — free text pasted or typed into the app as a source rather than a file. Its text is its content, so `sources:extractedText` is required here and optional everywhere else. Not a pod's note and not a chat message, both of which are built-in areas of every pod rather than items a person brings.

@@ -4,7 +4,7 @@
 
 **This file specifies an artifact that will not exist once the Elepod app ships, and describes a
 filesystem layout that will not exist either.** Elepod persists no data in the user's filesystem at all:
-a pod's entire content — everything this document describes, plus the note, the attachments and the
+a pod's entire content — everything this document describes, plus the note, the files and the
 chat — lives in a protected, app-managed store, encrypted at
 rest. See [storage.md](storage.md) for that decision and the reasoning behind it. A running Elepod
 produces no folders, no `.databook.md` file, and no files of any kind.
@@ -22,7 +22,7 @@ in that folder. Every pod is one folder, `example/pod-spaces/<Space>/<Name>/`, i
 spaces, and the pod folders inside each mirror that space's flat set of pods: a space folder is not
 a pod, and no pod folder sits inside another.
 
-- **A folder stands for a pod, and the reserved `_pod-attachments` folder directly inside it is
+- **A folder stands for a pod, and the reserved `_pod-files` folder directly inside it is
   what marks the folder as one.** This gives the repo a pod/not-a-pod test decidable from a single
   folder's immediate contents — which is what [integrity.md](integrity.md)'s FS-5 relies on. Both
   markers are present here, the folder's and the file's, and FS-5 requires them to agree; that is
@@ -40,8 +40,14 @@ a pod, and no pod folder sits inside another.
   `X.meta.md` is always hers: other members' meta notes never reach her copy, and so never appear.
   At runtime the meta note is app-internal, like the note, and projects into the member's own copy
   of the pod graph.
-- **A pod's attachments are the plain files inside its `_pod-attachments` folder.** At runtime
-  they are app-internal, like the note.
+- **A pod's files are the plain files inside its `_pod-files` folder, each listed by the graph that
+  claims it** (see [Files](#files)). At runtime they are app-internal, like the note, each a value
+  of `pod:file` in its graph.
+- **A pod's attachments are the plain files inside its optional `_attachment-files` folder,** present
+  only in a pod that has attachments and listed nowhere (see [Attachments](#attachments)). Unlike a
+  file, an attachment is no party's claim; it belongs to the pod and every member receives it. It is
+  not a marker: the pod/not-a-pod test reads `_pod-files` alone. At runtime attachments are
+  app-internal, like the note, each a value of `pod:attachment` on the pod.
 - **The [Filename Convention](#filename-convention) below is scaffolding-only.** At runtime there is
   no file, so there is no filename, and nothing depends on one.
 - **A user's pods are a flat set within each pod space, here and at runtime,** gathered by their tags (see
@@ -94,20 +100,27 @@ the metadata about the pod itself; a pod's unstructured content sits beside it:
 - **the member's meta note** — one Markdown file named `X.meta.md`, absent when the member has
   written nothing in it. It is the holding member's own personal note about the pod and never
   reaches another member;
-- **the attachments** — the plain files inside the folder's own `_pod-attachments` subfolder, flat,
-  like email attachments. Every pod has that subfolder, empty or not, and its contents are the part
-  of a pod's folder that travels when the pod is shared. No other subfolder is ever another pod
-  (integrity.md's FS-5);
+- **the files** — the plain files inside the folder's own `_pod-files` subfolder, flat. Every pod
+  has that subfolder, empty or not. Each file is a claim by one graph, listed in that graph's entry
+  under `file:` (see [Files](#files)), so its claimant is that graph's `claimant`; a file travels
+  with the graph that holds it;
+- **the attachments** — the plain files inside the folder's optional `_attachment-files` subfolder,
+  flat, like email attachments. The subfolder is present only when the pod has attachments, and its
+  contents are the part of a pod's folder that every member receives. No other subfolder is ever
+  another pod (integrity.md's FS-5);
 - **the chat** — the pod's optional `pod:Chat` tool, a stream shared by the pod's members, neither a
   `tpod.tool` entry nor a file in the folder; like this file's own content, it lives inside the app.
 
-None of these is named or listed anywhere in the DataBook. There is no attachment manifest and
-no note-filename field: here the note is found by its name and the attachments by reading one
-reserved folder, so adding a file to a pod is just putting a file in that pod's folder — and
-attaching it, so that every member gets it, is just putting it in `_pod-attachments` instead. At
-runtime the same two acts are ordinary app operations. `pod:attachment` is a real `pod.ttl`
-property, its values `sources:SourceItem`s, but the example DataBooks carry none of its triples: in
-this scaffolding the `_pod-attachments` folder stands for it. `pod:Note` and `pod:Chat` are real
+Neither the note, the meta note nor the attachments are named or listed anywhere in the DataBook:
+there is no note-filename field and no attachment manifest, the note is found by its name and the
+attachments by reading one optional folder, so attaching a file, so that every member gets it, is
+just putting it in `_attachment-files`. A file is different, because it is a claim and so belongs
+to a graph: it is listed in that graph's `file:` entry (see [Files](#files)), and adding one to a
+pod is putting the file in `_pod-files` and listing it. At runtime the same acts are ordinary app
+operations. `pod:file` is a real `pod.ttl` property, its values `sources:SourceItem`s, and
+`helpers/databook_graphs.py` emits one `pod:file` triple per listed name. `pod:attachment` is a real
+`pod.ttl` property too, its values `sources:SourceItem`s, but the example DataBooks carry none of
+its triples: in this scaffolding the `_attachment-files` folder stands for it. `pod:Note` and `pod:Chat` are real
 `pod.ttl` tool classes, but no DataBook writes a tool node for either, and nothing writes a triple
 recording the note's or the chat's content (README.md's [Tools](README.md#tools)).
 
@@ -171,7 +184,7 @@ but space folders, and nothing directly in a space folder but pod folders.
 case, spacing and punctuation (e.g. `Acme`, `Paula Arnold`, `Health & Wellness`) — and the
 folder carries the same name. Nothing else goes into the filename: not the pod's
 category tags, not a role, and no numeric disambiguator. A folder holds **at most one** DataBook, and FS-5 requires
-it to agree with the folder's `_pod-attachments` marker, so a pod folder carries exactly one.
+it to agree with the folder's `_pod-files` marker, so a pod folder carries exactly one.
 
 Pod names need not be unique in the app, which resolves every reference to a pod by its id (see
 [Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing) in app-behavior.md).
@@ -248,7 +261,7 @@ YAML-5 applies to it unchanged.
 
 Always the literal `pod-databook` — the only DataBook type in this repo's example pods, so no
 `-pod` token is needed to tell one DataBook kind from another. It does not identify a pod: that is
-the `_pod-attachments` folder's job (see [Pod Contents](app-behavior.md#pod-contents)
+the `_pod-files` folder's job (see [Pod Contents](app-behavior.md#pod-contents)
 in app-behavior.md). It is also the tooling's file filter: both
 `helpers/yaml-to-rdf.py` and `helpers/validate.py` skip any DataBook whose `type` is anything else,
 so a wrong value silently drops the pod from RDF synthesis and validation alike rather than
@@ -327,6 +340,7 @@ a bare mapping rather than a one-item list. Sub-keys:
 | `claimant` | yes | Who is making the claim — see [`claimant` Vocabulary](#claimant-vocabulary) |
 | `subject` | yes | The party whose member entry this graph is — see [`subject` / `formTopic` Vocabulary](#subject--formtopic-vocabulary) |
 | `shape` | no | The `sh:NodeShape` CURIE the graph's content conforms to (`pod:shape`), e.g. `"pshapes:ContactInfoShape"`. May itself be a list where one graph's content satisfies several shapes at once. A graph with no `shape:` is skipped by the template validation pass |
+| `file` | no | A list of file names, each a file in the pod folder's `_pod-files` (`pod:file`) — see [Files](#files) |
 
 ### `tpod.tool` Entries
 
@@ -339,8 +353,8 @@ One entry per tool the pod carries; zero is the ordinary case. Always written as
 | `formTopic` | yes on a form | What the tool's content is about (`pod:formTopic`) — any resource IRI, stated once by the tool rather than repeated on each graph beneath it |
 | `graph` | yes on a form | A list of that tool's own graph entries, at least one |
 
-Each entry in `graph:` carries `id`, `claimant`, and optionally `shape`, exactly as a `tpod.member`
-entry does — but **never `subject`**: a tool graph's about-ness lives one level up, on the tool's
+Each entry in `graph:` carries `id`, `claimant`, and optionally `shape` and `file`, exactly as a
+`tpod.member` entry does — but **never `subject`**: a tool graph's about-ness lives one level up, on the tool's
 single `formTopic`.
 
 ### `tpod.connector` Entries
@@ -354,6 +368,51 @@ Always written as a list. Sub-keys, and no others — a connector holds no pod c
 | `type` | yes | Which connector class this is: `contacts` or `browser`, mapping to `pod:Contacts`/`pod:Browser`. Both appear in the example pods — `browser` in the PRIVO and Facenook pods, `contacts` in the Bob Johnson and Fred Flintstone pods |
 
 <a id="graph-ids"></a>
+
+### Files
+
+A file is a claim, so it belongs to a graph: `pod:file` (domain `pod:CGraph`) links a graph to each
+file it holds, and the file's claimant is the graph's `claimant`. An attachment is the other kind of
+pod file: no party claims it, it belongs to the pod, and no graph lists it (see
+[Attachments](#attachments)). Both kinds of entry take the
+optional `file:` key, a YAML list of file names written exactly as they appear in the pod folder's
+`_pod-files`:
+
+```yaml
+member:
+  - id: "http://www.example.org/tpod/graphs/graph-103"
+    claimant: ":PRIVO"
+    file:
+      - "privo-age-credential.json"
+```
+
+- **Which graph lists it.** A file about a form's topic is listed on that tool's graph; a file in a
+  pod with no form tool is listed on the claimant's member graph.
+- **One graph per file.** Every file in `_pod-files` is listed by exactly one graph in the pod's
+  DataBook, and every listed name exists there (integrity.md's YAML-12). The same file in two pods is
+  two files, one in each pod's folder, each claimed by the graph that lists it.
+- **Plain names.** A name is a file name with no path separator; `_pod-files` is flat. It holds no
+  `.databook.md` and no subfolder.
+- **The IRI.** `helpers/databook_graphs.py` mints each listed file's IRI as
+  `<graph id>/file/<url-quoted name>`, scoped to the graph that lists it, and emits it as the
+  `pod:file` value. The `sources:SourceItem` individual carrying its metadata is not written in the
+  example DataBooks.
+
+### Attachments
+
+An attachment is a file no party claims: `pod:attachment` (domain `pod:Pod`) links the pod to each
+one, and every member of the pod receives it. It carries no claimant, and no entry in the DataBook
+names it.
+
+- **Where it sits.** The plain files inside the pod folder's `_attachment-files`, flat. The folder is
+  optional and present only when the pod has attachments; it is never the pod marker, and it holds no
+  `.databook.md` and no subfolder.
+- **Unlisted.** There is no `file:` key and no manifest: the folder stands for `pod:attachment`, and
+  the example DataBooks carry none of its triples.
+- **Told apart from a file.** A file in `_pod-files` is listed by exactly one graph and so has a
+  claimant; a file in `_attachment-files` is listed by none and has none (integrity.md's YAML-12
+  covers `_pod-files` alone).
+- **Block links.** A block link to an attachment resolves by the IRI of its `sources:SourceItem`.
 
 ## Graph Ids and Named Graphs
 
@@ -671,14 +730,15 @@ the pod graph like every tool. The vocabulary suggested for that projection is n
 this format carries none of its triples, a gap in the scaffolding only; what reaches this document is
 the scaffolding's stand-in. The `X.md` file beside a DataBook is plain Markdown approximating the
 app's Markdown export, and that export is lossy in exactly one place that matters here: a **block
-link** — a link from the note to one of the pod's own tools, graphs or attachments — has no
+link** — a link from the note to one of the pod's own tools, graphs or files — has no
 Markdown equivalent and exports as its display text. So the scaffolding has no way to write one, and
 no example note contains one.
 
 What a block link resolves by is settled: every kind of target has an IRI of its own — a tool its
 `id` (see [Tool Ids](#tool-ids)), a graph its `id` (see
-[Graph Ids and Named Graphs](#graph-ids-and-named-graphs)), and an attachment the IRI of its
-`sources:SourceItem` individual. What is open is only whether the scaffolding should carry a
+[Graph Ids and Named Graphs](#graph-ids-and-named-graphs)), a file the IRI a `file:` entry mints
+under its graph (see [Files](#files)), and an attachment the IRI of its `sources:SourceItem`
+individual (see [Attachments](#attachments)). What is open is only whether the scaffolding should carry a
 block-link syntax of its own, so that an example note can exercise one; nothing needs it yet.
 
 ### Where a non-form tool's content goes
@@ -689,7 +749,7 @@ every fence across this repo's example pods is a ```` ```turtle ```` one.
 `pod:Calendar`, `pod:Canvas` and `pod:Map` are declared with no suggested vocabulary yet, so this document has
 nothing to say about what a calendar's entries or a canvas's drawing surface look like on disk.
 A connector (`pod:Contacts`, `pod:Browser`) has none by design: what it brings in becomes ordinary
-pod content, a graph or an attachment.
+pod content, a graph or a file in one.
 
 Settling any of them lands in two places: a `tpod.tool` entry needs whatever keys that kind's data
 calls for alongside `type`, and the body needs somewhere to put the content.
@@ -732,16 +792,19 @@ this repo a path relative to the pod's own folder is the scaffolding form of exa
 
 ### How a tool's own files are told apart from the user's
 
-A pod's files are its **attachments**, which every member receives and which are shown to the user
-in the Attachments area. That is the whole definition. But a canvas's backing image is not something
-the user attached, and showing it alongside the files they did misrepresents it. So a tool's own
-files need a disposition of their own: not the pod's attachments, and not shown in that area at all.
+A pod's files are the `pod:file` values in its graphs, each claimed by its graph's claimant and shown
+in the Files area, and its attachments are the unclaimed files every member receives, shown in the
+Attachments area. That is the whole definition of both. But a canvas's backing image is not
+something the user added, and showing it alongside the files and attachments they did misrepresents
+it. So a tool's own files need a disposition of their own: neither `pod:file` values nor
+attachments, and not shown in either area at all.
 
-Now that a pod's content is app-internal, this is easier than it was — the app can simply hold a
-tool's blobs apart from the attachments, with no reserved name or manifest needed to keep them apart, because
-there is no shared directory for them to be found in by accident. What is still unsettled is the
-propagation rule: a tool's blob plainly has to travel with the pod the way an attachment does,
-without being one, and nothing yet says whether it follows the attachment rules exactly (immutable,
-deletable by any member) or rules of its own. In this repo's scaffolding the question stays open in
-its original form, since a file here does sit in a folder and would need a reserved prefix or a
-second reserved subdirectory beside `_pod-attachments` to be told apart.
+Because a pod's content is app-internal, the app can simply hold a tool's blobs apart from the
+files and attachments, with no reserved name or manifest needed to keep them apart, because there is
+no shared directory for them to be found in by accident. What is still unsettled is the propagation
+rule: a tool's blob plainly has to travel with the pod the way an attachment does, or with its graph
+the way a file does, without being either, and nothing yet says whether it follows the file or
+attachment rules exactly (immutable, deletable by any owner) or rules of its own. In this repo's
+scaffolding the question stays open in its original form, since a blob here does sit in a folder and
+would need a reserved prefix or a third reserved subdirectory beside `_pod-files` and
+`_attachment-files` to be told apart.

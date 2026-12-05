@@ -7,14 +7,14 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\ntoolTopic: :CHVA\nformShape: oshapes:OrganizationShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :CHVA\nshape: oshapes:OrganizationShape"]:::meta
     end
 
-    na28bd289d30c[":CHVA\n(Organization)"]:::org
-    n1c9b4a10a37c("64"):::lit
-    nda8c8bfea4f9("https://chestnuthillvillage.example.org"):::lit
-    n316833624575("A neighborhood association of the homeowners on the three streets that make up Chestnut Hill Village. Members include Alice Walker, Marcy, and Henry."):::lit
+    n608eca6660b7[":CHVA\n(Organization)"]:::org
+    n2e79178d6b39("64"):::lit
+    n380c7b7f2550("https://chestnuthillvillage.example.org"):::lit
+    nb5b06dfeeb4a("A neighborhood association of the homeowners on the three streets that make up Chestnut Hill Village. Members include Alice Walker, Marcy, and Henry."):::lit
 
-    na28bd289d30c -->|"numMembers"| n1c9b4a10a37c
-    na28bd289d30c -->|"hasWebsite"| nda8c8bfea4f9
-    na28bd289d30c -->|"ont00001917"| n316833624575
+    n608eca6660b7 -->|"numMembers"| n2e79178d6b39
+    n608eca6660b7 -->|"hasWebsite"| n380c7b7f2550
+    n608eca6660b7 -->|"ont00001917"| nb5b06dfeeb4a

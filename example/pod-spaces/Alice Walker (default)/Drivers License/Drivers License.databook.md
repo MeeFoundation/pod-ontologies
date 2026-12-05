@@ -8,7 +8,8 @@ description: >
   Pod DataBook for the "Drivers License" pod (category tag: podcat:DriversLicense). It is a
   one-member pod with one member entry about :Self and one tool graph about :Self (the pod's
   subject), typed identitydocuments:DriversLicense, carrying Alice's California driver's license
-  identity data.
+  identity data. The tool graph also lists a file, drivers-license-front.png, an image of the
+  card's front, so the image is Alice's claim like every other value in the graph.
 tpod:
   categoryTag:
     - "podcat:DriversLicense"
@@ -26,6 +27,8 @@ tpod:
       graph:
         - id: "http://www.example.org/tpod/graphs/graph-79"
           claimant: ":Self"
+          file:
+            - "drivers-license-front.png"
           shape: "idocshapes:DriversLicenseShape"
 ---
 
@@ -63,7 +66,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph captures Alice Walker's California driver's license identity data — this pod's tool content. Alice self-enters her legal name (Margery Alice Walker), date of birth (1985-07-04), California license number (A1234567), expiration date (2031-07-04), issuing jurisdiction (CA), and a photo. Validated by the `DriversLicenseShape` per-template SHACL shape (`other/shacl/identity-documents-shacl.ttl`). Alice is the claimant.
+This graph captures Alice Walker's California driver's license identity data — this pod's tool content. Alice self-enters her legal name (Margery Alice Walker), date of birth (1985-07-04), California license number (A1234567), expiration date (2031-07-04), issuing jurisdiction (CA), and a photo, plus the graph's one file, `drivers-license-front.png`, an image of the front of the card in the pod's `_pod-files` folder. The image is a `pod:file` value, so Alice, the graph's claimant, is claiming it as she claims every other value here; it is a sample image carrying fictional data. Validated by the `DriversLicenseShape` per-template SHACL shape (`other/shacl/identity-documents-shacl.ttl`). Alice is the claimant.
 
 #### Graph
 

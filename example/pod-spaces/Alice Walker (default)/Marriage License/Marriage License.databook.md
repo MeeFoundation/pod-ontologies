@@ -8,7 +8,9 @@ description: >
   Pod DataBook for the "Marriage License" pod (category tag: podcat:MarriageLicense). It is a
   one-member pod with one member entry about :Self and one tool graph about
   :Alice_Dave_Marriage (the pod's subject), typed marriages:MarriageRecord, carrying the Texas
-  marriage license and certificate recording Alice's marriage to Dave.
+  marriage license and certificate recording Alice's marriage to Dave. The tool graph also lists
+  a file, marriage-certificate.pdf, a scan of the certificate, so the scan is Alice's claim like
+  every other value in the graph.
 tpod:
   categoryTag:
     - "podcat:MarriageLicense"
@@ -26,6 +28,8 @@ tpod:
       graph:
         - id: "http://www.example.org/tpod/graphs/graph-115"
           claimant: ":Self"
+          file:
+            - "marriage-certificate.pdf"
           shape: "marriageshapes:MarriageRecordShape"
 ---
 
@@ -63,7 +67,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph records Alice's marriage to Dave — this pod's tool content. Alice self-enters it from the certified copy of her Texas marriage license and certificate: the license issued by the Travis County Clerk under Texas law, the ceremony and its officiant and witnesses, and the date the county recorded it. The officiant and each witness is a `mention:PersonMention`: the name as the license gives it, plus, for the two witnesses Alice confirmed are her mother and her friend Bob, the `persona:Person` each one is (`:Paula_Arnold`, `:Bob_Johnson`). The officiant is not someone Alice keeps track of, so his mention carries his name alone. Each spouse is a `marriages:MarriageParty` node naming the `persona:Person` they are, with the names and details the license recorded for them; Alice's name before marriage matches the maiden name on her birth certificate (graph 78). Validated by `MarriageRecordShape` (`other/shacl/marriages-shacl.ttl`). Alice is the claimant.
+This graph records Alice's marriage to Dave — this pod's tool content. Alice self-enters it from the certified copy of her Texas marriage license and certificate: the license issued by the Travis County Clerk under Texas law, the ceremony and its officiant and witnesses, and the date the county recorded it. The graph also carries one file, `marriage-certificate.pdf`, a scan of the certificate in the pod's `_pod-files` folder: a `pod:file` value, so Alice, the graph's claimant, claims the scan as she claims every other value here; it is a sample document carrying fictional data. The officiant and each witness is a `mention:PersonMention`: the name as the license gives it, plus, for the two witnesses Alice confirmed are her mother and her friend Bob, the `persona:Person` each one is (`:Paula_Arnold`, `:Bob_Johnson`). The officiant is not someone Alice keeps track of, so his mention carries his name alone. Each spouse is a `marriages:MarriageParty` node naming the `persona:Person` they are, with the names and details the license recorded for them; Alice's name before marriage matches the maiden name on her birth certificate (graph 78). Validated by `MarriageRecordShape` (`other/shacl/marriages-shacl.ttl`). Alice is the claimant.
 
 #### Graph
 

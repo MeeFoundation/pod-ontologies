@@ -10,15 +10,15 @@ flowchart TD
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    ned526b7a31de[":Alice_Fred_Network\n(SocialNetwork)"]
-    nf099ac6b6cf7[":Fred_Flintstone"]
-    n655e442e50be[":Self\n(Person)"]:::person
-    n8c2112125d16("Alice Walker"):::lit
-    n04e93da2aca5("Alice"):::lit
-    n99e7399a3e1f("Walker"):::lit
+    n466a2be54903[":Alice_Fred_Network\n(SocialNetwork)"]
+    n3bc20fff52c4[":Fred_Flintstone"]
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    n985d811b882e("Alice Walker"):::lit
+    nc63a400ac665("Alice"):::lit
+    n6713b7542744("Walker"):::lit
 
-    ned526b7a31de -->|"hasMemberPart"| nf099ac6b6cf7
-    n655e442e50be -->|"AlternateName"| n8c2112125d16
-    n655e442e50be -->|"GivenName"| n04e93da2aca5
-    n655e442e50be -->|"FamilyName"| n99e7399a3e1f
-    n655e442e50be -->|"hasSocialNetwork"| ned526b7a31de
+    n466a2be54903 -->|"hasMemberPart"| n3bc20fff52c4
+    n61a8e87382f0 -->|"AlternateName"| n985d811b882e
+    n61a8e87382f0 -->|"GivenName"| nc63a400ac665
+    n61a8e87382f0 -->|"FamilyName"| n6713b7542744
+    n61a8e87382f0 -->|"hasSocialNetwork"| n466a2be54903

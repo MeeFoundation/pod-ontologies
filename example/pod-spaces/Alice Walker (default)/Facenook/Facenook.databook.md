@@ -12,7 +12,8 @@ description: >
   pod had a member whose service:siteDomain was facenook.com, so her app created this one; its
   classifier was not confident what kind of company the site was, so it gave the pod the general
   category tag podcat:Companies. The app then found the credential PRIVO had issued in the PRIVO pod, copied
-  it here bit for bit as the attachment privo-age-credential.json, and presented it to
+  it here bit for bit as a file, privo-age-credential.json, listed on her own form-tool graph
+  (graph-106) and so claimed by her, its issuer's signature still verifying, and presented it to
   facenook.com through the browser extension. A two-member pod: Alice (graph-104) and
   :Facenook_Site, the service:WebsiteService her app minted for the site (graph-105), claimed by
   Alice. It carries one tool, the form tool podcat:Companies' template declares, holding Alice's
@@ -40,6 +41,8 @@ tpod:
       graph:
         - id: "http://www.example.org/tpod/graphs/graph-106"
           claimant: ":Self"
+          file:
+            - "privo-age-credential.json"
           shape: "sashapes:ServiceAccountShape"
   connector:
     - id: "http://www.example.org/tpod/connectors/connector-01"

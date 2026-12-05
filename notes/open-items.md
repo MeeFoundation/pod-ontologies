@@ -118,3 +118,27 @@ Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentio
 ### 1. Parents' names on identity documents
 
 Should a birth certificate form gain the parents' names, decide whether they become mentions as they are on a marriage record.
+
+## Files and attachments
+
+Raised 2026-12-05 with the split between a graph's claimed `pod:file` values and a pod's unclaimed `pod:attachment` values ([2026-12-05-files-and-attachments.md](2026-12-05-files-and-attachments.md)).
+
+### 1. Choosing a file or an attachment for a loose file
+
+When a user, or the Assistant, adds a file that no form is asking for, something has to decide whether it is a claim (a `pod:file` in the claimant's `pod:MemberGraph`) or an unclaimed `pod:attachment`. To decide: the rule of thumb, the default the app offers, and whether the Assistant asks or chooses.
+
+### 2. The two scaffolding folder names
+
+`_pod-files` and `_attachment-files` read alike, and only the first is the pod marker. To decide whether either should be renamed so the difference shows.
+
+### 3. A note's block link to a file or an attachment
+
+A note's block link resolves by the target's own IRI. To settle how that IRI is scoped: to its graph for a file, and to the pod for an attachment, and what a link shows once the graph holding a file has been deleted.
+
+### 4. A tool's backing blobs
+
+A tool's own binary content (a canvas's image, say) is neither a file nor an attachment. Its disposition needs stating against both.
+
+### 5. Typed source records in the examples
+
+Each file and attachment in the example pods is named only. To decide whether the examples should carry a typed `sources:SourceItem` record for each one (media type, size, content hash), so that the shapes have something to validate.

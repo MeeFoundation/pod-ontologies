@@ -146,6 +146,8 @@ LABELS = {
     "https://w3id.org/cco-domains/cco/ont00001938":         "represents",
     "https://w3id.org/cco-domains/cco/ont00001069":         "RepresentationalICE",
     "https://w3id.org/cco-domains/cco/ont00000189":         "Certificate",
+    "https://w3id.org/cco-domains/cco/ont00000020":         "Container",
+    "https://w3id.org/cco-domains/cco/ont00000410":         "ResidentialFacility",
     # BFO
     "http://purl.obolibrary.org/obo/BFO_0000038": "TemporalInterval",
     "http://purl.obolibrary.org/obo/BFO_0000115": "hasMemberPart",
@@ -155,6 +157,8 @@ LABELS = {
     "http://purl.obolibrary.org/obo/BFO_0000176": "continuantPartOf",
     "http://purl.obolibrary.org/obo/BFO_0000178": "hasContinuantPart",
     "http://purl.obolibrary.org/obo/BFO_0000196": "bearerOf",
+    "http://purl.obolibrary.org/obo/BFO_0000171": "locatedIn",
+    "http://purl.obolibrary.org/obo/BFO_0000029": "Site",
     # org
     str(ORG.Organization):                      "Organization",
     # service

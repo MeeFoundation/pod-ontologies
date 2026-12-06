@@ -18,32 +18,33 @@ flowchart TD
     n76d47cf07b78("2012-08-27"):::lit
     n8ca15a08495f("2012-06-16"):::lit
     n2bec834dfa21("Laguna Gloria, Austin, Texas"):::lit
-    n3b14b831212e{"PersonMention"}
-    n3dffc7b90abd("Rev. Thomas Okafor"):::lit
+    na7cd706acac9{"PersonMention"}
+    na79dab9606b8("Rev. Thomas Okafor"):::lit
     n349d29a9d4a1("Minister"):::lit
-    n4070800c7375{"PersonMention"}
-    n5f0821199f02("Paula Arnold"):::lit
+    n72d592d6bcc2{"PersonMention"}
+    ncd446f7aac39("Paula Arnold"):::lit
     ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
-    nbfbf01473e42{"PersonMention"}
-    nf58562c4ebc6("Bob Johnson"):::lit
+    n0f652ea22ea0{"PersonMention"}
+    n1f8856e58e9f("Bob Johnson"):::lit
     n4404ad7c4d94[":Bob_Johnson\n(Person)"]:::person
     nd57d79b7bdae("2012-06-25"):::lit
     n7226febe75fb("TX-2012-0193377"):::lit
-    na51258695998{"MarriageParty"}
+    nd3a6c9a8428b{"MarriageParty"}
     n61a8e87382f0[":Self\n(Person)"]:::person
-    n4c79a6a6112a("Margery Alice Arnold"):::lit
-    nf520c1fe8f1b("Margery Alice Walker"):::lit
-    n7908a851a927("Texas"):::lit
-    nf3dbe0e7581c("Austin, Texas"):::lit
-    nb8e69812ff10("0"):::lit
-    n1ccc2e01c2ee{"MarriageParty"}
+    n218b5754999f("Margery Alice Arnold"):::lit
+    n370089273826("Margery Alice Walker"):::lit
+    n5bda1c764390("Texas"):::lit
+    n0c56e825f9f9("Austin, Texas"):::lit
+    n520cbc4edb13("0"):::lit
+    n68ad6fd2f0eb{"MarriageParty"}
     n5385e460d2e9[":Dave\n(Person)"]:::person
-    n8395cab0db97("David Walker"):::lit
-    naaea39785ae3("David Walker"):::lit
-    nf9d56c911bb7("Austin, Texas"):::lit
-    n2e4f58a2f81d("0"):::lit
+    n5a247631a6cf("David Walker"):::lit
+    n669908e5440f("David Walker"):::lit
+    n89a1721f527f("Austin, Texas"):::lit
+    n0e8348703733("0"):::lit
     n2634c17503b1[":Alice_Dave_Marriage_Extraction\n(Extraction)"]
     n7e1b599c7a08[":Alice_Dave_Marriage_Certified_Copy\n(Certificate)"]
+    n055b54e8be08[":Alice_Home_Vault\n(Container)"]
     n9b639eb66738[":Alice_Dave_Marriage_Scan\n(Document)"]
     na154df51a860("manual"):::lit
     ncf0fba3c4624("2026-11-28T14:30:00-08:00"):::lit
@@ -51,7 +52,9 @@ flowchart TD
     n03e4673cebf8("application/pdf"):::lit
     n0715055ba48d("128211"):::lit
     n4e4693c3d38a("2026-11-28T14:00:00-08:00"):::lit
-    n336ab8b54b8a{"RepresentationalICE"}
+    nb80e9f1f435f{"RepresentationalICE"}
+    n3e03d6e5fa34[":Alice_Home\n(ResidentialFacility)"]
+    nd1a2dcd31939[":Alice_Home_Attic\n(Site)"]
 
     n03f770b0d121 -->|"issuingState"| nae7fa8821f2e
     n03f770b0d121 -->|"issuingCounty"| n57d5d0061eac
@@ -60,33 +63,34 @@ flowchart TD
     n03f770b0d121 -->|"licenseExpirationDate"| n76d47cf07b78
     n03f770b0d121 -->|"marriageDate"| n8ca15a08495f
     n03f770b0d121 -->|"ceremonyLocation"| n2bec834dfa21
-    n03f770b0d121 -->|"officiant"| n3b14b831212e
-    n3b14b831212e -->|"nameAsWritten"| n3dffc7b90abd
+    n03f770b0d121 -->|"officiant"| na7cd706acac9
+    na7cd706acac9 -->|"nameAsWritten"| na79dab9606b8
     n03f770b0d121 -->|"officiantTitle"| n349d29a9d4a1
-    n03f770b0d121 -->|"witness"| n4070800c7375
-    n4070800c7375 -->|"nameAsWritten"| n5f0821199f02
-    n4070800c7375 -->|"person"| ne59288a374b5
-    n03f770b0d121 -->|"witness"| nbfbf01473e42
-    nbfbf01473e42 -->|"nameAsWritten"| nf58562c4ebc6
-    nbfbf01473e42 -->|"person"| n4404ad7c4d94
+    n03f770b0d121 -->|"witness"| n72d592d6bcc2
+    n72d592d6bcc2 -->|"nameAsWritten"| ncd446f7aac39
+    n72d592d6bcc2 -->|"person"| ne59288a374b5
+    n03f770b0d121 -->|"witness"| n0f652ea22ea0
+    n0f652ea22ea0 -->|"nameAsWritten"| n1f8856e58e9f
+    n0f652ea22ea0 -->|"person"| n4404ad7c4d94
     n03f770b0d121 -->|"recordedDate"| nd57d79b7bdae
     n03f770b0d121 -->|"certificateNumber"| n7226febe75fb
-    n03f770b0d121 -->|"party"| na51258695998
-    na51258695998 -->|"spouse"| n61a8e87382f0
-    na51258695998 -->|"nameBeforeMarriage"| n4c79a6a6112a
-    na51258695998 -->|"nameAfterMarriage"| nf520c1fe8f1b
-    na51258695998 -->|"birthPlace"| n7908a851a927
-    na51258695998 -->|"residence"| nf3dbe0e7581c
-    na51258695998 -->|"previousMarriages"| nb8e69812ff10
-    n03f770b0d121 -->|"party"| n1ccc2e01c2ee
-    n1ccc2e01c2ee -->|"spouse"| n5385e460d2e9
-    n1ccc2e01c2ee -->|"nameBeforeMarriage"| n8395cab0db97
-    n1ccc2e01c2ee -->|"nameAfterMarriage"| naaea39785ae3
-    n1ccc2e01c2ee -->|"residence"| nf9d56c911bb7
-    n1ccc2e01c2ee -->|"previousMarriages"| n2e4f58a2f81d
+    n03f770b0d121 -->|"party"| nd3a6c9a8428b
+    nd3a6c9a8428b -->|"spouse"| n61a8e87382f0
+    nd3a6c9a8428b -->|"nameBeforeMarriage"| n218b5754999f
+    nd3a6c9a8428b -->|"nameAfterMarriage"| n370089273826
+    nd3a6c9a8428b -->|"birthPlace"| n5bda1c764390
+    nd3a6c9a8428b -->|"residence"| n0c56e825f9f9
+    nd3a6c9a8428b -->|"previousMarriages"| n520cbc4edb13
+    n03f770b0d121 -->|"party"| n68ad6fd2f0eb
+    n68ad6fd2f0eb -->|"spouse"| n5385e460d2e9
+    n68ad6fd2f0eb -->|"nameBeforeMarriage"| n5a247631a6cf
+    n68ad6fd2f0eb -->|"nameAfterMarriage"| n669908e5440f
+    n68ad6fd2f0eb -->|"residence"| n89a1721f527f
+    n68ad6fd2f0eb -->|"previousMarriages"| n0e8348703733
     n03f770b0d121 -->|"derivedBy"| n2634c17503b1
     n03f770b0d121 -->|"authoritativeSource"| n7e1b599c7a08
     n7e1b599c7a08 -->|"isCarrierOf"| n03f770b0d121
+    n7e1b599c7a08 -->|"locatedIn"| n055b54e8be08
     n2634c17503b1 -->|"extractedFrom"| n9b639eb66738
     n2634c17503b1 -->|"extractedBy"| n61a8e87382f0
     n2634c17503b1 -->|"extractionMethod"| na154df51a860
@@ -95,6 +99,8 @@ flowchart TD
     n9b639eb66738 -->|"mediaType"| n03e4673cebf8
     n9b639eb66738 -->|"byteSize"| n0715055ba48d
     n9b639eb66738 -->|"addedAt"| n4e4693c3d38a
-    n9b639eb66738 -->|"isCarrierOf"| n336ab8b54b8a
-    n336ab8b54b8a -->|"represents"| n7e1b599c7a08
+    n9b639eb66738 -->|"isCarrierOf"| nb80e9f1f435f
+    nb80e9f1f435f -->|"represents"| n7e1b599c7a08
+    nd1a2dcd31939 -->|"locatedIn"| n3e03d6e5fa34
+    n055b54e8be08 -->|"locatedIn"| nd1a2dcd31939
     n61a8e87382f0 -->|"hasMarriage"| n03f770b0d121

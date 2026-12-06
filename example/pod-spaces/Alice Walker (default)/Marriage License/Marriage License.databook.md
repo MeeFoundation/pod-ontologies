@@ -9,7 +9,8 @@ description: >
   one-member pod with one member entry about :Self and one tool graph about
   :Alice_Dave_Marriage (the pod's subject), typed marriages:MarriageRecord, carrying the Texas
   marriage license and certificate recording Alice's marriage to Dave. The certified paper copy is
-  the record's carrier and its authoritative source; the tool graph also holds a file,
+  the record's carrier and its authoritative source, and Alice keeps it in her vault in the attic of
+  her home; the tool graph also holds a file,
   marriage-certificate.pdf, a scan of that paper, so the scan is Alice's claim like every other
   value in the graph.
 tpod:
@@ -66,7 +67,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph records Alice's marriage to Dave — this pod's tool content. Alice self-enters it from the certified copy of her Texas marriage license and certificate: the license issued by the Travis County Clerk under Texas law, the ceremony and its officiant and witnesses, and the date the county recorded it. The certified copy is paper only, so it is authoritative: `:Alice_Dave_Marriage_Certified_Copy`, a CCO Certificate, is carrier of (`BFO_0000101`) the record and is its `sources:authoritativeSource`. The graph also holds one file, `:Alice_Dave_Marriage_Scan` (`marriage-certificate.pdf`, in the pod's `_pod-files` folder), a `sources:Document` that carries a Representational ICE representing the certified copy. Alice typed the record's values in while reading the scan, recorded as a `manual` `sources:Extraction`. The scan is a `sources:SourceItem` asserted in this graph, so Alice, the graph's claimant, claims it as she claims every other value here; it is a sample document carrying fictional data. The officiant and each witness is a `mention:PersonMention`: the name as the license gives it, plus, for the two witnesses Alice confirmed are her mother and her friend Bob, the `persona:Person` each one is (`:Paula_Arnold`, `:Bob_Johnson`). The officiant is not someone Alice keeps track of, so his mention carries his name alone. Each spouse is a `marriages:MarriageParty` node naming the `persona:Person` they are, with the names and details the license recorded for them; Alice's name before marriage matches the maiden name on her birth certificate (graph 78). Validated by `MarriageRecordShape` (`other/shacl/marriages-shacl.ttl`). Alice is the claimant.
+This graph records Alice's marriage to Dave — this pod's tool content. Alice self-enters it from the certified copy of her Texas marriage license and certificate: the license issued by the Travis County Clerk under Texas law, the ceremony and its officiant and witnesses, and the date the county recorded it. The certified copy is paper only, so it is authoritative: `:Alice_Dave_Marriage_Certified_Copy`, a CCO Certificate, is carrier of (`BFO_0000101`) the record and is its `sources:authoritativeSource`. Alice keeps it in her vault in the attic of her home in Paradise: the certified copy is located in (`BFO_0000171`) `:Alice_Home_Vault`, a CCO Container, which is located in `:Alice_Home_Attic`, a BFO Site, which is located in `:Alice_Home`, a CCO Residential Facility. *Located in*, not *continuant part of*: a paper kept in a vault is not part of the vault. The graph also holds one file, `:Alice_Dave_Marriage_Scan` (`marriage-certificate.pdf`, in the pod's `_pod-files` folder), a `sources:Document` that carries a Representational ICE representing the certified copy. Alice typed the record's values in while reading the scan, recorded as a `manual` `sources:Extraction`. The scan is a `sources:SourceItem` asserted in this graph, so Alice, the graph's claimant, claims it as she claims every other value here; it is a sample document carrying fictional data. The officiant and each witness is a `mention:PersonMention`: the name as the license gives it, plus, for the two witnesses Alice confirmed are her mother and her friend Bob, the `persona:Person` each one is (`:Paula_Arnold`, `:Bob_Johnson`). The officiant is not someone Alice keeps track of, so his mention carries his name alone. Each spouse is a `marriages:MarriageParty` node naming the `persona:Person` they are, with the names and details the license recorded for them; Alice's name before marriage matches the maiden name on her birth certificate (graph 78). Validated by `MarriageRecordShape` (`other/shacl/marriages-shacl.ttl`). Alice is the claimant.
 
 #### Graph
 
@@ -156,7 +157,24 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 :Alice_Dave_Marriage_Certified_Copy rdf:type owl:NamedIndividual ,
                                               cco:ont00000189 ;  # Certificate (an Information Bearing Artifact)
     rdfs:label "Certified copy of Alice and Dave's Texas marriage license and certificate"@en ;
-    <http://purl.obolibrary.org/obo/BFO_0000101> :Alice_Dave_Marriage .  # is carrier of → the record
+    <http://purl.obolibrary.org/obo/BFO_0000101> :Alice_Dave_Marriage ;  # is carrier of → the record
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home_Vault .     # located in → the vault
+
+# ── Where the paper is kept ──────────────────────────────────────────────
+
+:Alice_Home_Vault rdf:type owl:NamedIndividual ,
+                           cco:ont00000020 ;  # Container
+    rdfs:label "Alice's vault"@en ;
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home_Attic .  # located in → the attic
+
+:Alice_Home_Attic rdf:type owl:NamedIndividual ,
+                           <http://purl.obolibrary.org/obo/BFO_0000029> ;  # Site
+    rdfs:label "The attic of Alice's home"@en ;
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home .  # located in → the house
+
+:Alice_Home rdf:type owl:NamedIndividual ,
+                     cco:ont00000410 ;  # Residential Facility
+    rdfs:label "Alice's home in Paradise, California"@en .
 
 :Alice_Dave_Marriage_Scan rdf:type owl:NamedIndividual ,
                                     sources:Document ;

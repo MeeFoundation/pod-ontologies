@@ -99,6 +99,36 @@ The core of it in Turtle:
     sources:extractionMethod "parser" .
 ```
 
+### Where the paper is kept
+
+Because the paper is its own individual, where it is physically kept can be said about it, and the example does so for one paper original. Alice keeps the certified copy of her marriage license and certificate, the authoritative carrier of [graph 115](<../example/pod-spaces/Alice Walker (default)/Marriage License/Marriage License.databook.md#graph-115>)'s record, in her vault in the attic of her home. No new term is needed. BFO's `located in` (`BFO_0000171`) holds between two independent continuants when the first is inside the second, and each place in the chain is an individual of its own, typed with a class the vendored CCO and BFO files already supply:
+
+| Individual | Typed as | Located in |
+|---|---|---|
+| `:Alice_Dave_Marriage_Certified_Copy` | CCO Certificate (`cco:ont00000189`) | `:Alice_Home_Vault` |
+| `:Alice_Home_Vault` | CCO Container (`cco:ont00000020`) | `:Alice_Home_Attic` |
+| `:Alice_Home_Attic` | BFO Site (`BFO_0000029`) | `:Alice_Home` |
+| `:Alice_Home` | CCO Residential Facility (`cco:ont00000410`) | — |
+
+```turtle
+:Alice_Dave_Marriage_Certified_Copy
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home_Vault .   # located in
+
+:Alice_Home_Vault a cco:ont00000020 ;                                   # Container
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home_Attic .
+
+:Alice_Home_Attic a <http://purl.obolibrary.org/obo/BFO_0000029> ;      # Site
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home .
+
+:Alice_Home a cco:ont00000410 .                                          # Residential Facility
+```
+
+- **`located in`, not `continuant part of`.** A paper kept in a vault is not part of the vault, and the vault is not part of the attic, which is a space rather than an object. *Part of* is for a thing that makes up another.
+- **The attic is a Site.** A Site is BFO's immaterial independent continuant, a three-dimensional space bounded by material things, which is what a room or an attic is.
+- **The house is a facility, not the residence record.** `:Alice_Home` is the building. Graph 83's `residences:Residence` is an address designation recording when she lived at an address. The two are not linked.
+- **The location is part of the record's graph.** It sits in graph 115 beside the carrier it describes, so it travels with that graph and Alice is its claimant like every other value there.
+- **Nothing is enforced.** No shape requires or constrains a carrier's location. It is optional, and the app records it only when the user says where something is kept.
+
 ## The carrier pattern
 
 ### Three kinds of thing
@@ -118,7 +148,7 @@ A scan is a bearer too, but not of the license's content. Its pixels are a pictu
 Two things follow:
 
 - **A scan never carries the record.** Text read off a scan is evidence of what the paper says, not the paper's content itself. That is why the scan is linked to the record only through an extraction (`sources:extractedFrom`), never by `is carrier of`.
-- **The paper has to be an individual of its own.** The scan's picture must represent *something*, and that something is the physical object. Modeling it also gives facts about the object somewhere to go: the wallet it sits in, by `continuant part of`, and in time a safe or a drawer (open item 6).
+- **The paper has to be an individual of its own.** The scan's picture must represent *something*, and that something is the physical object. Modeling it also gives facts about the object somewhere to go: the wallet a card sits in, by `continuant part of`, or the vault a paper is kept in, by `located in` (see [Where the paper is kept](#where-the-paper-is-kept)).
 
 ### Provenance and authority are separate questions
 
@@ -156,7 +186,7 @@ The authority rule follows from what can be checked. A credential's signature ca
 
 ## Open points
 
-Tracked in [open-items.md](open-items.md#files-and-attachments): how to choose a file or an attachment for a loose file, the two scaffolding folder names, how a note's block link to either is scoped, a tool's backing blobs, typed source records for attachments, and where a paper original is kept.
+Tracked in [open-items.md](open-items.md#files-and-attachments): how to choose a file or an attachment for a loose file, the two scaffolding folder names, how a note's block link to either is scoped, a tool's backing blobs, and typed source records for attachments.
 
 ## Where it is documented
 

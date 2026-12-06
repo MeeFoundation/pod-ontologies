@@ -142,7 +142,3 @@ A tool's own binary content (a canvas's image, say) is neither a file nor an att
 ### 5. Typed source records for attachments, and content hashes
 
 Every file in the example pods is now a typed `sources:SourceItem` in its graph, but attachments are still named only by the `_attachment-files` folder, and no example file carries a `sources:contentHash` (computing BLAKE3 needs a tool the repo does not yet use). To decide whether the examples should carry `pod:attachment` triples with typed source records, and content hashes for both.
-
-### 6. Where a paper original is kept
-
-A paper original or card is now its own individual, so where it is kept has somewhere to go. Today only a wallet can be said, by `continuant part of` (`BFO_0000176`). To decide how a safe, a drawer or a room is said: which CCO or BFO relation, and whether a place in the home becomes an individual of its own.

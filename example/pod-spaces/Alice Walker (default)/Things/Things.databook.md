@@ -25,7 +25,7 @@ tpod:
 
 #### Overview
 
-This graph captures Alice Walker's day-to-day physical possessions. Her wallet holds her driver's license and payment card, each recorded as located in (`BFO_0000171`) the wallet, since a card kept in a wallet is not part of it; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Her health insurance card is carried separately (not in the wallet). Her Social Security card is stored at home for safety. Alice is the claimant.
+This graph captures Alice Walker's day-to-day physical possessions. Her wallet holds her driver's license, payment card and Social Security card, each recorded as located in (`BFO_0000171`) the wallet, since a card kept in a wallet is not part of it; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Her health insurance card is carried separately (not in the wallet). Alice is the claimant.
 
 #### Graph
 
@@ -49,7 +49,7 @@ This graph captures Alice Walker's day-to-day physical possessions. Her wallet h
 
     persona:hasWallet :Alice_Wallet ;
     persona:hasPhysicalCard :Alice_HealthInsuranceCard ;   # not in wallet — carried separately
-    persona:hasPhysicalCard :Alice_SSNCard ;               # not in wallet — stored at home for safety
+    persona:hasPhysicalCard :Alice_SSNCard ;               # in wallet
     persona:hasPhysicalCard :Alice_DriversLicense_Card ;   # in wallet
     persona:hasPhysicalCard :Alice_PaymentCard .           # in wallet
 
@@ -82,5 +82,6 @@ This graph captures Alice Walker's day-to-day physical possessions. Her wallet h
 :Alice_SSNCard rdf:type owl:NamedIndividual ,
                         persona:PhysicalSocialSecurityCard ;
     rdfs:label "Alice Walker's Social Security Card"@en ;
-    rdfs:comment "Alice Walker's Social Security card — stored at home, not carried in wallet."@en .
+    rdfs:comment "Alice Walker's Social Security card."@en ;
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .            # located in → in wallet
 ```

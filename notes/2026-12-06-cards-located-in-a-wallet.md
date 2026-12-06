@@ -4,7 +4,7 @@
 
 ## The question
 
-The example records where a physical thing is kept in two places. Graph 22 (the Things pod) puts two of Alice's cards in her wallet, and graph 115 (the Marriage License pod) puts the certified copy of her marriage license in her vault, in her attic, in her home. The second uses BFO's `located in` (`BFO_0000171`), on the grounds that a paper kept in a vault is not part of the vault. The first used `continuant part of` (`BFO_0000176`), which that same reasoning rules out: a card kept in a wallet is not part of the wallet either. One relation should say where a thing is kept, whatever the thing and whatever the place.
+The example records where a physical thing is kept in two places. Graph 22 (the Things pod) puts Alice's cards in her wallet, and graph 115 (the Marriage License pod) puts the certified copy of her marriage license in her vault, in her attic, in her home. The second uses BFO's `located in` (`BFO_0000171`), on the grounds that a paper kept in a vault is not part of the vault. The first used `continuant part of` (`BFO_0000176`), which that same reasoning rules out: a card kept in a wallet is not part of the wallet either. One relation should say where a thing is kept, whatever the thing and whatever the place.
 
 ## What was decided
 
@@ -17,7 +17,7 @@ The example records where a physical thing is kept in two places. Graph 22 (the 
 
 | File | Change |
 |---|---|
-| `example/pod-spaces/Alice Walker (default)/Things/Things.databook.md` | Graph 22: `:Alice_DriversLicense_Card` and `:Alice_PaymentCard` are `located in` `:Alice_Wallet`; the Overview says so and why |
+| `example/pod-spaces/Alice Walker (default)/Things/Things.databook.md` | Graph 22: `:Alice_DriversLicense_Card`, `:Alice_PaymentCard` and `:Alice_SSNCard` are `located in` `:Alice_Wallet`; the Overview says so and why |
 | `persona.ttl` (4.29.0 → 4.30.0) | `p:usesCCOProperty` lists `located in` in place of `continuant part of`; `p:hasPhysicalCard`'s comment points to `located in` |
 | `shacl/persona-shacl.ttl` (shapes 4.23.0 → 4.24.0) | `:WalletShape` follows the inverse of `located in`; `:PhysicalCardShape`'s location property is `located in`, at most one IRI, with no requirement that it be a `p:Wallet` |
 | `README.md` | Possession-Related Classes and Properties, and the `p:Wallet`/`p:PhysicalCard` shape summaries. The `p:PhysicalCard` summary no longer mentions an image scan, which the shape has not checked since `p:hasImageScan` was removed |
@@ -33,9 +33,12 @@ The example records where a physical thing is kept in two places. Graph 22 (the 
 
 :Alice_PaymentCard rdf:type persona:PhysicalPaymentCard ;
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .   # located in
+
+:Alice_SSNCard rdf:type persona:PhysicalSocialSecurityCard ;
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .   # located in
 ```
 
-The driver's license card is the same individual graph 79 records as a carrier of Alice's license: graph 22 says where the card is, graph 79 what it carries. Her health insurance card and Social Security card carry no location; the Overview says the first is carried separately and the second kept at home, but neither has a place modeled for it.
+The driver's license card is the same individual graph 79 records as a carrier of Alice's license: graph 22 says where the card is, graph 79 what it carries. Her Social Security card is in the wallet too. Her health insurance card carries no location; the Overview says she carries it separately, but no place is modeled for it.
 
 ## Open points
 

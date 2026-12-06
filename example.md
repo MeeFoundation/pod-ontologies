@@ -202,13 +202,13 @@ The *Paradise* pod also carries a second form, the example's one pod with more t
 
 ### Possessions (Things)
 
-Alice, like everyone, owns (or borrows, or rents) zillions of things. A few of them are described in her *Things* pod (`podcat:Things`), in [graph 22](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md#graph-22>), which concentrates on cards: a plastic driver's license card, a payment card, a health insurance card, and a Social Security card. Alice also has a wallet, and keeps all of these cards in it but her health insurance card, which she carries separately. She has a vehicle too — see [Vehicles](#vehicles) below. Everything else she owns is out of scope for this example.
+Alice, like everyone, owns (or borrows, or rents) zillions of things. A few of them are described in her *Things* pod (`podcat:Things`), in [graph 22](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md#graph-22>), which concentrates on cards: a plastic driver's license card, a payment card, a health insurance card, and a Social Security card. Alice also has a wallet, and keeps all four cards in it. She has a vehicle too — see [Vehicles](#vehicles) below. Everything else she owns is out of scope for this example.
 
 Here are a few lines from [graph 22](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md#graph-22>):
 
 ```turtle
 :Self persona:hasWallet :Alice_Wallet ;
-    persona:hasPhysicalCard :Alice_HealthInsuranceCard ;   # carried separately
+    persona:hasPhysicalCard :Alice_HealthInsuranceCard ;   # in wallet
     persona:hasPhysicalCard :Alice_SSNCard ;               # in wallet
     persona:hasPhysicalCard :Alice_DriversLicense_Card ;   # in wallet
     persona:hasPhysicalCard :Alice_PaymentCard .           # in wallet
@@ -217,6 +217,9 @@ Here are a few lines from [graph 22](<example/pod-spaces/Alice Walker (default)/
     BFO_0000171 :Alice_Wallet .                            # located in the wallet
 
 :Alice_PaymentCard rdf:type persona:PhysicalPaymentCard ;
+    BFO_0000171 :Alice_Wallet .                            # located in the wallet
+
+:Alice_HealthInsuranceCard rdf:type persona:PhysicalHealthInsuranceCard ;
     BFO_0000171 :Alice_Wallet .                            # located in the wallet
 
 :Alice_SSNCard rdf:type persona:PhysicalSocialSecurityCard ;
@@ -363,7 +366,7 @@ The graphs in the table below are *about* Alice and claimed *by* Alice. The "Pod
 | 19 | [Passport.databook.md](<example/pod-spaces/Alice Walker (default)/Passport/Passport.databook.md#graph-19>) {5}             | `podcat:Passport`    | The Passport pod's required member entry — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) | [view](example/graphs/images/graph-19.png) |
 | 20 | [Paula Arnold.databook.md](<example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md#graph-20>) {19}                   | `podcat:ImmediateFamily`    | Acme employee graph; company email; works with Paula           | [view](example/graphs/images/graph-20.png)|
 | 21 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-21>) {12}   | `podcat:ImmediateFamily`       | Alice as a family member; family social network with Sophia and Dave                       | [view](example/graphs/images/graph-21.png) |
-| 22 | [Things.databook.md](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md#graph-22>) {11}     | `podcat:Things`  | Wallet (driver's license card `:Alice_DriversLicense_Card` + payment card + SSN card); health ins.  | [view](example/graphs/images/graph-22.png) |
+| 22 | [Things.databook.md](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md#graph-22>) {11}     | `podcat:Things`  | Wallet (driver's license card `:Alice_DriversLicense_Card` + payment card + health ins. card + SSN card)  | [view](example/graphs/images/graph-22.png) |
 | 23 | [SSN.databook.md](<example/pod-spaces/Alice Walker (default)/SSN/SSN.databook.md#graph-23>) {6}                     | `podcat:SSN`      | The SSN pod's required member entry — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) | [view](example/graphs/images/graph-23.png) |
 | 24 | [Birth Certificate.databook.md](<example/pod-spaces/Alice Walker (default)/Birth Certificate/Birth Certificate.databook.md#graph-24>) {10} | `podcat:BirthCertificate`        | The Birth Certificate pod's required member entry — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) | [view](example/graphs/images/graph-24.png) |
 | 29 | [Fred Flintstone.databook.md](<example/pod-spaces/Alice Walker (default)/Fred Flintstone/Fred Flintstone.databook.md#graph-29>) {17}                     | `podcat:Others`       | Alice's 1:1 graph with Fred; social network with Fred as member; the files `file 1.md` and `file 2.md`  | [view](example/graphs/images/graph-29.png) |

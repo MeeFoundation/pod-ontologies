@@ -17,7 +17,7 @@ The example records where a physical thing is kept in two places. Graph 22 (the 
 
 | File | Change |
 |---|---|
-| `example/pod-spaces/Alice Walker (default)/Things/Things.databook.md` | Graph 22: `:Alice_DriversLicense_Card`, `:Alice_PaymentCard` and `:Alice_SSNCard` are `located in` `:Alice_Wallet`; the Overview says so and why |
+| `example/pod-spaces/Alice Walker (default)/Things/Things.databook.md` | Graph 22: `:Alice_DriversLicense_Card`, `:Alice_PaymentCard`, `:Alice_HealthInsuranceCard` and `:Alice_SSNCard` are `located in` `:Alice_Wallet`; the Overview says so and why |
 | `persona.ttl` (4.29.0 → 4.30.0) | `p:usesCCOProperty` lists `located in` in place of `continuant part of`; `p:hasPhysicalCard`'s comment points to `located in` |
 | `shacl/persona-shacl.ttl` (shapes 4.23.0 → 4.24.0) | `:WalletShape` follows the inverse of `located in`; `:PhysicalCardShape`'s location property is `located in`, at most one IRI, with no requirement that it be a `p:Wallet` |
 | `README.md` | Possession-Related Classes and Properties, and the `p:Wallet`/`p:PhysicalCard` shape summaries. The `p:PhysicalCard` summary no longer mentions an image scan, which the shape has not checked since `p:hasImageScan` was removed |
@@ -34,11 +34,14 @@ The example records where a physical thing is kept in two places. Graph 22 (the 
 :Alice_PaymentCard rdf:type persona:PhysicalPaymentCard ;
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .   # located in
 
+:Alice_HealthInsuranceCard rdf:type persona:PhysicalHealthInsuranceCard ;
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .   # located in
+
 :Alice_SSNCard rdf:type persona:PhysicalSocialSecurityCard ;
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .   # located in
 ```
 
-The driver's license card is the same individual graph 79 records as a carrier of Alice's license: graph 22 says where the card is, graph 79 what it carries. Her Social Security card is in the wallet too. Her health insurance card carries no location; the Overview says she carries it separately, but no place is modeled for it.
+The driver's license card is the same individual graph 79 records as a carrier of Alice's license: graph 22 says where the card is, graph 79 what it carries. All four of her cards are in the wallet.
 
 ## Open points
 

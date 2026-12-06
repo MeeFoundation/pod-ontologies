@@ -214,10 +214,10 @@ Here are a few lines from [graph 22](<example/pod-spaces/Alice Walker (default)/
     persona:hasPhysicalCard :Alice_PaymentCard .           # in wallet
 
 :Alice_DriversLicense_Card rdf:type persona:PhysicalDriversLicense ;
-    BFO_0000176 :Alice_Wallet .                            # in the wallet
+    BFO_0000171 :Alice_Wallet .                            # located in the wallet
 
 :Alice_PaymentCard rdf:type persona:PhysicalPaymentCard ;
-    BFO_0000176 :Alice_Wallet .                            # in the wallet
+    BFO_0000171 :Alice_Wallet .                            # located in the wallet
 ```
 
 #### Vehicles

@@ -747,7 +747,7 @@ The practical implication is that the **merged whole-dataset dump** (see [Valida
 This section describes properties and classes related to things a person has, holds, possesses, has purchased, or rents.
 
 - Physical plastic/paper cards are `MaterialArtifact` subclasses that include driver's license, health insurance card, payment card, etc.
-- Physical wallets — `p:hasPhysicalCard` records that a `p:Person` possesses a card, wallet-contained or not; BFO `continuant part of` separately records that a specific card is currently inside a specific `p:Wallet`. These are independent, complementary facts, not alternatives — a wallet-contained card carries both.
+- Physical wallets — `p:hasPhysicalCard` records that a `p:Person` possesses a card, wallet-contained or not; BFO `located in` separately records that a specific card is currently inside a specific `p:Wallet`. It is `located in` rather than `continuant part of`, because a card kept in a wallet is not part of the wallet. These are independent, complementary facts, not alternatives — a wallet-contained card carries both.
 
 <p align="center"><img src="images/persona-ontology/persona-card.png" alt="Card possessions model"></p>
 
@@ -918,8 +918,8 @@ The SSN designator class `cco:ent00000008` has no template label class of its ow
   - `:HealthWellnessShape` — the `pod:formShape` of the tool `podcat:HealthWellness` declares — targets `p:Person` directly. Formalizes a person's physical-characteristics graph: height (a CCO Height quality plus its Ratio Measurement ICE, linked to the quality by `cco:ont00001983` "is a ratio measurement of" — not a `bearer of` value — with the decimal value and unit on a separate Information Bearing Entity that is carrier of it), eye color, and scalp hair/hair color (self-contained, duplicating `:ScalpHairShape`/`:HairColorShape`'s own constraints inline rather than deferring to them) — every property optional
   - *Social Network*: sub-groups (via `has part`) must be Social Networks; members (via `has member part`) must be `p:Person` instances
   - `:PrimaryCarePhysicianShape` — one of the two `pod:formShape` values on the tool `podcat:PrimaryCarePhysician` declares, alongside `pshapes:ContactInfoShape` — targets `p:Person` directly, since a physician has no reified document individual of their own. One optional property: `p:specialty` (e.g. "Cardiology"). Since both shapes target `p:Person`, a physician's own tool graph is validated as a contact-info profile in addition to their specialty
-  - *`p:Wallet`*: items declaring themselves `continuant part of` this wallet must be `p:PhysicalCard` instances
-  - *`p:PhysicalCard`*: image scan, if present, must be `xsd:anyURI` (max 1); `continuant part of` target, if present, must be a `p:Wallet` (max 1)
+  - *`p:Wallet`*: items declaring themselves `located in` this wallet must be `p:PhysicalCard` instances
+  - *`p:PhysicalCard`*: each record it is carrier of must be an IRI; `located in` target, if present, must be an IRI (max 1) — a wallet, or any other place the card is kept
 
 ### Persona Ontology Validation
 

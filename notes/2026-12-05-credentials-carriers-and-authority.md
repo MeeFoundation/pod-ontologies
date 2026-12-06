@@ -148,7 +148,7 @@ A scan is a bearer too, but not of the license's content. Its pixels are a pictu
 Two things follow:
 
 - **A scan never carries the record.** Text read off a scan is evidence of what the paper says, not the paper's content itself. That is why the scan is linked to the record only through an extraction (`sources:extractedFrom`), never by `is carrier of`.
-- **The paper has to be an individual of its own.** The scan's picture must represent *something*, and that something is the physical object. Modeling it also gives facts about the object somewhere to go: the wallet a card sits in, by `continuant part of`, or the vault a paper is kept in, by `located in` (see [Where the paper is kept](#where-the-paper-is-kept)).
+- **The paper has to be an individual of its own.** The scan's picture must represent *something*, and that something is the physical object. Modeling it also gives facts about the object somewhere to go: the wallet a card sits in or the vault a paper is kept in, both by `located in` (see [Where the paper is kept](#where-the-paper-is-kept)).
 
 ### Provenance and authority are separate questions
 

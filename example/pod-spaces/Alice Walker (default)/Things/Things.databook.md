@@ -25,7 +25,7 @@ tpod:
 
 #### Overview
 
-This graph captures Alice Walker's day-to-day physical possessions. Her wallet holds her driver's license and payment card; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Her health insurance card is carried separately (not in the wallet). Her Social Security card is stored at home for safety. Alice is the claimant.
+This graph captures Alice Walker's day-to-day physical possessions. Her wallet holds her driver's license and payment card, each recorded as located in (`BFO_0000171`) the wallet, since a card kept in a wallet is not part of it; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Her health insurance card is carried separately (not in the wallet). Her Social Security card is stored at home for safety. Alice is the claimant.
 
 #### Graph
 
@@ -63,14 +63,14 @@ This graph captures Alice Walker's day-to-day physical possessions. Her wallet h
                                     persona:PhysicalDriversLicense ;
     rdfs:label "Alice Walker's Driver's License"@en ;
     rdfs:comment "Alice Walker's physical California driver's license card."@en ;
-    <http://purl.obolibrary.org/obo/BFO_0000176> :Alice_Wallet .            # continuant part of → in wallet
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .            # located in → in wallet
 
 
 :Alice_PaymentCard rdf:type owl:NamedIndividual ,
                             persona:PhysicalPaymentCard ;
     rdfs:label "Alice Walker's Payment Card"@en ;
     rdfs:comment "Alice Walker's physical debit card."@en ;
-    <http://purl.obolibrary.org/obo/BFO_0000176> :Alice_Wallet .            # continuant part of → in wallet
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .            # located in → in wallet
 
 
 :Alice_HealthInsuranceCard rdf:type owl:NamedIndividual ,

@@ -17,12 +17,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.29.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.30.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
-    dc:date "2026-12-05"^^xsd:date ;
-    owl:versionInfo "Version 4.29.0 - p:PhysicalCard is an Information Bearing Artifact, carrier of the record it bears; removed p:hasImageScan"@en ;
+    dc:date "2026-12-06"^^xsd:date ;
+    owl:versionInfo "Version 4.30.0 - a card in a wallet is located in (BFO_0000171) it, not continuant part of it"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -80,7 +80,7 @@
 
     # Document which properties this application uses (note: use full IRIs)
     p:usesCCOProperty <https://w3id.org/cco-domains/cco/ont00001879> ,            # designated by
-                            <http://purl.obolibrary.org/obo/BFO_0000176> ,  # continuant part of (PhysicalCard → Wallet)
+                            <http://purl.obolibrary.org/obo/BFO_0000171> ,  # located in (PhysicalCard → Wallet)
                             <http://purl.obolibrary.org/obo/BFO_0000178> ,  # has continuant part (Address → parts; Person → ScalpHair)
                             <https://w3id.org/cco-domains/cco/ont00001765> ,            # has text value
                             <http://purl.obolibrary.org/obo/BFO_0000196> ,  # bearer of
@@ -316,7 +316,7 @@ p:hasPhysicalCard rdf:type owl:ObjectProperty ;
     rdfs:domain p:Person ;
     rdfs:range p:PhysicalCard ;
     rdfs:label "holds physical card"@en ;
-    rdfs:comment """Links a Person to a PhysicalCard they possess, whether carried directly, stored separately, or held inside a wallet (see p:hasWallet and continuant part of for the separate, complementary fact of a card's wallet containment)."""@en .
+    rdfs:comment """Links a Person to a PhysicalCard they possess, whether carried directly, stored separately, or held inside a wallet (see p:hasWallet and located in for the separate, complementary fact of a card's wallet containment)."""@en .
 
 p:hasWallet rdf:type owl:ObjectProperty ;
     rdfs:domain p:Person ;

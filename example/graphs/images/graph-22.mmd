@@ -16,11 +16,11 @@ flowchart TD
     n2762f0f0b529[":Alice_PaymentCard\n(PhysicalPaymentCard)"]
     n0d00b883ca28[":Alice_SSNCard\n(PhysicalSocialSecurityCard)"]
     n61a8e87382f0[":Self\n(Person)"]:::person
-    nd5eb6d3eb5d9("Alice"):::lit
+    n12a9554ee07b("Alice"):::lit
 
-    n0c2d12bba2cb -->|"continuantPartOf"| n365b0586bf68
-    n2762f0f0b529 -->|"continuantPartOf"| n365b0586bf68
-    n61a8e87382f0 -->|"GivenName"| nd5eb6d3eb5d9
+    n0c2d12bba2cb -->|"locatedIn"| n365b0586bf68
+    n2762f0f0b529 -->|"locatedIn"| n365b0586bf68
+    n61a8e87382f0 -->|"GivenName"| n12a9554ee07b
     n61a8e87382f0 -->|"hasWallet"| n365b0586bf68
     n61a8e87382f0 -->|"hasPhysicalCard"| n35b73ad040a3
     n61a8e87382f0 -->|"hasPhysicalCard"| n0d00b883ca28

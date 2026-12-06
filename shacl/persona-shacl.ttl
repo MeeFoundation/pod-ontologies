@@ -14,8 +14,8 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/persona/shapes> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/4.23.0> ;
-    dc:date "2026-12-05"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/4.24.0> ;
+    dc:date "2026-12-06"^^xsd:date ;
     rdfs:label "Elepod's SHACL Validation Shapes"@en ;
     rdfs:comment """SHACL validation shapes for Elepod, a free, open-source application under development at The Mee Foundation.
 
@@ -27,7 +27,7 @@
                     Key property IRIs:
                     - ont00001879  = designated by   (Person ← Name/Identifier)
                     - ont00001765  = has text value   (Identifier → literal string)
-                    - BFO_0000176  = continuant part of  (PhysicalCard → Wallet)
+                    - BFO_0000171  = located in      (PhysicalCard → Wallet)
                     - BFO_0000178  = has continuant part (Address → components; Person → ScalpHair)
                     - BFO_0000196  = bearer of        (Person/Hair → quality/role)
 """@en .
@@ -527,26 +527,26 @@
 :WalletShape
     a sh:NodeShape ;
     sh:targetClass persona:Wallet ;
-    sh:message "Items stored in a Wallet (via inverse of continuant part of) must be PhysicalCards."@en ;
+    sh:message "Items stored in a Wallet (via inverse of located in) must be PhysicalCards."@en ;
     sh:property [
-        sh:path [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000176> ] ;  # inverse of continuant part of
+        sh:path [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000171> ] ;  # inverse of located in
         sh:class persona:PhysicalCard ;
-        sh:message "Only PhysicalCards may declare this Wallet as their continuant whole."@en
+        sh:message "Only PhysicalCards may declare themselves located in this Wallet."@en
     ] .
 
 :PhysicalCardShape
     a sh:NodeShape ;
     sh:targetClass persona:PhysicalCard ;
-    sh:message "PhysicalCard validation: the record a card carries must be an IRI; wallet link must point to a Wallet."@en ;
+    sh:message "PhysicalCard validation: the record a card carries must be an IRI; the place it is located in must be an IRI."@en ;
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000101> ;  # is carrier of → the record printed on the card
         sh:nodeKind sh:IRI ;
         sh:message "A PhysicalCard's is carrier of values must be IRIs of the records it bears."@en
     ] ;
     sh:property [
-        sh:path <http://purl.obolibrary.org/obo/BFO_0000176> ;  # continuant part of
-        sh:class persona:Wallet ;
+        sh:path <http://purl.obolibrary.org/obo/BFO_0000171> ;  # located in → a wallet, or wherever else the card is kept
+        sh:nodeKind sh:IRI ;
         sh:maxCount 1 ;
-        sh:message "A PhysicalCard's continuant whole (via continuant part of) must be a Wallet."@en
+        sh:message "A PhysicalCard is located in at most one place, named by IRI."@en
     ] .
 

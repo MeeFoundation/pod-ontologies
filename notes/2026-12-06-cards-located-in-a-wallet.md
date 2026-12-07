@@ -42,7 +42,3 @@ The example records where a physical thing is kept in two places. Graph 22 (the 
 ```
 
 The driver's license card is the same individual graph 79 records as a carrier of Alice's license: graph 22 says where the card is, graph 79 what it carries. All four of her cards are in the wallet.
-
-## Open points
-
-- **`images/persona-ontology/persona-card.png` is out of date.** The hand-drawn README diagram still labels the card-to-wallet edge "continuant part of", and still shows `p:hasImageScan`. It has no source in the repo, so it has to be redrawn by hand.

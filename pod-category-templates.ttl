@@ -348,15 +348,6 @@ ctpl:OthersTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
     pod:memberShape pshapes:ContactInfoShape .
 
 #################################################################
-#  podcat:Colleagues
-#################################################################
-
-ctpl:ColleaguesTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Colleagues Template Pod"@en ;
-    pod:category podcat:Colleagues ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
 #  podcat:Companies
 #################################################################
 
@@ -1433,4 +1424,13 @@ ctpl:VisionProviderTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
 ctpl:WorkTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
     rdfs:label "Work Template Pod"@en ;
     pod:category podcat:Work ;
+    pod:memberShape pshapes:ContactInfoShape .
+
+#################################################################
+#  podcat:Colleagues
+#################################################################
+
+ctpl:ColleaguesTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
+    rdfs:label "Colleagues Template Pod"@en ;
+    pod:category podcat:Colleagues ;
     pod:memberShape pshapes:ContactInfoShape .

@@ -12,9 +12,9 @@
     owl:imports <http://mee.foundation/ontologies/dron-upper-subset> ,
                 <http://mee.foundation/ontologies/ncbitaxon-subset> ,
                 <http://mee.foundation/ontologies/vbo-subset> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pets/1.15.0> ;
-    dc:date "2026-11-29"^^xsd:date ;
-    owl:versionInfo "Version 1.15.0 - pets:medicationManufacturer explained on its own terms, as a fact printed on the product label"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/pets/1.16.0> ;
+    dc:date "2026-12-08"^^xsd:date ;
+    owl:versionInfo "Version 1.16.0 - pets:PetMedicationRecord linked from podcat:PetMedications' template pod"@en ;
     persona:usesDrOnClass <http://purl.obolibrary.org/obo/DRON_00000074> ,  # drug product
                     <http://purl.obolibrary.org/obo/DRON_00000028> ,  # active ingredient (role)
                     <http://purl.obolibrary.org/obo/DRON_00000022> ,  # drug tablet
@@ -173,7 +173,7 @@ pets:PetMedicationRecord rdf:type owl:Class ;
                     its own — it is identified only via the pod's/graph's own subject metadata, or, for a
                     pet with its own identity graph, via pets:Pet). Asserted via rdf:type directly on the
                     graph file's own individual, validated by the SHACL shape :PetMedicationRecordShape in
-                    other/shacl/pets-shacl.ttl, linked from podcat:PetsMedical's template pod (pod-category-templates.ttl)
+                    other/shacl/pets-shacl.ttl, linked from podcat:PetMedications' template pod (pod-category-templates.ttl)
                     via pod:formShape. Named "Record" rather than "Document" since this class is not a
                     identitydocuments:IdentityDocument, matching medicalappointments:MedicalAppointmentRecord's identical naming
                     reasoning."""@en .

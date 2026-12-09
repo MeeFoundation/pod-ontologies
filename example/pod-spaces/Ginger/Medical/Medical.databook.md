@@ -5,10 +5,10 @@ type: pod-databook
 version: 2.6.0
 created: 2026-08-21
 description: >
-  Pod DataBook for the "Medical" pod (category tag: podcat:PetsMedical; user tag: "Ginger"). It is a two-member pod, shared by Alice with Paula, with two members (about :Self and :Paula_Arnold) and one graph about :Ginger, Alice's cat (the pod's subject). It sits in Alice's pod space for Ginger, rooted at podcat:Pet.
+  Pod DataBook for the "Medical" pod (category tag: podcat:PetMedications; user tag: "Ginger"). It is a two-member pod, shared by Alice with Paula, with two members (about :Self and :Paula_Arnold) and one graph about :Ginger, Alice's cat (the pod's subject). It sits in Alice's pod space for Ginger, rooted at podcat:Pet.
 tpod:
   categoryTag:
-    - "podcat:PetsMedical"
+    - "podcat:PetMedications"
   space:
     id: "http://www.example.org/tpod/spaces/space-4"
     name: "Ginger"

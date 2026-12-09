@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.12.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.13.0> ;
     dc:date "2026-12-08"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -185,7 +185,7 @@ podcat:Insurance rdf:type skos:Concept ;
     skos:prefLabel "Insurance Firms"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that protect you and your family from financial ruin if something bad happens. These include Life Insurance firms that provide money to your family if you pass away, and Property & Casualty Insurance firms that insure your car (see podcat:AutoInsurance), home, or apartment (see podcat:HomeInsurance) against accidents and theft. Health coverage goes under Health & Wellness instead: podcat:MedicalInsurance, podcat:DentalInsurance, podcat:VisionInsurance, and podcat:MentalHealthInsurance."@en .
+    rdfs:comment "Firms that protect you and your family from financial ruin if something bad happens. These include Life Insurance firms that provide money to your family if you pass away, and Property & Casualty Insurance firms that insure your car (see podcat:AutoInsurance), home, or apartment (see podcat:HomeInsurance) against accidents and theft. Health coverage goes under Health & Wellness instead: podcat:MedicalInsurance, podcat:DentalInsurance, podcat:VisionInsurance, and podcat:MentalHealthInsurance; a pet's goes under podcat:PetInsurance, in that pet's own space."@en .
 
 podcat:AutoInsurance rdf:type skos:Concept ;
     skos:prefLabel "Auto Insurance"@en ;
@@ -676,19 +676,19 @@ podcat:PetsVeterinarians rdf:type skos:Concept ;
     skos:prefLabel "Veterinarians"@en ;
     skos:broader podcat:PetsMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Veterinary practices and providers a pet sees for care; the visits made with them are podcat:PetVetVisits."@en .
+    rdfs:comment "Veterinary practices and providers a pet sees for care; the visits made with them are podcat:PetVetVisits. See podcat:PetCareProviders for those who look after a pet other than for medical care."@en .
 
 podcat:PetVetVisits rdf:type skos:Concept ;
     skos:prefLabel "Vet Visits"@en ;
     skos:broader podcat:PetsMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Appointments with a veterinarian, and the record of each visit — reason, findings, and follow-up."@en .
+    rdfs:comment "Appointments with a veterinarian, and the record of each visit — reason, findings, and follow-up. See podcat:PetsVeterinarians for the practices themselves."@en .
 
 podcat:PetMedications rdf:type skos:Concept ;
     skos:prefLabel "Medications"@en ;
     skos:broader podcat:PetsMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medicines a pet takes, with dosage, schedule, and refill details."@en .
+    rdfs:comment "Medicines a pet takes, with dosage, schedule, and refill details. A pod tagged with it gains a medication record form."@en .
 
 podcat:PetVaccinations rdf:type skos:Concept ;
     skos:prefLabel "Vaccinations"@en ;
@@ -700,7 +700,7 @@ podcat:PetsDevices rdf:type skos:Concept ;
     skos:prefLabel "Devices"@en ;
     skos:broader podcat:PetsMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medical devices and supplies used in a pet's care, e.g. syringes, nebulizers, and injection solutions."@en .
+    rdfs:comment "Medical devices and supplies used in a pet's care, e.g. syringes, nebulizers, and injection solutions. See podcat:PetThings for everyday belongings and supplies."@en .
 
 podcat:PetInsurance rdf:type skos:Concept ;
     skos:prefLabel "Insurance"@en ;
@@ -748,7 +748,7 @@ podcat:PetBoarding rdf:type skos:Concept ;
     skos:prefLabel "Boarding"@en ;
     skos:broader podcat:PetCareProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Kennels and other boarding facilities that keep a pet while its owner is away."@en .
+    rdfs:comment "Kennels and other boarding facilities that keep a pet while its owner is away. See podcat:PetTravel for traveling with a pet."@en .
 
 podcat:PetGroomers rdf:type skos:Concept ;
     skos:prefLabel "Groomers"@en ;
@@ -790,13 +790,13 @@ podcat:PetThings rdf:type skos:Concept ;
     skos:prefLabel "Things"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's belongings and supplies — crate, carrier, bed, collar, and toys."@en .
+    rdfs:comment "A pet's belongings and supplies — crate, carrier, bed, collar, and toys. See podcat:PetsDevices for medical devices and supplies."@en .
 
 podcat:PetTravel rdf:type skos:Concept ;
     skos:prefLabel "Travel"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules."@en .
+    rdfs:comment "Traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules. See podcat:PetVaccinations for the vaccination certificates travel requires, and podcat:PetBoarding for where a pet stays when it does not travel."@en .
 
 #################################################################
 #    Organizational concepts

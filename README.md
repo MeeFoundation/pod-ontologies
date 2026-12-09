@@ -550,7 +550,7 @@ The user is free to create pods that fit none of the pre-defined categories. The
     - **Lending & Credit Firms** (`podcat:LendingCredit`) — firms that lend you money when you need to buy something expensive that you cannot pay for all at once. These include Mortgage Lenders, banks or specialized companies that give you loans specifically to buy a home (see `podcat:Mortgages`); Consumer Finance Companies, which give out personal loans, auto loans (see `podcat:AutoLoans`), or student loans; and Credit Card Issuers, banks that give you a plastic card to borrow money on the spot for daily purchases.
         - **Auto Loans** (`podcat:AutoLoans`) — loans taken out to buy a vehicle, one pod per loan — the lender, the lien, the payment schedule, and the payoff. See `podcat:Vehicles` for the vehicle itself and its title and lien paperwork.
         - **Mortgages** (`podcat:Mortgages`) — a loan taken out to buy a home, one pod per loan — the lender, the payment schedule, escrow, and the payoff. See `podcat:Home` for the home itself.
-    - **Insurance Firms** (`podcat:Insurance`) — firms that protect you and your family from financial ruin if something bad happens. These include Life Insurance firms that provide money to your family if you pass away, and Property & Casualty Insurance firms that insure your car (see `podcat:AutoInsurance`), home, or apartment (see `podcat:HomeInsurance`) against accidents and theft. Health coverage goes under Health & Wellness instead: `podcat:MedicalInsurance`, `podcat:DentalInsurance`, `podcat:VisionInsurance`, and `podcat:MentalHealthInsurance`.
+    - **Insurance Firms** (`podcat:Insurance`) — firms that protect you and your family from financial ruin if something bad happens. These include Life Insurance firms that provide money to your family if you pass away, and Property & Casualty Insurance firms that insure your car (see `podcat:AutoInsurance`), home, or apartment (see `podcat:HomeInsurance`) against accidents and theft. Health coverage goes under Health & Wellness instead: `podcat:MedicalInsurance`, `podcat:DentalInsurance`, `podcat:VisionInsurance`, and `podcat:MentalHealthInsurance`; a pet's goes under `podcat:PetInsurance`, in that pet's own space.
         - **Auto Insurance** (`podcat:AutoInsurance`) — a car insurance policy — its coverage, claims, and proof of insurance. See `podcat:Vehicles` for the vehicle it insures.
         - **Home Insurance** (`podcat:HomeInsurance`) — a homeowners or renters insurance policy — its coverage, claims, and proof of insurance. See `podcat:Home` for the home it insures.
     - **Advisory Firms** (`podcat:Advisory`) — firms and individuals who do not just hold your money, but tell you the best ways to use it. These include Financial Planners (Wealth Advisors), human experts who help you build a custom roadmap for taxes, retirement, and budgeting, and Estate Planners, specialized professionals who help you write wills and plan how to pass your money to your children. Also includes Accountants and Bookkeepers, who track your income and expenses and prepare your taxes. See `podcat:Legal` for the will or trust itself, and `podcat:Taxes` for your returns.
@@ -631,11 +631,11 @@ The user is free to create pods that fit none of the pre-defined categories. The
 
 1. **Health** (`podcat:PetHealth`) — a pet's health: its medical care and the insurance that pays for it.
     - **Medical** (`podcat:PetsMedical`) — a pet's medical care — veterinarians, prescriptions, medications and dosing instructions, devices, diagnoses, and treatments.
-        - **Veterinarians** (`podcat:PetsVeterinarians`) — veterinary practices and providers a pet sees for care; the visits made with them are `podcat:PetVetVisits`.
-        - **Vet Visits** (`podcat:PetVetVisits`) — appointments with a veterinarian, and the record of each visit — reason, findings, and follow-up.
-        - **Medications** (`podcat:PetMedications`) — medicines a pet takes, with dosage, schedule, and refill details.
+        - **Veterinarians** (`podcat:PetsVeterinarians`) — veterinary practices and providers a pet sees for care; the visits made with them are `podcat:PetVetVisits`. See `podcat:PetCareProviders` for those who look after a pet other than for medical care.
+        - **Vet Visits** (`podcat:PetVetVisits`) — appointments with a veterinarian, and the record of each visit — reason, findings, and follow-up. See `podcat:PetsVeterinarians` for the practices themselves.
+        - **Medications** (`podcat:PetMedications`) — medicines a pet takes, with dosage, schedule, and refill details. A pod tagged with it gains a medication record form.
         - **Vaccinations** (`podcat:PetVaccinations`) — a pet's vaccination history and certificates, e.g. a rabies certificate, and when each booster is due.
-        - **Devices** (`podcat:PetsDevices`) — medical devices and supplies used in a pet's care, e.g. syringes, nebulizers, and injection solutions.
+        - **Devices** (`podcat:PetsDevices`) — medical devices and supplies used in a pet's care, e.g. syringes, nebulizers, and injection solutions. See `podcat:PetThings` for everyday belongings and supplies.
     - **Insurance** (`podcat:PetInsurance`) — a pet's health insurance policy, its coverage, and claims.
 1. **Care & Feeding** (`podcat:PetsCareAndFeeding`) — day-to-day instructions for someone else to take care of a pet — feeding, sleeping, and other routine care, summarized in one place. See `podcat:PetDiet`, `podcat:PetGrooming` and `podcat:PetExercise` for each in detail.
     - **Diet** (`podcat:PetDiet`) — what a pet eats — food brands and where to buy them, portions, feeding schedule, treats, and dietary restrictions.
@@ -643,15 +643,15 @@ The user is free to create pods that fit none of the pre-defined categories. The
     - **Exercise** (`podcat:PetExercise`) — walks, play, and other exercise a pet needs, and when.
 1. **Care Providers** (`podcat:PetCareProviders`) — people and businesses who look after a pet, other than for medical care. See `podcat:PetsVeterinarians` for veterinary care.
     - **Sitters & Walkers** (`podcat:PetSitters`) — pet sitters and dog walkers.
-    - **Boarding** (`podcat:PetBoarding`) — kennels and other boarding facilities that keep a pet while its owner is away.
+    - **Boarding** (`podcat:PetBoarding`) — kennels and other boarding facilities that keep a pet while its owner is away. See `podcat:PetTravel` for traveling with a pet.
     - **Groomers** (`podcat:PetGroomers`) — groomers and grooming salons. See `podcat:PetGrooming` for the routine itself.
     - **Trainers** (`podcat:PetTrainers`) — trainers and behaviorists, and the classes a pet attends.
 1. **Records** (`podcat:PetRecords`) — official and identifying records about a pet.
     - **Registration** (`podcat:PetRegistration`) — a pet's license or registration with a city or county, and its license tag.
     - **Microchip** (`podcat:PetMicrochip`) — a pet's microchip number and the registry it is enrolled with.
     - **Adoption & Pedigree** (`podcat:PetOrigin`) — where a pet came from — adoption papers, breeder, purchase records, and pedigree.
-1. **Things** (`podcat:PetThings`) — a pet's belongings and supplies — crate, carrier, bed, collar, and toys.
-1. **Travel** (`podcat:PetTravel`) — traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules.
+1. **Things** (`podcat:PetThings`) — a pet's belongings and supplies — crate, carrier, bed, collar, and toys. See `podcat:PetsDevices` for medical devices and supplies.
+1. **Travel** (`podcat:PetTravel`) — traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules. See `podcat:PetVaccinations` for the vaccination certificates travel requires, and `podcat:PetBoarding` for where a pet stays when it does not travel.
 
 ### Pod Categories File
 
@@ -1097,7 +1097,7 @@ The last column names the categories whose template declares that shape up front
 | **Vehicle** | `vehicleshapes:VehicleShape` — [`other/shacl/vehicles-shacl.ttl`](other/shacl/vehicles-shacl.ttl) | Vehicle type, make, model and model year (all required); VIN, color, body type, fuel type, drive wheel configuration, odometer reading and engine specification | `podcat:Vehicles` |
 | **Pet** | `petshapes:PetShape` — [`other/shacl/pets-shacl.ttl`](other/shacl/pets-shacl.ttl) | A pet's name and species (required); breed, birth date, body weight, sex and spay/neuter status | `podcat:Pet`, `podcat:Pets` |
 | **Pet Care & Feeding** | `petshapes:PetsCareAndFeedingShape` — [`other/shacl/pets-shacl.ttl`](other/shacl/pets-shacl.ttl) | The same fields as Pet, every one optional, so day-to-day care instructions may identify the pet by any subset of them or none | `podcat:PetsCareAndFeeding` |
-| **Pet Medications** | `petshapes:PetMedicationRecordShape` — [`other/shacl/pets-shacl.ttl`](other/shacl/pets-shacl.ttl) | At least one medication, each with its active ingredients, dosage amount and administration schedule | `podcat:PetsMedical` |
+| **Pet Medications** | `petshapes:PetMedicationRecordShape` — [`other/shacl/pets-shacl.ttl`](other/shacl/pets-shacl.ttl) | At least one medication, each with its active ingredients, dosage amount and administration schedule | `podcat:PetMedications` |
 | **Medical Appointment** | `mashapes:MedicalAppointmentRecordShape` — [`other/shacl/medical-appointments-shacl.ttl`](other/shacl/medical-appointments-shacl.ttl) | Patient, insurance provider and policy number (required); primary care physician, insurance group number, preferred pharmacy and medical history notes | `podcat:MedicalAppointment` |
 | **Trip Itinerary** | `itineraryshapes:ItineraryShape` — [`other/shacl/itineraries-shacl.ttl`](other/shacl/itineraries-shacl.ttl) | A trip's plan as free text — at least a human-readable label or description, the itinerary being drafted and revised in prose rather than in fixed fields | `podcat:Trips` |
 | **Organization** | `oshapes:OrganizationShape` — [`shacl/organization-shacl.ttl`](shacl/organization-shacl.ttl) | An organization's own profile — website and member or employee count, alongside its name and self-description | `bhscat:BostonHubSociety`, `podcat:Groups`, `podcat:Organization` |

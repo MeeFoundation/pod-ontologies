@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.20.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.21.0> ;
     dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -84,7 +84,7 @@ podcat:Family rdf:type skos:Concept ;
     skos:prefLabel "Family"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your family: your relatives — immediate, extended, and by marriage or guardianship — and the pets you count among them. A search for Family finds every relative's pod and every pet's pod; skos:broader is topical, so placing podcat:Pets here says a pet is part of the user's family, not that it is a person. A relative's or pet's pod never carries the podcat:Former tag: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died stays as it is."@en .
+    rdfs:comment "Your family: your relatives — immediate, extended, and by marriage or guardianship — and the pets you count among them. A search for Family finds every relative's pod and every pet's pod; skos:broader is topical, so placing podcat:Pets here says a pet is part of the user's family, not that it is a person. A relative's pod never carries the podcat:Former tag: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Others or In-Laws / Step-Family added as fits — and the pod of a relative who has died stays as it is, as does a pet's. A pet given away or rehomed is the exception: that relationship has ended, and its pod carries the podcat:Former tag."@en .
 
 podcat:ImmediateFamily rdf:type skos:Concept ;
     skos:prefLabel "Immediate Family"@en ;
@@ -696,7 +696,7 @@ podcat:PetMedications rdf:type skos:Concept ;
     skos:prefLabel "Medications"@en ;
     skos:broader podcat:PetMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medicines a pet takes, with dosage, schedule, and refill details. A pod tagged with it gains a medication record form."@en .
+    rdfs:comment "Medicines a pet takes, with dosage, schedule, and refill details. A pod tagged with it gains a medication record form. A medicine the pet has stopped taking carries the podcat:Former tag; a course that ran to its planned end needs nothing, since its own dates say so."@en .
 
 podcat:PetVaccinations rdf:type skos:Concept ;
     skos:prefLabel "Vaccinations"@en ;
@@ -780,7 +780,7 @@ podcat:PetRegistration rdf:type skos:Concept ;
     skos:prefLabel "Registration"@en ;
     skos:broader podcat:PetRecords ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's license or registration with a city or county, and its license tag."@en .
+    rdfs:comment "A pet's license or registration with a city or county, and its license tag. A license surrendered or transferred before it expires carries the podcat:Former tag; one that has simply expired needs nothing, since its own expiry date says so."@en .
 
 podcat:PetMicrochip rdf:type skos:Concept ;
     skos:prefLabel "Microchip"@en ;

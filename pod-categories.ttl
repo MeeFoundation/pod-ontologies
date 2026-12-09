@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.11.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.12.0> ;
     dc:date "2026-12-08"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -32,19 +32,19 @@ podcat:Person rdf:type skos:Concept ;
     skos:prefLabel "Person"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:topConceptOf podcat:PodCategoryScheme ;
-    rdfs:comment "Root topic for all built-in categories of information about a person — people or person-centric topics (e.g. People, Work, Government)."@en .
+    rdfs:comment "Root of the categories that organize the information about one person's life, in a pod space rooted at podcat:Person — the user's own default space, and one for each other person whose life the user keeps, such as a child or an aging parent. A pod tagged with the bare top concept holds what concerns the person in general. That life includes the person's relationships: the people, groups, organizations and pets in it are tagged from the Family, Friends & Others, Work, Groups and Companies categories, and every other category covers an aspect of the life itself — health, finances, home, government records and the like."@en .
 
 podcat:Organization rdf:type skos:Concept ;
     skos:prefLabel "Organization"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:topConceptOf podcat:PodCategoryScheme ;
-    rdfs:comment "Root topic for all built-in categories of information about an organization — organizations and organization-centric topics (e.g. Companies, BankingPayments(org))."@en .
+    rdfs:comment "Root of the categories that organize the information about one organization's life, in a pod space rooted at podcat:Organization — one space per organization the user keeps, such as an employer. That life includes the user's own role within it: the user appears in the organization's space as one of its people, tagged Employees (or Direct Reports or Manager(s)) like anyone else who works there, and a pod tagged with the bare top concept holds the organization's own profile. A pod about the organization itself, in the user's own space, is tagged from the Person branch instead — Work, Groups or Companies."@en .
 
 podcat:Pet rdf:type skos:Concept ;
     skos:prefLabel "Pet"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:topConceptOf podcat:PodCategoryScheme ;
-    rdfs:comment "Root topic for all built-in categories of information about one pet's life — its health, care, providers, records, belongings and travel. A pod space rooted here holds the pods of a single pet."@en .
+    rdfs:comment "Root of the categories that organize the information about one pet's life, in a pod space rooted at podcat:Pet — one space per pet. That life is the pet's alone: its health, care, providers, records, belongings and travel, and a pod tagged with the bare top concept holds the pet's own profile. A pod about the pet itself, in the user's own space, is tagged podcat:Pets from the Person branch instead."@en .
 
 #################################################################
 #    Personal concepts
@@ -132,7 +132,7 @@ podcat:IdVerification rdf:type skos:Concept ;
     skos:prefLabel "IdVerification"@en ;
     skos:broader podcat:Companies ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Companies that verify who you are, or a single fact about you such as your age, and issue you a credential attesting to it — age-verification providers, identity-proofing services, and other credential issuers. A pod of this category holds the credentials a provider issued you, as files in its graphs, alongside that provider as a service:WebsiteService member."@en .
+    rdfs:comment "Companies that verify who you are, or a single fact about you such as your age, and issue you a credential attesting to it — age-verification providers, identity-proofing services, and other credential issuers. A pod of this category holds the credentials a provider issued you, as files, alongside that provider as a service:WebsiteService member."@en .
 
 
 #################################################################
@@ -550,7 +550,7 @@ podcat:Vehicles rdf:type skos:Concept ;
     skos:prefLabel "Vehicles"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Related to owning and maintaining a vehicle. Each pod tagged with it holds one particular vehicle, with its registration, title, maintenance and repair history. The vehicle's paperwork — title and lien applications, odometer disclosure, purchase agreement, arbitration agreement, insurance acknowledgment, powertrain warranty and service agreement — is kept as files in the pod's graphs. See podcat:VehiclesProvider for the firms and shops that service a vehicle, podcat:AutoLoans for its financing, and podcat:AutoInsurance for its insurance."@en .
+    rdfs:comment "Related to owning and maintaining a vehicle. Each pod tagged with it holds one particular vehicle, with its registration, title, maintenance and repair history. The vehicle's paperwork — title and lien applications, odometer disclosure, purchase agreement, arbitration agreement, insurance acknowledgment, powertrain warranty and service agreement — is kept as the pod's attachments or as files in its graphs. See podcat:VehiclesProvider for the firms and shops that service a vehicle, podcat:AutoLoans for its financing, and podcat:AutoInsurance for its insurance."@en .
 
 podcat:VehiclesProvider rdf:type skos:Concept ;
     skos:prefLabel "Provider"@en ;
@@ -676,7 +676,7 @@ podcat:PetsVeterinarians rdf:type skos:Concept ;
     skos:prefLabel "Veterinarians"@en ;
     skos:broader podcat:PetsMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Veterinary practices and providers a pet sees for care."@en .
+    rdfs:comment "Veterinary practices and providers a pet sees for care; the visits made with them are podcat:PetVetVisits."@en .
 
 podcat:PetVetVisits rdf:type skos:Concept ;
     skos:prefLabel "Vet Visits"@en ;
@@ -712,7 +712,7 @@ podcat:PetsCareAndFeeding rdf:type skos:Concept ;
     skos:prefLabel "Care & Feeding"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Day-to-day instructions for someone else to take care of a pet — a pet's diet, food providers, feeding instructions and schedule, dietary restrictions, where they sleep, and other routine care."@en .
+    rdfs:comment "Day-to-day instructions for someone else to take care of a pet — feeding, sleeping, and other routine care, summarized in one place. See podcat:PetDiet, podcat:PetGrooming and podcat:PetExercise for each in detail."@en .
 
 podcat:PetDiet rdf:type skos:Concept ;
     skos:prefLabel "Diet"@en ;
@@ -754,7 +754,7 @@ podcat:PetGroomers rdf:type skos:Concept ;
     skos:prefLabel "Groomers"@en ;
     skos:broader podcat:PetCareProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Groomers and grooming salons."@en .
+    rdfs:comment "Groomers and grooming salons. See podcat:PetGrooming for the routine itself."@en .
 
 podcat:PetTrainers rdf:type skos:Concept ;
     skos:prefLabel "Trainers"@en ;
@@ -806,7 +806,7 @@ podcat:Customers rdf:type skos:Concept ;
     skos:prefLabel "Customers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Customer organizations. Can be renamed, e.g. to 'Clients'."@en .
+    rdfs:comment "Customer organizations. Can be renamed, e.g. to \"Clients\". See podcat:Prospects for those not yet customers."@en .
 
 podcat:SalesMarketing rdf:type skos:Concept ;
     skos:prefLabel "Sales & Marketing"@en ;
@@ -818,7 +818,7 @@ podcat:Prospects rdf:type skos:Concept ;
     skos:prefLabel "Prospects"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Customer prospects. Can be renamed, e.g. to 'Client prospects'."@en .
+    rdfs:comment "Customer prospects. Can be renamed, e.g. to \"Client prospects\". Once a prospect becomes a customer, its pod is retagged Customers."@en .
 
 podcat:ProductsServices rdf:type skos:Concept ;
     skos:prefLabel "Products & Services"@en ;
@@ -842,7 +842,7 @@ podcat:Partners rdf:type skos:Concept ;
     skos:prefLabel "Partners"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that provide goods and services."@en .
+    rdfs:comment "Firms the organization works with as peers rather than buys from — resellers and channel partners, technology and integration partners, co-marketing partners, and joint ventures. See podcat:Suppliers for firms that sell to the organization."@en .
 
 podcat:People\(org\) rdf:type skos:Concept ;
     skos:prefLabel "People (org)"@en ;
@@ -854,31 +854,31 @@ podcat:Employees rdf:type skos:Concept ;
     skos:prefLabel "Employees"@en ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Related to employees."@en .
+    rdfs:comment "The organization's employees, one pod per person — role, start date, contact information, and employment records. See podcat:DirectReports and podcat:Managers for the employees you report to or who report to you."@en .
 
 podcat:Consultants rdf:type skos:Concept ;
     skos:prefLabel "Consultants"@en ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Engaged consultants."@en .
+    rdfs:comment "Engaged consultants. See Advisory (org) for outsourced financial and accounting help."@en .
+
+podcat:Candidates rdf:type skos:Concept ;
+    skos:prefLabel "Candidates"@en ;
+    skos:broader podcat:People\(org\) ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees."@en .
 
 podcat:Others\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Others (org)"@en ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People associated with the organization who don't fit Employees, Consultants, or Colleagues."@en .
-
-podcat:Colleagues rdf:type skos:Concept ;
-    skos:prefLabel "Colleagues"@en ;
-    skos:broader podcat:People\(org\) ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Coworkers and peers within the organization not tracked as formal Employee records."@en .
+    rdfs:comment "People associated with the organization who don't fit any other People (org) category."@en .
 
 podcat:Advisors rdf:type skos:Concept ;
     skos:prefLabel "Advisors"@en ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Individuals who advise the organization in a non-employee capacity."@en .
+    rdfs:comment "Individuals who advise the organization in a non-employee capacity. See Advisory (org) for financial advisory firms."@en .
 
 podcat:BoardOfDirectors rdf:type skos:Concept ;
     skos:prefLabel "Board of Directors"@en ;
@@ -888,27 +888,27 @@ podcat:BoardOfDirectors rdf:type skos:Concept ;
 
 podcat:DirectReports rdf:type skos:Concept ;
     skos:prefLabel "Direct Reports"@en ;
-    skos:broader podcat:People\(org\) ;
+    skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Employees who report directly to a specific manager or role within the organization."@en .
 
 podcat:Managers rdf:type skos:Concept ;
     skos:prefLabel "Manager(s)"@en ;
-    skos:broader podcat:People\(org\) ;
+    skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "The manager or managers a specific employee or role reports to within the organization."@en .
 
 podcat:KB rdf:type skos:Concept ;
-    skos:prefLabel "KB"@en ;
+    skos:prefLabel "Knowledge Base"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Corporate knowledge bases."@en .
+    rdfs:comment "The organization's knowledge bases — internal documentation, how-tos, policies, and reference material."@en .
 
 podcat:Projects\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Projects (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Projects related to R&D, manufacturing, sales, marketing, operations, HR, etc."@en .
+    rdfs:comment "Projects related to R&D, manufacturing, sales, marketing, operations, HR, etc. See podcat:Research and podcat:Development for work toward a specific product or service."@en .
 
 podcat:Meetings rdf:type skos:Concept ;
     skos:prefLabel "Meetings"@en ;
@@ -932,19 +932,19 @@ podcat:Suppliers rdf:type skos:Concept ;
     skos:prefLabel "Suppliers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Companies that supply goods or services to this organization."@en .
+    rdfs:comment "Companies that supply goods or services to this organization, including its landlords and utilities. See podcat:Partners for firms it works with as peers, and Finances (org) for its banks, investors, insurers, and financial advisors."@en .
 
 podcat:Legal\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Legal (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Contracts and agreements."@en .
+    rdfs:comment "Contracts and agreements, intellectual property such as patents and trademarks, disputes and litigation, and outside counsel."@en .
 
 podcat:Government\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Government (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Interactions with government organizations."@en .
+    rdfs:comment "Interactions with government organizations — business registrations, licenses and permits, and regulatory filings. See Taxes (org) for tax filings."@en .
 
 podcat:Finances\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Finances (org)"@en ;
@@ -962,7 +962,7 @@ podcat:Investing\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Investing (org)"@en ;
     skos:broader podcat:Finances\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Investment firms, private equity firms, venture capitalists, brokerage firms like Charles Schwab, and mutual fund companies like Vanguard or Fidelity."@en .
+    rdfs:comment "Firms that invest in the organization — venture capitalists and private equity firms — and firms that invest its cash, such as brokerage firms like Charles Schwab and mutual fund companies like Vanguard or Fidelity."@en .
 
 podcat:LendingCredit\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Lending & Credit (org)"@en ;
@@ -980,4 +980,10 @@ podcat:Advisory\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Advisory (org)"@en ;
     skos:broader podcat:Finances\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Financial planners, outsourced CFO consultants, accountants, bookkeepers, and tax preparers."@en .
+    rdfs:comment "Financial planners, outsourced CFO consultants, accountants, bookkeepers, and tax preparers. See podcat:Consultants and podcat:Advisors for consultants and advisors outside finance, and Taxes (org) for the filings themselves."@en .
+
+podcat:Taxes\(org\) rdf:type skos:Concept ;
+    skos:prefLabel "Taxes (org)"@en ;
+    skos:broader podcat:Finances\(org\) ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "The organization's tax filings and records, one pod per filing period — income, payroll, and sales tax returns, and correspondence with tax authorities. See Advisory (org) for the accountants who prepare them."@en .

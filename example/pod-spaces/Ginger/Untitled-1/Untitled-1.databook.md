@@ -5,10 +5,10 @@ type: pod-databook
 version: 1.6.0
 created: 2026-08-29
 description: >
-  Pod DataBook for the "Untitled-1" pod, which Alice left unnamed so the app named it (category tag: podcat:PetsCareAndFeeding; user tag: "Ginger"). It is a two-member pod, shared by Alice with Paula, with two members (about :Self and :Paula_Arnold) and one graph about :Ginger, Alice's cat (the pod's subject) — the day-to-day instructions for looking after Ginger, alongside the Medical pod's record of his medical care. It sits in Alice's pod space for Ginger, rooted at podcat:Pet.
+  Pod DataBook for the "Untitled-1" pod, which Alice left unnamed so the app named it (category tag: podcat:PetCareAndFeeding; user tag: "Ginger"). It is a two-member pod, shared by Alice with Paula, with two members (about :Self and :Paula_Arnold) and one graph about :Ginger, Alice's cat (the pod's subject) — the day-to-day instructions for looking after Ginger, alongside the Medical pod's record of his medical care. It sits in Alice's pod space for Ginger, rooted at podcat:Pet.
 tpod:
   categoryTag:
-    - "podcat:PetsCareAndFeeding"
+    - "podcat:PetCareAndFeeding"
   space:
     id: "http://www.example.org/tpod/spaces/space-4"
     name: "Ginger"
@@ -34,7 +34,7 @@ tpod:
       graph:
         - id: "http://www.example.org/tpod/graphs/graph-60"
           claimant: ":Self"
-          shape: "petshapes:PetsCareAndFeedingShape"
+          shape: "petshapes:PetCareAndFeedingShape"
 ---
 
 ## Graphs
@@ -96,7 +96,7 @@ This pod was created by Alice and later shared with Paula, making the pod a two-
 
 #### Overview
 
-This graph captures Alice's day-to-day care and feeding instructions for her cat Ginger — what to feed him and when, and where he sleeps — so that Paula (or anyone else looking after Ginger) knows how to care for him. Alice is the claimant; Ginger is the pod's `subject` but, since he has no `p:Person` individual of his own, his graph is held by the pod's form tool rather than being one of the required `member` entries (graphs 58 and 59, above, fill those slots instead). The pod's form tool comes from `ctpl:PetsCareAndFeedingTemplatePod`, whose declared tool carries `pod:formShape petshapes:PetsCareAndFeedingShape`, so this graph records that shape. The shape targets `pets:Pet` with the same fields as `petshapes:PetShape`, every one optional: the graph identifies Ginger by name only, and carries the instructions themselves as a comment on him, since no pet property models them.
+This graph captures Alice's day-to-day care and feeding instructions for her cat Ginger — what to feed him and when, and where he sleeps — so that Paula (or anyone else looking after Ginger) knows how to care for him. Alice is the claimant; Ginger is the pod's `subject` but, since he has no `p:Person` individual of his own, his graph is held by the pod's form tool rather than being one of the required `member` entries (graphs 58 and 59, above, fill those slots instead). The pod's form tool comes from `ctpl:PetCareAndFeedingTemplatePod`, whose declared tool carries `pod:formShape petshapes:PetCareAndFeedingShape`, so this graph records that shape. The shape targets `pets:Pet` with the same fields as `petshapes:PetShape`, every one optional: the graph identifies Ginger by name only, and carries the instructions themselves as a comment on him, since no pet property models them.
 
 #### Graph
 

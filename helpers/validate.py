@@ -160,7 +160,7 @@ SHAPE_TO_FILE = {
     "ContactInfoShape":      "shacl/contactinfo-shacl.ttl",
     "PetShape":                      "other/shacl/pets-shacl.ttl",
     "PetMedicationRecordShape":      "other/shacl/pets-shacl.ttl",
-    "PetsCareAndFeedingShape":       "other/shacl/pets-shacl.ttl",
+    "PetCareAndFeedingShape":       "other/shacl/pets-shacl.ttl",
     "VehicleShape":                  "other/shacl/vehicles-shacl.ttl",
     "OrganizationShape":             "shacl/organization-shacl.ttl",
     "EducationRecordShape":          "other/shacl/education-shacl.ttl",

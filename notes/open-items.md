@@ -154,7 +154,3 @@ Raised 2026-12-08 during the review of the Personal categories ([2026-12-08-pers
 ### 2. A concept for medical specialists
 
 A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProvider` today, which brings no form. A `podcat:MedicalSpecialist` beside `podcat:PrimaryCarePhysician` could declare the same specialty form. Worth adding only if specialists are common enough to want that form from the tag.
-
-### 3. Two prefixes among the Pet concepts' IRIs
-
-The Pet branch's IRIs use both `Pets…` (`podcat:PetsMedical`, `podcat:PetsVeterinarians`, `podcat:PetsDevices`, `podcat:PetsCareAndFeeding`) and `Pet…` (`podcat:PetHealth`, `podcat:PetDiet` and the rest). One prefix would be tidier, but `podcat:PetsMedical` and `podcat:PetsCareAndFeeding` tag example pods, so renaming them reaches into those DataBooks and their diagrams.

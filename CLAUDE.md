@@ -49,6 +49,16 @@ rule 4 with nothing at all: every term went to `persona.ttl`, `other/education.t
 Another society's form would be another shape over the same vocabulary. Reach for rule 4 only when
 a term's *meaning*, not merely its permitted values, is particular to one publisher.
 
+## Rules for Category Concepts
+
+Three rules govern every concept in `pod-categories.ttl`, beneath all three top concepts alike (`podcat:Person`, `podcat:Organization`, `podcat:Pet`). Apply them when adding, removing, merging or rewording a category, and when reviewing a branch.
+
+1. **A category names a kind of pod, not one individual thing.** Birthdays, Passport and Primary Care Physician are kinds; Christmas is one occasion. When each pod a concept would tag is the only one of its kind, the tag merely repeats the pod's name: the pod is tagged with the broader kind and named for the individual (one pod per holiday, tagged `podcat:Holidays`).
+2. **A concept earns its place by telling pods apart, or by supplying a template.** A narrower concept must either separate pods a search on its broader concept would otherwise lump together in a way users care about, or carry a template that declares a tool its broader concept does not. Kinds that would share an identical template and rarely number more than one pod per user (electricity, water, sanitation providers) are named in the broader concept's description instead, and a user who wants them apart adds a user tag.
+3. **When two branches overlap, each must point to the other, and they must agree about which one owns a given pod.** Every kind of pod has exactly one home. Where two concepts could plausibly take the same pod (a health policy under Insurance Firms or under Health & Wellness; a will under Advisory Firms or under Legal), both descriptions say which one holds it, each naming the other with a "See `podcat:X` for …" pointer. A catch-all such as `podcat:Companies` names the more specific concepts that take precedence over it.
+
+README.md's category descriptions are authoritative, and each concept's `rdfs:comment` must match them (the `sync-category-docs` skill reconciles the two). Every new concept also needs a template in `pod-category-templates.ttl` (integrity.md's TTL-6), so a concept that fails rule 2 costs an empty template as well as a tag.
+
 ## Core Files
 
 Every core file — the ontologies, their SHACL shapes, the helper scripts, the vendored subsets in `project_files/`, `app-behavior.md`, and `pod-databook.md` — is listed with its purpose in [core-files.md](core-files.md).

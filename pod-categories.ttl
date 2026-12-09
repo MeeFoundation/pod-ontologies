@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.18.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.19.0> ;
     dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -58,7 +58,7 @@ podcat:Qualifiers rdf:type skos:Collection ;
 podcat:Former rdf:type skos:Concept ;
     skos:prefLabel "Former"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pod about something that is no longer current — a home you have moved out of, an employer or employee you no longer work with, a provider you no longer use. It qualifies the pod's other category tags, and the pod keeps them: a former home is still tagged Home, so a search for Home finds it, and a search for Former finds every former pod. Former describes the whole pod; a pod cannot be former in one respect and current in another."@en .
+    rdfs:comment "A pod about a relationship or a standing thing that has ended — a home you have moved out of, an employer or employee you no longer work with, a customer or supplier the organization has lost, a provider you no longer use. It qualifies the pod's other category tags, and the pod keeps them: a former home is still tagged Home, so a search for Home finds it, and a search for Former finds every former pod. It is not for a pod whose own dates already make it past — a finished project, a meeting, an event, a tax year. Former describes the whole pod; a pod cannot be former in one respect and current in another."@en .
 
 #################################################################
 #    Personal concepts
@@ -814,7 +814,7 @@ podcat:Customers rdf:type skos:Concept ;
     skos:prefLabel "Customers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Customer organizations. Can be renamed, e.g. to \"Clients\". See podcat:Prospects for those not yet customers."@en .
+    rdfs:comment "Customer organizations. Can be renamed, e.g. to \"Clients\". A customer the organization has lost carries the podcat:Former tag. See podcat:Prospects for those not yet customers."@en .
 
 podcat:SalesMarketing rdf:type skos:Concept ;
     skos:prefLabel "Sales & Marketing"@en ;
@@ -826,7 +826,7 @@ podcat:Prospects rdf:type skos:Concept ;
     skos:prefLabel "Prospects"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Customer prospects. Can be renamed, e.g. to \"Client prospects\". Once a prospect becomes a customer, its pod is retagged Customers."@en .
+    rdfs:comment "Customer prospects. Can be renamed, e.g. to \"Client prospects\". Once a prospect becomes a customer, its pod is retagged Customers; a prospect lost without becoming one carries the podcat:Former tag."@en .
 
 podcat:ProductsServices rdf:type skos:Concept ;
     skos:prefLabel "Products & Services"@en ;
@@ -874,7 +874,7 @@ podcat:Candidates rdf:type skos:Concept ;
     skos:prefLabel "Candidates"@en ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees."@en .
+    rdfs:comment "Job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees; one who is not hired or withdraws carries the podcat:Former tag."@en .
 
 podcat:Others\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Others (org)"@en ;
@@ -898,13 +898,13 @@ podcat:DirectReports rdf:type skos:Concept ;
     skos:prefLabel "Direct Reports"@en ;
     skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Employees who report directly to a specific manager or role within the organization."@en .
+    rdfs:comment "Employees who report directly to a specific manager or role within the organization. When the reporting line changes, the tag is removed; the podcat:Former tag is added only when the person leaves the organization, since it marks the whole pod."@en .
 
 podcat:Managers rdf:type skos:Concept ;
     skos:prefLabel "Manager(s)"@en ;
     skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The manager or managers a specific employee or role reports to within the organization."@en .
+    rdfs:comment "The manager or managers a specific employee or role reports to within the organization. When the reporting line changes, the tag is removed; the podcat:Former tag is added only when the person leaves the organization, since it marks the whole pod."@en .
 
 podcat:KB rdf:type skos:Concept ;
     skos:prefLabel "Knowledge Base"@en ;

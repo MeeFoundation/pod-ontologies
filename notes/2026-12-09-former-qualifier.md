@@ -33,3 +33,7 @@ A residence form records an end date, a fact the data models. Former is still th
 ## Example
 
 Alice's Boston pod changed from `podcat:Previous` to `podcat:Home` + `podcat:Former`. `example/images/home.png` is redrawn: the Boston box shows `#Home #Former` on its green line, with no group header.
+
+## When Former applies
+
+Former is for a pod about a **relationship or a standing thing that has ended** — a lost customer or prospect, an ended partnership, a supplier, advisor, director or financial firm no longer engaged, a candidate not hired. It is not for a pod whose own dates already make it past: a finished project, a meeting, an event, a tax year. The test lives in Former's own description; category descriptions mention Former only where it could be confused with retagging — Prospects (lost → Former, won → Customers), Candidates (not hired → Former, hired → Employees), Customers — or where its whole-pod scope could mislead: Direct Reports and Manager(s), whose tag is removed when a reporting line changes, Former being added only when the person leaves.

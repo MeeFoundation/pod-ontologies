@@ -592,19 +592,19 @@ The user is free to create pods that fit none of the pre-defined categories. The
 
 `podcat:Organization` categories organize the information about one organization's life, in a pod space rooted at `podcat:Organization` — one space per organization the user keeps, such as an employer. That life includes the user's own role within it: the user appears in the organization's space as one of its people, tagged Employees (or Direct Reports or Manager(s)) like anyone else who works there, and a pod tagged with the bare top concept holds the organization's own profile. A pod about the organization itself, in the user's own space, is tagged from the Person branch instead — Work, Groups or Companies.
 
-1. **Customers** (`podcat:Customers`) — customer organizations. Can be renamed, e.g. to "Clients". See `podcat:Prospects` for those not yet customers.
+1. **Customers** (`podcat:Customers`) — customer organizations. Can be renamed, e.g. to "Clients". A customer the organization has lost carries the `podcat:Former` tag. See `podcat:Prospects` for those not yet customers.
 1. **Sales & Marketing** (`podcat:SalesMarketing`) — sales and marketing activities, campaigns, and related organizations.
-    - **Prospects** (`podcat:Prospects`) — customer prospects. Can be renamed, e.g. to "Client prospects". Once a prospect becomes a customer, its pod is retagged Customers.
+    - **Prospects** (`podcat:Prospects`) — customer prospects. Can be renamed, e.g. to "Client prospects". Once a prospect becomes a customer, its pod is retagged Customers; a prospect lost without becoming one carries the `podcat:Former` tag.
 1. **Products & Services** (`podcat:ProductsServices`) — pods about a specific product or service the organization offers. Work in progress toward one is Research or Development.
     - **Research** (`podcat:Research`) — research behind the organization's products or services. Most relevant to product companies, though a services firm may research its own service offerings.
     - **Development** (`podcat:Development`) — development of the organization's products or services. Most relevant to product companies, though a services firm may develop specific service offerings.
 1. **Partners** (`podcat:Partners`) — firms the organization works with as peers rather than buys from — resellers and channel partners, technology and integration partners, co-marketing partners, and joint ventures. See `podcat:Suppliers` for firms that sell to the organization.
 1. **People (org)** (`podcat:People(org)`) — people the organization interacts with in a working capacity.
     - **Employees** (`podcat:Employees`) — the organization's employees, one pod per person — role, start date, contact information, and employment records; a former employee's pod carries the `podcat:Former` tag. See `podcat:DirectReports` and `podcat:Managers` for the employees you report to or who report to you.
-        - **Direct Reports** (`podcat:DirectReports`) — employees who report directly to a specific manager or role within the organization.
-        - **Manager(s)** (`podcat:Managers`) — the manager or managers a specific employee or role reports to within the organization.
+        - **Direct Reports** (`podcat:DirectReports`) — employees who report directly to a specific manager or role within the organization. When the reporting line changes, the tag is removed; the `podcat:Former` tag is added only when the person leaves the organization, since it marks the whole pod.
+        - **Manager(s)** (`podcat:Managers`) — the manager or managers a specific employee or role reports to within the organization. When the reporting line changes, the tag is removed; the `podcat:Former` tag is added only when the person leaves the organization, since it marks the whole pod.
     - **Consultants** (`podcat:Consultants`) — engaged consultants, one pod per person or firm; a past engagement's pod carries the `podcat:Former` tag. See Advisory (org) for outsourced financial and accounting help.
-    - **Candidates** (`podcat:Candidates`) — job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees.
+    - **Candidates** (`podcat:Candidates`) — job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees; one who is not hired or withdraws carries the `podcat:Former` tag.
     - **Others (org)** (`podcat:Others(org)`) — people associated with the organization who don't fit any other People (org) category.
     - **Advisors** (`podcat:Advisors`) — individuals who advise the organization in a non-employee capacity. See Advisory (org) for financial advisory firms.
     - **Board of Directors** (`podcat:BoardOfDirectors`) — the organization's board members.
@@ -661,7 +661,7 @@ A member adds a qualifier as one more `pod:categoryTag` beside the pod's other c
 
 A qualifier says nothing about what kind of thing a pod is, so the rules that read a pod's category tags that way pass over it. It is valid in a pod space of any root, since it falls under none; a pod tagged with nothing but qualifiers is still Custom; and it never sets a pod's fill or acts as a group header. Like any category tag, it is the member's own and is offered as a suggestion when a pod is shared. It describes the whole pod: a pod cannot be qualified in respect of one of its tags and not another, and a user who needs that keeps two pods.
 
-1. **Former** (`podcat:Former`) — a pod about something that is no longer current — a home you have moved out of, an employer or employee you no longer work with, a provider you no longer use. It qualifies the pod's other category tags, and the pod keeps them: a former home is still tagged Home, so a search for Home finds it, and a search for Former finds every former pod. Former describes the whole pod; a pod cannot be former in one respect and current in another.
+1. **Former** (`podcat:Former`) — a pod about a relationship or a standing thing that has ended — a home you have moved out of, an employer or employee you no longer work with, a customer or supplier the organization has lost, a provider you no longer use. It qualifies the pod's other category tags, and the pod keeps them: a former home is still tagged Home, so a search for Home finds it, and a search for Former finds every former pod. It is not for a pod whose own dates already make it past — a finished project, a meeting, an event, a tax year. Former describes the whole pod; a pod cannot be former in one respect and current in another.
 
 ### Pod Categories File
 

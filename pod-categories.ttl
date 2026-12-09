@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.15.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.16.0> ;
     dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -854,13 +854,19 @@ podcat:Employees rdf:type skos:Concept ;
     skos:prefLabel "Employees"@en ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's employees, one pod per person — role, start date, contact information, and employment records. See podcat:DirectReports and podcat:Managers for the employees you report to or who report to you."@en .
+    rdfs:comment "The organization's current employees, one pod per person — role, start date, contact information, and employment records. See podcat:DirectReports and podcat:Managers for the employees you report to or who report to you, and podcat:FormerEmployees for those who have left."@en .
 
 podcat:Consultants rdf:type skos:Concept ;
     skos:prefLabel "Consultants"@en ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Engaged consultants. See Advisory (org) for outsourced financial and accounting help."@en .
+    rdfs:comment "Engaged consultants. See podcat:FormerConsultants for past engagements, and Advisory (org) for outsourced financial and accounting help."@en .
+
+podcat:FormerConsultants rdf:type skos:Concept ;
+    skos:prefLabel "Former"@en ;
+    skos:broader podcat:Consultants ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Consultants the organization no longer engages, one pod per person or firm — the engagement, its dates, and how to reach them now. A consultant whose engagement ends is retagged Former."@en .
 
 podcat:Candidates rdf:type skos:Concept ;
     skos:prefLabel "Candidates"@en ;
@@ -897,6 +903,12 @@ podcat:Managers rdf:type skos:Concept ;
     skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "The manager or managers a specific employee or role reports to within the organization."@en .
+
+podcat:FormerEmployees rdf:type skos:Concept ;
+    skos:prefLabel "Former"@en ;
+    skos:broader podcat:Employees ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Employees who have left the organization, one pod per person — their role, dates of employment, and how to reach them now. An employee who leaves is retagged Former."@en .
 
 podcat:KB rdf:type skos:Concept ;
     skos:prefLabel "Knowledge Base"@en ;

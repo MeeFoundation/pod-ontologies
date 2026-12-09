@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.24.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.25.0> ;
     dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -125,7 +125,17 @@ podcat:Others rdf:type skos:Concept ;
     skos:prefLabel "Friends & Others"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People you know socially or professionally who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory Firms (within Finances), and one about your primary care physician Primary Care Physician (within Health & Wellness), rather than this one."@en .
+    rdfs:comment "People you know socially who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory Firms (within Finances), and one about your primary care physician Primary Care Physician (within Health & Wellness), rather than this one. See podcat:Colleagues for people you know through work."@en .
+
+#################################################################
+#    podcat:Colleagues
+#################################################################
+
+podcat:Colleagues rdf:type skos:Concept ;
+    skos:prefLabel "Colleagues"@en ;
+    skos:broader podcat:Person ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "People you know through your work, one pod per person — coworkers at your employer and your professional contacts at other organizations, such as clients, suppliers, partners, and the firms your organization engages. A pod between you and a colleague is about your relationship and stays in your default space; an organization's own business with them belongs in that organization's pod. See podcat:Others for people you know socially, and podcat:Work for your employer itself."@en .
 
 #################################################################
 #    podcat:Work and narrower concepts
@@ -135,7 +145,7 @@ podcat:Work rdf:type skos:Concept ;
     skos:prefLabel "Work"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Professional roles. Employment history, resume/CV, job level, job function, industry. Your employer itself is a pod tagged Work in your default space; an organization's own life, as you keep it, goes in a pod space rooted at podcat:Organization."@en .
+    rdfs:comment "Professional roles. Employment history, resume/CV, job level, job function, industry. Your employer itself is a pod tagged Work in your default space; an organization's own life, as you keep it, goes in a pod space rooted at podcat:Organization. See podcat:Colleagues for the people you know through work."@en .
 
 
 #################################################################

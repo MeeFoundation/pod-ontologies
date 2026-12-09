@@ -14,8 +14,8 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/pod/shapes> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod/shapes/10.12.0> ;
-    dc:date "2026-12-05"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod/shapes/10.13.0> ;
+    dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Ontology SHACL Validation Shapes"@en ;
     rdfs:comment "SHACL validation shapes for pod:Pod DataBook instances (the content facet of a pod) the pod:Tool nodes a pod carries, and the graph DataBook instances a pod links to — pod:MemberGraph via pod:member, pod:FormGraph via a tool's own pod:formGraph — and the pod:PodSpace each pod sits in, in the Pod Ontology."@en .
 
@@ -279,8 +279,11 @@
     # following skos:broader transitively and an extension concept's
     # skos:broadMatch into the core taxonomy. This is what keeps a
     # podcat:Person-rooted tag and a podcat:Organization-rooted one off
-    # the same pod. Needs pod-categories.ttl and any pod-category-ext/
-    # scheme in the data graph, as helpers/validate.py's pod pass loads.
+    # the same pod. A qualifier (a member of the podcat:Qualifiers
+    # collection, such as podcat:Former) sits under no concept and is
+    # exempt: it is valid under any root. Needs pod-categories.ttl and any
+    # pod-category-ext/ scheme in the data graph, as helpers/validate.py's
+    # pod pass loads.
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:message "pod:categoryTag {?tag} does not reach this pod's space root {?root}."@en ;
@@ -290,6 +293,9 @@
                 $this <http://mee.foundation/ontologies/pod#categoryTag> ?tag ;
                       <http://mee.foundation/ontologies/pod#space> ?space .
                 ?space <http://mee.foundation/ontologies/pod#spaceRoot> ?root .
+                FILTER NOT EXISTS {
+                    <http://mee.foundation/ontologies/pod-categories#Qualifiers> <http://www.w3.org/2004/02/skos/core#member> ?tag .
+                }
                 FILTER NOT EXISTS {
                     ?tag (<http://www.w3.org/2004/02/skos/core#broader>|<http://www.w3.org/2004/02/skos/core#broadMatch>)* ?root .
                 }

@@ -5,13 +5,14 @@ type: pod-databook
 version: 2.2.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Boston" pod (category tag: podcat:Previous). It is a one-member pod with one
-  member entry about :Self and one tool graph about :Self (the pod's subject), typed
-  residences:Residence, carrying Alice's previous Boston address. The tool dates from when the pod
-  was tagged podcat:Home; retagging it podcat:Previous after the move kept the tool.
+  Pod DataBook for the "Boston" pod (category tags: podcat:Home and podcat:Former). It is a
+  one-member pod with one member entry about :Self and one tool graph about :Self (the pod's
+  subject), typed residences:Residence, carrying Alice's previous Boston address. Adding the Former
+  tag after the move kept the Home tag and the residence form it brought.
 tpod:
   categoryTag:
-    - "podcat:Previous"
+    - "podcat:Home"
+    - "podcat:Former"
   creator: ":Self"
   owner: ":Self"
   member:

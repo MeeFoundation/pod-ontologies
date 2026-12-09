@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.10.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.11.0> ;
     dc:date "2026-12-08"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -115,7 +115,7 @@ podcat:Work rdf:type skos:Concept ;
     skos:prefLabel "Work"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Professional roles. Employment history, resume/CV, job level, job function, industry."@en .
+    rdfs:comment "Professional roles. Employment history, resume/CV, job level, job function, industry. Your employer itself is a pod tagged Work in your default space; an organization's own life, as you keep it, goes in a pod space rooted at podcat:Organization."@en .
 
 
 #################################################################
@@ -167,7 +167,7 @@ podcat:LendingCredit rdf:type skos:Concept ;
     skos:prefLabel "Lending & Credit Firms"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that lend you money when you need to buy something expensive that you cannot pay for all at once. These include Mortgage Lenders, banks or specialized companies that give you loans specifically to buy a home; Consumer Finance Companies, which give out personal loans, auto loans (see podcat:AutoLoans), or student loans; and Credit Card Issuers, banks that give you a plastic card to borrow money on the spot for daily purchases."@en .
+    rdfs:comment "Firms that lend you money when you need to buy something expensive that you cannot pay for all at once. These include Mortgage Lenders, banks or specialized companies that give you loans specifically to buy a home (see podcat:Mortgages); Consumer Finance Companies, which give out personal loans, auto loans (see podcat:AutoLoans), or student loans; and Credit Card Issuers, banks that give you a plastic card to borrow money on the spot for daily purchases."@en .
 
 podcat:AutoLoans rdf:type skos:Concept ;
     skos:prefLabel "Auto Loans"@en ;
@@ -175,11 +175,17 @@ podcat:AutoLoans rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Loans taken out to buy a vehicle, one pod per loan — the lender, the lien, the payment schedule, and the payoff. See podcat:Vehicles for the vehicle itself and its title and lien paperwork."@en .
 
+podcat:Mortgages rdf:type skos:Concept ;
+    skos:prefLabel "Mortgages"@en ;
+    skos:broader podcat:LendingCredit ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "A loan taken out to buy a home, one pod per loan — the lender, the payment schedule, escrow, and the payoff. See podcat:Home for the home itself."@en .
+
 podcat:Insurance rdf:type skos:Concept ;
     skos:prefLabel "Insurance Firms"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that protect you and your family from financial ruin if something bad happens. These include Life & Health Insurance firms that cover medical bills or provide money to your family if you pass away, and Property & Casualty Insurance firms that insure your car (see podcat:AutoInsurance), home, or apartment against accidents and theft."@en .
+    rdfs:comment "Firms that protect you and your family from financial ruin if something bad happens. These include Life Insurance firms that provide money to your family if you pass away, and Property & Casualty Insurance firms that insure your car (see podcat:AutoInsurance), home, or apartment (see podcat:HomeInsurance) against accidents and theft. Health coverage goes under Health & Wellness instead: podcat:MedicalInsurance, podcat:DentalInsurance, podcat:VisionInsurance, and podcat:MentalHealthInsurance."@en .
 
 podcat:AutoInsurance rdf:type skos:Concept ;
     skos:prefLabel "Auto Insurance"@en ;
@@ -187,11 +193,23 @@ podcat:AutoInsurance rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A car insurance policy — its coverage, claims, and proof of insurance. See podcat:Vehicles for the vehicle it insures."@en .
 
+podcat:HomeInsurance rdf:type skos:Concept ;
+    skos:prefLabel "Home Insurance"@en ;
+    skos:broader podcat:Insurance ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "A homeowners or renters insurance policy — its coverage, claims, and proof of insurance. See podcat:Home for the home it insures."@en .
+
 podcat:Advisory rdf:type skos:Concept ;
     skos:prefLabel "Advisory Firms"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms and individuals who do not just hold your money, but tell you the best ways to use it. These include Financial Planners (Wealth Advisors), human experts who help you build a custom roadmap for taxes, retirement, and budgeting, and Estate Planners, specialized professionals who help you write wills and plan how to pass your money to your children. Also includes Accountants and Bookkeepers, who track your income and expenses and prepare your taxes."@en .
+    rdfs:comment "Firms and individuals who do not just hold your money, but tell you the best ways to use it. These include Financial Planners (Wealth Advisors), human experts who help you build a custom roadmap for taxes, retirement, and budgeting, and Estate Planners, specialized professionals who help you write wills and plan how to pass your money to your children. Also includes Accountants and Bookkeepers, who track your income and expenses and prepare your taxes. See podcat:Legal for the will or trust itself, and podcat:Taxes for your returns."@en .
+
+podcat:Taxes rdf:type skos:Concept ;
+    skos:prefLabel "Taxes"@en ;
+    skos:broader podcat:Finances ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Tax returns and records, one pod per tax year — income tax returns, W-2s and 1099s, estimated payments, property tax, and correspondence with tax authorities. See podcat:Advisory for the accountant or tax preparer who prepares them."@en .
 
 #################################################################
 #    podcat:HealthWellness
@@ -201,13 +219,13 @@ podcat:HealthWellness rdf:type skos:Concept ;
     skos:prefLabel "Health & Wellness"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Personal health and wellness information. Medical history, allergies, medications, vaccinations, prescriptions, eyeglasses, ethnicity, gender, age."@en .
+    rdfs:comment "Your health and wellness across every kind of care. A pod tagged with it directly holds your physical characteristics — height, eye color, hair color. See the narrower categories for care, history, insurance, and providers."@en .
 
 podcat:Medical rdf:type skos:Concept ;
     skos:prefLabel "Medical"@en ;
     skos:broader podcat:HealthWellness ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medical (as opposed to dental or vision) care — diagnoses, treatments, providers, and insurance."@en .
+    rdfs:comment "Medical (as opposed to dental or vision) care — diagnoses, treatments, providers, insurance, and the pharmacies that fill your prescriptions."@en .
 
 podcat:MedicalHistory rdf:type skos:Concept ;
     skos:prefLabel "History"@en ;
@@ -225,7 +243,7 @@ podcat:MedicalProvider rdf:type skos:Concept ;
     skos:prefLabel "Provider"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medical providers and practices you see for care."@en .
+    rdfs:comment "Medical providers and practices you see for care, and the appointments made with them."@en .
 
 podcat:PrimaryCarePhysician rdf:type skos:Concept ;
     skos:prefLabel "Primary Care Physician"@en ;
@@ -261,7 +279,7 @@ podcat:DentalProvider rdf:type skos:Concept ;
     skos:prefLabel "Provider"@en ;
     skos:broader podcat:Dental ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Dental providers and practices you see for care."@en .
+    rdfs:comment "Dental providers and practices you see for care, and the appointments made with them."@en .
 
 podcat:Dentist rdf:type skos:Concept ;
     skos:prefLabel "Dentist"@en ;
@@ -297,7 +315,7 @@ podcat:VisionProvider rdf:type skos:Concept ;
     skos:prefLabel "Provider"@en ;
     skos:broader podcat:Vision ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Vision care providers and practices you see for care."@en .
+    rdfs:comment "Vision care providers and practices you see for care, and the appointments made with them."@en .
 
 podcat:EyeDoctor rdf:type skos:Concept ;
     skos:prefLabel "Eye Doctor"@en ;
@@ -454,13 +472,13 @@ podcat:Government rdf:type skos:Concept ;
     skos:prefLabel "Government"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Government-issued credentials, tax records, and civic relationships."@en .
+    rdfs:comment "Government-issued credentials and identifiers, benefits, and civic relationships — voter registration, jury duty, Social Security, and Medicare. See podcat:Taxes for tax returns."@en .
 
 podcat:Federal rdf:type skos:Concept ;
     skos:prefLabel "Federal"@en ;
     skos:broader podcat:Government ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Federal government topic (e.g. passport, federal tax records)."@en .
+    rdfs:comment "Federal government topic (e.g. passport, Social Security, Medicare)."@en .
 
 podcat:SSN rdf:type skos:Concept ;
     skos:prefLabel "SSN"@en ;
@@ -478,7 +496,7 @@ podcat:State rdf:type skos:Concept ;
     skos:prefLabel "State"@en ;
     skos:broader podcat:Government ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "State government topic (e.g. driver's license, state tax records)."@en .
+    rdfs:comment "State government topic (e.g. driver's license, birth certificate, marriage license, voter registration)."@en .
 
 podcat:BirthCertificate rdf:type skos:Concept ;
     skos:prefLabel "Birth Certificate"@en ;
@@ -498,6 +516,12 @@ podcat:MarriageLicense rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A marriage license, and the certificate it becomes once the marriage is solemnized and recorded, issued under state law."@en .
 
+podcat:Local rdf:type skos:Concept ;
+    skos:prefLabel "Local"@en ;
+    skos:broader podcat:Government ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "City, county, and town government topic (e.g. resident and parking permits, building permits, local courts and jury duty, town services). See podcat:Taxes for property tax."@en .
+
 #################################################################
 #    podcat:Information and narrower concepts
 #################################################################
@@ -516,7 +540,7 @@ podcat:Things rdf:type skos:Concept ;
     skos:prefLabel "Things"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Owned assets, property, and other possessions. See podcat:Vehicles for cars and other vehicles."@en .
+    rdfs:comment "Personal possessions — valuables, electronics, furniture, collections, and the cards and documents you carry. See podcat:Home for the home itself and podcat:Vehicles for cars and other vehicles."@en .
 
 #################################################################
 #    podcat:Vehicles and narrower concepts
@@ -550,7 +574,7 @@ podcat:HomeProvider rdf:type skos:Concept ;
     skos:prefLabel "Provider"@en ;
     skos:broader podcat:Home ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that serve a home you own or rent, one pod per firm, including the account held with each — landlords, property managers and rental companies; real estate brokers; electricity, gas, heating oil and propane suppliers; water and sewer; trash, recycling and sanitation; and homeowners associations. See podcat:Insurance for homeowners or renters insurance and podcat:LendingCredit for a mortgage."@en .
+    rdfs:comment "Firms that serve a home you own or rent, one pod per firm, including the account held with each — landlords, property managers and rental companies; real estate brokers; electricity, gas, heating oil and propane suppliers; water and sewer; trash, recycling and sanitation; and homeowners associations. See podcat:HomeInsurance for homeowners or renters insurance and podcat:Mortgages for a mortgage."@en .
 
 #################################################################
 #    podcat:Projects and narrower concepts
@@ -570,7 +594,7 @@ podcat:Legal rdf:type skos:Concept ;
     skos:prefLabel "Legal"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Legal matters, contracts, agreements, trusts, wills, and professional legal relationships. Includes durable power of attorney and healthcare proxy agreements."@en .
+    rdfs:comment "Legal matters, contracts, agreements, trusts, wills, and the lawyers and law firms you work with. Includes durable power of attorney and healthcare proxy agreements."@en .
 
 #################################################################
 #    podcat:Travel
@@ -610,7 +634,7 @@ podcat:Food rdf:type skos:Concept ;
     skos:prefLabel "Food"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Food preferences, dietary restrictions, favorite restaurants, recipes, shopping lists, and other food-related interests."@en .
+    rdfs:comment "Food preferences, dietary restrictions, favorite restaurants, recipes, shopping lists, and other food-related interests, plus the grocery and meal-delivery services you use."@en .
 
 #################################################################
 #    podcat:Education

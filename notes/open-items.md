@@ -142,3 +142,15 @@ A tool's own binary content (a canvas's image, say) is neither a file nor an att
 ### 5. Typed source records for attachments, and content hashes
 
 Every file in the example pods is now a typed `sources:SourceItem` in its graph, but attachments are still named only by the `_attachment-files` folder, and no example file carries a `sources:contentHash` (computing BLAKE3 needs a tool the repo does not yet use). To decide whether the examples should carry `pod:attachment` triples with typed source records, and content hashes for both.
+
+## Pod categories
+
+Raised 2026-12-08 during the review of the Personal categories ([2026-12-08-personal-categories-review.md](2026-12-08-personal-categories-review.md)).
+
+### 1. IdVerification's label
+
+`podcat:IdVerification`'s `skos:prefLabel` is "IdVerification", which reads as an identifier rather than a label. "ID Verification" would match the rest of the taxonomy, but the tag is drawn as `#IdVerification` in the example diagrams (PNG-1f), which are redrawn by hand, so renaming the label means redrawing them too.
+
+### 2. A concept for medical specialists
+
+A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProvider` today, which brings no form. A `podcat:MedicalSpecialist` beside `podcat:PrimaryCarePhysician` could declare the same specialty form. Worth adding only if specialists are common enough to want that form from the tag.

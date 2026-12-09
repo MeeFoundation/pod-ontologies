@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.16.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.17.0> ;
     dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -920,7 +920,13 @@ podcat:Projects\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Projects (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Projects related to R&D, manufacturing, sales, marketing, operations, HR, etc. See podcat:Research and podcat:Development for work toward a specific product or service."@en .
+    rdfs:comment "The organization's time-bound efforts, one pod per project — work with a defined goal or deliverable, a team, and a planned end date, in any function: R&D, manufacturing, sales, marketing, operations, HR. See podcat:Programs for continuing initiatives with no planned end, and podcat:Research and podcat:Development for work toward a specific product or service."@en .
+
+podcat:Programs rdf:type skos:Concept ;
+    skos:prefLabel "Programs"@en ;
+    skos:broader podcat:Organization ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "The organization's continuing initiatives, one pod per program — a standing effort with an ongoing purpose and no planned end, such as a mentoring or internship program, a safety or compliance program, a sustainability initiative, a community outreach program, or a partner program, with its owner, goals, budget, and recurring activities. See Projects (org) for a time-bound effort with a defined goal and end date; a program often spawns projects, each a pod of its own."@en .
 
 podcat:Meetings rdf:type skos:Concept ;
     skos:prefLabel "Meetings"@en ;

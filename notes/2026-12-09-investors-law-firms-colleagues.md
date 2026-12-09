@@ -42,7 +42,25 @@ Each new concept has a plain template carrying `pshapes:ContactInfoShape` and de
 
 ## Prompted by
 
-The ObsidianVault, which mirrors the taxonomy as folders, had produced an `Employees` folder inside a law firm's folder under `Legal/Law Firms/`. That folder re-creates pod nesting by applying the Organization taxonomy inside one company's pod. The vault's conventions are to change to match. Each person note stays its own file, and that subfolder becomes `Contacts (UD)`. A personal note goes under `Paul Trevithick/Work/Colleagues/` only where a relationship exists in its own right.
+The ObsidianVault, which mirrors the taxonomy as folders, had produced an `Employees` folder inside a law firm's folder under `Legal/Law Firms/`. That folder re-creates pod nesting by applying the Organization taxonomy inside one company's pod.
+
+## Vault changes
+
+The vault's conventions change to match:
+
+- **Colleagues under Work.** `Paul Trevithick/Colleagues/` moves to `Paul Trevithick/Work/Colleagues/`, and `align-pod-folders` learns the label at that depth.
+- **No category folders inside a company's folder.**
+  - Inside a supplier's, customer's or partner's folder, `Employees` becomes `Contacts (UD)`. This applies to a law firm under `Legal/Law Firms/` and to the folders under `EPAM/Clients/` and `EPAM/Partners/`.
+  - Each person note stays its own file; nothing is merged into the company's note. The subfolder is a vault convenience: in Elepod these people are members of the company's pod, or are named in its content.
+  - `EPAM/People/Employees/` is unaffected, because those are EPAM's own staff.
+- **Conventions and skills.** The vault's `CLAUDE.md` employee paths and its `org-links` and `ingest` skills use `Contacts (UD)`. `align-pod-folders` flags any category label found inside a company or other instance folder for review.
+- **Relationship notes.** A note under `Paul Trevithick/Work/Colleagues/` is for a work contact with whom a relationship exists in its own right. It sits alongside the contact note and does not replace it.
+- **`TMF/People/Colleagues (UD)`.** This folder is reviewed by hand, since Colleagues is a Person-branch category and has no place in an organization space. Each note in it goes to one of three places:
+  - `People/Employees`, for TMF's own staff;
+  - `People/Others`, for other people tied to TMF;
+  - `Paul Trevithick/Work/Colleagues/`, for a personal relationship.
+
+Every rename is dry-run first, with wiki links and stored path strings checked before anything is applied.
 
 ## In the example
 

@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.28.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.29.0> ;
     dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -125,7 +125,7 @@ podcat:Others rdf:type skos:Concept ;
     skos:prefLabel "Friends & Others"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People you know socially or professionally who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory Firms (within Finances), one about your primary care physician Primary Care Physician (within Health & Wellness), and one about a colleague Colleagues (within Work), rather than this one. A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. A relative is tagged from Family alone, never here, even when they are also a friend."@en .
+    rdfs:comment "People you know socially or professionally who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory Firms (within Finances), one about your primary care physician Primary Care Physician (within Health & Wellness), and one about a colleague Colleagues (within Work), rather than this one. A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. A relative is tagged from Family alone, never here, even when they are also a friend. It also holds a work contact you have never met when you keep no space for the organization they came through."@en .
 
 #################################################################
 #    podcat:Work and narrower concepts
@@ -141,7 +141,7 @@ podcat:Colleagues rdf:type skos:Concept ;
     skos:prefLabel "Colleagues"@en ;
     skos:broader podcat:Work ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People you know through your work, one pod per person — coworkers at your employer and your professional contacts at other organizations, such as clients, suppliers, partners, and the firms your organization engages. A pod between you and a colleague is about your relationship and stays in your default space; an organization's own business with them belongs in that organization's pod. Work, its broader concept, holds your employer itself. A colleague who is also a friend carries podcat:Others as well. When you no longer work together, the Colleagues tag is removed rather than the pod being marked podcat:Former, since Former would mark the whole pod, friendship included; a friend keeps Friends & Others. A relative you work with is tagged from podcat:Family only, since family takes precedence over work."@en .
+    rdfs:comment "People you know through your work, one pod per person — coworkers at your employer and your professional contacts at other organizations, such as clients, suppliers, partners, and the firms your organization engages. A colleague is someone you have met at least once, online or in person, and had an exchange with; a work contact you have never met is a contact, tagged podcat:Contacts in the organization's space if you keep one, and otherwise Friends & Others. A pod between you and a colleague is about your relationship and stays in your default space; an organization's own business with them belongs in that organization's pod. Work, its broader concept, holds your employer itself. A colleague who is also a friend carries podcat:Others as well. When you no longer work together, the Colleagues tag is removed rather than the pod being marked podcat:Former, since Former would mark the whole pod, friendship included; a friend keeps Friends & Others. A relative you work with is tagged from podcat:Family only, since family takes precedence over work."@en .
 
 
 #################################################################
@@ -888,11 +888,11 @@ podcat:Candidates rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees; one who is not hired or withdraws carries the podcat:Former tag."@en .
 
-podcat:Others\(org\) rdf:type skos:Concept ;
-    skos:prefLabel "Others (org)"@en ;
+podcat:Contacts rdf:type skos:Concept ;
+    skos:prefLabel "Contacts"@en ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People associated with the organization who don't fit any other People (org) category."@en .
+    rdfs:comment "People the organization has on file, one pod per person: contacts you have not yet met or had an exchange with, and anyone else associated with the organization who fits no other People (org) category. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:Suppliers, podcat:Customers and podcat:Partners). Once you have met a contact and had an exchange with them, your relationship is a Colleagues pod in your default space, and this pod remains the organization's record."@en .
 
 podcat:Advisors rdf:type skos:Concept ;
     skos:prefLabel "Advisors"@en ;

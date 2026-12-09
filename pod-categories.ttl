@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.9.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.10.0> ;
     dc:date "2026-12-08"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -419,7 +419,7 @@ podcat:Holidays rdf:type skos:Concept ;
     skos:prefLabel "Holidays"@en ;
     skos:broader podcat:Occasions ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A holiday celebrated or observed, one pod per holiday."@en .
+    rdfs:comment "A holiday celebrated or observed, one pod per holiday, named for it — New Year's, Christmas, Ramadan, Diwali, Hanukkah, Lunar New Year, Thanksgiving and the like."@en .
 
 podcat:Birthdays rdf:type skos:Concept ;
     skos:prefLabel "Birthdays"@en ;
@@ -444,102 +444,6 @@ podcat:Funerals rdf:type skos:Concept ;
     skos:broader podcat:Occasions ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A funeral, memorial, or wake you are part of or attending."@en .
-
-podcat:NewYears rdf:type skos:Concept ;
-    skos:prefLabel "New Year's"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "New Year's Day, the first day of the calendar year."@en .
-
-podcat:ValentinesDay rdf:type skos:Concept ;
-    skos:prefLabel "Valentine's Day"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "February 14, a day for romantic partners and loved ones."@en .
-
-podcat:Easter rdf:type skos:Concept ;
-    skos:prefLabel "Easter"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The Christian celebration of the resurrection of Jesus."@en .
-
-podcat:Christmas rdf:type skos:Concept ;
-    skos:prefLabel "Christmas"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "December 25, the Christian celebration of the birth of Jesus, widely observed as a secular holiday."@en .
-
-podcat:Ramadan rdf:type skos:Concept ;
-    skos:prefLabel "Ramadan"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The Islamic holy month of fasting from dawn to sunset."@en .
-
-podcat:Divali rdf:type skos:Concept ;
-    skos:prefLabel "Divali"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The Hindu festival of lights (also spelled Diwali), also observed by Sikhs and Jains."@en .
-
-podcat:Hanukkah rdf:type skos:Concept ;
-    skos:prefLabel "Hanukkah"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The eight-day Jewish festival of lights."@en .
-
-podcat:Thanksgiving rdf:type skos:Concept ;
-    skos:prefLabel "Thanksgiving"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The fall harvest holiday and family meal."@en .
-
-podcat:Halloween rdf:type skos:Concept ;
-    skos:prefLabel "Halloween"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "October 31, with costumes, trick-or-treating, and parties."@en .
-
-podcat:EidAlFitr rdf:type skos:Concept ;
-    skos:prefLabel "Eid al-Fitr"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The Islamic festival marking the end of Ramadan."@en .
-
-podcat:LunarNewYear rdf:type skos:Concept ;
-    skos:prefLabel "Lunar New Year"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The new year of the lunisolar calendar, celebrated across East and Southeast Asia."@en .
-
-podcat:IndependenceDay rdf:type skos:Concept ;
-    skos:prefLabel "Independence Day"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "July 4, the US national holiday."@en .
-
-podcat:Passover rdf:type skos:Concept ;
-    skos:prefLabel "Passover"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The Jewish festival commemorating the Exodus from Egypt, with the Seder meal."@en .
-
-podcat:EidAlAdha rdf:type skos:Concept ;
-    skos:prefLabel "Eid al-Adha"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The Islamic festival of sacrifice, at the end of the Hajj."@en .
-
-podcat:MothersDay rdf:type skos:Concept ;
-    skos:prefLabel "Mother's Day"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A day honoring mothers."@en .
-
-podcat:FathersDay rdf:type skos:Concept ;
-    skos:prefLabel "Father's Day"@en ;
-    skos:broader podcat:Holidays ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A day honoring fathers."@en .
 
 
 #################################################################

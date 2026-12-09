@@ -20,10 +20,10 @@
 @base <http://mee.foundation/ontologies/pod-templates> .
 
 <http://mee.foundation/ontologies/pod-templates> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-templates/5.10.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-templates/5.11.0> ;
     dc:date "2026-12-08"^^xsd:date ;
     owl:imports <http://mee.foundation/ontologies/pod> ;
-    owl:versionInfo "Version 5.10.0 - added the Home Provider template, declaring a service account form"@en ;
+    owl:versionInfo "Version 5.11.0 - removed the sixteen per-holiday templates beneath Holidays"@en ;
     rdfs:label "Pod Templates"@en ;
     rdfs:comment """Class-level pod:Pod templates for category concepts (pod-categories.ttl's podcat:PodCategoryScheme). Each individual here is what the app applies to a pod when a member adds a category tag (pod:categoryTag) naming the template's own pod:category concept (Lazy Instantiation). A pod carries zero or more category tags per member; whenever one is added, that concept's template contributes the tools it declares that the pod does not already carry, and removing the tag later never removes them — finding the template for a given category is a reverse lookup (?tc pod:category podcat:X), since pod-categories.ttl carries no forward pointer of its own. Each is typed solely pod:TemplatePod, and carries pod:memberShape for the member baseline plus zero or more pod:declaresTool nodes naming the tools — a pod:Form and its governing pod:formShape — a pod tagged with that category gains. Most declare none: most categories have nothing structured to say beyond their member baseline, and a pod tagged with such a category can still gain tools later, chosen by the user."""@en .
 
@@ -521,150 +521,6 @@ ctpl:WeddingsTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
 ctpl:FuneralsTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
     rdfs:label "Funerals Template Pod"@en ;
     pod:category podcat:Funerals ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:NewYears
-#################################################################
-
-ctpl:NewYearsTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "New Year's Template Pod"@en ;
-    pod:category podcat:NewYears ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:ValentinesDay
-#################################################################
-
-ctpl:ValentinesDayTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Valentine's Day Template Pod"@en ;
-    pod:category podcat:ValentinesDay ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:Easter
-#################################################################
-
-ctpl:EasterTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Easter Template Pod"@en ;
-    pod:category podcat:Easter ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:Christmas
-#################################################################
-
-ctpl:ChristmasTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Christmas Template Pod"@en ;
-    pod:category podcat:Christmas ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:Ramadan
-#################################################################
-
-ctpl:RamadanTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Ramadan Template Pod"@en ;
-    pod:category podcat:Ramadan ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:Divali
-#################################################################
-
-ctpl:DivaliTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Divali Template Pod"@en ;
-    pod:category podcat:Divali ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:Hanukkah
-#################################################################
-
-ctpl:HanukkahTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Hanukkah Template Pod"@en ;
-    pod:category podcat:Hanukkah ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:Thanksgiving
-#################################################################
-
-ctpl:ThanksgivingTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Thanksgiving Template Pod"@en ;
-    pod:category podcat:Thanksgiving ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:Halloween
-#################################################################
-
-ctpl:HalloweenTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Halloween Template Pod"@en ;
-    pod:category podcat:Halloween ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:EidAlFitr
-#################################################################
-
-ctpl:EidAlFitrTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Eid al-Fitr Template Pod"@en ;
-    pod:category podcat:EidAlFitr ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:LunarNewYear
-#################################################################
-
-ctpl:LunarNewYearTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Lunar New Year Template Pod"@en ;
-    pod:category podcat:LunarNewYear ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:IndependenceDay
-#################################################################
-
-ctpl:IndependenceDayTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Independence Day Template Pod"@en ;
-    pod:category podcat:IndependenceDay ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:Passover
-#################################################################
-
-ctpl:PassoverTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Passover Template Pod"@en ;
-    pod:category podcat:Passover ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:EidAlAdha
-#################################################################
-
-ctpl:EidAlAdhaTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Eid al-Adha Template Pod"@en ;
-    pod:category podcat:EidAlAdha ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:MothersDay
-#################################################################
-
-ctpl:MothersDayTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Mother's Day Template Pod"@en ;
-    pod:category podcat:MothersDay ;
-    pod:memberShape pshapes:ContactInfoShape .
-
-#################################################################
-#  podcat:FathersDay
-#################################################################
-
-ctpl:FathersDayTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Father's Day Template Pod"@en ;
-    pod:category podcat:FathersDay ;
     pod:memberShape pshapes:ContactInfoShape .
 
 #################################################################

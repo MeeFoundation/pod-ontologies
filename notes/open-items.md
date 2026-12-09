@@ -154,7 +154,3 @@ Raised 2026-12-08 during the review of the Personal categories ([2026-12-08-pers
 ### 2. A concept for medical specialists
 
 A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProvider` today, which brings no form. A `podcat:MedicalSpecialist` beside `podcat:PrimaryCarePhysician` could declare the same specialty form. Worth adding only if specialists are common enough to want that form from the tag.
-
-### 3. A qualifier for the deceased
-
-`podcat:Former` does not apply to a relative or pet who has died: death is not a relationship ending, and "former mother" reads wrongly, so such a pod keeps its Family tags unchanged. If users want to mark it — to find, say, every pod about a family member who has died — that would be a second member of `podcat:Qualifiers` (a "Deceased" or "In Memoriam" qualifier), not Former. Raised 2026-12-09 in the review of Former candidates among the Person categories ([2026-12-09-former-qualifier.md](2026-12-09-former-qualifier.md)).

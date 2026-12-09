@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.21.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.22.0> ;
     dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -53,12 +53,18 @@ podcat:Pet rdf:type skos:Concept ;
 podcat:Qualifiers rdf:type skos:Collection ;
     skos:prefLabel "Qualifiers"@en ;
     rdfs:comment "The qualifier categories: concepts in podcat:PodCategoryScheme that sit under no other concept and apply to a pod whatever its other category tags. A qualifier qualifies those tags rather than naming a kind of pod: the app shows it as a sub-category of each of the pod's other category tags, created on demand and never stored per category. A qualifier is valid in a pod space of any root, and it does not count as a category when the app reads what kind of thing a pod is: a pod tagged only with qualifiers is still Custom."@en ;
-    skos:member podcat:Former .
+    skos:member podcat:Former ;
+    skos:member podcat:Deceased .
 
 podcat:Former rdf:type skos:Concept ;
     skos:prefLabel "Former"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pod about a relationship or a standing thing that has ended — a home you have moved out of, an employer or employee you no longer work with, a customer or supplier the organization has lost, a provider you no longer use. It qualifies the pod's other category tags, and the pod keeps them: a former home is still tagged Home, so a search for Home finds it, and a search for Former finds every former pod. It is not for a pod whose own dates already make it past — a finished project, a meeting, an event, a tax year. Former describes the whole pod; a pod cannot be former in one respect and current in another."@en .
+    rdfs:comment "A pod about a relationship or a standing thing that has ended — a home you have moved out of, an employer or employee you no longer work with, a customer or supplier the organization has lost, a provider you no longer use. It qualifies the pod's other category tags, and the pod keeps them: a former home is still tagged Home, so a search for Home finds it, and a search for Former finds every former pod. It is not for a pod whose own dates already make it past — a finished project, a meeting, an event, a tax year. Former describes the whole pod; a pod cannot be former in one respect and current in another. It is never used for a death; see podcat:Deceased."@en .
+
+podcat:Deceased rdf:type skos:Concept ;
+    skos:prefLabel "Deceased"@en ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "A pod about a person or pet who has died — a relative, a friend, a pet. It goes on the pod about the one who died, not on every pod about their life, and never on a pod about yourself. It qualifies the pod's other category tags, and the pod keeps them: a parent who has died is still tagged Immediate Family, so a search for Family finds the pod and a search for Deceased finds every such pod. A pod carries Deceased or podcat:Former, never both; an organization that has closed is Former."@en .
 
 #################################################################
 #    Personal concepts
@@ -84,7 +90,7 @@ podcat:Family rdf:type skos:Concept ;
     skos:prefLabel "Family"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your family: your relatives — immediate, extended, and by marriage or guardianship — and the pets you count among them. A search for Family finds every relative's pod and every pet's pod; skos:broader is topical, so placing podcat:Pets here says a pet is part of the user's family, not that it is a person. A relative's pod never carries the podcat:Former tag: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Others or In-Laws / Step-Family added as fits — and the pod of a relative who has died stays as it is, as does a pet's. A pet given away or rehomed is the exception: that relationship has ended, and its pod carries the podcat:Former tag."@en .
+    rdfs:comment "Your family: your relatives — immediate, extended, and by marriage or guardianship — and the pets you count among them. A search for Family finds every relative's pod and every pet's pod; skos:broader is topical, so placing podcat:Pets here says a pet is part of the user's family, not that it is a person. A relative's pod never carries the podcat:Former tag: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries the podcat:Deceased tag. A pet given away or rehomed is the exception: that relationship has ended, and its pod carries the podcat:Former tag."@en .
 
 podcat:ImmediateFamily rdf:type skos:Concept ;
     skos:prefLabel "Immediate Family"@en ;

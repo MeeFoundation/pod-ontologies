@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.23.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.24.0> ;
     dc:date "2026-12-09"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -952,13 +952,19 @@ podcat:Suppliers rdf:type skos:Concept ;
     skos:prefLabel "Suppliers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Companies that supply goods or services to this organization, including its landlords and utilities. See podcat:Partners for firms it works with as peers, and Finances (org) for its banks, investors, insurers, and financial advisors."@en .
+    rdfs:comment "Companies that supply goods or services to this organization, including its landlords and utilities. Law firms and lawyers are tagged podcat:LawFirms, under Legal (org), instead. See podcat:Partners for firms it works with as peers, and Finances (org) for its banks, investors, insurers, and financial advisors."@en .
 
 podcat:Legal\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Legal (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Contracts and agreements, intellectual property such as patents and trademarks, disputes and litigation, and outside counsel."@en .
+    rdfs:comment "Contracts and agreements, intellectual property such as patents and trademarks, and disputes and litigation. See podcat:LawFirms for the outside counsel who handle them."@en .
+
+podcat:LawFirms rdf:type skos:Concept ;
+    skos:prefLabel "Law Firms"@en ;
+    skos:broader podcat:Legal\(org\) ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "The law firms and individual lawyers the organization engages as outside counsel, one pod per firm or lawyer — engagement letters, contacts, billing rates, and invoices. A firm or lawyer the organization no longer uses carries the podcat:Former tag. The contracts, patents, and disputes they work on each have a pod of their own under Legal (org). Law firms and lawyers are tagged here rather than under podcat:Suppliers."@en .
 
 podcat:Government\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Government (org)"@en ;

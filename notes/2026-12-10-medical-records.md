@@ -73,7 +73,37 @@ FHIR's general shapes served only as informal inspiration: `Quantity` (value plu
 
 **FHIR is not used anywhere in Elepod today, but it almost certainly will be if Elepod starts exchanging records with external electronic health record (EHR) systems.** FHIR is how those systems expose a patient's records: through patient-access APIs, patient portals, and the clinical records in platform health stores. So whatever connects Elepod to them, a provider service or a health-store connector, will have to read FHIR and map it onto Elepod's terms, and possibly write Elepod's records back out as FHIR. The decision above is about Elepod's own representation: a pod's graphs state claims in BFO/CCO-aligned terms and never in FHIR RDF. It does not rule out FHIR at the boundary. The record classes in `other/medical.ttl` are what that mapping targets. How the bridge is drawn is open item 3.
 
-The approach under consideration ([2026-12-10-fhir-bridge-approach.md](2026-12-10-fhir-bridge-approach.md)) keeps FHIR at the boundary: declarative mapping rules turn each resource into a `med:` record, the record must conform to its shape before it is written, and the original bundle is kept as an unaltered source file that is the record's authoritative source. It maps onto claim records rather than shredding each resource into a disease, a diagnosis and an observation event, because an Elepod graph states its claimant's claims, and who asserted a record and when are already carried by `pod:claimant` and `sources:Extraction`.
+#### Bridging FHIR: the approach under consideration
+
+This refines open item 3; nothing in the ontologies changes.
+
+- **FHIR is a transport format, never a vocabulary.** It is not aligned with Elepod's terms by `owl:equivalentClass`. FHIR is record- and message-centric, mixing clinical facts with metadata about the record. OWL equivalence between that and a BFO-aligned model would make a reasoner draw wrong or inconsistent conclusions.
+- **The mapping is written as declarative rules,** in RML over FHIR JSON or as SPARQL `CONSTRUCT` queries over FHIR JSON-LD, and not buried in connector code. One set of rules is shared by every provider service and health-store connector, and it can be reviewed and versioned like an ontology file.
+- **A mapped record is validated before it is written.** It must conform to its `medshapes:` shape, the same check a form applies, and the import records a `sources:Extraction` with method `parser`.
+- **The original stays.** The FHIR bundle is kept unaltered as a `sources:SourceItem` file, which `sources:authoritativeSource` names as the record's authoritative source, as a verifiable credential is.
+- **Export is the reverse mapping,** if Elepod ever writes records back to an EHR.
+
+A realist clinical pipeline would split each resource into separate nodes. For a FHIR `Condition`, those would be the disease as a disposition inhering in the patient, a diagnosis as an information content entity about it, and the act of observation that produced the diagnosis. Elepod maps onto claim records instead:
+
+- **An Elepod graph states its claimant's claims.** Each `med:` class is already a record, an information entity, not the disease itself. A `Condition` becomes a `med:condition` entry on a `med:MedicalHistory`.
+- **Provenance already has homes.**
+  - Who asserted the record is the graph's `pod:claimant`; a provider joining as an `s:ServiceProvider` claims its own graph.
+  - When and how it was read in is a `sources:Extraction`.
+  - Neither needs a CCO act of observation.
+- **Forms stay renderable.** Every record is one shape the app renders as a form; a three-node split per fact would not be.
+- **Names use Persona's own designator classes** (given name, family name and the rest, linked by *designated by*), not a generic CCO proper name.
+
+Still open:
+
+- **The rule language and the engine.** The reference RML engine runs on Java, which is heavy for a phone app; the rule format can be chosen without fixing the engine.
+- **Which resources map where:** `MedicationStatement`, `AllergyIntolerance`, `Condition`, `Immunization`, `Coverage`, `Observation`.
+- **Structured conditions and allergies** (open item 6). The candidate vocabulary is OGMS, the Ontology for General Medical Science, which is built on BFO like DrOn.
+
+References:
+
+- RML, the RDF Mapping Language: <https://rml.io/specs/rml/>
+- OGMS: <http://obofoundry.org/ontology/ogms.html>
+- HL7 FHIR–OMOP implementation guide, code mappings: <https://build.fhir.org/ig/HL7/fhir-omop-ig/en/codemappings.html>
 
 ### SHACL: how a medical form reaches a pod
 

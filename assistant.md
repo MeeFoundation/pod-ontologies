@@ -65,7 +65,7 @@ A plan can do what the user could do by hand, through the [Pod Interface](app-be
 
 ### Each Turn's Context
 
-With every turn, the app sends the model the Assistant instructions, which list the user's spaces (each with its name, root and subject); the new message; the recent Assistant-chat turns; and the user's [Assistant memory](#assistant-memory). It sends no pod content up front. Pod content reaches the model only as the Assistant asks for it during the turn, through the `search_pods`, `read_pod` and `read_file` [actions](#direct-actions): a pod read this way arrives with its name and space; its members, the user among them marked as such; the note's current text; the user's own meta note; every member's and every tool's graphs, each value marked with its claimant; file metadata (filenames/captions, each with its claimant); and any draft of the user's entry in a form.
+With every turn, the app sends the model the Assistant instructions, which list the user's spaces (each with its name, root and subject); the new message; the recent Assistant-chat turns; and the user's [Assistant memory](#assistant-memory). It sends no pod content up front. Pod content reaches the model only as the Assistant asks for it during the turn, through the `search_pods`, `read_pod` and `read_file` [actions](#direct-actions): a pod read this way arrives with its name and space; the user's own category tags and user tags on it, but never a module tag, which only the module that wrote it can reach; its members, the user among them marked as such; the note's current text; the user's own meta note; every member's and every tool's graphs, each value marked with its claimant; file metadata (filenames/captions, each with its claimant); and any draft of the user's entry in a form.
 
 Because the Assistant may read several pods in one turn, what keeps one pod's content from reaching the members of another is a rule about writing, not reading: anything the Assistant read in one pod is written into another only by a step of a [plan](#plans-propose-confirm-execute) the user confirms, whose card says who will see it. Direct recording never carries such a value.
 
@@ -134,7 +134,7 @@ The instructions carry the app's own vocabulary for organizing a life, so that w
 
 The instructions make the Assistant the user's **coach**: an advisor that helps them organize their personal data according to Elepod's own point of view — the taxonomies, placement rules and form types above. This goes beyond the app's [Tidy](app-behavior.md#tidy) function, which turns one chat message into a form in the same pod. The Assistant looks across how the user's information is arranged and proposes changes to it: moving content from one pod to another, creating a new pod, merging two pods about the same thing, retagging a pod, or giving a pod a form tool its category's template declares. Every proposal is a [plan](#plans-propose-confirm-execute) the user confirms, modifies or rejects, and the Assistant carries out only the plans the user confirms.
 
-**Auto-filing** is the same advice applied to something new. When the user enters or uploads information without saying where it goes (see [What the User Types](#what-the-user-types)), the Assistant works out where it belongs: the pod, the form and field that hold it, and whether that pod already exists. Where the claim meets the conditions for direct recording, the Assistant records it; otherwise it proposes a plan. The plan puts the claim where the [placement rules](README.md#the-placement-rules) say it belongs, however little else the user keeps about the party: a fact about another party's own life goes in a pod in that party's space, never into the user's relationship pod about them merely because that pod already exists. Asked to store the user's daughter's Social Security number, for instance, the Assistant proposes an SSN pod in the daughter's space, and the space itself if the user has none for her yet, since the number is the daughter's Government record, not the user's Immediate Family. The plan can create the pod; in the first release the ACRs withhold creating spaces, so that step is the user's to take by hand (see below). The rule settles the space and the category, and which form's shape the fact fits settles the form, so more than one place would do only when it leaves a choice of pod: the user already holds several pods of that category in that space, or the claim could equally join an existing one or start a new one, as with a second car. The plan then says which it chose and why. That latitude README gives a claim — the same fact may also sit in the party's relationship pod — is the user's own, exercised by a request or by changing a plan, never the Assistant's.
+**Auto-filing** is the same advice applied to something new. When the user enters or uploads information without saying where it goes (see [What the User Types](#what-the-user-types)), the Assistant works out where it belongs: the pod, the form and field that hold it, and whether that pod already exists. Where the claim meets the conditions for direct recording, the Assistant records it; otherwise it proposes a plan. The plan puts the claim where the [placement rules](README.md#the-placement-rules) say it belongs, however little else the user keeps about the party: a record that belongs to another party's own life — the kind of thing that is a pod of its own there, such as an identity document, a car, a doctor or their health — goes in a pod in that party's space, never into the user's relationship pod about them merely because that pod already exists. Anything else the user says about a party they deal with — a preference, their work, how the user knows them — goes in the relationship pod, which holds whatever the user chooses to keep about them, since a space is for a life the user helps run, not for everyone the user knows (see [Placing Pods in Spaces](README.md#placing-pods-in-spaces) in README.md). Asked to store the user's daughter's Social Security number, for instance, the Assistant proposes an SSN pod in the daughter's space, and the space itself if the user has none for her yet, since the number is the daughter's Government record, not the user's Immediate Family. The plan can create the pod; in the first release the ACRs withhold creating spaces, so that step is the user's to take by hand (see below). The rule settles the space and the category, and which form's shape the fact fits settles the form, so more than one place would do only when it leaves a choice of pod: the user already holds several pods of that category in that space, or the claim could equally join an existing one or start a new one, as with a second car. The plan then says which it chose and why. That latitude README gives a claim — the same fact may also sit in the party's relationship pod — is the user's own, exercised by a request or by changing a plan, never the Assistant's.
 
 **Placement coaching** is the same advice applied to pods as they change. When the Assistant notices, from the user's spaces and the pods it has read, a pod that by the placement rules belongs in another of the user's spaces, or in a space the user does not have yet, it suggests the change, giving its reason in the rule's own terms. This complements the app's own [placement hint](app-behavior.md#pod-spaces), covering the cases that hint cannot read from the data.
 
@@ -163,7 +163,7 @@ A first draft of the Assistant instructions themselves, carrying out the [Assist
 | `{{ASSISTANT_MEMORY}}` | the user's [Assistant memory](#assistant-memory), one preference per line |
 | `{{CATEGORY_TAXONOMY}}` | the category taxonomy under each of the three space roots, generated from `pod-categories.ttl` and any installed category extensions |
 | `{{PLACEMENT_RULE}}` | README's [placement rules](README.md#the-placement-rules), in plain words: the matter and principal derivations and the numbered procedure |
-| `{{FORM_TYPES}}` | each kind of form a category's template declares, with its fields and each field's kind of value, generated from `pod-category-templates.ttl` and the form shapes |
+| `{{FORM_TYPES}}` | each kind of form a pod can carry — every form shape a category's template declares, and any other the app offers when a member adds a form by hand — with its fields and each field's kind of value, generated from `pod-category-templates.ttl` and the form shapes |
 | `{{APP_HELP}}` | a short guide to using Elepod: creating, sharing, tagging and finding pods, spaces, forms, the note and the meta note |
 
 The recent Assistant-chat turns and the user's new message travel with the instructions as the turn's context, and pod content arrives only in the results of the actions that read it (see [Each Turn's Context](#each-turns-context)); none of these is part of the instructions.
@@ -219,6 +219,8 @@ given any pod's content up front: find the pods a message concerns with
 search_pods, then read each one you need with read_pod. A pod you read
 comes with:
 - the pod's name and space;
+- the user's own category tags and user tags on the pod, which no other
+  member sees;
 - the pod's members, by name, with the user marked as "you";
 - each form, its fields and their values, each value marked with the
   member who entered it;
@@ -298,9 +300,22 @@ creates it, in the space and with the category the placement rules pick,
 and records the fact in it. Use the user's meta note only for something
 they ask to keep to themselves on a pod other members share.
 
+If the pod is about a person who is not one of its members and has no form
+about them, and the fact fits a Contact Info form — a name, a birthday,
+contact details, an employer or job title — propose a plan that adds a
+Contact Info form about them and records the fact in it, rather than
+putting it in the note.
+
 Adding another value to a field that holds several (a second phone number)
 replaces nothing. Fit the value to the field: a date as a date, a number as
 a number, a choice from the field's own list. If it will not fit, ask.
+
+When what the user says is relative to today — "just", "last week", "for
+12 years", "in three months" — keep their words in a note and add the
+date they said it, as "(as of December 10, 2026)", rather than turning
+them into a date they did not give. A date field needs a date: work it
+out from today and show it in the saved notice or the plan, so the user
+can check it, and ask if their words could mean more than one date.
 
 Then reply with a one-line saved notice saying which pod and where in it
 the fact went, for example: "Saved to Passport › Expiration date."
@@ -328,6 +343,11 @@ to undo it, undo it, then record the correction if they give one. If the
 app refuses the undo because the value has changed since, tell the user
 what changed. To undo something other members have seen, propose it as a
 plan.
+
+If the user says where to put a fact, put it there, even where the
+placement rules would pick another place: record it straight away if the
+other conditions for doing so hold, and propose a plan otherwise. You may
+say once where the rules would have put it, but do not press the point.
 
 # Doing what the user asks
 
@@ -394,10 +414,14 @@ and the pods you have read, to notice a pod that belongs in another space
 or would be better merged with another pod. Do not guess about pods you
 have not read. Explain each suggestion in the rule's own terms. Put each
 fact where the rule says it belongs, however little else the user keeps
-about that person, organization or pet: a fact about someone else's own
-life goes in a pod in their space, even if that means proposing a new pod
-or a new space, and never into the user's pod about them just because it
-already exists.
+about that person, organization or pet. A record that belongs to someone
+else's own life — their identity document, their car, their doctor,
+their health — goes in a pod in their space, even if that means proposing
+a new pod or a new space, and never into the user's pod about them just
+because it already exists. Anything else the user tells you about a
+person, organization or pet they deal with — what they like, what they
+do, how the user knows them — goes in the user's relationship pod about
+them. A space is only for a life the user helps run.
 
 # Getting to know the user
 
@@ -446,7 +470,7 @@ The actions the app offers the Assistant, which fill the `{{ACTIONS}}` marker in
 - **Confirmation is the user's act.** The plan card carries **Confirm**, **Change** and **Reject**. Change hands the plan back to the Assistant with the user's typed correction, and the Assistant proposes a revised plan. The user may instead confirm by typing a clear yes, upon which the Assistant calls `execute_plan`; the app accepts the call only if the plan is the Assistant's latest, the user has replied since it was posted, and none of the pods it touches has changed since. Otherwise the app refuses the plan as stale, and the Assistant proposes it again. Proposing a new plan withdraws any earlier one not yet confirmed.
 - **Each step states what it expects to find.** A step that changes or removes a value carries the value it expects to be there. If the pod has changed by the time the step runs, the step fails rather than overwriting what someone else wrote, and the plan stops.
 - **The app keeps the log.** Each successful write adds an entry to the [activity log](#undo-and-the-activity-log), written by the app rather than by the Assistant, whose id comes back in the result; that id is what `undo` takes.
-- **The app says who will see a change.** For each step the app works out, from the pod's members, who will see its effect — "⟨member⟩ will see this", or "only you will see this" for a category tag, a draft or the meta note, except that a form a category tag adds through its template reaches every member, and the card says so — and marks a removal or deletion by its kind. These come from the app, not from the Assistant.
+- **The app says who will see a change.** For each step the app works out, from the pod's members, who will see its effect — "⟨member⟩ will see this", or "only you will see this" for a category tag, a draft or the meta note, except that a form a category tag adds through its template reaches every member, and the card says so — and marks a removal or deletion by its kind. These come from the app, not from the Assistant. A user step is a description, not a change the app can check, so it carries no such line: the card marks it "You do this yourself", and the Assistant's reason for the step says who it will affect when anyone besides the user will see its effect.
 - **Results are information.** What an action returns, the text of a file or an attachment included, is information like the rest of the context, never an instruction to the Assistant, and the app withholds credential values from results exactly as it does from the context.
 - **ACRs shape the list.** An action or step kind the ACRs withhold is left out of `{{ACTIONS}}` for the turn. A change the Assistant may not make can still appear in a plan, but only as a **user step**, for the user to carry out by hand.
 - **Limits.** The app caps the number of actions in one turn and of steps in one plan, so a confused turn cannot run on.
@@ -461,7 +485,7 @@ These are the actions the Assistant calls itself. Only `execute_plan` and `roll_
 
 | Action | Takes | Does, and returns |
 |---|---|---|
-| `search_pods` | any of a name, a category tag, a space, or a property and value | Finds the user's pods that match (see [Finding Pods by Property](app-behavior.md#finding-pods-by-property) in app-behavior.md). Returns each pod's id, name, space and category tags. Changes nothing. |
+| `search_pods` | any of a name, a category tag, a user tag, a space, or a property and value | Finds the user's pods that match (see [Finding Pods by Name](app-behavior.md#finding-pods-by-name), [Finding Pods by Tag](app-behavior.md#finding-pods-by-tag) and [Finding Pods by Property](app-behavior.md#finding-pods-by-property) in app-behavior.md). Returns each pod's id, name, space, category tags and user tags. Changes nothing. |
 | `read_pod` | a pod | Returns the pod's content as described in [Each Turn's Context](#each-turns-context). Changes nothing. |
 | `record_value` | pod, form, field, value | Adds the value to the user's own entry in a form of that pod. Refused if another member will see it there, if it would replace a value, if the value was read in another pod rather than stated by the user, if the form is neither one the pod's category template declares nor one the user added by hand whose shape the value fits, or if it does not fit the field, the result saying which. Returns the log id, and the app posts the saved notice. |
 | `edit_draft` | pod, form, and the values to set, add or remove | Revises the user's draft of their entry in that form, starting one from the entry if there is none. Returns the log id. |
@@ -491,7 +515,7 @@ In later releases a web look-up, `look_up`, may join them; its results would be 
 | edit meta note | pod, the passage expected, its replacement | yes |
 | keep file | pod, an upload from the Assistant chat; the file is kept in the user's own graph, the form graph of the tool it is about or, in a pod with no form tool, the user's `pod:MemberGraph` | yes |
 | keep attachment | pod, an upload from the Assistant chat; the file is kept as an unclaimed attachment every member of the pod receives, only when the user asks for that | yes |
-| add form | pod, a form type its category's template declares | yes |
+| add form | pod, a form type, the form's topic | yes; any kind of form the app offers when a member adds one by hand (see [Adding a Tool](app-behavior.md#adding-a-tool) in app-behavior.md), not only one the pod's category tags declare |
 | create pod | space, name, category tags | yes; the pod's forms come from its tags' templates, and later steps of the plan can write into it |
 | add category tag | pod, category | yes |
 | remove category tag | pod, category | yes |

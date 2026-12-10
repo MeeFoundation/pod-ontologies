@@ -115,6 +115,10 @@ Raised 2026-11-29 by the role-play test "We just neutered Ginger". The fact that
 
 Raised 2026-12-10 by the role-play session "How many colleagues". The Assistant reads `rdfs:label` values like any other, so a label must say only what the user would have written. The example pods' labels have been reduced to plain names for that reason. The alternative, keeping labels away from the model altogether, would hide data that has no other home: an `o:Organization`'s name (`organization.ttl` has no name property), an `itineraries:Itinerary`'s title (`ItineraryShape` accepts `rdfs:label` as its title field), a `med:Medication`'s display name (the record otherwise names only its active ingredient), and the names of places such as a vault or an attic. To decide: whether each of these gets a real property of its own, leaving `rdfs:label` as a name for ontology tools and diagrams that `read_pod` and `search_pods` could then leave out.
 
+### 8. Plan steps for user tags
+
+The Assistant can search by the user's own user tags and sees them on each pod it reads, but no plan step adds or removes one, though the user can do both by hand and "whatever the user could do by hand" is the Assistant's bound. To decide: whether *add user tag* and *remove user tag* join the plan steps, whether a user tag, being secret, may instead change directly without a plan, and whether the Assistant should ever suggest one, given that user tags are the user's own vocabulary rather than the app's.
+
 ## Mentions
 
 Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentions.md](2026-11-29-person-mentions.md)): a party a document names is a `mention:Mention` — a `mention:PersonMention` or a `mention:OrganizationMention` — the name as written plus an optional link confirmed by the user. The marriage, education and medical-appointment records and the directory profile use it.

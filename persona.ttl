@@ -17,12 +17,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.30.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.31.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
-    dc:date "2026-12-06"^^xsd:date ;
-    owl:versionInfo "Version 4.30.0 - a card in a wallet is located in (BFO_0000171) it, not continuant part of it"@en ;
+    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionInfo "Version 4.31.0 - the header names JSContact as the standard contact details align with, and says FHIR RDF is not used"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -43,7 +43,7 @@
                     FEATURES:
                     - Peer name architecture (not hierarchical PersonName)
                     - Slash URIs (content negotiation enabled)
-                    - International standards alignment (Schema.org, FHIR, OpenID)
+                    - Contact details aligned with JSContact (RFC 9553); FHIR RDF is not used
                     - Address history tracking (N addresses over lifetime with temporal bounds)
                     """@en ;
 

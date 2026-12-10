@@ -175,14 +175,10 @@ Apple HealthKit or Android Health Connect would be a per-member `pod:Connector`,
 
 FHIR RDF is not used as a vocabulary, but provider services and health stores deliver FHIR resources. To decide: the mapping from the common resources (`MedicationStatement`, `AllergyIntolerance`, `Condition`, `Immunization`, `Coverage`, `Observation`) to Elepod terms, and whether the original resource is kept as an unaltered `sources:SourceItem` file that is the structured record's authoritative source, as a verifiable credential is.
 
-### 5. The FHIR claim in `persona.ttl`
-
-`persona.ttl`'s ontology comment lists "International standards alignment (Schema.org, FHIR, OpenID)" among its goals, which contradicts the decision not to use FHIR RDF. To decide: drop FHIR from that list, or reword it as alignment at import.
-
-### 6. Which bytes each device keeps
+### 5. Which bytes each device keeps
 
 Medical imaging runs to tens or hundreds of megabytes a year, where a lifetime of structured clinical data is a few megabytes ([2026-12-10-medical-records.md](2026-12-10-medical-records.md#storage-management)). A phone could keep every graph but fetch large files' bytes on demand by `sources:contentHash`, while a desktop keeps everything. To decide: the default policy (size threshold, media types, per-pod overrides), where a device fetches bytes from (the member's own devices, their backup service, other members over the PDN), how the Files area shows an item whose bytes are not on this device, and where storage.md and app-behavior.md should state it.
 
-### 7. Medical imaging as a source kind
+### 6. Medical imaging as a source kind
 
 A DICOM study is a series of many images with media type `application/dicom`, so it fits neither `sources:Image` (`image/*`) nor `sources:Document`. To decide: whether `other/sources.ttl` gains a kind for it (one item per study, or per series), and how the radiologist's report, which is structured clinical data, relates to the study it describes.

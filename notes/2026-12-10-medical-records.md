@@ -6,7 +6,7 @@
 
 Medical information reaches a person in many shapes: a medication list typed in by a parent, a pet's prescription label, a scanned insurance card, a patient-portal export in HL7 FHIR, the health store on their phone. This note gathers in one place how Elepod represents human and pet medical records today, how that representation sits on BFO and CCO, which of the possible sources of the data are already provided for, and which questions are open. The decisions themselves live in README.md, other-ontologies.md and the `.ttl` files; this note points to them rather than restating them in full.
 
-## (a) Internal representation
+## Internal representation
 
 ### Human medical records
 
@@ -60,7 +60,7 @@ Pet medications are fully structured, and are the project's one worked case of d
 
 FHIR's general shapes served only as informal inspiration: `Quantity` (value plus unit) for `pets:DosageAmount`, and `Timing.repeat.frequency` (frequency plus period) for `pets:MedicationAdministration`. UCUM was passed over in favor of CCO's own units.
 
-`persona.ttl`'s ontology comment still lists "International standards alignment (Schema.org, FHIR, OpenID)" among its goals, which contradicts this.
+`persona.ttl`'s ontology comment says the same: contact details align with JSContact (RFC 9553), and FHIR RDF is not used.
 
 ### SHACL: how a medical form reaches a pod
 
@@ -81,7 +81,7 @@ Every other health concept's template pod declares no form and names only `pshap
 
 So medical history, insurance policies, vaccinations and vet visits currently have a category tag but no form.
 
-## (b) Sources of the data
+## Sources of the data
 
 ### Provided for today
 
@@ -157,7 +157,7 @@ A per-device policy could be:
 - **Sharing multiplies storage.** A file travels with the graph that holds it, so every member of a pod receives each imaging study in it. The same per-device policy applies to them, but where a member who joined on a phone fetches bytes from (another member's device over the PDN, or only their own devices) is not defined.
 - **Imports should not pull imaging by default on a phone.** A provider service or health-store connector importing a patient's history to a phone should fetch structured data and leave imaging, or embedded base64 binaries, for a device with room, or for when the member opens them.
 
-## (c) What the main docs already cover
+## What the main docs already cover
 
 - **README.md**
   - [Personal Categories](../README.md#personal-categories): the Health & Wellness branch (Medical with History, Insurance, Provider, Primary Care Physician and Medical Appointment; Dental; Vision; Fitness; Mental Health), the authoritative descriptions of each, and `podcat:Legal`'s healthcare proxy.
@@ -174,7 +174,7 @@ A per-device policy could be:
 - **app-behavior.md:** Lazy Instantiation, Form Fields from SHACL Shapes, Services, Pod Interface and Connectors.
 - **notes/open-items.md:** Assistant 6 (a pet's spay/neuter status), Pod categories 2 (a concept for medical specialists), and the Medical records section added with this note.
 
-## (d) Examples in example.md
+## Examples in example.md
 
 | Pod | Space | Category tag | Graphs | What it shows |
 |---|---|---|---|---|
@@ -205,6 +205,5 @@ Recorded in [open-items.md](open-items.md#medical-records):
 2. Provider services as pod members.
 3. Platform health stores as connectors.
 4. Importing FHIR.
-5. The FHIR claim in `persona.ttl`.
-6. Which bytes each device keeps.
-7. Medical imaging as a source kind.
+5. Which bytes each device keeps.
+6. Medical imaging as a source kind.

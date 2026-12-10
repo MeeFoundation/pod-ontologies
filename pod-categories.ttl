@@ -8,8 +8,8 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.29.0> ;
-    dc:date "2026-12-09"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.30.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
 
@@ -690,7 +690,7 @@ podcat:PetMedical rdf:type skos:Concept ;
     skos:prefLabel "Medical"@en ;
     skos:broader podcat:PetHealth ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's medical care — veterinarians, prescriptions, medications and dosing instructions, devices, diagnoses, and treatments."@en .
+    rdfs:comment "A pet's medical care — veterinarians, prescriptions, medications and dosing instructions, devices, diagnoses, and treatments. A pod tagged with it gains a medical history form, for the pet's allergies and conditions."@en .
 
 podcat:PetVeterinarians rdf:type skos:Concept ;
     skos:prefLabel "Veterinarians"@en ;

@@ -111,6 +111,10 @@ Raised in the same session. The direct-recording rule names "a field of a form t
 
 Raised 2026-11-29 by the role-play test "We just neutered Ginger". The fact that a pet has been spayed or neutered has a field, `pets:isSpayedOrNeutered`, on the `pets:Pet` form that `podcat:Pets`' template declares, and that form sits in the pet's pod in the user's default space. The placement rule, though, sends a pet's medical care to a pod in the pet's own space, whose `podcat:Medical`-style forms have no such field. The Assistant chose the existing field in the default space. To decide: whether a pet's procedures and medical status belong in the pet's own space, in which case they need a form there, or whether `pets:isSpayedOrNeutered` and similar attributes count as facts about the pet itself, as opposed to its medical care, and the placement rule should say so.
 
+### 7. Names held only in `rdfs:label`
+
+Raised 2026-12-10 by the role-play session "How many colleagues". The Assistant reads `rdfs:label` values like any other, so a label must say only what the user would have written. The example pods' labels have been reduced to plain names for that reason. The alternative, keeping labels away from the model altogether, would hide data that has no other home: an `o:Organization`'s name (`organization.ttl` has no name property), an `itineraries:Itinerary`'s title (`ItineraryShape` accepts `rdfs:label` as its title field), a `med:Medication`'s display name (the record otherwise names only its active ingredient), and the names of places such as a vault or an attic. To decide: whether each of these gets a real property of its own, leaving `rdfs:label` as a name for ontology tools and diagrams that `read_pod` and `search_pods` could then leave out.
+
 ## Mentions
 
 Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentions.md](2026-11-29-person-mentions.md)): a party a document names is a `mention:Mention` — a `mention:PersonMention` or a `mention:OrganizationMention` — the name as written plus an optional link confirmed by the user. The marriage, education and medical-appointment records and the directory profile use it.

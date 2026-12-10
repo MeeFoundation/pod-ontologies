@@ -105,7 +105,7 @@ This graph is the pod's second required `member` entry — Dave's own self-claim
 
 :Dave rdf:type owl:NamedIndividual ,
               persona:Person ;
-    rdfs:label "Dave (Alice's spouse)"@en ;
+    rdfs:label "Dave"@en ;
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName
         <https://w3id.org/cco-domains/cco/ont00001765> "Dave"  # has text value

@@ -104,7 +104,7 @@ This graph captures Bob Johnson's BHS profile as transmitted from Bob's own inst
 
 :Bob_Johnson rdf:type owl:NamedIndividual ,
               persona:Person ;
-    rdfs:label "Bob Johnson (BHS)"@en ;
+    rdfs:label "Bob Johnson"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName ("First full Name")
         rdf:type cco:ent00000002 ;

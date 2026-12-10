@@ -92,7 +92,7 @@ This graph captures Alice's basic claim about Ginger himself — just enough to 
 
 :Ginger rdf:type owl:NamedIndividual ,
                pets:Pet ;
-    rdfs:label "Ginger (Alice's cat)"@en ;
+    rdfs:label "Ginger"@en ;
 
     pets:name "Ginger" ;
     pets:hasSpecies <http://purl.obolibrary.org/obo/NCBITaxon_9685> ;  # Felis catus (domestic cat)

@@ -55,7 +55,7 @@ This graph captures Dave's self-claimed family persona as transmitted from Dave'
 
 :Dave rdf:type owl:NamedIndividual ,
                persona:Person ;
-    rdfs:label "Dave (Family) self-claimed"@en ;
+    rdfs:label "Dave"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName (ContactInfoShape)
         rdf:type cco:ent00000002 ;
@@ -84,7 +84,7 @@ This graph captures Alice's Contact Info record of her daughter Sophia Walker. S
 
 :Sophia_Walker rdf:type owl:NamedIndividual ,
                persona:Person ;
-    rdfs:label "Sophia Walker (Family)"@en ;
+    rdfs:label "Sophia Walker"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName

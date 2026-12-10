@@ -54,7 +54,7 @@ This graph captures Alice's record of Paula Arnold, her Acme colleague and her m
 
 :Paula_Arnold rdf:type owl:NamedIndividual ,
                persona:Person ;
-    rdfs:label "Paula Arnold (Acme)"@en ;
+    rdfs:label "Paula Arnold"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName (ContactInfoShape)
         rdf:type cco:ent00000002 ;

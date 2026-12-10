@@ -82,7 +82,7 @@ This graph captures Alice's shared care summary for their daughter, Sophia Walke
 
 :Jane_Starostina rdf:type owl:NamedIndividual ,
                persona:Person ;
-    rdfs:label "Jane Starostina (Primary Care Physician)"@en ;
+    rdfs:label "Jane Starostina"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName
@@ -212,7 +212,7 @@ This graph captures Dave's own self-claimed persona and contact info, shared dir
 
 :Dave rdf:type owl:NamedIndividual ,
                persona:Person ;
-    rdfs:label "Dave (Alice's spouse)"@en ;
+    rdfs:label "Dave"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName

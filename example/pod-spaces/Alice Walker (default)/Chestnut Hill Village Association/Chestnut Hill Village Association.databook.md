@@ -117,7 +117,7 @@ This graph captures Marcy's Chestnut Hill Village Association profile as transmi
 
 :Marcy rdf:type owl:NamedIndividual ,
                 persona:Person ;
-    rdfs:label "Marcy (CHVA)"@en ;
+    rdfs:label "Marcy"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;
@@ -151,7 +151,7 @@ This graph captures Henry's Chestnut Hill Village Association profile as transmi
 
 :Henry rdf:type owl:NamedIndividual ,
                 persona:Person ;
-    rdfs:label "Henry (CHVA)"@en ;
+    rdfs:label "Henry"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;

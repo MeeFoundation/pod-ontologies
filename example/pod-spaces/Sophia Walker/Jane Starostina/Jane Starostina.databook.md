@@ -85,7 +85,7 @@ This graph captures Alice's record of Dr. Jane Starostina, who is the primary ca
 
 :Jane_Starostina rdf:type owl:NamedIndividual ,
                persona:Person ;
-    rdfs:label "Jane Starostina (Primary Care Physician)"@en ;
+    rdfs:label "Jane Starostina"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName

@@ -60,7 +60,7 @@ This graph captures Bob Johnson's self-claimed Bob-graph persona, transmitted fr
 
 :Bob_Johnson rdf:type owl:NamedIndividual ,
               persona:Person ;
-    rdfs:label "Bob Johnson (Bob)"@en ;
+    rdfs:label "Bob Johnson"@en ;
     rdfs:comment "Bob Johnson's self-claimed persona in the 1:1 Bob graph."@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
@@ -103,7 +103,7 @@ This graph captures Alice's record of Bob Johnson in their 1:1 relationship grap
 
 :Bob_Johnson rdf:type owl:NamedIndividual ,
               persona:Person ;
-    rdfs:label "Bob Johnson (Bob-colleague-of-alice)"@en ;
+    rdfs:label "Bob Johnson"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName (ContactInfoShape)
         rdf:type cco:ent00000002 ;

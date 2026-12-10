@@ -78,7 +78,7 @@ This graph captures Alice's record of Dr. Marcus Bell, her own primary care phys
 
 :Marcus_Bell rdf:type owl:NamedIndividual ,
                persona:Person ;
-    rdfs:label "Marcus Bell (Primary Care Physician)"@en ;
+    rdfs:label "Marcus Bell"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName

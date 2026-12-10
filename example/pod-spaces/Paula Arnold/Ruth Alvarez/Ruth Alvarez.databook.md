@@ -83,7 +83,7 @@ This graph captures Alice's record of Dr. Ruth Alvarez, her mother Paula's prima
 
 :Ruth_Alvarez rdf:type owl:NamedIndividual ,
                persona:Person ;
-    rdfs:label "Ruth Alvarez (Primary Care Physician)"@en ;
+    rdfs:label "Ruth Alvarez"@en ;
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName

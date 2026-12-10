@@ -134,7 +134,7 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
 
 :Ginger rdf:type owl:NamedIndividual ,
                pets:Pet ;
-    rdfs:label "Ginger (Alice's cat)"@en .
+    rdfs:label "Ginger"@en .
 
 :Ginger_Medications rdf:type owl:NamedIndividual ,
                med:MedicationList ;

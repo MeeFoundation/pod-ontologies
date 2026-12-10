@@ -56,7 +56,7 @@ PREFIXES = {
     "petshapes": "http://mee.foundation/ontologies/pets/shapes#",
     "vehicleshapes": "http://mee.foundation/ontologies/vehicles/shapes#",
     "idocshapes": "http://mee.foundation/ontologies/identity-documents/shapes#",
-    "mashapes": "http://mee.foundation/ontologies/medical-appointments/shapes#",
+    "medshapes": "http://mee.foundation/ontologies/medical/shapes#",
     "sashapes": "http://mee.foundation/ontologies/service-accounts/shapes#",
     "bankingshapes": "http://mee.foundation/ontologies/banking/shapes#",
     "residenceshapes": "http://mee.foundation/ontologies/residences/shapes#",

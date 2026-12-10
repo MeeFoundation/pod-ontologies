@@ -17,12 +17,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.32.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.33.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
     dc:date "2026-12-10"^^xsd:date ;
-    owl:versionInfo "Version 4.32.0 - the header says FHIR records from external health systems may be mapped onto these terms at import"@en ;
+    owl:versionInfo "Version 4.33.0 - p:specialty's comment points to other/medical.ttl"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -552,10 +552,8 @@ p:specialty rdf:type owl:DatatypeProperty ;
     rdfs:label "specialty"@en ;
     rdfs:comment """A physician's medical specialty, as a single free-text string (e.g.
                     'Endocrinology') — asserted on the physician's own Person individual
-                    directly, which is why it stays here rather than moving to
-                    other/medical-appointments.ttl alongside
-                    medicalappointments:MedicalAppointmentRecord's own claim properties, whose
-                    domain is that record individual rather than a Person. Backs
+                    directly, which is why it stays here rather than in other/medical.ttl,
+                    whose properties describe a medical record individual rather than a Person. Backs
                     podcat:PrimaryCarePhysician's own pod:formShape,
                     pshapes:PrimaryCarePhysicianShape (shacl/persona-shacl.ttl)."""@en .
 

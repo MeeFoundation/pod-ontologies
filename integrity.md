@@ -566,7 +566,7 @@ If a violation is found, the diagram is still on an older legend and needs it re
 These read a `.ttl` file and ask a question about **triples**, so every one parses with `rdflib` rather than regex. See [Which checks use `rdflib`](#which-checks-use-rdflib) above for why that matters and why no other kind may follow suit.
 
 
-**TTL-1 — No orphan Persons**: Every `persona:Person` individual other than `:Self` must be reachable via `BFO_0000115` (has member part) from a Social Network individual linked to another `persona:Person` via `persona:hasSocialNetwork`. `:Self` is always the root and needs no incoming link. Since graphs are embedded graph sections across every pod-databook under `example/pod-spaces/**`, this check's scope is the merged whole-example dump (example.md's "Merged whole-example dump"), which spans every embedded graph. **Exception**: a `persona:Person` referenced only via a professional/service-designation property (`medicalappointments:hasPrimaryCarePhysician` is the only one so far) rather than social-network membership is exempt — it represents a service relationship (e.g. a physician), not a social connection, so it has no social network to be reachable from. Example: `:Jane_Starostina`, Sophia Walker's primary care physician — introduced as a `persona:Person` in graph #25 and reached by that property from graph #26. A `persona:Person` that itself carries a professional property is exempt for the same reason — `persona:specialty`, which only the Primary Care Physician form records, is the only one so far. Example: `:Marcus_Bell` and `:Ruth_Alvarez`, Alice's and her mother's primary care physicians, each introduced in a form graph of its own (graphs #110 and #112) that no appointment record yet points at. The exempting properties are listed in `DESIGNATION` and `PROFESSIONAL` in the script below, and those lists are the whole of what keeps the exemption honest: a property minted later and left out of it will surface its subject as an orphan, which is the intended failure rather than a false positive. Run:
+**TTL-1 — No orphan Persons**: Every `persona:Person` individual other than `:Self` must be reachable via `BFO_0000115` (has member part) from a Social Network individual linked to another `persona:Person` via `persona:hasSocialNetwork`. `:Self` is always the root and needs no incoming link. Since graphs are embedded graph sections across every pod-databook under `example/pod-spaces/**`, this check's scope is the merged whole-example dump (example.md's "Merged whole-example dump"), which spans every embedded graph. **Exception**: a `persona:Person` referenced only via a professional/service-designation property (`med:hasPrimaryCarePhysician` and `med:withProvider`) rather than social-network membership is exempt — it represents a service relationship (e.g. a physician), not a social connection, so it has no social network to be reachable from. Example: `:Jane_Starostina`, Sophia Walker's primary care physician — introduced as a `persona:Person` in graph #25 and reached by that property from graph #26. A `persona:Person` that itself carries a professional property is exempt for the same reason — `persona:specialty`, which only the Primary Care Physician form records, is the only one so far. Example: `:Marcus_Bell` and `:Ruth_Alvarez`, Alice's and her mother's primary care physicians, each introduced in a form graph of its own (graphs #110 and #112) that no appointment record yet points at. The exempting properties are listed in `DESIGNATION` and `PROFESSIONAL` in the script below, and those lists are the whole of what keeps the exemption honest: a property minted later and left out of it will surface its subject as an orphan, which is the intended failure rather than a false positive. Run:
 
 ```python
 import subprocess, sys
@@ -581,7 +581,8 @@ PART = rdflib.URIRef('http://purl.obolibrary.org/obo/BFO_0000115')
 # of these is exempt (see the Exception above). Add to this list when a new such
 # property is minted -- that is the whole of what keeps the exemption honest.
 DESIGNATION = [
-    rdflib.URIRef('http://mee.foundation/ontologies/medical-appointments#hasPrimaryCarePhysician'),
+    rdflib.URIRef('http://mee.foundation/ontologies/medical#hasPrimaryCarePhysician'),
+    rdflib.URIRef('http://mee.foundation/ontologies/medical#withProvider'),
 ]
 # Professional properties a Person carries itself: a Person that carries one is
 # exempt too, being recorded as a professional rather than a social connection.
@@ -703,7 +704,7 @@ SHAPES_FILES = {
     'petshapes': ['other/shacl/pets-shacl.ttl'],
     'vehicleshapes': ['other/shacl/vehicles-shacl.ttl'],
     'idocshapes': ['other/shacl/identity-documents-shacl.ttl'],
-    'mashapes': ['other/shacl/medical-appointments-shacl.ttl'],
+    'medshapes': ['other/shacl/medical-shacl.ttl'],
     'sashapes': ['other/shacl/service-accounts-shacl.ttl'],
     'bankingshapes': ['other/shacl/banking-shacl.ttl'],
     'residenceshapes': ['other/shacl/residences-shacl.ttl'],

@@ -9,9 +9,9 @@
 @base <http://mee.foundation/ontologies/banking> .
 
 <http://mee.foundation/ontologies/banking> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/banking/1.5.0> ;
-    dc:date "2026-09-19"^^xsd:date ;
-    owl:versionInfo "Version 1.5.0 - the category ontology renamed to pod-categories, with the cat: prefix becoming podcat:"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/banking/1.6.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionInfo "Version 1.6.0 - comment cross-reference points to other/medical.ttl"@en ;
     rdfs:label "Banking Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for a domain a person merely *has* — a debit card and the
@@ -69,7 +69,7 @@ banking:CheckingAccount rdf:type owl:Class ;
                     details (designated by → cco:ent00000071 Checking Account Number,
                     cco:ent00000072 Routing Number) — asserted via rdf:type directly on the
                     graph file's own individual, the same pattern identitydocuments:Passport/
-                    medicalappointments:MedicalAppointmentRecord already follow. Validated by the existing
+                    med:MedicationList already follow. Validated by the existing
                     SHACL shape :CheckingAccountShape (other/shacl/banking-shacl.ttl), whose own CURIE — not this class — is what the graph's
                     pod:shape value names; linked from podcat:BankingPayments's template pod
                     (pod-category-templates.ttl) via pod:formShape."""@en .

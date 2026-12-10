@@ -159,26 +159,22 @@ A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProvider
 
 Raised 2026-12-10 while gathering what the repo says about medical data ([2026-12-10-medical-records.md](2026-12-10-medical-records.md)).
 
-### 1. Structured human medications
-
-`ma:currentMedication`, `ma:allergy` and `ma:medicalHistoryNote` are free text, while pet medications use a structured DrOn/ChEBI/CCO pattern (`pets:Medication`, `pets:DosageAmount`, `pets:MedicationAdministration`) that has nothing pet-specific about it except its namespace. To decide: whether to move that pattern into a shared `other/` medications ontology that both pets and people use, and whether allergies and conditions get similar treatment, or whether human records stay free text.
-
-### 2. Provider services as pod members
+### 1. Provider services as pod members
 
 A hospital, clinic, lab, pharmacy or patient portal could join a patient's pod as an `s:ServiceProvider` and claim its own records, as a bank does. app-behavior.md's "Inviting Service Providers" section is still a placeholder. To decide: how such a service is invited, which pod or pods it joins in the patient's space, and which forms its graphs carry.
 
-### 3. Platform health stores as connectors
+### 2. Platform health stores as connectors
 
 Apple HealthKit or Android Health Connect would be a per-member `pod:Connector`, like `pod:Contacts`. To decide: whether to add it, which pods it reads into and writes from, and what it records in `pod:moduleTag`s.
 
-### 4. Importing FHIR
+### 3. Importing FHIR
 
-FHIR RDF is not used as a vocabulary, but provider services and health stores deliver FHIR resources. To decide: the mapping from the common resources (`MedicationStatement`, `AllergyIntolerance`, `Condition`, `Immunization`, `Coverage`, `Observation`) to Elepod terms, and whether the original resource is kept as an unaltered `sources:SourceItem` file that is the structured record's authoritative source, as a verifiable credential is.
+FHIR RDF is not used as a vocabulary, but provider services and health stores deliver FHIR resources. To decide: the mapping from the common resources (`MedicationStatement`, `AllergyIntolerance`, `Condition`, `Immunization`, `Coverage`, `Observation`) to Elepod terms (the record classes in `other/medical.ttl`: `med:MedicationList`, `med:MedicalHistory`, `med:InsurancePolicy`, `med:Appointment`), and whether the original resource is kept as an unaltered `sources:SourceItem` file that is the structured record's authoritative source, as a verifiable credential is.
 
-### 5. Which bytes each device keeps
+### 4. Which bytes each device keeps
 
 Medical imaging runs to tens or hundreds of megabytes a year, where a lifetime of structured clinical data is a few megabytes ([2026-12-10-medical-records.md](2026-12-10-medical-records.md#storage-management)). A phone could keep every graph but fetch large files' bytes on demand by `sources:contentHash`, while a desktop keeps everything. To decide: the default policy (size threshold, media types, per-pod overrides), where a device fetches bytes from (the member's own devices, their backup service, other members over the PDN), how the Files area shows an item whose bytes are not on this device, and where storage.md and app-behavior.md should state it.
 
-### 6. Medical imaging as a source kind
+### 5. Medical imaging as a source kind
 
 A DICOM study is a series of many images with media type `application/dicom`, so it fits neither `sources:Image` (`image/*`) nor `sources:Document`. To decide: whether `other/sources.ttl` gains a kind for it (one item per study, or per series), and how the radiologist's report, which is structured clinical data, relates to the study it describes.

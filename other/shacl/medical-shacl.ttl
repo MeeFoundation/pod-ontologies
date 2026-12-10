@@ -1,0 +1,422 @@
+@prefix : <http://mee.foundation/ontologies/medical/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix med: <http://mee.foundation/ontologies/medical#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix pets: <http://mee.foundation/ontologies/pets#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<http://mee.foundation/ontologies/medical/shapes> rdf:type owl:Ontology ;
+    owl:imports <http://mee.foundation/ontologies/medical> ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.0.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
+    rdfs:label "Medical Template SHACL Shapes"@en ;
+    rdfs:comment """SHACL shapes for validating graphs whose pod:shape is one of
+                    medshapes:MedicationListShape, medshapes:MedicalHistoryShape,
+                    medshapes:InsurancePolicyShape, medshapes:AppointmentShape or
+                    medshapes:CareSummaryShape. Paired with other/medical.ttl, the ontology it
+                    validates. Each targets its record class directly: the facts are properties of the
+                    record, not of the patient, who is a persona:Person or a pets:Pet. Insurers and
+                    pharmacies are organization mentions, validated through
+                    mentionshapes:OrganizationMentionShape in other/shacl/mentions-shacl.ttl, which a
+                    validator loads beside this file."""@en .
+
+
+#################################################################
+#  Medication List Shape
+#  Targets med:MedicationList individuals.
+#  Required: forPatient (med:forPatient, 1..1, a patient)
+#            hasMedication (med:hasMedication, 1..n, med:Medication)
+#################################################################
+
+:MedicationListShape
+    a sh:NodeShape ;
+    sh:targetClass med:MedicationList ;
+    sh:message "A Medications list must name one patient and at least one medication."@en ;
+
+    sh:property [
+        sh:path med:forPatient ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [ sh:class persona:Person ] [ sh:class pets:Pet ] ) ;
+        sh:message "A Medications list must name exactly one patient, a persona:Person or a pets:Pet, via forPatient."@en
+    ] ;
+
+    sh:property [
+        sh:path med:hasMedication ;
+        sh:minCount 1 ;
+        sh:class med:Medication ;
+        sh:node :MedicationShape ;
+        sh:message "A Medications list must link to at least one med:Medication via hasMedication."@en
+    ] .
+
+
+#################################################################
+#  Medication Shape
+#  Targets med:Medication individuals; also reached by sh:node from
+#  :MedicationListShape and :CareSummaryShape.
+#  Required: ActiveIngredient (med:hasActiveIngredient, 1..n, IRI — ChEBI class)
+#            DosageAmount (med:hasDosageAmount, 1..1, med:DosageAmount)
+#            Administration (med:hasAdministration, 1..1, med:MedicationAdministration)
+#  Optional: DoseForm (med:hasDoseForm, 0..1, IRI — DrOn dose-form class)
+#            BrandName (med:medicationBrandName, 0..1)
+#            Manufacturer (med:medicationManufacturer, 0..1)
+#            Duration (med:medicationDuration, 0..1)
+#################################################################
+
+:MedicationShape
+    a sh:NodeShape ;
+    sh:targetClass med:Medication ;
+    sh:message "Medication validation: at least one active ingredient, a dosage amount, and an administration schedule are required."@en ;
+
+    sh:property [
+        sh:path med:hasActiveIngredient ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A Medication must link to at least one active ingredient (a ChEBI class IRI) via hasActiveIngredient."@en
+    ] ;
+
+    sh:property [
+        sh:path med:hasDosageAmount ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class med:DosageAmount ;
+        sh:node :DosageAmountShape ;
+        sh:message "A Medication must link to exactly one med:DosageAmount via hasDosageAmount."@en
+    ] ;
+
+    sh:property [
+        sh:path med:hasAdministration ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class med:MedicationAdministration ;
+        sh:node :MedicationAdministrationShape ;
+        sh:message "A Medication must link to exactly one med:MedicationAdministration via hasAdministration."@en
+    ] ;
+
+    sh:property [
+        sh:path med:hasDoseForm ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A Medication may link to at most one dose form (a DrOn dose-form class IRI) via hasDoseForm."@en
+    ] ;
+
+    sh:property [
+        sh:path med:medicationBrandName ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Medication may have at most one brand name."@en
+    ] ;
+
+    sh:property [
+        sh:path med:medicationManufacturer ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Medication may have at most one manufacturer."@en
+    ] ;
+
+    sh:property [
+        sh:path med:medicationDuration ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Medication may have at most one duration."@en
+    ] .
+
+
+#################################################################
+#  Dosage Amount Shape
+#  Required: exactly one of "has decimal value"/"has integer value" (cco:ont00001769/ont00001773)
+#  Optional: "uses measurement unit" (cco:ont00001863, 0..1, IRI — CCO Measurement Unit individual);
+#            omitted when the amount is a count of discrete dose-form units (e.g. tablets) rather
+#            than a measured quantity — see med:hasDoseForm.
+#  Values are read from the individual's carrier — the Information Bearing Entity that is
+#  carrier of it (the inverse of obo:BFO_0000101) — following CCO's two-individual pattern.
+#################################################################
+
+:DosageAmountShape
+    a sh:NodeShape ;
+    sh:targetClass med:DosageAmount ;
+    sh:message "Dosage Amount validation: exactly one of has-decimal-value/has-integer-value is required."@en ;
+
+    sh:xone (
+        [ sh:property [
+            sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ] <https://w3id.org/cco-domains/cco/ont00001769> ) ;  # has decimal value
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:decimal
+        ] ]
+        [ sh:property [
+            sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ] <https://w3id.org/cco-domains/cco/ont00001773> ) ;  # has integer value
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:integer
+        ] ]
+    ) ;
+
+    sh:property [
+        sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ] <https://w3id.org/cco-domains/cco/ont00001863> ) ;  # uses measurement unit
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A Dosage Amount may use at most one measurement unit."@en
+    ] .
+
+
+#################################################################
+#  Medication Administration Shape
+#  Optional: FrequencyPerDay (med:medicationFrequencyPerDay, 0..1)
+#  Required: occupies temporal region (BFO_0000199, 1..1, BFO_0000038)
+#################################################################
+
+:MedicationAdministrationShape
+    a sh:NodeShape ;
+    sh:targetClass med:MedicationAdministration ;
+    sh:message "Medication Administration validation: exactly one temporal interval (occupies temporal region) is required."@en ;
+
+    sh:property [
+        sh:path med:medicationFrequencyPerDay ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Medication Administration may have at most one frequency-per-day value."@en
+    ] ;
+
+    sh:property [
+        sh:path <http://purl.obolibrary.org/obo/BFO_0000199> ;  # occupies temporal region
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class <http://purl.obolibrary.org/obo/BFO_0000038> ;  # one-dimensional temporal region
+        sh:message "A Medication Administration must occupy exactly one temporal region."@en
+    ] .
+
+
+#################################################################
+#  Medical History Shape
+#  Targets med:MedicalHistory individuals.
+#  Required: forPatient (med:forPatient, 1..1, a patient)
+#  Optional: allergy (med:allergy, 0..n), condition (med:condition, 0..n),
+#            medicalHistoryNote (med:medicalHistoryNote, 0..1)
+#################################################################
+
+:MedicalHistoryShape
+    a sh:NodeShape ;
+    sh:targetClass med:MedicalHistory ;
+    sh:message "Medical History validation: a patient is required; allergies, conditions, and a history note are optional."@en ;
+
+    sh:property [
+        sh:path med:forPatient ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [ sh:class persona:Person ] [ sh:class pets:Pet ] ) ;
+        sh:message "A Medical History must name exactly one patient, a persona:Person or a pets:Pet, via forPatient."@en
+    ] ;
+
+    sh:property [
+        sh:path med:allergy ;
+        sh:datatype xsd:string ;
+        sh:message "An allergy must be a string."@en
+    ] ;
+
+    sh:property [
+        sh:path med:condition ;
+        sh:datatype xsd:string ;
+        sh:message "A condition must be a string."@en
+    ] ;
+
+    sh:property [
+        sh:path med:medicalHistoryNote ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Medical History may have at most one history note."@en
+    ] .
+
+
+#################################################################
+#  Insurance Policy Shape
+#  Targets med:InsurancePolicy individuals.
+#  Required: insurer (med:insurer, 1..1, an OrganizationMention)
+#            insurancePolicyNumber (med:insurancePolicyNumber, 1..1)
+#  Optional: insuranceGroupNumber (med:insuranceGroupNumber, 0..1)
+#            covers (med:covers, 0..n, a patient)
+#################################################################
+
+:InsurancePolicyShape
+    a sh:NodeShape ;
+    sh:targetClass med:InsurancePolicy ;
+    sh:message "Health Insurance Policy validation: insurer and policy number are required."@en ;
+
+    sh:property [
+        sh:path med:insurer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:message "A Health Insurance Policy must record exactly one insurer, an OrganizationMention."@en
+    ] ;
+
+    sh:property [
+        sh:path med:insurancePolicyNumber ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Health Insurance Policy must record exactly one policy number."@en
+    ] ;
+
+    sh:property [
+        sh:path med:insuranceGroupNumber ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Health Insurance Policy may have at most one group number."@en
+    ] ;
+
+    sh:property [
+        sh:path med:covers ;
+        sh:or ( [ sh:class persona:Person ] [ sh:class pets:Pet ] ) ;
+        sh:message "Each patient a Health Insurance Policy covers must be a persona:Person or a pets:Pet."@en
+    ] .
+
+
+#################################################################
+#  Appointment Shape
+#  Targets med:Appointment individuals.
+#  Required: forPatient (med:forPatient, 1..1, a patient)
+#            appointmentTime (med:appointmentTime, 1..1, xsd:dateTime)
+#  Optional: withProvider (med:withProvider, 0..1, a persona:Person or a mention:Mention)
+#            appointmentLocation (med:appointmentLocation, 0..1)
+#            appointmentReason (med:appointmentReason, 0..1)
+#################################################################
+
+:AppointmentShape
+    a sh:NodeShape ;
+    sh:targetClass med:Appointment ;
+    sh:message "Medical Appointment validation: a patient and a start time are required."@en ;
+
+    sh:property [
+        sh:path med:forPatient ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [ sh:class persona:Person ] [ sh:class pets:Pet ] ) ;
+        sh:message "A Medical Appointment must name exactly one patient, a persona:Person or a pets:Pet, via forPatient."@en
+    ] ;
+
+    sh:property [
+        sh:path med:appointmentTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "A Medical Appointment must record exactly one start time, an xsd:dateTime."@en
+    ] ;
+
+    sh:property [
+        sh:path med:withProvider ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:class persona:Person ]
+            [ sh:class mention:Mention ]
+        ) ;
+        sh:message "A Medical Appointment may name at most one provider, a persona:Person or a mention:Mention."@en
+    ] ;
+
+    sh:property [
+        sh:path med:appointmentLocation ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Medical Appointment may have at most one location."@en
+    ] ;
+
+    sh:property [
+        sh:path med:appointmentReason ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Medical Appointment may have at most one reason."@en
+    ] .
+
+
+#################################################################
+#  Care Summary Shape
+#  Targets med:CareSummary individuals.
+#  Required: forPatient (med:forPatient, 1..1, a patient)
+#            Insurer (med:insurer, 1..1, an OrganizationMention)
+#            InsurancePolicyNumber (med:insurancePolicyNumber, 1..1)
+#  Optional: PrimaryCarePhysician (med:hasPrimaryCarePhysician, 0..1)
+#            Medication (med:hasMedication, 0..n, med:Medication)
+#            Allergy (med:allergy, 0..n)
+#            MedicalHistoryNote (med:medicalHistoryNote, 0..1)
+#            InsuranceGroupNumber (med:insuranceGroupNumber, 0..1)
+#            PreferredPharmacy (med:preferredPharmacy, 0..1, an OrganizationMention)
+#################################################################
+
+:CareSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass med:CareSummary ;
+    sh:message "Care Summary validation: patient, insurer, and policy number are required."@en ;
+
+    sh:property [
+        sh:path med:forPatient ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [ sh:class persona:Person ] [ sh:class pets:Pet ] ) ;
+        sh:message "A Care Summary must name exactly one patient, a persona:Person or a pets:Pet, via forPatient."@en
+    ] ;
+
+    sh:property [
+        sh:path med:insurer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:message "A Care Summary must record exactly one insurer, an OrganizationMention."@en
+    ] ;
+
+    sh:property [
+        sh:path med:insurancePolicyNumber ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Care Summary must record exactly one insurance policy number."@en
+    ] ;
+
+    sh:property [
+        sh:path med:hasPrimaryCarePhysician ;
+        sh:maxCount 1 ;
+        sh:class persona:Person ;
+        sh:message "A Care Summary may link to at most one primary care physician."@en
+    ] ;
+
+    sh:property [
+        sh:path med:hasMedication ;
+        sh:class med:Medication ;
+        sh:node :MedicationShape ;
+        sh:message "Each medication in a Care Summary must be a valid med:Medication."@en
+    ] ;
+
+    sh:property [
+        sh:path med:allergy ;
+        sh:datatype xsd:string ;
+        sh:message "An allergy must be a string."@en
+    ] ;
+
+    sh:property [
+        sh:path med:medicalHistoryNote ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Care Summary may have at most one medical history note."@en
+    ] ;
+
+    sh:property [
+        sh:path med:insuranceGroupNumber ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A Care Summary may have at most one insurance group number."@en
+    ] ;
+
+    sh:property [
+        sh:path med:preferredPharmacy ;
+        sh:maxCount 1 ;
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:message "A Care Summary may have at most one preferred pharmacy, an OrganizationMention."@en
+    ] .

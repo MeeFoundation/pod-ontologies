@@ -2,7 +2,7 @@
 id: http://www.example.org/tpod/pods/pod-40
 title: "Medical"
 type: pod-databook
-version: 2.6.0
+version: 2.7.0
 created: 2026-08-21
 description: >
   Pod DataBook for the "Medical" pod (category tag: podcat:PetMedications; user tag: "Ginger"). It is a two-member pod, shared by Alice with Paula, with two members (about :Self and :Paula_Arnold) and one graph about :Ginger, Alice's cat (the pod's subject). It sits in Alice's pod space for Ginger, rooted at podcat:Pet.
@@ -34,7 +34,7 @@ tpod:
       graph:
         - id: "http://www.example.org/tpod/graphs/graph-32"
           claimant: ":Self"
-          shape: "petshapes:PetMedicationRecordShape"
+          shape: "medshapes:MedicationListShape"
 ---
 
 ## Graphs
@@ -115,7 +115,7 @@ This pod was created by Alice and later shared with Paula, making the pod a two-
 
 #### Overview
 
-This graph captures Alice's record of her cat Ginger's medications — an amoxicillin/clavulanate course prescribed after a minor infection, and an ongoing daily joint supplement. Validated by the `PetMedications` per-template SHACL shapes (`other/shacl/pets-shacl.ttl`). Alice is the claimant; Ginger is the pod's `subject` but, since he has no `p:Person` individual of his own, his graph is held by the pod's form tool rather than being one of the required `member` entries (graphs 33 and 57, above, fill those slots instead). Each medication's active ingredient(s) are cited by real ChEBI class IRIs, its tablet/liquid dosage form and amount by DrOn/CCO terms, and its schedule by a DrOn drug-administration individual carrying a BFO temporal interval — see `pets:Medication`'s `rdfs:comment` (`other/pets.ttl`) for the full reuse rationale.
+This graph captures Alice's record of her cat Ginger's medications — an amoxicillin/clavulanate course prescribed after a minor infection, and an ongoing daily joint supplement. Validated by `medshapes:MedicationListShape` (`other/shacl/medical-shacl.ttl`), the same medication model people use; `med:forPatient` names Ginger, typed `pets:Pet`. Alice is the claimant; Ginger is the pod's `subject` but, since he has no `p:Person` individual of his own, his graph is held by the pod's form tool rather than being one of the required `member` entries (graphs 33 and 57, above, fill those slots instead). Each medication's active ingredient(s) are cited by real ChEBI class IRIs, its tablet/liquid dosage form and amount by DrOn/CCO terms, and its schedule by a DrOn drug-administration individual carrying a BFO temporal interval — see `med:Medication`'s `rdfs:comment` (`other/medical.ttl`) for the full reuse rationale.
 
 #### Graph
 
@@ -123,6 +123,7 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
 <!-- databook:id: ginger-medications-graph -->
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-32#graph -->
 @prefix : <http://www.example.org/tpod#> .
+@prefix med: <http://mee.foundation/ontologies/medical#> .
 @prefix pets: <http://mee.foundation/ontologies/pets#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
@@ -131,34 +132,37 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-:Ginger rdf:type owl:NamedIndividual ;
+:Ginger rdf:type owl:NamedIndividual ,
+               pets:Pet ;
     rdfs:label "Ginger (Alice's cat)"@en .
 
 :Ginger_Medications rdf:type owl:NamedIndividual ,
-               pets:PetMedicationRecord ;
+               med:MedicationList ;
     rdfs:label "Ginger's Medications"@en ;
     rdfs:comment "Alice's record of medications for her cat, Ginger."@en ;
 
-    pets:hasMedication :Ginger_Medication_Clavamox ,
+    med:forPatient :Ginger ;
+
+    med:hasMedication :Ginger_Medication_Clavamox ,
                         :Ginger_Medication_Glucosamine .
 
 :Ginger_Medication_Clavamox rdf:type owl:NamedIndividual ,
-               pets:Medication ;
+               med:Medication ;
     rdfs:label "Amoxicillin/Clavulanate (Clavamox)"@en ;
 
-    pets:hasActiveIngredient <http://purl.obolibrary.org/obo/CHEBI_2676> ,   # amoxicillin
+    med:hasActiveIngredient <http://purl.obolibrary.org/obo/CHEBI_2676> ,   # amoxicillin
                               <http://purl.obolibrary.org/obo/CHEBI_48947> ; # clavulanic acid
 
-    pets:hasDoseForm <http://purl.obolibrary.org/obo/DRON_00000022> ;  # drug tablet
+    med:hasDoseForm <http://purl.obolibrary.org/obo/DRON_00000022> ;  # drug tablet
 
-    pets:medicationBrandName "Clavamox" ;
-    pets:medicationManufacturer "Zoetis" ;
+    med:medicationBrandName "Clavamox" ;
+    med:medicationManufacturer "Zoetis" ;
 
-    pets:hasDosageAmount :Ginger_Medication_Clavamox_Dosage ;
-    pets:hasAdministration :Ginger_Medication_Clavamox_Administration .
+    med:hasDosageAmount :Ginger_Medication_Clavamox_Dosage ;
+    med:hasAdministration :Ginger_Medication_Clavamox_Administration .
 
 :Ginger_Medication_Clavamox_Dosage rdf:type owl:NamedIndividual ,
-               pets:DosageAmount ;
+               med:DosageAmount ;
     rdfs:comment "1 tablet — a count of discrete dose-form units (see hasDoseForm above), not a measured quantity, so no 'uses measurement unit' link (per UCUM's own stance that 'tablet' is not a real unit)."@en .
 
 :Ginger_Medication_Clavamox_Dosage_Bearer rdf:type owl:NamedIndividual ,
@@ -167,8 +171,8 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
     cco:ont00001773 1 .                          # has integer value
 
 :Ginger_Medication_Clavamox_Administration rdf:type owl:NamedIndividual ,
-               pets:MedicationAdministration ;
-    pets:medicationFrequencyPerDay "2" ;
+               med:MedicationAdministration ;
+    med:medicationFrequencyPerDay "2" ;
     <http://purl.obolibrary.org/obo/BFO_0000199> :Ginger_Medication_Clavamox_Interval .  # occupies temporal region
 
 :Ginger_Medication_Clavamox_Interval rdf:type owl:NamedIndividual ,
@@ -177,17 +181,17 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
     cco:ent00000018 "2026-08-20"^^xsd:date .   # has end date — a completed short course
 
 :Ginger_Medication_Glucosamine rdf:type owl:NamedIndividual ,
-               pets:Medication ;
+               med:Medication ;
     rdfs:label "Glucosamine/Chondroitin"@en ;
 
-    pets:hasActiveIngredient <http://purl.obolibrary.org/obo/CHEBI_5417> ,   # glucosamine
+    med:hasActiveIngredient <http://purl.obolibrary.org/obo/CHEBI_5417> ,   # glucosamine
                               <http://purl.obolibrary.org/obo/CHEBI_37397> ; # chondroitin sulfate
 
-    pets:hasDosageAmount :Ginger_Medication_Glucosamine_Dosage ;
-    pets:hasAdministration :Ginger_Medication_Glucosamine_Administration .
+    med:hasDosageAmount :Ginger_Medication_Glucosamine_Dosage ;
+    med:hasAdministration :Ginger_Medication_Glucosamine_Administration .
 
 :Ginger_Medication_Glucosamine_Dosage rdf:type owl:NamedIndividual ,
-               pets:DosageAmount ;
+               med:DosageAmount ;
     rdfs:comment "1 teaspoon — a true measured liquid quantity, so it carries a real CCO measurement unit (unlike the tablet count above)."@en .
 
 :Ginger_Medication_Glucosamine_Dosage_Bearer rdf:type owl:NamedIndividual ,
@@ -197,8 +201,8 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
     cco:ont00001863 cco:ont00001573 .            # uses measurement unit → Teaspoon Measurement Unit
 
 :Ginger_Medication_Glucosamine_Administration rdf:type owl:NamedIndividual ,
-               pets:MedicationAdministration ;
-    pets:medicationFrequencyPerDay "1" ;
+               med:MedicationAdministration ;
+    med:medicationFrequencyPerDay "1" ;
     <http://purl.obolibrary.org/obo/BFO_0000199> :Ginger_Medication_Glucosamine_Interval .  # occupies temporal region
 
 :Ginger_Medication_Glucosamine_Interval rdf:type owl:NamedIndividual ,

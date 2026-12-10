@@ -9,16 +9,16 @@
 @base <http://mee.foundation/ontologies/marriages> .
 
 <http://mee.foundation/ontologies/marriages> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/marriages/2.1.0> ;
-    dc:date "2026-12-05"^^xsd:date ;
-    owl:versionInfo "Version 2.1.0 - a marriage record is a Descriptive ICE, borne by its certified paper copy and pictured by a scan"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/marriages/2.2.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionInfo "Version 2.2.0 - comment cross-references point to other/medical.ttl"@en ;
     rdfs:label "Marriages Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for a domain a person merely *has* — the record of a marriage —
                     rather than *is*, kept out of persona.ttl the same way pet, vehicle,
                     identity-document and education domain-modeling already is. Like
                     other/education.ttl's education:EducationRecord and
-                    other/medical-appointments.ttl's ma:MedicalAppointmentRecord, its class is a
+                    other/medical.ttl's med:MedicationList, its class is a
                     reified record individual, not a property of either spouse.
 
                     The record models the document as it is issued in the United States. A marriage
@@ -40,7 +40,7 @@
                     The marriage itself is a CCO Married stasis (cco:ont00000895) and the ceremony a
                     CCO Wedding act (cco:ont00000725). Neither is instantiated here: the record
                     carries what the document says as flat values, the same choice
-                    ma:MedicalAppointmentRecord makes for an appointment. The record is the content,
+                    med:Appointment makes for an appointment. The record is the content,
                     not the paper: the certified paper copy is its carrier (BFO_0000101), a scan of
                     that paper is a file that represents it, and which carrier is authoritative is
                     sources:authoritativeSource (other/sources.ttl, whose ontology-level comment sets

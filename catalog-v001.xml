@@ -29,10 +29,10 @@
          uri="other/identity-documents.ttl"/>
     <uri id="identity-documents-shacl" name="http://mee.foundation/ontologies/identity-documents/shapes"
          uri="other/shacl/identity-documents-shacl.ttl"/>
-    <uri id="medical-appointments"       name="http://mee.foundation/ontologies/medical-appointments"
-         uri="other/medical-appointments.ttl"/>
-    <uri id="medical-appointments-shacl" name="http://mee.foundation/ontologies/medical-appointments/shapes"
-         uri="other/shacl/medical-appointments-shacl.ttl"/>
+    <uri id="medical"                  name="http://mee.foundation/ontologies/medical"
+         uri="other/medical.ttl"/>
+    <uri id="medical-shacl"            name="http://mee.foundation/ontologies/medical/shapes"
+         uri="other/shacl/medical-shacl.ttl"/>
     <uri id="service-accounts"           name="http://mee.foundation/ontologies/service-accounts"
          uri="other/service-accounts.ttl"/>
     <uri id="service-accounts-shacl"     name="http://mee.foundation/ontologies/service-accounts/shapes"

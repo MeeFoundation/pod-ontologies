@@ -7,59 +7,60 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\nformTopic: :Ginger\nshape: petshapes:PetMedicationRecordShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Ginger\nshape: medshapes:MedicationListShape"]:::meta
     end
 
-    n43c9cc44a97c[":Ginger"]
+    n43c9cc44a97c[":Ginger\n(Pet)"]
     n6fb6d680dc83[":Ginger_Medication_Clavamox\n(Medication)"]
-    nba3dde96700f("CHEBI_2676"):::lit
-    n0a079351ea32("CHEBI_48947"):::lit
-    n9c405805f0be("DRON_00000022"):::lit
-    nd1956bb3c926("Clavamox"):::lit
-    n18d316ca20fb("Zoetis"):::lit
+    n8fee0d0e5b62("CHEBI_2676"):::lit
+    na5492949564b("CHEBI_48947"):::lit
+    na82670cc74b7("DRON_00000022"):::lit
+    na68c45cd7125("Clavamox"):::lit
+    n00cd026e744b("Zoetis"):::lit
     n1a9c5c49b28e[":Ginger_Medication_Clavamox_Dosage\n(DosageAmount)"]
     n070de3d54bfa[":Ginger_Medication_Clavamox_Administration\n(MedicationAdministration)"]
-    n1ea4b00975d2("2"):::lit
+    neee0e5f8a113("2"):::lit
     n6cae6fb60d73[":Ginger_Medication_Clavamox_Interval\n(TemporalInterval)"]
     n82e38acbdefb[":Ginger_Medication_Clavamox_Dosage_Bearer\n(InformationBearingEntity)"]
     n21733f6bb658("1"):::lit
     n61f5e838d518("2026-08-10"):::lit
     nd2a5ec099851("2026-08-20"):::lit
     nf277630c34aa[":Ginger_Medication_Glucosamine\n(Medication)"]
-    n637e4568087c("CHEBI_5417"):::lit
-    nafd09f14902d("CHEBI_37397"):::lit
+    n5b90de5930b9("CHEBI_5417"):::lit
+    nbc96cfb7fc1c("CHEBI_37397"):::lit
     n6e80a2bb7f05[":Ginger_Medication_Glucosamine_Dosage\n(DosageAmount)"]
     nc46367935de5[":Ginger_Medication_Glucosamine_Administration\n(MedicationAdministration)"]
-    n6a087452c244("1"):::lit
+    n85b972340b64("1"):::lit
     n6199aba64003[":Ginger_Medication_Glucosamine_Interval\n(TemporalInterval)"]
     ndf02cffa5d69[":Ginger_Medication_Glucosamine_Dosage_Bearer\n(InformationBearingEntity)"]
     ne1e4c3ccc6ae("1.0"):::lit
     nfdfaaeb0a392("ont00001573"):::lit
     n4d3289bc6e4e("2026-01-15"):::lit
-    nab5aa1d8dc53[":Ginger_Medications\n(PetMedicationRecord)"]
+    nab5aa1d8dc53[":Ginger_Medications\n(MedicationList)"]
 
-    n6fb6d680dc83 -->|"hasActiveIngredient"| nba3dde96700f
-    n6fb6d680dc83 -->|"hasActiveIngredient"| n0a079351ea32
-    n6fb6d680dc83 -->|"hasDoseForm"| n9c405805f0be
-    n6fb6d680dc83 -->|"medicationBrandName"| nd1956bb3c926
-    n6fb6d680dc83 -->|"medicationManufacturer"| n18d316ca20fb
+    n6fb6d680dc83 -->|"hasActiveIngredient"| n8fee0d0e5b62
+    n6fb6d680dc83 -->|"hasActiveIngredient"| na5492949564b
+    n6fb6d680dc83 -->|"hasDoseForm"| na82670cc74b7
+    n6fb6d680dc83 -->|"medicationBrandName"| na68c45cd7125
+    n6fb6d680dc83 -->|"medicationManufacturer"| n00cd026e744b
     n6fb6d680dc83 -->|"hasDosageAmount"| n1a9c5c49b28e
     n6fb6d680dc83 -->|"hasAdministration"| n070de3d54bfa
-    n070de3d54bfa -->|"medicationFrequencyPerDay"| n1ea4b00975d2
+    n070de3d54bfa -->|"medicationFrequencyPerDay"| neee0e5f8a113
     n070de3d54bfa -->|"BFO_0000199"| n6cae6fb60d73
     n82e38acbdefb -->|"isCarrierOf"| n1a9c5c49b28e
     n82e38acbdefb -->|"ont00001773"| n21733f6bb658
     n6cae6fb60d73 -->|"hasStartDate"| n61f5e838d518
     n6cae6fb60d73 -->|"hasEndDate"| nd2a5ec099851
-    nf277630c34aa -->|"hasActiveIngredient"| n637e4568087c
-    nf277630c34aa -->|"hasActiveIngredient"| nafd09f14902d
+    nf277630c34aa -->|"hasActiveIngredient"| n5b90de5930b9
+    nf277630c34aa -->|"hasActiveIngredient"| nbc96cfb7fc1c
     nf277630c34aa -->|"hasDosageAmount"| n6e80a2bb7f05
     nf277630c34aa -->|"hasAdministration"| nc46367935de5
-    nc46367935de5 -->|"medicationFrequencyPerDay"| n6a087452c244
+    nc46367935de5 -->|"medicationFrequencyPerDay"| n85b972340b64
     nc46367935de5 -->|"BFO_0000199"| n6199aba64003
     ndf02cffa5d69 -->|"isCarrierOf"| n6e80a2bb7f05
     ndf02cffa5d69 -->|"hasDecimalValue"| ne1e4c3ccc6ae
     ndf02cffa5d69 -->|"usesMeasurementUnit"| nfdfaaeb0a392
     n6199aba64003 -->|"hasStartDate"| n4d3289bc6e4e
+    nab5aa1d8dc53 -->|"forPatient"| n43c9cc44a97c
     nab5aa1d8dc53 -->|"hasMedication"| n6fb6d680dc83
     nab5aa1d8dc53 -->|"hasMedication"| nf277630c34aa

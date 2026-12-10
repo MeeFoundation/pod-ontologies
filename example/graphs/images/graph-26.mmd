@@ -7,40 +7,81 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\nformTopic: :Sophia_Walker\nshape: mashapes:MedicalAppointmentRecordShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Sophia_Walker\nshape: ['medshapes:CareSummaryShape', 'medshapes:AppointmentShape']"]:::meta
     end
 
     nd6df54e03adf[":Jane_Starostina\n(Person)"]:::person
-    n5c9688edff7c("Jane"):::lit
-    n32dbea04ff92("Starostina"):::lit
-    n4d52d4747537("Sophia Walker's primary care physician"):::lit
-    n43d6f878b64e[":Sophia_Medical_Appointment\n(MedicalAppointmentRecord)"]
+    nb8ac13f94be1("Jane"):::lit
+    n0396504167aa("Starostina"):::lit
+    n94111425f860("Sophia Walker's primary care physician"):::lit
+    nbc47232551ec[":Sophia_Care_Summary\n(CareSummary)"]
     n5c342cd9b178[":Sophia_Walker\n(Person)"]:::person
-    n28f62cb781db("Albuterol inhaler, 2 puffs as needed"):::lit
-    naf15cd922325("Cetirizine 5mg daily"):::lit
-    n03377f1dc43f("Penicillin"):::lit
-    nf74890f82b0a("Mild persistent asthma; seasonal allergies."):::lit
-    n8c134904a7ae{"OrganizationMention"}
-    n9ac873788ef8("Acme Health Plan (BlueShield of California)"):::lit
-    n035f086dd34d("XZC-884210773"):::lit
-    n496367ee55a8{"OrganizationMention"}
-    n91d5db2d3b7e("CVS Pharmacy, 123 Main St, Paradise, CA"):::lit
-    n63508f60f8d2("Sophia"):::lit
-    n1021ca40da5b("Walker"):::lit
+    nf3925b07d249[":Sophia_Medication_Albuterol\n(Medication)"]
+    n4630f6abfe3e[":Sophia_Medication_Cetirizine\n(Medication)"]
+    nb3b299fe64b8("Penicillin"):::lit
+    n3fed1bbee4b9("Mild persistent asthma; seasonal allergies."):::lit
+    ne148fb3e7d72{"OrganizationMention"}
+    n53c240958877("Acme Health Plan (BlueShield of California)"):::lit
+    ne06f03d3fb98("XZC-884210773"):::lit
+    n970a3a3ed0a0{"OrganizationMention"}
+    n4fe1d78b01a0("CVS Pharmacy, 123 Main St, Paradise, CA"):::lit
+    ne78821d6b260[":Sophia_Checkup_2027\n(Appointment)"]
+    n30b8338a0173("2027-01-14T09:30:00-08:00"):::lit
+    nf6788781fda4("Annual checkup and asthma review"):::lit
+    n79f20f4d7aa8("CHEBI_2549"):::lit
+    nbb00e0588c08[":Sophia_Medication_Albuterol_Dosage\n(DosageAmount)"]
+    na9f48d703c4a[":Sophia_Medication_Albuterol_Administration\n(MedicationAdministration)"]
+    n6ee78f70fa22("as needed"):::lit
+    n16e1a6ab24c5[":Sophia_Medication_Albuterol_Interval\n(TemporalInterval)"]
+    n5677cbf55aff[":Sophia_Medication_Albuterol_Dosage_Bearer\n(InformationBearingEntity)"]
+    n9a7e6202b9d5("2"):::lit
+    ne0f95f292fc4("2024-09-03"):::lit
+    n35cbeb8fa5a8("CHEBI_3561"):::lit
+    n3ee2b255f0b1[":Sophia_Medication_Cetirizine_Dosage\n(DosageAmount)"]
+    n51758b1b3c5f[":Sophia_Medication_Cetirizine_Administration\n(MedicationAdministration)"]
+    nacd295e25de5("1"):::lit
+    nbcb56af0432b[":Sophia_Medication_Cetirizine_Interval\n(TemporalInterval)"]
+    nbb51a3fee6a3[":Sophia_Medication_Cetirizine_Dosage_Bearer\n(InformationBearingEntity)"]
+    neac0088ea8e1("5.0"):::lit
+    na843b63a7760("ont00001413"):::lit
+    n79c76e7afc54("2025-04-01"):::lit
+    nc73639ae602a("Sophia"):::lit
+    n31f305253776("Walker"):::lit
 
-    nd6df54e03adf -->|"GivenName"| n5c9688edff7c
-    nd6df54e03adf -->|"FamilyName"| n32dbea04ff92
-    nd6df54e03adf -->|"ont00001917"| n4d52d4747537
-    n43d6f878b64e -->|"forPatient"| n5c342cd9b178
-    n43d6f878b64e -->|"hasPrimaryCarePhysician"| nd6df54e03adf
-    n43d6f878b64e -->|"currentMedication"| n28f62cb781db
-    n43d6f878b64e -->|"currentMedication"| naf15cd922325
-    n43d6f878b64e -->|"allergy"| n03377f1dc43f
-    n43d6f878b64e -->|"medicalHistoryNote"| nf74890f82b0a
-    n43d6f878b64e -->|"insurer"| n8c134904a7ae
-    n8c134904a7ae -->|"nameAsWritten"| n9ac873788ef8
-    n43d6f878b64e -->|"insurancePolicyNumber"| n035f086dd34d
-    n43d6f878b64e -->|"preferredPharmacy"| n496367ee55a8
-    n496367ee55a8 -->|"nameAsWritten"| n91d5db2d3b7e
-    n5c342cd9b178 -->|"GivenName"| n63508f60f8d2
-    n5c342cd9b178 -->|"FamilyName"| n1021ca40da5b
+    nd6df54e03adf -->|"GivenName"| nb8ac13f94be1
+    nd6df54e03adf -->|"FamilyName"| n0396504167aa
+    nd6df54e03adf -->|"ont00001917"| n94111425f860
+    nbc47232551ec -->|"forPatient"| n5c342cd9b178
+    nbc47232551ec -->|"hasPrimaryCarePhysician"| nd6df54e03adf
+    nbc47232551ec -->|"hasMedication"| nf3925b07d249
+    nbc47232551ec -->|"hasMedication"| n4630f6abfe3e
+    nbc47232551ec -->|"allergy"| nb3b299fe64b8
+    nbc47232551ec -->|"medicalHistoryNote"| n3fed1bbee4b9
+    nbc47232551ec -->|"insurer"| ne148fb3e7d72
+    ne148fb3e7d72 -->|"nameAsWritten"| n53c240958877
+    nbc47232551ec -->|"insurancePolicyNumber"| ne06f03d3fb98
+    nbc47232551ec -->|"preferredPharmacy"| n970a3a3ed0a0
+    n970a3a3ed0a0 -->|"nameAsWritten"| n4fe1d78b01a0
+    ne78821d6b260 -->|"forPatient"| n5c342cd9b178
+    ne78821d6b260 -->|"withProvider"| nd6df54e03adf
+    ne78821d6b260 -->|"appointmentTime"| n30b8338a0173
+    ne78821d6b260 -->|"appointmentReason"| nf6788781fda4
+    nf3925b07d249 -->|"hasActiveIngredient"| n79f20f4d7aa8
+    nf3925b07d249 -->|"hasDosageAmount"| nbb00e0588c08
+    nf3925b07d249 -->|"hasAdministration"| na9f48d703c4a
+    na9f48d703c4a -->|"medicationFrequencyPerDay"| n6ee78f70fa22
+    na9f48d703c4a -->|"BFO_0000199"| n16e1a6ab24c5
+    n5677cbf55aff -->|"isCarrierOf"| nbb00e0588c08
+    n5677cbf55aff -->|"ont00001773"| n9a7e6202b9d5
+    n16e1a6ab24c5 -->|"hasStartDate"| ne0f95f292fc4
+    n4630f6abfe3e -->|"hasActiveIngredient"| n35cbeb8fa5a8
+    n4630f6abfe3e -->|"hasDosageAmount"| n3ee2b255f0b1
+    n4630f6abfe3e -->|"hasAdministration"| n51758b1b3c5f
+    n51758b1b3c5f -->|"medicationFrequencyPerDay"| nacd295e25de5
+    n51758b1b3c5f -->|"BFO_0000199"| nbcb56af0432b
+    nbb51a3fee6a3 -->|"isCarrierOf"| n3ee2b255f0b1
+    nbb51a3fee6a3 -->|"hasDecimalValue"| neac0088ea8e1
+    nbb51a3fee6a3 -->|"usesMeasurementUnit"| na843b63a7760
+    nbcb56af0432b -->|"hasStartDate"| n79c76e7afc54
+    n5c342cd9b178 -->|"GivenName"| nc73639ae602a
+    n5c342cd9b178 -->|"FamilyName"| n31f305253776

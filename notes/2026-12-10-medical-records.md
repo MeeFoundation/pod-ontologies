@@ -8,38 +8,47 @@ Medical information reaches a person in many shapes: a medication list typed in 
 
 ## Internal representation
 
-### Human medical records
+### One medical ontology for people and pets
 
-Human medical data is spread across four places, each placed by CLAUDE.md's "Where a New Term Goes" rules.
+Medical records live in `other/medical.ttl` (`med:`), shared by people and pets: the patient named by `med:forPatient` is a `p:Person` or a `pets:Pet`, and nothing else in the file depends on which. Its shapes are in `other/shacl/medical-shacl.ttl` (`medshapes:`). Each record is a record individual, not facts on the patient, which is why neither `persona.ttl` nor `other/pets.ttl` carries a `hasX` link into it; the patient and any physician are copied into the graph as bare named individuals so that the graph stays self-contained.
+
+| Record | Holds | Shape | Declared by |
+|---|---|---|---|
+| `med:MedicationList` | `med:forPatient`, one or more `med:hasMedication` | `medshapes:MedicationListShape` | `podcat:PetMedications` |
+| `med:MedicalHistory` | free-text `med:allergy`, `med:condition`, `med:medicalHistoryNote` | `medshapes:MedicalHistoryShape` | `podcat:MedicalHistory` |
+| `med:InsurancePolicy` | `med:insurer` (a mention), `med:insurancePolicyNumber`, `med:insuranceGroupNumber`, `med:covers` (repeatable) | `medshapes:InsurancePolicyShape` | `podcat:MedicalInsurance` |
+| `med:Appointment` | `med:forPatient`, `med:withProvider` (a `p:Person` or a mention), `med:appointmentTime`, `med:appointmentLocation`, `med:appointmentReason` | `medshapes:AppointmentShape` | `podcat:MedicalAppointment` |
+| `med:CareSummary` | what carers share: patient, `med:hasPrimaryCarePhysician`, medications, allergies, history note, insurance, `med:preferredPharmacy` | `medshapes:CareSummaryShape` | `podcat:MedicalAppointment` (one form, both shapes) |
+
+Elsewhere:
 
 | What | Term | File | Shape |
 |---|---|---|---|
 | Physical characteristics: height, eye color, hair color | CCO qualities on the `p:Person`: Height (`cco:ont00000967`) with a Ratio Measurement ICE and a CCO unit, Eye Color (`cco:ent00000040`) via *bearer of*, Scalp Hair → Hair Color via *has continuant part* | `persona.ttl` (CCO terms) | `pshapes:HealthWellnessShape`, all optional |
 | A physician's specialty | `p:specialty` (free text, on the physician's own `p:Person`) | `persona.ttl` | `pshapes:PrimaryCarePhysicianShape`, paired with `pshapes:ContactInfoShape` |
-| The claims needed to arrange an appointment for someone else | `ma:MedicalAppointmentRecord`: `ma:forPatient`, `ma:hasPrimaryCarePhysician`, `ma:currentMedication`, `ma:allergy`, `ma:medicalHistoryNote`, `ma:insurer`, `ma:insurancePolicyNumber`, `ma:insuranceGroupNumber`, `ma:preferredPharmacy` | `other/medical-appointments.ttl` | `mashapes:MedicalAppointmentRecordShape` |
 | A health insurance card in the wallet | `p:PhysicalHealthInsuranceCard` (a `p:PhysicalCard`, CCO Material Artifact) | `persona.ttl` | — |
+| What a pet is (species, breed, weight, spay/neuter status) | `pets:Pet` | `other/pets.ttl` | `petshapes:PetShape` |
 
 Points worth knowing:
 
-- **`ma:MedicalAppointmentRecord` is a record individual, not facts on the patient.** The claims are properties of the record, which is why `persona.ttl` has no `hasX` link into it: two coordinating members share it and neither possesses it. The patient and physician are copied into the graph as bare named `p:Person` individuals so that the graph stays self-contained.
-- **Medications, allergies and history are free-text strings.** `ma:currentMedication` ("Cetirizine 5mg daily"), `ma:allergy` ("Penicillin") and `ma:medicalHistoryNote` carry no drug, ingredient, dose or condition identity. The property's own comment says it may become a structured Medication class later.
-- **Parties named on the record are mentions.** `ma:insurer` and `ma:preferredPharmacy` are `mention:OrganizationMention` nodes: the name as written, linked to an `o:Organization` only once the user confirms the match.
-- **The shape requires very little.** It requires exactly one `ma:forPatient`, one `ma:insurer` and one `ma:insurancePolicyNumber`. Physician, history, group number and pharmacy are optional and single-valued; medications and allergies repeat.
+- **Medications are structured; allergies, conditions and history are free text.** Free-text values carry no allergen or condition identity; a structured condition is deferred.
+- **Parties named on a record are mentions.** `med:insurer` and `med:preferredPharmacy` are `mention:OrganizationMention` nodes: the name as written, linked to an `o:Organization` only once the user confirms the match.
+- **The care summary repeats facts the other records hold separately,** because carers arranging appointments need them together in one form.
 
-### Pet medical records
+### Medications
 
-Pet medications are fully structured, and are the project's one worked case of drug data on BFO.
+Medications are the project's worked case of drug data on BFO.
 
-- `pets:PetMedicationRecord` is the graph's record, carrying one or more `pets:hasMedication` → `pets:Medication`.
-- A `pets:Medication` carries:
-  - one or more `pets:hasActiveIngredient`, each a **ChEBI** class IRI (`CHEBI_2676` amoxicillin);
-  - at most one `pets:hasDoseForm`, a **DrOn** dose-form class (`DRON_00000022` drug tablet);
-  - exactly one `pets:hasDosageAmount`;
-  - exactly one `pets:hasAdministration`;
-  - optional free-text `pets:medicationBrandName`, `pets:medicationManufacturer` and `pets:medicationDuration`.
-- `pets:DosageAmount` is a CCO Quality Specification (`cco:ont00000575`). Its bearer carries exactly one of *has decimal value* or *has integer value*, and *uses measurement unit* pointing at a CCO unit individual (Teaspoon, `cco:ont00001573`) only when the amount is a true measured quantity. A count of tablets has no unit, following UCUM's own stance that "tablet" is not a unit.
-- `pets:MedicationAdministration` is a subclass of DrOn's *drug administration* (`DRON_00000031`), stretched from a single dose to a repeating course. It carries free-text `pets:medicationFrequencyPerDay` and exactly one BFO *occupies temporal region* link to a temporal interval with CCO start and end dates, the same pattern as address history. A missing end date means the medication is ongoing.
-- The shapes are `petshapes:PetMedicationRecordShape`, `petshapes:MedicationShape`, `petshapes:DosageAmountShape` and `petshapes:MedicationAdministrationShape`, in `other/shacl/pets-shacl.ttl`. Spay/neuter status is a field on `pets:Pet` itself (`petshapes:PetShape`), not on the medical record.
+- A `med:MedicationList` or `med:CareSummary` carries one or more `med:hasMedication` → `med:Medication`.
+- A `med:Medication` carries:
+  - one or more `med:hasActiveIngredient`, each a **ChEBI** class IRI (`CHEBI_2676` amoxicillin);
+  - at most one `med:hasDoseForm`, a **DrOn** dose-form class (`DRON_00000022` drug tablet);
+  - exactly one `med:hasDosageAmount`;
+  - exactly one `med:hasAdministration`;
+  - optional free-text `med:medicationBrandName`, `med:medicationManufacturer` and `med:medicationDuration`.
+- `med:DosageAmount` is a CCO Quality Specification (`cco:ont00000575`). Its bearer carries exactly one of *has decimal value* or *has integer value*, and *uses measurement unit* pointing at a CCO unit individual (Teaspoon, `cco:ont00001573`; Milligram, `cco:ont00001413`) only when the amount is a measured quantity. A count of tablets has no unit, following UCUM's own stance that "tablet" is not a unit.
+- `med:MedicationAdministration` is a subclass of DrOn's *drug administration* (`DRON_00000031`), stretched from a single dose to a repeating course. It carries free-text `med:medicationFrequencyPerDay` and exactly one BFO *occupies temporal region* link to a temporal interval with CCO start and end dates, the same pattern as address history. A missing end date means the medication is ongoing.
+- The component shapes are `medshapes:MedicationShape`, `medshapes:DosageAmountShape` and `medshapes:MedicationAdministrationShape`.
 
 ### Relationship to BFO and CCO
 
@@ -47,22 +56,22 @@ Pet medications are fully structured, and are the project's one worked case of d
 - **CCO has no drug or clinical vocabulary,** so the project reaches for ontologies built on the same BFO foundation:
   - **DrOn** is described in other-ontologies.md as the only drug ontology actually built on BFO. Five upper-module classes are vendored in `project_files/dron-upper.ttl`: drug product, active ingredient, drug tablet, drug capsule and drug administration. DrOn's RxNorm-derived product classes (about 300 MB) are not vendored.
   - **ChEBI** class IRIs are cited directly and not imported, the same move DrOn itself makes.
-  - `p:usesDrOnClass` and `p:usesChEBIClass` in `persona.ttl` record which of their classes the project uses, mirroring `p:usesCCOClass`.
-- **Humans and pets are not modeled the same way.** The DrOn/ChEBI/CCO medication pattern lives in `other/pets.ttl` under the `pets:` namespace, so nothing about it is specific to pets except its name. Human medication data does not use it.
+  - `p:usesDrOnClass` and `p:usesChEBIClass` in `persona.ttl` record which of their classes the project uses, mirroring `p:usesCCOClass`; they are asserted on `other/medical.ttl`'s header, which imports `project_files/dron-upper.ttl`.
+- **Humans and pets are modeled the same way.** The DrOn/ChEBI/CCO pattern is in `other/medical.ttl`, and the patient may be either.
 
 ### FHIR
 
-**FHIR RDF is not used anywhere in the project** (other-ontologies.md's [Reused External Vocabulary (Pets)](../other-ontologies.md#reused-external-vocabulary-pets), and comments on `pets:DosageAmount` and `pets:MedicationAdministration` in `other/pets.ttl`). The reasons recorded:
+**FHIR RDF is not used anywhere in the project** (other-ontologies.md's [Reused External Vocabulary (Medical)](../other-ontologies.md#reused-external-vocabulary-medical), and the header of `other/medical.ttl`). The reasons recorded:
 
 - **It is not aligned with BFO.** HL7's own documentation describes FHIR RDF as record- and transaction-oriented and says it "should not be directly interpreted as stating facts". That clashes with a model in which a graph states a claimant's claims about real entities.
 - **It is large:** about 6 MB and over 1,000 classes.
 - **It validates natively with ShEx, not SHACL,** while every form in Elepod is a SHACL shape the app renders directly.
 
-FHIR's general shapes served only as informal inspiration: `Quantity` (value plus unit) for `pets:DosageAmount`, and `Timing.repeat.frequency` (frequency plus period) for `pets:MedicationAdministration`. UCUM was passed over in favor of CCO's own units.
+FHIR's general shapes served only as informal inspiration: `Quantity` (value plus unit) for `med:DosageAmount`, and `Timing.repeat.frequency` (frequency plus period) for `med:MedicationAdministration`. UCUM was passed over in favor of CCO's own units.
 
 `persona.ttl`'s ontology comment says the same: contact details align with JSContact (RFC 9553), and FHIR RDF is not used.
 
-**FHIR is not used anywhere in Elepod today, but it almost certainly will be if Elepod starts exchanging records with external electronic health record (EHR) systems.** FHIR is how those systems expose a patient's records: through patient-access APIs, patient portals, and the clinical records in platform health stores. So whatever connects Elepod to them, a provider service or a health-store connector, will have to read FHIR and map it onto Elepod's terms, and possibly write Elepod's records back out as FHIR. The decision above is about Elepod's own representation: a pod's graphs state claims in BFO/CCO-aligned terms and never in FHIR RDF. It does not rule out FHIR at the boundary. How that bridge is drawn is open item 4.
+**FHIR is not used anywhere in Elepod today, but it almost certainly will be if Elepod starts exchanging records with external electronic health record (EHR) systems.** FHIR is how those systems expose a patient's records: through patient-access APIs, patient portals, and the clinical records in platform health stores. So whatever connects Elepod to them, a provider service or a health-store connector, will have to read FHIR and map it onto Elepod's terms, and possibly write Elepod's records back out as FHIR. The decision above is about Elepod's own representation: a pod's graphs state claims in BFO/CCO-aligned terms and never in FHIR RDF. It does not rule out FHIR at the boundary. The record classes in `other/medical.ttl` are what that mapping targets. How the bridge is drawn is open item 3.
 
 ### SHACL: how a medical form reaches a pod
 
@@ -72,16 +81,18 @@ Every medical form is a `pod:Form` declared by a template pod in `pod-category-t
 |---|---|---|
 | `podcat:HealthWellness` | `ctpl:HealthWellnessTemplatePod` | `pshapes:HealthWellnessShape` |
 | `podcat:PrimaryCarePhysician` | `ctpl:PrimaryCarePhysicianTemplatePod` | `pshapes:PrimaryCarePhysicianShape`, `pshapes:ContactInfoShape` |
-| `podcat:MedicalAppointment` | `ctpl:MedicalAppointmentTemplatePod` | `mashapes:MedicalAppointmentRecordShape` |
-| `podcat:PetMedications` | `ctpl:PetMedicationsTemplatePod` | `petshapes:PetMedicationRecordShape` |
+| `podcat:MedicalHistory` | `ctpl:MedicalHistoryTemplatePod` | `medshapes:MedicalHistoryShape` |
+| `podcat:MedicalInsurance` | `ctpl:MedicalInsuranceTemplatePod` | `medshapes:InsurancePolicyShape` |
+| `podcat:MedicalAppointment` | `ctpl:MedicalAppointmentTemplatePod` | `medshapes:CareSummaryShape`, `medshapes:AppointmentShape` |
+| `podcat:PetMedications` | `ctpl:PetMedicationsTemplatePod` | `medshapes:MedicationListShape` |
 | `podcat:Pets` (the pet itself, in the owner's space) | `ctpl:PetProfileTemplatePod` | `petshapes:PetShape` |
 
 Every other health concept's template pod declares no form and names only `pshapes:ContactInfoShape` as its `pod:memberShape`:
 
-- the human ones: `podcat:Medical`, `podcat:MedicalHistory`, `podcat:MedicalInsurance`, `podcat:MedicalProvider`, `podcat:Dental`, `podcat:Vision` and `podcat:MentalHealth` and their narrower concepts;
+- the human ones: `podcat:Medical`, `podcat:MedicalProvider`, `podcat:Dental`, `podcat:Vision` and `podcat:MentalHealth` and their narrower concepts;
 - the pet ones: `podcat:PetHealth`, `podcat:PetMedical`, `podcat:PetVeterinarians`, `podcat:PetVetVisits`, `podcat:PetVaccinations`, `podcat:PetDevices` and `podcat:PetInsurance`.
 
-So medical history, insurance policies, vaccinations and vet visits currently have a category tag but no form.
+So vaccinations, vet visits, pet insurance and dental, vision and mental-health insurance currently have a category tag but no form; the insurance ones could reuse `medshapes:InsurancePolicyShape`.
 
 ## Sources of the data
 
@@ -128,7 +139,7 @@ Pet records are far smaller in practice: a medication list, vaccination certific
 
 ### What each kind becomes in a pod
 
-- **Structured clinical data becomes graphs.** Once mapped onto Elepod terms (open item 4), a lifetime of structured data is a few megabytes of triples, small enough for any device. RDF is wordier than the JSON it comes from, so the graphs may be larger than the source bundle. If the original FHIR bundle or C-CDA document is also kept as an unaltered `sources:Document` file, its authoritative source, the record is stored twice; at these sizes that costs little.
+- **Structured clinical data becomes graphs.** Once mapped onto Elepod terms (open item 3), a lifetime of structured data is a few megabytes of triples, small enough for any device. RDF is wordier than the JSON it comes from, so the graphs may be larger than the source bundle. If the original FHIR bundle or C-CDA document is also kept as an unaltered `sources:Document` file, its authoritative source, the record is stored twice; at these sizes that costs little.
 - **Scanned documents and PDFs become `sources:Document` or `sources:Image` files.** Each is typically hundreds of kilobytes to a few megabytes, the same scale as the insurance-card scan and the identity-document scans already in the example.
 - **Medical imaging has no source kind yet.** A DICOM study is not one file: it is a series of many images, with media type `application/dicom` rather than `image/*`, so it fits neither `sources:Image` nor `sources:Document` cleanly. Its useful text is the radiologist's report, which is structured clinical data. The pixels add the bulk.
 
@@ -167,11 +178,11 @@ A per-device policy could be:
   - [The Placement Rules](../README.md#the-placement-rules): a patient's health pods go in the patient's space, and a provider pod goes with the person the provider treats.
   - [Possession-Related Classes and Properties](../README.md#possession-related-classes-and-properties): `p:PhysicalHealthInsuranceCard`.
   - [Persona Ontology Files](../README.md#persona-ontology-files): `pshapes:HealthWellnessShape` and `pshapes:PrimaryCarePhysicianShape`.
-  - [Form Shapes](../README.md#form-shapes): the Health & Wellness, Primary Care Physician, Medical Appointment and Pet Medications rows.
+  - [Form Shapes](../README.md#form-shapes): the Health & Wellness, Primary Care Physician, Medical History, Medical Insurance, Medical Appointment and Pet Medications rows.
   - [Service Ontology](../README.md#service-ontology): `s:ServiceProvider` and `s:providedBy`.
 - **other-ontologies.md**
-  - [Pets Ontology](../other-ontologies.md#pets-ontology): Medication-Related Classes and Properties, Reused External Vocabulary (DrOn, ChEBI, CCO units, and the FHIR decision), and the shapes.
-  - [Medical Appointments Ontology](../other-ontologies.md#medical-appointments-ontology).
+  - [Medical Ontology](../other-ontologies.md#medical-ontology): the record classes, medications, Reused External Vocabulary (DrOn, ChEBI, CCO units, and the FHIR decision), and the shapes.
+  - [Pets Ontology](../other-ontologies.md#pets-ontology): what a pet is.
   - [Mentions Ontology](../other-ontologies.md#mentions-ontology) and [Sources Ontology](../other-ontologies.md#sources-ontology).
 - **app-behavior.md:** Lazy Instantiation, Form Fields from SHACL Shapes, Services, Pod Interface and Connectors.
 - **notes/open-items.md:** Assistant 6 (a pet's spay/neuter status), Pod categories 2 (a concept for medical specialists), and the Medical records section added with this note.
@@ -182,10 +193,10 @@ A per-device policy could be:
 |---|---|---|---|---|
 | *Sophia's Health* | Sophia Walker | `podcat:HealthWellness` | 17 (form), 35 (member) | Height with a measurement in inches, eye color and hair color as CCO qualities |
 | *Jane Starostina* | Sophia Walker | `podcat:PrimaryCarePhysician` | 25 (form), 34 (member) | A physician with `p:specialty` "Endocrinology" |
-| *Appointment* | Sophia Walker | `podcat:MedicalAppointment` | 26 (form), 28 and 30 (members) | Alice and Dave's shared `ma:MedicalAppointmentRecord`: free-text medications and allergy, the insurer and pharmacy as mentions; `sophia-insurance-card.png` as an attachment |
+| *Appointment* | Sophia Walker | `podcat:MedicalAppointment` | 26 (form), 28 and 30 (members) | Alice and Dave's shared `med:CareSummary` (structured albuterol and cetirizine, allergy, insurance, the insurer and pharmacy as mentions) and a `med:Appointment` with Dr. Starostina; `sophia-insurance-card.png` as an attachment |
 | *Marcus Bell* | Alice Walker (default) | `podcat:PrimaryCarePhysician` | 109, 110 | Alice's own doctor (Internal Medicine) |
 | *Ruth Alvarez* | Paula Arnold | `podcat:PrimaryCarePhysician` | 111, 112 | Paula's doctor (Geriatrics); with the two above, shows three PCP pods that only their spaces tell apart |
-| *Medical* | Ginger | `podcat:PetMedications` | 32 (form), 33 and 57 (members) | Ginger's structured medications: Clavamox (two ChEBI ingredients, a DrOn tablet, an integer dose, a dated course) and glucosamine (a decimal teaspoon dose, ongoing); shared with Paula |
+| *Medical* | Ginger | `podcat:PetMedications` | 32 (form), 33 and 57 (members) | Ginger's `med:MedicationList`: Clavamox (two ChEBI ingredients, a DrOn tablet, an integer dose, a dated course) and glucosamine (a decimal teaspoon dose, ongoing); shared with Paula |
 | *Untitled-1* | Ginger | `podcat:PetCareAndFeeding` | 58, 59 (members), 60 (form) | Care and feeding, not medical; shown for contrast |
 | *Things* | Alice Walker (default) | `podcat:Things` | 22 | `:Alice_HealthInsuranceCard`, a `p:PhysicalHealthInsuranceCard` located in her wallet |
 
@@ -194,7 +205,6 @@ The walk-throughs are in example.md's [Taking Care of Sophia](../example.md#taki
 **What the examples do not show:**
 
 - no medical data that arrived from a provider service or a health-store connector;
-- no structured human medication;
 - no medical credential;
 - no extraction from the insurance-card scan (it is an attachment, unclaimed);
 - no medical history, insurance policy, vaccination or vet-visit pod.
@@ -203,9 +213,8 @@ The walk-throughs are in example.md's [Taking Care of Sophia](../example.md#taki
 
 Recorded in [open-items.md](open-items.md#medical-records):
 
-1. Structured human medications.
-2. Provider services as pod members.
-3. Platform health stores as connectors.
-4. Importing FHIR.
-5. Which bytes each device keeps.
-6. Medical imaging as a source kind.
+1. Provider services as pod members.
+2. Platform health stores as connectors.
+3. Importing FHIR.
+4. Which bytes each device keeps.
+5. Medical imaging as a source kind.

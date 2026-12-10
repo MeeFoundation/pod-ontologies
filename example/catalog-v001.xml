@@ -29,10 +29,10 @@
          uri="file:/Users/paul/GitHub/pod-ontologies/other/identity-documents.ttl"/>
     <uri id="identity-documents-shacl" name="http://mee.foundation/ontologies/identity-documents/shapes"
          uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/identity-documents-shacl.ttl"/>
-    <uri id="medical-appointments"       name="http://mee.foundation/ontologies/medical-appointments"
-         uri="file:/Users/paul/GitHub/pod-ontologies/other/medical-appointments.ttl"/>
-    <uri id="medical-appointments-shacl" name="http://mee.foundation/ontologies/medical-appointments/shapes"
-         uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/medical-appointments-shacl.ttl"/>
+    <uri id="medical"                  name="http://mee.foundation/ontologies/medical"
+         uri="file:/Users/paul/GitHub/pod-ontologies/other/medical.ttl"/>
+    <uri id="medical-shacl"            name="http://mee.foundation/ontologies/medical/shapes"
+         uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/medical-shacl.ttl"/>
     <uri id="service-accounts"           name="http://mee.foundation/ontologies/service-accounts"
          uri="file:/Users/paul/GitHub/pod-ontologies/other/service-accounts.ttl"/>
     <uri id="service-accounts-shacl"     name="http://mee.foundation/ontologies/service-accounts/shapes"

@@ -9,7 +9,7 @@ Throughout this document we use these short-hands, in addition to those [README.
 - `pets:` for the `other/pets.ttl` namespace (`http://mee.foundation/ontologies/pets#`) — see [Pets Ontology](#pets-ontology)
 - `v:` for the `other/vehicles.ttl` namespace (`http://mee.foundation/ontologies/vehicles#`) — see [Vehicles Ontology](#vehicles-ontology)
 - `idoc:` for the `other/identity-documents.ttl` namespace (`http://mee.foundation/ontologies/identity-documents#`) — see [Identity Documents Ontology](#identity-documents-ontology)
-- `ma:` for the `other/medical-appointments.ttl` namespace (`http://mee.foundation/ontologies/medical-appointments#`) — see [Medical Appointments Ontology](#medical-appointments-ontology)
+- `med:` for the `other/medical.ttl` namespace (`http://mee.foundation/ontologies/medical#`) — see [Medical Ontology](#medical-ontology)
 - `sa:` for the `other/service-accounts.ttl` namespace (`http://mee.foundation/ontologies/service-accounts#`) — see [Service Accounts Ontology](#service-accounts-ontology)
 - `banking:` for the `other/banking.ttl` namespace (`http://mee.foundation/ontologies/banking#`) — see [Banking Ontology](#banking-ontology)
 - `residences:` for the `other/residences.ttl` namespace (`http://mee.foundation/ontologies/residences#`) — see [Residences Ontology](#residences-ontology)
@@ -25,7 +25,7 @@ For worked examples of these ontologies in use, see [example.md](example.md).
 
 The Pets ontology (`other/pets.ttl`) is the first of this project's `other/` peer ontologies (see also the [Vehicles Ontology](#vehicles-ontology)) — small, mostly-vendored ontologies for domains a person merely *has* (a pet, a vehicle) rather than *is*. Keeping this content out of `persona.ttl` means that file stays scoped strictly to a person's own identity; `persona.ttl` holds only the thin `p:hasPet` link (domain `p:Person`, range `pets:Pet`, referenced by name — see [Possession-Related Classes and Properties](README.md#possession-related-classes-and-properties)) connecting a person to this ontology's own classes.
 
-`pets:Pet` and `pets:PetMedicationRecord` are each independent template type label classes, the same kind every other `other/*.ttl` peer ontology defines (see [Persona Templates](README.md#persona-templates) in README.md) — an individual in a graph body is typed with one of these classes directly via `rdf:type`, regardless of what shape validates it.
+`pets:Pet` is an independent template type label class, the same kind every other `other/*.ttl` peer ontology defines (see [Persona Templates](README.md#persona-templates) in README.md) — an individual in a graph body is typed with it directly via `rdf:type`, regardless of what shape validates it. A pet's medications, medical history, insurance and appointments are not modeled here but in the [Medical Ontology](#medical-ontology), which people and pets share.
 
 Throughout this section, `pets:` is short for the `pets:` namespace (`http://mee.foundation/ontologies/pets#`).
 
@@ -36,7 +36,7 @@ This section describes the classes and properties, defined in `other/pets.ttl`, 
 **Classes:**
 
 - `pets:Pet` — template label for a graph that identifies a pet, and also the actual `rdf:type` of the pet individual itself (a pet has no `p:Person` individual of its own — see `p:hasPet` above).
-- `pets:BodyWeight` — a pet's body weight as of a single current measurement (not a weigh-in history); a CCO Ratio Measurement Information Content Entity (`cco:ont00001022`); the decimal value and unit sit on a separate Information Bearing Entity (`cco:ont00000253`) that is carrier of it (`obo:BFO_0000101`), the same two-individual style `pets:DosageAmount` uses.
+- `pets:BodyWeight` — a pet's body weight as of a single current measurement (not a weigh-in history); a CCO Ratio Measurement Information Content Entity (`cco:ont00001022`); the decimal value and unit sit on a separate Information Bearing Entity (`cco:ont00000253`) that is carrier of it (`obo:BFO_0000101`), the same two-individual style `med:DosageAmount` uses.
 
 **Properties:**
 
@@ -44,67 +44,35 @@ This section describes the classes and properties, defined in `other/pets.ttl`, 
 - `pets:hasSpecies` — links a `pets:Pet` directly to an [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) (NCBITaxon) class IRI (e.g. `NCBITaxon:9685` for *Felis catus*, the domestic cat); required, exactly one value.
 - `pets:hasBreed` — links a `pets:Pet` directly to a [VBO](https://github.com/monarch-initiative/vertebrate-breed-ontology) (Vertebrate Breed Ontology) class IRI (e.g. `VBO:0100221` "Siamese (Cat)"); optional, at most one value. Assert one of VBO's own per-species "Mixed Breed" classes (e.g. `VBO:0100262` "Mixed Breed (Cat)") when the pet is known or assumed to be a non-purebred mixture; omit the property entirely when breed is simply not recorded at all.
 - `pets:birthDate` — the pet's date of birth; optional, at most one value, and — unlike a strict single datatype — accepts either a full `xsd:date` (e.g. `"2020-06-15"`) when known exactly, or a bare `xsd:gYear` (e.g. `"2020"`) when only the approximate year is known (common for adopted/rescue pets), mirroring `p:anniversaryDate`'s own dual-precision (`xsd:date`/`xsd:gMonthDay`) treatment.
-- `pets:hasBodyWeight` — links a `pets:Pet` to its `pets:BodyWeight` individual; optional, at most one value. The linked `pets:BodyWeight`'s bearer carries exactly one `cco:ont00001769` ("has decimal value") and exactly one `cco:ont00001863` ("uses measurement unit") pointing at a real CCO Measurement Unit individual (e.g. `cco:ont00001477` "Kilogram Measurement Unit" or `cco:ont00001728` "Pound Measurement Unit") — unlike `pets:DosageAmount`, the unit here is required, since a bare number alone is meaningless for a weight.
+- `pets:hasBodyWeight` — links a `pets:Pet` to its `pets:BodyWeight` individual; optional, at most one value. The linked `pets:BodyWeight`'s bearer carries exactly one `cco:ont00001769` ("has decimal value") and exactly one `cco:ont00001863` ("uses measurement unit") pointing at a real CCO Measurement Unit individual (e.g. `cco:ont00001477` "Kilogram Measurement Unit" or `cco:ont00001728` "Pound Measurement Unit") — unlike `med:DosageAmount`, the unit here is required, since a bare number alone is meaningless for a weight.
 - `pets:sex` — the pet's biological sex (`xsd:string`); optional, at most one value, constrained by SHACL to exactly `"Male"` or `"Female"`.
 - `pets:isSpayedOrNeutered` — whether the pet has been surgically sterilized (`xsd:boolean`); optional, at most one value. A single boolean rather than two sex-specific properties, since `pets:sex` already records which term (spayed vs. neutered) applies.
 
-### Medication-Related Classes and Properties
-
-This section describes the classes and properties, all defined in `other/pets.ttl`, that model a single medication entry — what drug, how much, and how often — reusing external vocabulary wherever one fits rather than inventing flat strings.
-
-**Classes:**
-
-- `pets:PetMedicationRecord` — template label for a graph that carries a pet's list of medications, and also the class of the record individual itself (a pet has no `p:Person` individual of its own, so `pets:hasMedication` links hang off this record rather than off a person).
-- `pets:Medication` — a single medication entry: what drug, how much, and how often.
-- `pets:DosageAmount` — how much of a `pets:Medication` is given per dose; a CCO Quality Specification (`cco:ont00000575`, a Directive Information Content Entity — a dose is an instruction, not a measurement of something observed); the value (and unit, when it is a measured quantity) sit on a separate Information Bearing Entity (`cco:ont00000253`) that is carrier of it (`obo:BFO_0000101`).
-- `pets:MedicationAdministration` — how often, and over what period, a `pets:Medication` is given; subclass of DrOn's "drug administration" process class (`DRON:00000031`).
-
-**Properties:**
-
-- `pets:hasMedication` — links a `pets:PetMedicationRecord` to one of its `pets:Medication` entries (domain `pets:PetMedicationRecord`, range `pets:Medication`); repeatable.
-- `pets:hasActiveIngredient` — links a `pets:Medication` directly to a ChEBI chemical-substance class IRI (e.g. `CHEBI:2676` for amoxicillin); repeatable for combination drugs.
-- `pets:hasDoseForm` — links a `pets:Medication` to a DrOn dose-form class IRI (e.g. `DRON:00000022` "drug tablet"); omitted for a true measured quantity (e.g. a teaspoon of liquid) rather than a count of discrete units.
-- `pets:hasDosageAmount` — links a `pets:Medication` to its `pets:DosageAmount` (domain `pets:Medication`, range `pets:DosageAmount`).
-- `pets:hasAdministration` — links a `pets:Medication` to its `pets:MedicationAdministration` (domain `pets:Medication`, range `pets:MedicationAdministration`).
-- `pets:medicationFrequencyPerDay` — free-text frequency, e.g. `"2"` or `"as needed"` (domain `pets:MedicationAdministration`).
-- `pets:medicationBrandName` — free-text marketed brand name, e.g. `"Clavamox"` (domain `pets:Medication`) — kept as a plain string since DrOn embeds brand names only inside auto-generated RxNorm product-class labels, not as a reusable property.
-- `pets:medicationManufacturer` — free-text manufacturer name, e.g. `"Zoetis"` (domain `pets:Medication`) — kept as a plain string since DrOn has no manufacturer/labeler class, and not a `mention:OrganizationMention`: it is a fact printed on the product label, not a party in the user's life.
-- `pets:medicationDuration` — free-text alternative to a fixed end date, e.g. `"10 days"` (domain `pets:Medication`), for courses with no fixed calendar end date.
-
-`pets:DosageAmount`'s bearer carries exactly one of CCO's `cco:ont00001769` ("has decimal value") or `cco:ont00001773` ("has integer value"), and optionally `cco:ont00001863` ("uses measurement unit") pointing at a CCO Measurement Unit individual (e.g. "Teaspoon Measurement Unit", `cco:ont00001573`) — omitted for a count of discrete dose-form units. `pets:MedicationAdministration` carries `pets:medicationFrequencyPerDay` plus exactly one `BFO_0000199` ("occupies temporal region") link to a `BFO_0000038` temporal-interval individual carrying `cco:ent00000017`/`cco:ent00000018` ("has start/end date") — the same `AddressDesignation` temporal-interval pattern used for address history (see [Modeling Details](README.md#modeling-details) in README.md); an absent end date means the medication is ongoing.
-
 ### Reused External Vocabulary (Pets)
 
-The external ontologies reused above, and one deliberately not used:
+The external ontologies reused above:
 
 - **[NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) (NCBITaxon)** — the standard taxonomic identifier for a species. A hand-curated subset covering 33 common pet species — mammals (cat, dog, rabbit, guinea pig, golden hamster, gerbil, chinchilla, ferret, hedgehog, fancy rat, fancy mouse), birds (budgerigar, cockatiel, canary, lovebird, African grey parrot, zebra finch), reptiles/amphibians (red-eared slider, leopard gecko, bearded dragon, ball python, corn snake, green iguana, White's tree frog, axolotl), and aquarium fish (goldfish, betta, zebrafish, Japanese rice fish, guppy, neon tetra, angelfish, koi) — is vendored at `project_files/ncbitaxon-subset.ttl` and `owl:import`ed from `other/pets.ttl`; NCBITaxon's full distribution (~2.7 million classes, all of life) is not vendored, and never realistically could be. CC0/public domain.
 - **[VBO](https://github.com/monarch-initiative/vertebrate-breed-ontology) (the Vertebrate Breed Ontology)** — the only breed vocabulary found published as a real, resolvable OWL ontology (FCI/AKC/DAD-IS breed lists exist only as HTML/CSV, with no ontology IRIs). VBO's real full release turned out to be a genuine middle case — 19,961 classes across 49 species, ~78% of which (cattle, sheep, chicken, horse, pig, goat, and more) is livestock/poultry/game with no place in a *Pets* ontology — so rather than hand-picking a handful of illustrative breeds, `project_files/vbo-subset.ttl` extracts **every real breed** (2,822 classes) under the 9 companion-pet species this project names (dog, cat, rabbit, guinea pig, golden hamster, goldfish, zebrafish, zebra finch, Japanese rice fish), preserving VBO's own `subClassOf` breed tree (species-group → breed → sub-breed/variety, e.g. "Dog breed" → "Chihuahua" → "Chihuahua, Long-Haired") including its per-species "Mixed Breed" classes — comprehensive for every real pet species this app models, without dragging in irrelevant livestock breeds. `owl:import`ed from `other/pets.ttl`. Licensed CC-BY 4.0 — attributed in the vendor file's own header and per-class comments.
-- **[DrOn](https://github.com/mcwdsi/dron) (the Drug Ontology)** — the only drug-domain ontology actually built on BFO, the same upper ontology CCO (and therefore this project) already uses. A small, hand-curated subset of its upper module — `pets:hasDoseForm`'s target classes ("drug tablet", "drug capsule") and `pets:MedicationAdministration`'s superclass ("drug administration") — is vendored at `project_files/dron-upper.ttl` and `owl:import`ed from `other/pets.ttl`; DrOn's real per-product classes (auto-generated from RxNorm, hundreds of thousands of them, ~300MB) are not vendored, since nothing here needs them.
-- **[ChEBI](https://www.ebi.ac.uk/chebi/)** (Chemical Entities of Biological Interest) — `pets:hasActiveIngredient`'s values are real ChEBI class IRIs (e.g. `CHEBI:2676` for amoxicillin), cited directly, not imported (ChEBI is far larger than DrOn) — the same move DrOn itself makes for chemical-substance identity rather than modeling chemistry on its own.
-- **CCO's already-vendored, already-transitively-imported `UnitsOfMeasureOntology.ttl`/`InformationEntityOntology.ttl`** (via `PersonOntology.ttl`'s own `owl:imports` chain) — supplies `pets:DosageAmount`'s value/unit-linking properties and real unit individuals (Teaspoon/Tablespoon/Milliliter/Milligram Measurement Unit); its parent class, Quality Specification (`cco:ont00000575`), comes from the likewise vendored and transitively imported `ArtifactOntology.ttl`.
-- **FHIR RDF was deliberately not used** — despite HL7 FHIR's `Quantity`/`Dosage` datatypes being a natural-looking fit on paper, FHIR RDF is not BFO-aligned (HL7's own documentation concedes the mismatch and describes FHIR RDF as record/transaction-oriented, "should not be directly interpreted as stating facts"), is ~6MB/1000+ classes, and validates natively via ShEx rather than SHACL — a poor fit for this project's architecture. Only its general shape (value+unit, frequency+period) served as informal inspiration for `pets:DosageAmount`/`pets:MedicationAdministration`'s design, with no RDF-level dependency.
-- `persona:usesDrOnClass`/`persona:usesChEBIClass` (annotation properties, `persona.ttl`, mirroring `persona:usesCCOClass`) document exactly which DrOn/ChEBI classes are actually referenced, asserted on `other/pets.ttl`'s own ontology header.
 
 ### Pets Ontology Files
 
-- **`other/pets.ttl`** — Defines `pets:Pet` and `pets:PetMedicationRecord`/`pets:Medication` and their properties (see above), each an independent template type label class in its own right. `owl:imports` `project_files/dron-upper.ttl`, `project_files/ncbitaxon-subset.ttl`, and `project_files/vbo-subset.ttl`.
+- **`other/pets.ttl`** — Defines `pets:Pet` and its properties (see above). `owl:imports` `project_files/ncbitaxon-subset.ttl` and `project_files/vbo-subset.ttl`.
 - **`project_files/ncbitaxon-subset.ttl`** — A hand-curated subset of NCBI Taxonomy covering 33 common pet species, cited by their real upstream IRIs with real upstream labels/definitions, not a full mirror. `owl:import`ed by `other/pets.ttl`.
 - **`project_files/vbo-subset.ttl`** — A real, programmatically-filtered *extraction* of VBO — every breed (2,822 classes) under the 9 companion-pet species this project names, preserving VBO's own breed tree — not hand-picked, and not a full mirror of VBO's 19,961-class release either (which is ~78% livestock/poultry/game breeds out of scope for a *Pets* ontology). `owl:import`ed by `other/pets.ttl`.
-- **`project_files/dron-upper.ttl`** — A hand-curated subset of [DrOn](https://github.com/mcwdsi/dron) (the Drug Ontology)'s upper module — five classes ("drug product", "active ingredient", "drug tablet", "drug capsule", "drug administration"), cited by their real upstream IRIs with real upstream labels/definitions, not a full mirror (DrOn's full distribution is ~300MB of RxNorm-derived per-product classes not relevant here). `owl:import`ed by `other/pets.ttl`. The first non-CCO/non-`mee.foundation` external ontology this project has ever vendored.
-- **`other/shacl/pets-shacl.ttl`** — SHACL shapes for pet identity, pet medication, and care & feeding graphs, each directly linked from the tool its `pod-category-templates.ttl` template pod declares, via that tool's `pod:formShape`:
-  - `:PetShape` (`pod:shape petshapes:PetShape`) targets `pets:Pet` individuals directly. Enforces: exactly one `name` (`xsd:string`) required; exactly one `hasSpecies` (IRI) required; at most one `hasBreed` (IRI) optional; at most one `birthDate` optional, and if present must be `xsd:date` or `xsd:gYear`; at most one `hasBodyWeight` (`pets:BodyWeight`) optional; at most one `sex` optional, constrained to `"Male"`/`"Female"`; at most one `isSpayedOrNeutered` optional (`xsd:boolean`). `:BodyWeightShape` targets `pets:BodyWeight`: exactly one "has decimal value" and exactly one "uses measurement unit" (IRI), both required — unlike `:DosageAmountShape`, the unit isn't optional here.
-  - `:PetMedicationRecordShape` (`pod:shape petshapes:PetMedicationRecordShape`) targets `pets:PetMedicationRecord` record individuals directly — the medication list is a property of the record, not of the pet (which has no `p:Person` individual). Enforces: at least one `hasMedication` link. `:MedicationShape` targets each linked `pets:Medication` individual: at least one `hasActiveIngredient` (IRI); exactly one `hasDosageAmount` (`pets:DosageAmount`) and `hasAdministration` (`pets:MedicationAdministration`); optionally `hasDoseForm` (IRI), `medicationBrandName`, `medicationManufacturer`, `medicationDuration`. `:DosageAmountShape` targets `pets:DosageAmount`: exactly one of "has decimal value"/"has integer value" (`sh:xone`), optionally "uses measurement unit". `:MedicationAdministrationShape` targets `pets:MedicationAdministration`: optional `medicationFrequencyPerDay`; exactly one "occupies temporal region" link to a `BFO_0000038` interval.
+- **`other/shacl/pets-shacl.ttl`** — SHACL shapes for pet identity and care & feeding graphs, each directly linked from the tool its `pod-category-templates.ttl` template pod declares, via that tool's `pod:formShape`:
+  - `:PetShape` (`pod:shape petshapes:PetShape`) targets `pets:Pet` individuals directly. Enforces: exactly one `name` (`xsd:string`) required; exactly one `hasSpecies` (IRI) required; at most one `hasBreed` (IRI) optional; at most one `birthDate` optional, and if present must be `xsd:date` or `xsd:gYear`; at most one `hasBodyWeight` (`pets:BodyWeight`) optional; at most one `sex` optional, constrained to `"Male"`/`"Female"`; at most one `isSpayedOrNeutered` optional (`xsd:boolean`). `:BodyWeightShape` targets `pets:BodyWeight`: exactly one "has decimal value" and exactly one "uses measurement unit" (IRI), both required — unlike `medshapes:DosageAmountShape`, the unit isn't optional here.
   - `:PetCareAndFeedingShape` — the `pod:formShape` of the tool `podcat:PetCareAndFeeding` declares — targets `pets:Pet` individuals directly, mirroring `:PetShape`'s own property list, but with every property optional, including `name`/`hasSpecies` (required by `:PetShape` itself).
 
 ### Pets Ontology Validation
 
-`other/shacl/pets-shacl.ttl` runs against individual graphs (the template pass), selected the same `pod:shape`-driven way as the Persona template shapes in README.md — `pets:Pet` (identity) and `pets:PetMedicationRecord` (medications) each have their own shape and target class. See [Validation](example.md#validation) for the mechanism and commands.
+`other/shacl/pets-shacl.ttl` runs against individual graphs (the template pass), selected the same `pod:shape`-driven way as the Persona template shapes in README.md — `pets:Pet` (identity) is the target class of both `:PetShape` and `:PetCareAndFeedingShape`; a pet's medications are validated by `other/shacl/medical-shacl.ttl`. See [Validation](example.md#validation) for the mechanism and commands.
 
 ## Vehicles Ontology
 
 The Vehicles ontology (`other/vehicles.ttl`) is the second of this project's `other/` peer ontologies (after the [Pets Ontology](#pets-ontology)) — small, mostly-vendored ontologies for domains a person merely *has* rather than *is*. Keeping this content out of `persona.ttl` means that file stays scoped strictly to a person's own identity; `persona.ttl` holds only the thin `p:hasVehicle` link (domain `p:Person`, range `v:Vehicle`, referenced by name — see [Possession-Related Classes and Properties](README.md#possession-related-classes-and-properties)) connecting a person to this ontology's own classes.
 
-`v:Vehicle` is an independent template type label class, the same kind `pets:Pet`/`pets:PetMedicationRecord` already establish.
+`v:Vehicle` is an independent template type label class, the same kind `pets:Pet` already establishes.
 
 Unlike the Pets ontology (which never vendors an upstream class for "Pet" itself), `v:Vehicle` and its four vehicle-kind classes are also invented locally — named after [schema.org](https://schema.org/Vehicle)'s own `Vehicle`/`Car`/`BusOrCoach`/`Motorcycle`/`MotorizedBicycle` vocabulary for familiarity, but not formally grounded in it (no `owl:imports` or `subClassOf` of schema.org terms). Only the make/model controlled vocabulary is vendored, from Wikidata.
 
@@ -191,141 +159,78 @@ An `idoc:IdentityDocument` is a CCO Descriptive Information Content Entity (`cco
 
 `other/shacl/identity-documents-shacl.ttl` runs against individual graphs (the template pass), selected the same `pod:shape`-driven way as `other/shacl/pets-shacl.ttl`/`other/shacl/vehicles-shacl.ttl` — each of the three document classes has its own shape and target class. See [Validation](example.md#validation) for the mechanism and commands.
 
-## Medical Appointments Ontology
+## Medical Ontology
 
-The Medical Appointments ontology (`other/medical-appointments.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — the claims two people need to share in order to arrange a medical appointment on someone else's behalf — rather than *is*. Unlike Pets/Vehicles/Identity Documents, `persona.ttl` carries no thin `hasX` link into it: a record here is shared between the two members coordinating that care rather than possessed by one `p:Person`, so there is no single holder for a link to name.
+The Medical ontology (`other/medical.ttl`) is an `other/` peer ontology for the medical records a person or a pet merely *has* rather than *is*: a list of the medications a patient takes, their medical history, a health insurance policy, an appointment with a provider, and the care summary two carers share to look after a patient together. The patient is a `p:Person` or a `pets:Pet`; nothing in the file is specific to either, so people and pets share one model. Neither `persona.ttl` nor `other/pets.ttl` carries a `hasX` link into it: every record names its patient itself, through `med:forPatient`, and is the topic of its own pod's form tool.
 
-Throughout this section, `ma:` is short for the `medicalappointments:` namespace (`http://mee.foundation/ontologies/medical-appointments#`) — `other/medical-appointments.ttl`'s own real Turtle prefix stays the verbose `medicalappointments:` internally (matching `identitydocuments:`/`idoc:`'s identical split), but every doc mention uses the short `ma:` alias.
+Each record class is an independent template type label class (see [Persona Templates](README.md#persona-templates) in README.md), asserted via `rdf:type` directly on the graph's own record individual. The facts are properties of the record, not of the patient, and any party the record names — the patient, a physician — is copied into the same graph, since every named graph must be self-contained for sync between the members who share it.
 
-### Medical-Appointment-Related Classes and Properties
+Throughout this section, `med:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/medical#`).
 
-**Classes:**
+### Record Classes
 
-- `ma:MedicalAppointmentRecord` — template label for a graph carrying the claims needed to arrange a medical appointment on behalf of someone else, and the actual `rdf:type` of the reified record individual. The claims below are properties of the record, not of the patient's `p:Person`. Any referenced third party (patient, physician) must have their own claims copied into the same graph, since every named graph must be self-contained for p2p sync between the coordinating members.
+- `med:MedicationList` — the medications one patient takes or has taken: `med:forPatient` and one or more `med:hasMedication`. The form `podcat:PetMedications` declares.
+- `med:MedicalHistory` — one patient's allergies (`med:allergy`), past and ongoing conditions (`med:condition`) and a free-text summary (`med:medicalHistoryNote`), all free text. The form `podcat:MedicalHistory` declares.
+- `med:InsurancePolicy` — one health insurance policy: its insurer (`med:insurer`), `med:insurancePolicyNumber`, `med:insuranceGroupNumber`, and the patients it covers (`med:covers`, a `p:Person` or a `pets:Pet`, repeatable). One pod holds one policy however many patients it covers. The form `podcat:MedicalInsurance` declares.
+- `med:Appointment` — one appointment: `med:forPatient`, the provider it is with (`med:withProvider`, a `p:Person` or a `mention:Mention`), when (`med:appointmentTime`, an `xsd:dateTime`), where (`med:appointmentLocation`) and why (`med:appointmentReason`).
+- `med:CareSummary` — what two or more carers share in order to look after one patient and arrange appointments for them: the patient, their primary care physician (`med:hasPrimaryCarePhysician`, a `p:Person`), their medications (`med:hasMedication`), allergies, a history note, insurer, policy and group numbers, and preferred pharmacy (`med:preferredPharmacy`). It gathers in one record facts that `med:MedicationList`, `med:MedicalHistory` and `med:InsurancePolicy` hold separately, because carers need them together. `podcat:MedicalAppointment` declares one form carrying both `medshapes:CareSummaryShape` and `medshapes:AppointmentShape`, so a pod of that category holds the summary and the appointments it is used to arrange.
 
-**Properties** (domain `ma:MedicalAppointmentRecord` throughout):
+The properties `med:forPatient`, `med:hasMedication`, `med:allergy`, `med:medicalHistoryNote`, `med:insurer`, `med:insurancePolicyNumber` and `med:insuranceGroupNumber` are shared by more than one record class and carry no `rdfs:domain`; the shapes say which class uses each. `med:forPatient` and `med:covers` carry no `rdfs:range` either, taking a `p:Person` or a `pets:Pet`. The insurer and the pharmacy are [`mention:OrganizationMention`](#mentions-ontology)s: the name as written, linked to an `o:Organization` only once the user confirms the match. A physician's own specialty is `p:specialty`, in `persona.ttl`, since it describes the physician rather than the patient.
 
-- `ma:forPatient` — the `p:Person` the appointment is for.
-- `ma:hasPrimaryCarePhysician` — the patient's primary care physician, a `p:Person`. (The physician's own specialty is `p:specialty`, in `persona.ttl` — it describes the physician themselves, not the appointment.)
-- `ma:currentMedication` — a medication the patient currently takes, as free text; repeatable.
-- `ma:allergy` — an allergy the patient has, as free text; repeatable.
-- `ma:medicalHistoryNote` — free-text summary of relevant history or ongoing conditions.
-- `ma:insurer`, `ma:insurancePolicyNumber`, `ma:insuranceGroupNumber` — the patient's health insurance details, the insurer as a [`mention:OrganizationMention`](#mentions-ontology).
-- `ma:preferredPharmacy` — the patient's preferred pharmacy, as a `mention:OrganizationMention` whose name as written may include its address.
+### Medication-Related Classes and Properties
 
-### Medical Appointments Ontology Files
-
-- **`other/medical-appointments.ttl`** — Defines the class and properties above. Carries no `owl:imports`.
-- **`other/shacl/medical-appointments-shacl.ttl`** — `:MedicalAppointmentRecordShape` (`pod:shape mashapes:MedicalAppointmentRecordShape`), linked from the tool `podcat:MedicalAppointment`'s template pod declares, via its `pod:formShape`. Enforces: exactly one `ma:forPatient`, `ma:insurer`, and `ma:insurancePolicyNumber`; `ma:hasPrimaryCarePhysician`, `ma:medicalHistoryNote`, `ma:insuranceGroupNumber`, `ma:preferredPharmacy` optional; `ma:currentMedication` and `ma:allergy` repeatable. The insurer and pharmacy are validated through `mentionshapes:OrganizationMentionShape`, so `other/shacl/mentions-shacl.ttl` is loaded beside it.
-
-### Medical Appointments Ontology Validation
-
-`other/shacl/medical-appointments-shacl.ttl` runs against individual graphs (the template pass), selected the same `pod:shape`-driven way as every other per-template shape. See [Validation](example.md#validation).
-
-## Service Accounts Ontology
-
-The Service Accounts ontology (`other/service-accounts.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — an online service account, e.g. with Google or AT&T — rather than *is*. `persona.ttl` carries no thin `hasX` link into it: CCO's own `holds user account` (`cco:ent00000045`) already plays that role — see [Accounts](README.md#accounts).
-
-Throughout this section, `sa:` is short for the `serviceaccounts:` namespace (`http://mee.foundation/ontologies/service-accounts#`) — the file's own real Turtle prefix stays the verbose `serviceaccounts:` internally, but every doc mention uses the short `sa:` alias.
-
-### Service-Account-Related Classes and Properties
+Medications are structured, reusing external vocabulary wherever one fits rather than inventing flat strings. Allergies, conditions and history stay free text.
 
 **Classes:**
 
-- `sa:ServiceAccount` — template label for a graph carrying the login credentials for one of a person's online service accounts, and the actual `rdf:type` of the account individual. Always multi-typed `cco:ent00000033` (Online Service Account) as well, so its service name, username, and service URI reuse that class's own existing properties directly (`cco:ent00000034`, `cco:ent00000035`, `cco:ent00000036`) with no domain change.
+- `med:Medication` — a single medication entry: what drug, how much, and how often.
+- `med:DosageAmount` — how much of a `med:Medication` is given per dose; a CCO Quality Specification (`cco:ont00000575`, a Directive Information Content Entity — a dose is an instruction, not a measurement of something observed); the value, and the unit when it is a measured quantity, sit on a separate Information Bearing Entity (`cco:ont00000253`) that is carrier of it (`obo:BFO_0000101`).
+- `med:MedicationAdministration` — how often, and over what period, a `med:Medication` is given; subclass of DrOn's "drug administration" process class (`DRON:00000031`).
 
 **Properties:**
 
-- `sa:hasPassword` — the password credential; domain `cco:ent00000033`, the class `sa:ServiceAccount` multi-types alongside. It lives here rather than in `persona.ttl` because neither its domain nor its range is a `p:Person`.
+- `med:hasMedication` — links a `med:MedicationList` or a `med:CareSummary` to one `med:Medication`; repeatable.
+- `med:hasActiveIngredient` — links a `med:Medication` directly to a ChEBI chemical-substance class IRI (e.g. `CHEBI:2676` for amoxicillin); repeatable for combination drugs.
+- `med:hasDoseForm` — links a `med:Medication` to a DrOn dose-form class IRI (e.g. `DRON:00000022` "drug tablet"); omitted for a measured quantity (a teaspoon of liquid, 5 milligrams) rather than a count of discrete units.
+- `med:hasDosageAmount` — links a `med:Medication` to its `med:DosageAmount`.
+- `med:hasAdministration` — links a `med:Medication` to its `med:MedicationAdministration`.
+- `med:medicationFrequencyPerDay` — free-text frequency, e.g. `"2"` or `"as needed"` (domain `med:MedicationAdministration`).
+- `med:medicationBrandName` — free-text marketed brand name, e.g. `"Clavamox"` — a plain string since DrOn embeds brand names only inside generated RxNorm product-class labels, not as a reusable property.
+- `med:medicationManufacturer` — free-text manufacturer name, e.g. `"Zoetis"` — a plain string since DrOn has no manufacturer or labeler class, and not a `mention:OrganizationMention`: it is a fact printed on the product label, not a party in the user's life.
+- `med:medicationDuration` — free-text alternative to a fixed end date, e.g. `"10 days"`, for a course with no fixed calendar end.
 
-- `sa:loyaltyProgramID` — the membership number identifying the account holder within a provider's loyalty or rewards program (a Hilton Honors number, an airline frequent-flyer number). Optional, at most one value: most online service accounts have no loyalty program attached at all, so it appears only on accounts held with a provider that runs one. Distinct from `has user handle` (`cco:ent00000035`) — a loyalty number identifies the person as a *program member* and is quoted when booking or claiming points, while the user handle is what they log in with, and the two are routinely different values on the same account. Range `xsd:string`, never numeric, since real program IDs are opaque identifiers that may carry leading zeros or non-digit characters. Domain `cco:ent00000033`, the same as `sa:hasPassword`, and here rather than in `persona.ttl` for the same reason.
+`med:DosageAmount`'s bearer carries exactly one of CCO's `cco:ont00001769` ("has decimal value") or `cco:ont00001773` ("has integer value"), and optionally `cco:ont00001863` ("uses measurement unit") pointing at a CCO Measurement Unit individual (e.g. "Teaspoon Measurement Unit", `cco:ont00001573`; "Milligram Measurement Unit", `cco:ont00001413`) — omitted for a count of discrete dose-form units, which UCUM classifies as no unit at all. `med:MedicationAdministration` carries `med:medicationFrequencyPerDay` plus exactly one `BFO_0000199` ("occupies temporal region") link to a `BFO_0000038` temporal-interval individual carrying `cco:ent00000017`/`cco:ent00000018` ("has start/end date") — the same `AddressDesignation` temporal-interval pattern used for address history (see [Modeling Details](README.md#modeling-details) in README.md); an absent end date means the medication is ongoing.
 
-### Service Accounts Ontology Files
+### Reused External Vocabulary (Medical)
 
-- **`other/service-accounts.ttl`** — Defines the class and two properties above. Carries no `owl:imports`.
-- **`other/shacl/service-accounts-shacl.ttl`** — `:ServiceAccountShape` (`pod:shape sashapes:ServiceAccountShape`), linked from the tools `podcat:Companies`'s and `podcat:BankingPayments`'s template pods declare, via their `pod:formShape`. Enforces: exactly one `has user handle` (username) and one `sa:hasPassword`; `has service name`, `has service URI`, and `sa:loyaltyProgramID` each optional, at most one value.
+The external ontologies reused above, and one deliberately not used:
 
-### Service Accounts Ontology Validation
+- **[DrOn](https://github.com/mcwdsi/dron) (the Drug Ontology)** — the only drug-domain ontology actually built on BFO, the same upper ontology CCO (and therefore this project) already uses. A small, hand-curated subset of its upper module — `med:hasDoseForm`'s target classes ("drug tablet", "drug capsule") and `med:MedicationAdministration`'s superclass ("drug administration") — is vendored at `project_files/dron-upper.ttl` and `owl:import`ed from `other/medical.ttl`; DrOn's per-product classes (generated from RxNorm, hundreds of thousands of them, ~300MB) are not vendored, since nothing here needs them.
+- **[ChEBI](https://www.ebi.ac.uk/chebi/)** (Chemical Entities of Biological Interest) — `med:hasActiveIngredient`'s values are real ChEBI class IRIs (e.g. `CHEBI:2676` for amoxicillin), cited directly, not imported (ChEBI is far larger than DrOn) — the same move DrOn itself makes for chemical-substance identity rather than modeling chemistry on its own.
+- **CCO's already-vendored, already-transitively-imported `UnitsOfMeasureOntology.ttl`/`InformationEntityOntology.ttl`** (via `PersonOntology.ttl`'s own `owl:imports` chain) — supplies `med:DosageAmount`'s value/unit-linking properties and real unit individuals (Teaspoon/Tablespoon/Milliliter/Milligram Measurement Unit); its parent class, Quality Specification (`cco:ont00000575`), comes from the likewise vendored and transitively imported `ArtifactOntology.ttl`.
+- **FHIR RDF is not used** — despite HL7 FHIR's `Quantity`/`Dosage` datatypes looking like a natural fit, FHIR RDF is not BFO-aligned (HL7's own documentation describes FHIR RDF as record/transaction-oriented, "should not be directly interpreted as stating facts"), is ~6MB/1000+ classes, and validates natively via ShEx rather than SHACL — a poor fit for this project's architecture. Only its general shape (value+unit, frequency+period) served as informal inspiration for `med:DosageAmount`/`med:MedicationAdministration`'s design, with no RDF-level dependency. FHIR records from external health systems are mapped onto these terms at import, and the record classes here are what that mapping targets.
+- `p:usesDrOnClass`/`p:usesChEBIClass` (annotation properties, `persona.ttl`, mirroring `p:usesCCOClass`) document exactly which DrOn/ChEBI classes are actually referenced, asserted on `other/medical.ttl`'s own ontology header.
 
-`other/shacl/service-accounts-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation).
+### Medical Ontology Files
 
-## Banking Ontology
+- **`other/medical.ttl`** — Defines the classes and properties above. `owl:imports` `project_files/dron-upper.ttl`.
+- **`project_files/dron-upper.ttl`** — A hand-curated subset of [DrOn](https://github.com/mcwdsi/dron)'s upper module — five classes ("drug product", "active ingredient", "drug tablet", "drug capsule", "drug administration"), cited by their real upstream IRIs with real upstream labels/definitions, not a full mirror. `owl:import`ed by `other/medical.ttl`.
+- **`other/shacl/medical-shacl.ttl`** — SHACL shapes for every record class, each linked from the tool its `pod-category-templates.ttl` template pod declares, via that tool's `pod:formShape`:
+  - `:MedicationListShape` (`pod:shape medshapes:MedicationListShape`) targets `med:MedicationList`: exactly one `med:forPatient`, a `p:Person` or a `pets:Pet`; at least one `med:hasMedication`. `:MedicationShape` targets each `med:Medication`: at least one `med:hasActiveIngredient` (IRI); exactly one `med:hasDosageAmount` and `med:hasAdministration`; optionally `med:hasDoseForm` (IRI), `med:medicationBrandName`, `med:medicationManufacturer`, `med:medicationDuration`. `:DosageAmountShape`: exactly one of "has decimal value"/"has integer value" (`sh:xone`), optionally "uses measurement unit". `:MedicationAdministrationShape`: optional `med:medicationFrequencyPerDay`; exactly one "occupies temporal region" link to a `BFO_0000038` interval.
+  - `:MedicalHistoryShape` targets `med:MedicalHistory`: exactly one patient; `med:allergy` and `med:condition` repeatable; at most one `med:medicalHistoryNote`.
+  - `:InsurancePolicyShape` targets `med:InsurancePolicy`: exactly one `med:insurer` and `med:insurancePolicyNumber`; at most one `med:insuranceGroupNumber`; each `med:covers` value a `p:Person` or a `pets:Pet`.
+  - `:AppointmentShape` targets `med:Appointment`: exactly one patient and one `med:appointmentTime` (`xsd:dateTime`); at most one `med:withProvider` (a `p:Person` or a `mention:Mention`), `med:appointmentLocation` and `med:appointmentReason`.
+  - `:CareSummaryShape` targets `med:CareSummary`: exactly one patient, `med:insurer` and `med:insurancePolicyNumber`; at most one `med:hasPrimaryCarePhysician`, `med:medicalHistoryNote`, `med:insuranceGroupNumber` and `med:preferredPharmacy`; each `med:hasMedication` a valid `med:Medication`; `med:allergy` repeatable.
 
-The Banking ontology (`other/banking.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — a debit card and the checking account it draws on — rather than *is*. `persona.ttl` holds only the thin `p:hasBankAccount` link (domain `p:Person`, range `banking:CheckingAccount`, referenced by name — see [Finance-Related Classes and Properties](README.md#finance-related-classes-and-properties)).
+  The insurer and pharmacy are validated through `mentionshapes:OrganizationMentionShape`, so `other/shacl/mentions-shacl.ttl` is loaded beside it.
 
-Throughout this section, `banking:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/banking#`) — short enough to need no separate alias, unlike `identitydocuments:`/`idoc:`.
+### Medical Ontology Validation
 
-### Banking-Related Classes and Properties
-
-**Classes:**
-
-- `banking:DebitCard` — template label for a graph carrying one of a person's debit cards, and the actual `rdf:type` of the card individual. Always multi-typed `cco:ent00000051` (Debit Card) as well, so its card number, CVV, and expiration date reuse that class's own designator pattern directly.
-- `banking:CheckingAccount` — a bank checking account held by a person, linked to a debit card; also a template label for a graph carrying the account's own details (Checking Account Number `cco:ent00000071`, Routing Number `cco:ent00000072`, both via `designated by`).
-
-**Properties:**
-
-- `banking:accessesBankAccount` — links a `banking:DebitCard` (via `cco:ent00000051`) to the `banking:CheckingAccount` it draws funds from. It lives here rather than in `persona.ttl` because neither of its endpoints is a `p:Person`.
-
-### Banking Ontology Files
-
-- **`other/banking.ttl`** — Defines the classes and property above. Carries no `owl:imports`.
-- **`other/shacl/banking-shacl.ttl`** — two shapes, both linked from the tool `podcat:BankingPayments`'s template pod declares, via its `pod:formShape`:
-  - `:DebitCardShape` (`pod:shape bankingshapes:DebitCardShape`) targets `cco:ent00000051` directly rather than `banking:DebitCard`, since every `banking:DebitCard` individual is always multi-typed alongside that CCO class. Enforces: exactly one card number (PAN) and one expiration date; CVV and a linked `banking:CheckingAccount` optional (max 1 each).
-  - `:CheckingAccountShape` (`pod:shape bankingshapes:CheckingAccountShape`) targets `banking:CheckingAccount` directly. Enforces: exactly one Checking Account Number and one Routing Number.
-
-### Banking Ontology Validation
-
-`other/shacl/banking-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation).
-
-## Residences Ontology
-
-The Residences ontology (`other/residences.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — a place they have lived, current or past — rather than *is*. `persona.ttl` carries no thin `hasX` link into it: a residence is always the sole `pod:formTopic` of its own `podcat:Home` pod, and the resident is already recorded by the `has participant`/AddressDesignation machinery it multi-types alongside.
-
-Throughout this section, `residences:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/residences#`).
-
-### Residence-Related Classes and Properties
-
-**Classes:**
-
-- `residences:Residence` — template label for a graph carrying one of a person's residences, and the actual `rdf:type` of the residence individual. Always multi-typed `cco:ent00000016` (AddressDesignation) as well, so its address (`has address`), resident (`has participant`), and date range (`occupies temporal region` → `TemporalInterval`) reuse that class's own property pattern directly. An open-ended interval (no end date) means the current residence — see [Address history](README.md#modeling-details).
-
-**Properties:** none of its own.
-
-### Residences Ontology Files
-
-- **`other/residences.ttl`** — Defines the class above. Carries no `owl:imports`.
-- **`other/shacl/residences-shacl.ttl`** — `:ResidenceShape` (`pod:shape residenceshapes:ResidenceShape`), linked from the tool `podcat:Home`'s template pod declares, via its `pod:formShape`. Enforces: exactly one address and one temporal-region interval; a linked participant (the resident, usually `:Self`) optional.
-
-### Residences Ontology Validation
-
-`other/shacl/residences-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation).
-
-## Itineraries Ontology
-
-The Itineraries ontology (`other/itineraries.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — a specific trip being planned or taken — rather than *is*, as distinct from `podcat:Travel`'s broader loyalty-program/airline information. `persona.ttl` carries no thin `hasX` link into it: an itinerary is always the `pod:formTopic` of a tool on its own `podcat:Trips` pod.
-
-Throughout this section, `itineraries:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/itineraries#`).
-
-### Itinerary-Related Classes and Properties
-
-**Classes:**
-
-- `itineraries:Itinerary` — template label for a graph carrying one of a person's trip itineraries, and the actual `rdf:type` of the itinerary individual. Alone among this project's template label classes, it is not multi-typed alongside any existing CCO/domain class — no domain ontology models trip-planning data yet — and it carries no structured properties of its own beyond a human-readable `rdfs:label` and/or `rdfs:comment` describing the trip (destination, dates, notes, as free text).
-
-**Properties:** none of its own.
-
-### Itineraries Ontology Files
-
-- **`other/itineraries.ttl`** — Defines the class above. Carries no `owl:imports`.
-- **`other/shacl/itineraries-shacl.ttl`** — `:ItineraryShape` (`pod:shape itineraryshapes:ItineraryShape`), linked from the tool `podcat:Trips`'s template pod declares, via its `pod:formShape`. Enforces: at least one of `rdfs:label` or `rdfs:comment`.
-
-### Itineraries Ontology Validation
-
-`other/shacl/itineraries-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation).
+`other/shacl/medical-shacl.ttl` runs against individual graphs (the template pass), selected the same `pod:shape`-driven way as every other per-template shape. A graph whose form carries two shapes, as a Medical Appointment pod's does, is checked against each. See [Validation](example.md#validation).
 
 ## Education Ontology
 
-The Education ontology (`other/education.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — a record of one stage of their schooling — rather than *is*. It is the exact parallel of `other/medical-appointments.ttl`'s `ma:MedicalAppointmentRecord`: a reified record individual, not a property of the person. `p:hasEducation` (`persona.ttl`) is the thin link into it.
+The Education ontology (`other/education.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — a record of one stage of their schooling — rather than *is*. It is the exact parallel of `other/medical.ttl`'s record classes, such as `med:MedicationList`: a reified record individual, not a property of the person. `p:hasEducation` (`persona.ttl`) is the thin link into it.
 
 It backs `podcat:Education`, which until now had no vocabulary at all behind it, and supplies the High School and College rows of a membership directory profile.
 
@@ -357,11 +262,11 @@ Throughout this section, `education:` is both the file's real Turtle prefix and 
 
 ## Marriages Ontology
 
-The Marriages ontology (`other/marriages.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — the record of a marriage — rather than *is*. Like `education:EducationRecord` and `ma:MedicalAppointmentRecord`, its class is a reified record individual, not a property of either spouse. `p:hasMarriage` (`persona.ttl`) is the thin link into it.
+The Marriages ontology (`other/marriages.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — the record of a marriage — rather than *is*. Like `education:EducationRecord` and `med:MedicationList`, its class is a reified record individual, not a property of either spouse. `p:hasMarriage` (`persona.ttl`) is the thin link into it.
 
 The record models the document as it is issued in the United States. A marriage license is issued under the law of one state, usually by a county clerk on the state's behalf. Once the marriage is solemnized and the signed license returned, the registrar records it, and the same document — or a certified copy of it — is the marriage certificate; many states print both on one form. So a single `marriages:MarriageRecord` carries the license fields, the ceremony fields and the recording fields together, rather than there being a license class and a certificate class to keep in step.
 
-The marriage itself is a CCO Married stasis (`cco:ont00000895`) and the ceremony a CCO Wedding act (`cco:ont00000725`). Neither is instantiated: the record carries what the document says as flat values, the same choice `ma:MedicalAppointmentRecord` makes for an appointment. The record is itself a CCO Descriptive Information Content Entity (`cco:ont00000853`), carried by the certified paper copy and pictured by any scan of it, exactly as an identity document is (see [Records, Paper Originals, Scans and Credentials](#records-paper-originals-scans-and-credentials)). A scan sits in a graph as one of its files, or in the pod's attachments (`pod:attachment`) when no party claims it.
+The marriage itself is a CCO Married stasis (`cco:ont00000895`) and the ceremony a CCO Wedding act (`cco:ont00000725`). Neither is instantiated: the record carries what the document says as flat values, the same choice `med:Appointment` makes for an appointment. The record is itself a CCO Descriptive Information Content Entity (`cco:ont00000853`), carried by the certified paper copy and pictured by any scan of it, exactly as an identity document is (see [Records, Paper Originals, Scans and Credentials](#records-paper-originals-scans-and-credentials)). A scan sits in a graph as one of its files, or in the pod's attachments (`pod:attachment`) when no party claims it.
 
 It backs `podcat:MarriageLicense`, narrower than `podcat:State`, whose template declares a form tool governed by `marriageshapes:MarriageRecordShape`.
 
@@ -431,7 +336,7 @@ Throughout this section, `mention:` is both the file's real Turtle prefix and it
 
 Either link is stated only once the claimant has confirmed the match; leaving it out makes no claim either way. How the Assistant proposes these links for the user to confirm is described in assistant.md's [How to Organize Information](assistant.md#how-to-organize-information).
 
-A name on a record is made a mention only where the party is one the user could plausibly keep track of. A medication's manufacturer (`pets:medicationManufacturer`) stays a string, as a fact printed on a product label; so do places such as `marriages:issuingCounty`, `marriages:ceremonyLocation` and `education:schoolCity`, and free-text answers that may name several organizations at once, such as `dp:directorships`.
+A name on a record is made a mention only where the party is one the user could plausibly keep track of. A medication's manufacturer (`med:medicationManufacturer`) stays a string, as a fact printed on a product label; so do places such as `marriages:issuingCounty`, `marriages:ceremonyLocation` and `education:schoolCity`, and free-text answers that may name several organizations at once, such as `dp:directorships`.
 
 ### Mentions Ontology Files
 

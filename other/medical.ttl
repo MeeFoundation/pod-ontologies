@@ -1,0 +1,347 @@
+@prefix med: <http://mee.foundation/ontologies/medical#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix cco: <https://w3id.org/cco-domains/cco/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@base <http://mee.foundation/ontologies/medical> .
+
+<http://mee.foundation/ontologies/medical> rdf:type owl:Ontology ;
+    owl:imports <http://mee.foundation/ontologies/dron-upper-subset> ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/1.0.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionInfo "Version 1.0.0 - medical records for people and pets: medication lists, medical history, insurance policies, appointments, and the care summary carers share"@en ;
+    persona:usesDrOnClass <http://purl.obolibrary.org/obo/DRON_00000074> ,  # drug product
+                    <http://purl.obolibrary.org/obo/DRON_00000028> ,  # active ingredient (role)
+                    <http://purl.obolibrary.org/obo/DRON_00000022> ,  # drug tablet
+                    <http://purl.obolibrary.org/obo/DRON_00000026> ,  # drug capsule
+                    <http://purl.obolibrary.org/obo/DRON_00000031> ;  # drug administration
+    persona:usesChEBIClass <http://purl.obolibrary.org/obo/CHEBI_2676> ,   # amoxicillin
+                     <http://purl.obolibrary.org/obo/CHEBI_48947> ,  # clavulanic acid
+                     <http://purl.obolibrary.org/obo/CHEBI_5417> ,   # glucosamine
+                     <http://purl.obolibrary.org/obo/CHEBI_37397> ,  # chondroitin sulfate
+                     <http://purl.obolibrary.org/obo/CHEBI_2549> ,   # albuterol
+                     <http://purl.obolibrary.org/obo/CHEBI_3561> ;   # cetirizine
+    rdfs:label "Medical Ontology"@en ;
+    rdfs:comment """An other/ peer ontology for the medical records a person or a pet merely *has*
+                    rather than *is*: a list of the medications a patient takes, their medical
+                    history, a health insurance policy, an appointment with a provider, and the care
+                    summary two carers share to look after a patient together. The patient is a
+                    persona:Person or a pets:Pet; nothing here is specific to either, so people and
+                    pets share one model.
+
+                    Each record class (med:MedicationList, med:MedicalHistory, med:InsurancePolicy,
+                    med:Appointment, med:CareSummary) is an independent template type label class,
+                    asserted via rdf:type directly on the graph's own record individual and targeted
+                    directly by its own SHACL shape in other/shacl/medical-shacl.ttl. The facts are
+                    properties of the record, not of the patient: persona.ttl and pets.ttl hold no
+                    link into this file, and the patient is named by med:forPatient.
+
+                    Drug identity reuses ontologies built on BFO, the upper ontology CCO already
+                    uses: DrOn (project_files/dron-upper.ttl, imported) for dose forms and drug
+                    administration, and ChEBI class IRIs, cited rather than imported, for active
+                    ingredients. Amounts and units reuse CCO's own measurement machinery. FHIR RDF is
+                    not used: it is not BFO-aligned, and HL7 describes it as record- and
+                    transaction-oriented rather than as statements of fact. FHIR records from
+                    external health systems are mapped onto these terms at import.
+
+                    Medications are structured; allergies, conditions and history are free text."""@en .
+
+
+#################################################################
+#    Shared properties
+#################################################################
+
+med:forPatient rdf:type owl:ObjectProperty ;
+    rdfs:label "for patient"@en ;
+    rdfs:comment """Links a record to the patient it is about: a persona:Person or a pets:Pet. Carries
+                    no rdfs:domain or rdfs:range, being shared by every record class in this file and
+                    taking both kinds of patient; the shapes in other/shacl/medical-shacl.ttl
+                    constrain both. The patient individual is copied into the record's graph with at
+                    least its type, keeping the graph self-contained."""@en .
+
+med:hasPrimaryCarePhysician rdf:type owl:ObjectProperty ;
+    rdfs:domain med:CareSummary ;
+    rdfs:range persona:Person ;
+    rdfs:label "has primary care physician"@en ;
+    rdfs:comment """Links a care summary to the patient's primary care physician, a persona:Person
+                    copied into the graph with their identity claims. The physician's own specialty is
+                    persona:specialty, a fact about the physician rather than about the patient."""@en .
+
+med:hasMedication rdf:type owl:ObjectProperty ;
+    rdfs:range med:Medication ;
+    rdfs:label "has medication"@en ;
+    rdfs:comment """Links a med:MedicationList or a med:CareSummary to one medication the patient
+                    takes. Repeat the property for several. No rdfs:domain, being shared by both."""@en .
+
+med:allergy rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "allergy"@en ;
+    rdfs:comment """An allergy the patient has, as free text (e.g. 'Penicillin'). Repeat the property
+                    for several. Used on med:MedicalHistory and med:CareSummary, so no rdfs:domain."""@en .
+
+med:medicalHistoryNote rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "medical history note"@en ;
+    rdfs:comment """A free-text summary of relevant medical history or ongoing conditions. Used on
+                    med:MedicalHistory and med:CareSummary, so no rdfs:domain."""@en .
+
+med:insurer rdf:type owl:ObjectProperty ;
+    rdfs:range mention:OrganizationMention ;
+    rdfs:label "insurer"@en ;
+    rdfs:comment """The health insurer, as a mention:OrganizationMention (other/mentions.ttl,
+                    referenced by name with no owl:imports): its name as written, and optionally the
+                    o:Organization it is, once the claimant has confirmed the match. Used on
+                    med:InsurancePolicy and med:CareSummary, so no rdfs:domain."""@en .
+
+med:insurancePolicyNumber rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "insurance policy number"@en ;
+    rdfs:comment "The health insurance policy (member) number. Used on med:InsurancePolicy and med:CareSummary."@en .
+
+med:insuranceGroupNumber rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "insurance group number"@en ;
+    rdfs:comment "The health insurance group number, if the policy has one. Used on med:InsurancePolicy and med:CareSummary."@en .
+
+med:preferredPharmacy rdf:type owl:ObjectProperty ;
+    rdfs:domain med:CareSummary ;
+    rdfs:range mention:OrganizationMention ;
+    rdfs:label "preferred pharmacy"@en ;
+    rdfs:comment """The patient's preferred pharmacy, as a mention:OrganizationMention: its name, and
+                    address where given, exactly as written, and optionally the o:Organization it is,
+                    once the claimant has confirmed the match."""@en .
+
+
+#################################################################
+#    MedicationList and Medication
+#################################################################
+
+med:MedicationList rdf:type owl:Class ;
+    rdfs:label "Medications"@en ;
+    rdfs:comment """Template type label for a graph that carries the list of medications one patient,
+                    a person or a pet, takes or has taken. Also the class of the record individual
+                    itself: its med:forPatient and med:hasMedication links are properties of the
+                    list. Validated by :MedicationListShape in other/shacl/medical-shacl.ttl, the
+                    pod:formShape of the tool podcat:PetMedications' template pod declares."""@en .
+
+med:Medication rdf:type owl:Class ;
+    rdfs:label "Medication"@en ;
+    rdfs:comment """A single medication entry: what drug, how much, and how often. Reuses external
+                    vocabulary rather than inventing free-text fields: med:hasActiveIngredient (ChEBI
+                    chemical substance classes, the same reuse DrOn itself makes rather than modeling
+                    chemistry), med:hasDoseForm (DrOn dose-form classes, e.g. "drug tablet"),
+                    med:hasDosageAmount (a med:DosageAmount, reusing CCO's measurement-unit and
+                    information-bearing-entity machinery) and med:hasAdministration (a
+                    med:MedicationAdministration, reusing DrOn's "drug administration" process class
+                    and the BFO temporal-interval pattern AddressDesignation uses for start and end
+                    dates). Only med:medicationBrandName, med:medicationManufacturer and
+                    med:medicationDuration are plain strings: DrOn has no manufacturer or labeler
+                    class and carries brand names only inside its generated RxNorm product-class
+                    labels, and nothing reused covers a free-text course duration."""@en .
+
+med:hasActiveIngredient rdf:type owl:ObjectProperty ;
+    rdfs:domain med:Medication ;
+    rdfs:label "has active ingredient"@en ;
+    rdfs:comment """Links a Medication to one of its active ingredients, identified directly by a
+                    ChEBI (Chemical Entities of Biological Interest, https://www.ebi.ac.uk/chebi/)
+                    chemical-substance class IRI (e.g. obo:CHEBI_2676 for amoxicillin). The value is
+                    the ChEBI class itself, not an instance of it (the class-value punning
+                    vehicles:hasVehicleType also uses), cited rather than imported: ChEBI is far too
+                    large to vendor, and DrOn reuses ChEBI class IRIs the same way. Repeat the
+                    property for a combination drug (amoxicillin and clavulanic acid in Clavamox).
+                    Mirrors DrOn's "active ingredient" role (obo:DRON_00000028,
+                    project_files/dron-upper.ttl) in a simplified, direct form rather than DrOn's
+                    role-based reification, which is not worth the extra individuals for a consumer
+                    medication list."""@en .
+
+med:hasDoseForm rdf:type owl:ObjectProperty ;
+    rdfs:domain med:Medication ;
+    rdfs:label "has dose form"@en ;
+    rdfs:comment """Links a Medication to the DrOn (project_files/dron-upper.ttl) dose-form class
+                    naming the discrete manufactured unit it comes in, e.g. obo:DRON_00000022 "drug
+                    tablet" or obo:DRON_00000026 "drug capsule". The value is the class itself
+                    (class-value punning). Omitted when the dose is a measured quantity rather than a
+                    count of discrete units (a teaspoon of liquid, 5 milligrams): UCUM classifies
+                    "tablet" as a non-unit, a count of an arbitrary manufactured form, unlike
+                    teaspoon, milligram or milliliter, which are measurement units. See
+                    med:DosageAmount."""@en .
+
+med:DosageAmount rdf:type owl:Class ;
+    rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00000575> ; # Quality Specification
+    rdfs:label "Dosage Amount"@en ;
+    rdfs:comment """How much of a Medication is given per dose. A CCO Quality Specification
+                    (cco:ont00000575, a Directive Information Content Entity): a dose is an
+                    instruction that prescribes an amount, not a measurement of something observed,
+                    so it is not a Measurement Information Content Entity. Following CCO's
+                    two-individual pattern, this individual is the specification only; the value and
+                    unit sit on a separate Information Bearing Entity (cco:ont00000253) that is
+                    carrier of it (obo:BFO_0000101). That bearer carries exactly one of
+                    cco:ont00001769 ("has decimal value") or cco:ont00001773 ("has integer value") and,
+                    only when the amount is a measured physical quantity rather than a count of
+                    dose-form units (see med:hasDoseForm), cco:ont00001863 ("uses measurement unit")
+                    pointing at one of project_files/UnitsOfMeasureOntology.ttl's Measurement Unit
+                    individuals (e.g. "Teaspoon Measurement Unit", cco:ont00001573; "Milligram
+                    Measurement Unit", cco:ont00001413). CCO's own quantity and unit machinery is
+                    used in place of UCUM or FHIR's Quantity datatype."""@en .
+
+med:hasDosageAmount rdf:type owl:ObjectProperty ;
+    rdfs:domain med:Medication ;
+    rdfs:range med:DosageAmount ;
+    rdfs:label "has dosage amount"@en ;
+    rdfs:comment "Links a Medication to the med:DosageAmount recording how much is given per dose."@en .
+
+med:MedicationAdministration rdf:type owl:Class ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/DRON_00000031> ; # drug administration (project_files/dron-upper.ttl)
+    rdfs:label "Medication Administration"@en ;
+    rdfs:comment """How often, and over what period, a Medication is given. Reuses DrOn's "drug
+                    administration" process class (obo:DRON_00000031, project_files/dron-upper.ttl)
+                    for the whole course, a mild abstraction from DrOn's single-dose definition to
+                    cover a repeating regimen. Carries med:medicationFrequencyPerDay (no CCO or DrOn
+                    property models recurrence frequency; FHIR's Timing.repeat.frequency suggested
+                    its shape) and exactly one <http://purl.obolibrary.org/obo/BFO_0000199>
+                    ("occupies temporal region") link to a <http://purl.obolibrary.org/obo/BFO_0000038>
+                    (one-dimensional temporal region) individual carrying
+                    cco:ent00000017/cco:ent00000018 ("has start/end date"), the same temporal-interval
+                    pattern AddressDesignation uses for an address's occupancy period. An absent end
+                    date means the medication is ongoing."""@en .
+
+med:medicationFrequencyPerDay rdf:type owl:DatatypeProperty ;
+    rdfs:domain med:MedicationAdministration ;
+    rdfs:range xsd:string ;
+    rdfs:label "medication frequency per day"@en ;
+    rdfs:comment "How often per day the medication is given, as free text (e.g. '2', 'as needed')."@en .
+
+med:hasAdministration rdf:type owl:ObjectProperty ;
+    rdfs:domain med:Medication ;
+    rdfs:range med:MedicationAdministration ;
+    rdfs:label "has administration"@en ;
+    rdfs:comment "Links a Medication to the med:MedicationAdministration recording how often and over what period it is given."@en .
+
+med:medicationBrandName rdf:type owl:DatatypeProperty ;
+    rdfs:domain med:Medication ;
+    rdfs:range xsd:string ;
+    rdfs:label "medication brand name"@en ;
+    rdfs:comment """The medication's marketed brand name, if any (e.g. 'Clavamox'). A plain string:
+                    DrOn carries brand names only inside its generated RxNorm product-class labels,
+                    never as a reusable property."""@en .
+
+med:medicationManufacturer rdf:type owl:DatatypeProperty ;
+    rdfs:domain med:Medication ;
+    rdfs:range xsd:string ;
+    rdfs:label "medication manufacturer"@en ;
+    rdfs:comment """The name of the medication's manufacturer, as free text (e.g. 'Zoetis'). A fact
+                    printed on the product label rather than a party in the user's life, so it is not
+                    a mention:OrganizationMention. DrOn has no manufacturer or labeler class."""@en .
+
+med:medicationDuration rdf:type owl:DatatypeProperty ;
+    rdfs:domain med:Medication ;
+    rdfs:range xsd:string ;
+    rdfs:label "medication duration"@en ;
+    rdfs:comment """A free-text alternative to a fixed end date for how long the medication runs (e.g.
+                    '10 days'), for a course with no fixed calendar end. Not exclusive with the
+                    administration's end date."""@en .
+
+
+#################################################################
+#    MedicalHistory
+#################################################################
+
+med:MedicalHistory rdf:type owl:Class ;
+    rdfs:label "Medical History"@en ;
+    rdfs:comment """Template type label for a graph that carries one patient's medical history: their
+                    allergies (med:allergy), their past and ongoing conditions (med:condition) and a
+                    free-text summary (med:medicalHistoryNote), all as free text. Also the class of
+                    the record individual itself. Validated by :MedicalHistoryShape in
+                    other/shacl/medical-shacl.ttl, the pod:formShape of the tool podcat:MedicalHistory's
+                    template pod declares."""@en .
+
+med:condition rdf:type owl:DatatypeProperty ;
+    rdfs:domain med:MedicalHistory ;
+    rdfs:range xsd:string ;
+    rdfs:label "condition"@en ;
+    rdfs:comment """A diagnosis, condition, surgery or treatment in the patient's history, as free text
+                    (e.g. 'Mild persistent asthma'). Repeat the property for several."""@en .
+
+
+#################################################################
+#    InsurancePolicy
+#################################################################
+
+med:InsurancePolicy rdf:type owl:Class ;
+    rdfs:label "Health Insurance Policy"@en ;
+    rdfs:comment """Template type label for a graph that carries one health insurance policy: its
+                    insurer (med:insurer), policy and group numbers, and the patients it covers
+                    (med:covers). One pod holds one policy however many people or pets it covers.
+                    Also the class of the policy individual itself. Validated by
+                    :InsurancePolicyShape in other/shacl/medical-shacl.ttl, the pod:formShape of the
+                    tool podcat:MedicalInsurance's template pod declares."""@en .
+
+med:covers rdf:type owl:ObjectProperty ;
+    rdfs:domain med:InsurancePolicy ;
+    rdfs:label "covers"@en ;
+    rdfs:comment """Links a policy to a patient it covers: a persona:Person or a pets:Pet, copied into
+                    the graph. Repeat the property for each. No rdfs:range, taking both kinds of
+                    patient."""@en .
+
+
+#################################################################
+#    Appointment
+#################################################################
+
+med:Appointment rdf:type owl:Class ;
+    rdfs:label "Medical Appointment"@en ;
+    rdfs:comment """One appointment a patient has with a medical provider: who it is for
+                    (med:forPatient), whom it is with (med:withProvider), when (med:appointmentTime),
+                    where (med:appointmentLocation) and why (med:appointmentReason). Also a template
+                    type label class, validated by :AppointmentShape in other/shacl/medical-shacl.ttl,
+                    one of the two pod:formShape values on the tool podcat:MedicalAppointment's
+                    template pod declares, beside :CareSummaryShape."""@en .
+
+med:withProvider rdf:type owl:ObjectProperty ;
+    rdfs:domain med:Appointment ;
+    rdfs:label "with provider"@en ;
+    rdfs:comment """The provider the appointment is with: a persona:Person (a physician the user keeps
+                    a record of) or a mention:Mention (a clinic or practitioner named only as
+                    written). No rdfs:range, taking both."""@en .
+
+med:appointmentTime rdf:type owl:DatatypeProperty ;
+    rdfs:domain med:Appointment ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "appointment time"@en ;
+    rdfs:comment "When the appointment starts, as an xsd:dateTime with its time zone offset."@en .
+
+med:appointmentLocation rdf:type owl:DatatypeProperty ;
+    rdfs:domain med:Appointment ;
+    rdfs:range xsd:string ;
+    rdfs:label "appointment location"@en ;
+    rdfs:comment "Where the appointment takes place, as free text: an address, an office, or 'Video visit'."@en .
+
+med:appointmentReason rdf:type owl:DatatypeProperty ;
+    rdfs:domain med:Appointment ;
+    rdfs:range xsd:string ;
+    rdfs:label "appointment reason"@en ;
+    rdfs:comment "Why the appointment was made, as free text (e.g. 'Annual checkup')."@en .
+
+
+#################################################################
+#    CareSummary
+#################################################################
+
+med:CareSummary rdf:type owl:Class ;
+    rdfs:label "Care Summary"@en ;
+    rdfs:comment """Template type label for a graph carrying what two or more carers share in order to
+                    look after one patient together and arrange appointments on their behalf: the
+                    patient (med:forPatient), their primary care physician
+                    (med:hasPrimaryCarePhysician), the medications they take (med:hasMedication),
+                    their allergies (med:allergy), a history note (med:medicalHistoryNote), their
+                    insurer, policy and group numbers, and their preferred pharmacy. It gathers in one
+                    record the facts med:MedicationList, med:MedicalHistory and med:InsurancePolicy
+                    hold separately, because carers need them together and copied into a graph they
+                    all hold. Also the class of the record individual itself. Validated by
+                    :CareSummaryShape in other/shacl/medical-shacl.ttl, one of the two pod:formShape
+                    values on the tool podcat:MedicalAppointment's template pod declares, beside
+                    :AppointmentShape."""@en .

@@ -9,21 +9,11 @@
 @base <http://mee.foundation/ontologies/pets> .
 
 <http://mee.foundation/ontologies/pets> rdf:type owl:Ontology ;
-    owl:imports <http://mee.foundation/ontologies/dron-upper-subset> ,
-                <http://mee.foundation/ontologies/ncbitaxon-subset> ,
+    owl:imports <http://mee.foundation/ontologies/ncbitaxon-subset> ,
                 <http://mee.foundation/ontologies/vbo-subset> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pets/1.16.0> ;
-    dc:date "2026-12-08"^^xsd:date ;
-    owl:versionInfo "Version 1.16.0 - pets:PetMedicationRecord linked from podcat:PetMedications' template pod"@en ;
-    persona:usesDrOnClass <http://purl.obolibrary.org/obo/DRON_00000074> ,  # drug product
-                    <http://purl.obolibrary.org/obo/DRON_00000028> ,  # active ingredient (role)
-                    <http://purl.obolibrary.org/obo/DRON_00000022> ,  # drug tablet
-                    <http://purl.obolibrary.org/obo/DRON_00000026> ,  # drug capsule
-                    <http://purl.obolibrary.org/obo/DRON_00000031> ;  # drug administration
-    persona:usesChEBIClass <http://purl.obolibrary.org/obo/CHEBI_2676> ,   # amoxicillin
-                     <http://purl.obolibrary.org/obo/CHEBI_48947> ,  # clavulanic acid
-                     <http://purl.obolibrary.org/obo/CHEBI_5417> ,   # glucosamine
-                     <http://purl.obolibrary.org/obo/CHEBI_37397> ;  # chondroitin sulfate
+    owl:versionIRI <http://mee.foundation/ontologies/pets/1.17.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionInfo "Version 1.17.0 - medication terms are in other/medical.ttl, shared by people and pets; this file models what a pet is"@en ;
     rdfs:label "Pets Ontology"@en ;
     rdfs:comment """The first of this project's other/ peer ontologies — small, mostly-vendored ontologies
                     for domains a person merely *has* (a pet, eventually e.g. a vehicle) rather than *is*.
@@ -36,9 +26,9 @@
                     uses for pod:category's range (skos:Concept) and pod:creator's range
                     (persona:Person/o:Organization).
 
-                    pets:Pet and pets:PetMedicationRecord are each independent template type label classes,
+                    pets:Pet is an independent template type label class,
                     asserted via rdf:type directly on the graph's own content individual and targeted
-                    directly by their own SHACL shape (other/shacl/pets-shacl.ttl) — independent of pod.ttl's
+                    directly by its own SHACL shape (other/shacl/pets-shacl.ttl) — independent of pod.ttl's
                     pod:shape property, whose own range is sh:NodeShape (the validating shape, not the
                     content's own class).
 
@@ -49,9 +39,9 @@
                     species this project names, preserving VBO's own species→breed→sub-breed subClassOf
                     tree — VBO's real full release turned out small enough, once its ~78%-livestock content
                     is excluded, to extract in full rather than hand-pick a few illustrative breeds) for
-                    pets:hasSpecies/pets:hasBreed, and DrOn
-                    (project_files/dron-upper.ttl) and cited ChEBI class IRIs for pets:Medication's
-                    active-ingredient/dose-form design — see pets:Medication's own rdfs:comment."""@en .
+                    pets:hasSpecies/pets:hasBreed. A pet's medications, medical history, insurance and
+                    appointments are modeled in other/medical.ttl, shared with people, its med:forPatient
+                    naming the pet."""@en .
 
 
 #################################################################
@@ -102,8 +92,8 @@ pets:name rdf:type owl:DatatypeProperty ;
                     designated-by/Designative-Name machinery persona.ttl uses for a persona:Person's
                     name (FullName/GivenName/FamilyName/AlternateName as distinct sibling designators) — a
                     pet has none of that structure, just one simple name, so a direct property is the
-                    right-sized choice here, consistent with pets:medicationBrandName and similar plain-string
-                    properties elsewhere in this file. Required, exactly one value."""@en .
+                    right-sized choice here, consistent with med:medicationBrandName and similar plain-string
+                    properties in other/medical.ttl. Required, exactly one value."""@en .
 
 pets:birthDate rdf:type owl:DatatypeProperty ;
     rdfs:domain pets:Pet ;
@@ -129,7 +119,7 @@ pets:BodyWeight rdf:type owl:Class ;
                     ("has decimal value") and exactly one cco:ont00001863 ("uses measurement unit") pointing
                     at one of project_files/UnitsOfMeasureOntology.ttl's Measurement Unit individuals —
                     e.g. cco:ont00001477 "Kilogram Measurement Unit" or cco:ont00001728 "Pound Measurement
-                    Unit". Unlike pets:DosageAmount (where the unit is optional, since a discrete dose-form
+                    Unit". Unlike med:DosageAmount (other/medical.ttl, where the unit is optional, since a discrete dose-form
                     count like "1 tablet" carries no true unit), the unit is required here — a bare number
                     alone is meaningless for a weight."""@en .
 
@@ -158,149 +148,3 @@ pets:isSpayedOrNeutered rdf:type owl:DatatypeProperty ;
                     sex-specific properties: the underlying fact (sterilized or not) is the same regardless
                     of which sex-specific term applies, and pets:sex already records the sex separately.
                     Optional, at most one value: omit entirely when not known."""@en .
-
-
-#################################################################
-#    PetMedicationRecord and Medication
-#################################################################
-
-pets:PetMedicationRecord rdf:type owl:Class ;
-    rdfs:label "Pet Medications"@en ;
-    rdfs:comment """Template type label for a graph that carries a pet's list of medications. Also the
-                    class of the record individual itself, following the same document-individual pattern
-                    as identitydocuments:Passport: the pets:hasMedication links below are properties of the
-                    PetMedicationRecord, not of the pet directly (a pet has no persona:Person individual of
-                    its own — it is identified only via the pod's/graph's own subject metadata, or, for a
-                    pet with its own identity graph, via pets:Pet). Asserted via rdf:type directly on the
-                    graph file's own individual, validated by the SHACL shape :PetMedicationRecordShape in
-                    other/shacl/pets-shacl.ttl, linked from podcat:PetMedications' template pod (pod-category-templates.ttl)
-                    via pod:formShape. Named "Record" rather than "Document" since this class is not a
-                    identitydocuments:IdentityDocument, matching medicalappointments:MedicalAppointmentRecord's identical naming
-                    reasoning."""@en .
-
-pets:hasMedication rdf:type owl:ObjectProperty ;
-    rdfs:domain pets:PetMedicationRecord ;
-    rdfs:range pets:Medication ;
-    rdfs:label "has medication"@en ;
-    rdfs:comment "Links a PetMedicationRecord to one of the pet's medications. Repeat the property for multiple medications."@en .
-
-pets:Medication rdf:type owl:Class ;
-    rdfs:label "Medication"@en ;
-    rdfs:comment """A single medication entry: what drug, how much, and how often. Reuses external
-                    vocabulary rather than inventing free-text fields, per this project's "invent as
-                    little as possible" design goal: pets:hasActiveIngredient (ChEBI chemical substance
-                    classes — the same reuse move DrOn itself makes rather than inventing its own
-                    chemistry), pets:hasDoseForm (DrOn dose-form classes, e.g. "drug tablet"),
-                    pets:hasDosageAmount (a pets:DosageAmount individual, reusing CCO's
-                    Measurement-Unit/Information-Bearing-Entity machinery), and pets:hasAdministration (a
-                    pets:MedicationAdministration individual, reusing DrOn's "drug administration" process
-                    class plus the same BFO TemporalInterval pattern AddressDesignation already uses for
-                    start/end dates). Only medicationBrandName, medicationManufacturer, and
-                    medicationDuration stay plain strings — DrOn has no manufacturer/labeler class and
-                    embeds brand names only inside its auto-generated RxNorm product-class labels, not as
-                    a separate reusable property, and nothing reused covers a free-text course
-                    duration."""@en .
-
-pets:hasActiveIngredient rdf:type owl:ObjectProperty ;
-    rdfs:domain pets:Medication ;
-    rdfs:label "has active ingredient"@en ;
-    rdfs:comment """Links a Medication to one of its active ingredients, identified directly by a
-                    ChEBI (Chemical Entities of Biological Interest, https://www.ebi.ac.uk/chebi/)
-                    chemical-substance class IRI (e.g. obo:CHEBI_2676 for amoxicillin) — the value IS
-                    the ChEBI class itself, not an instance of it (the same class-value-punning style
-                    vehicles:hasVehicleType already uses, other/vehicles.ttl), cited rather than imported
-                    (ChEBI is far too large to vendor; DrOn itself reuses ChEBI class IRIs this same
-                    way rather than modeling chemistry on its own). Repeat the property for
-                    combination drugs with more than one active ingredient (e.g. amoxicillin AND
-                    clavulanic acid for Clavamox). Mirrors DrOn's "active ingredient" role
-                    (obo:DRON_00000028, project_files/dron-upper.ttl) conceptually, but deliberately
-                    simplified to a direct link rather than DrOn's full role-based reification (an Active
-                    Ingredient Role borne by a scattered molecular aggregate) — not worth the extra
-                    individuals for a consumer-app medication list."""@en .
-
-pets:hasDoseForm rdf:type owl:ObjectProperty ;
-    rdfs:domain pets:Medication ;
-    rdfs:label "has dose form"@en ;
-    rdfs:comment """Links a Medication to the DrOn (project_files/dron-upper.ttl) dose-form class
-                    identifying what kind of discrete manufactured unit it comes in — e.g.
-                    obo:DRON_00000022 "drug tablet" or obo:DRON_00000026 "drug capsule". Like
-                    hasActiveIngredient, the value IS the class itself (class-value-punning, matching
-                    vehicles:hasVehicleType's style, other/vehicles.ttl). Omit this property entirely when the dose is a true
-                    measured quantity rather than a count of discrete units (e.g. a teaspoon of
-                    liquid) — see pets:hasDosageAmount/pets:DosageAmount for why "tablet" and
-                    "teaspoon" are handled by two different mechanisms: UCUM's own specification
-                    explicitly classifies "tablet" as a non-unit (a count of an arbitrary manufactured
-                    form, not a measured physical quantity), unlike teaspoon/milligram/milliliter,
-                    which are real measurement units."""@en .
-
-pets:DosageAmount rdf:type owl:Class ;
-    rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00000575> ; # Quality Specification
-    rdfs:label "Dosage Amount"@en ;
-    rdfs:comment """How much of a Medication is given per dose. A CCO Quality Specification
-                    (cco:ont00000575, a Directive Information Content Entity): a dose is an instruction
-                    that prescribes an amount to give, not a measurement of something that was observed, so
-                    it is not typed as a Measurement Information Content Entity. Following CCO's
-                    two-individual pattern, this individual is the abstract specification only; the value
-                    and unit sit on a separate Information Bearing Entity (cco:ont00000253) that is carrier
-                    of it (obo:BFO_0000101). That bearer carries exactly one of cco:ont00001769 ("has
-                    decimal value") or cco:ont00001773 ("has integer value") — the amount itself — and,
-                    only when the amount is a true measured physical quantity (not a count of discrete
-                    dose-form units — see pets:hasDoseForm), cco:ont00001863 ("uses measurement unit")
-                    pointing at one of
-                    project_files/UnitsOfMeasureOntology.ttl's Measurement Unit individuals (e.g.
-                    "Teaspoon Measurement Unit", cco:ont00001573). This is CCO's own quantity/unit
-                    machinery, reused here in place of pulling in UCUM or FHIR's Quantity datatype."""@en .
-
-pets:hasDosageAmount rdf:type owl:ObjectProperty ;
-    rdfs:domain pets:Medication ;
-    rdfs:range pets:DosageAmount ;
-    rdfs:label "has dosage amount"@en ;
-    rdfs:comment "Links a Medication to the pets:DosageAmount individual recording how much is given per dose."@en .
-
-pets:MedicationAdministration rdf:type owl:Class ;
-    rdfs:subClassOf <http://purl.obolibrary.org/obo/DRON_00000031> ; # drug administration (project_files/dron-upper.ttl)
-    rdfs:label "Medication Administration"@en ;
-    rdfs:comment """How often, and over what period, a Medication is given — reusing DrOn's "drug
-                    administration" process class (obo:DRON_00000031, project_files/dron-upper.ttl)
-                    for the whole administration course (a mild abstraction from DrOn's literal
-                    single-dose definition to cover a repeating regimen, documented here rather than
-                    upstream in DrOn itself). Carries pets:medicationFrequencyPerDay (kept — no
-                    CCO/DrOn property models recurrence frequency; loosely patterned after FHIR's
-                    Timing.repeat.frequency for shape inspiration only, FHIR RDF itself is not
-                    imported anywhere in this project) and exactly one
-                    <http://purl.obolibrary.org/obo/BFO_0000199> ("occupies temporal region") link to
-                    a <http://purl.obolibrary.org/obo/BFO_0000038> (one-dimensional temporal region)
-                    individual carrying cco:ent00000017/cco:ent00000018 ("has start/end date") — the
-                    exact same TemporalInterval pattern AddressDesignation already uses for an
-                    address's occupancy period; an absent end date means the medication is
-                    ongoing/current, matching that same convention."""@en .
-
-pets:medicationFrequencyPerDay rdf:type owl:DatatypeProperty ;
-    rdfs:domain pets:MedicationAdministration ;
-    rdfs:label "medication frequency per day"@en ;
-    rdfs:comment "How often per day the medication is given, as free text (e.g. '2', 'as needed')."@en ;
-    rdfs:range xsd:string .
-
-pets:hasAdministration rdf:type owl:ObjectProperty ;
-    rdfs:domain pets:Medication ;
-    rdfs:range pets:MedicationAdministration ;
-    rdfs:label "has administration"@en ;
-    rdfs:comment "Links a Medication to the pets:MedicationAdministration individual recording how often and over what period it is given."@en .
-
-pets:medicationBrandName rdf:type owl:DatatypeProperty ;
-    rdfs:domain pets:Medication ;
-    rdfs:label "medication brand name"@en ;
-    rdfs:comment """The medication's marketed brand name, if any (e.g. 'Clavamox'). Kept as a flat string — DrOn embeds brand names only inside its auto-generated RxNorm product-class rdfs:labels, never as a separate reusable property, so there is no external term to reuse here."""@en ;
-    rdfs:range xsd:string .
-
-pets:medicationManufacturer rdf:type owl:DatatypeProperty ;
-    rdfs:domain pets:Medication ;
-    rdfs:label "medication manufacturer"@en ;
-    rdfs:comment """The name of the medication's manufacturer, as a free-text string (e.g. 'Zoetis'). A fact printed on the product label rather than a party in the user's life, so it is not a mention:OrganizationMention and carries no link to an o:Organization. DrOn has no manufacturer/labeler class at all, so there is no external term to reuse here."""@en ;
-    rdfs:range xsd:string .
-
-pets:medicationDuration rdf:type owl:DatatypeProperty ;
-    rdfs:domain pets:Medication ;
-    rdfs:label "medication duration"@en ;
-    rdfs:comment """A free-text alternative to a fixed end date for expressing how long the medication runs (e.g. '10 days'), for courses with no fixed calendar end date. Not constrained to be mutually exclusive with pets:MedicationAdministration's end-date link. Kept as a flat string — nothing reused covers this narrow a fact."""@en ;
-    rdfs:range xsd:string .

@@ -9,15 +9,15 @@
 @base <http://mee.foundation/ontologies/education> .
 
 <http://mee.foundation/ontologies/education> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/education/2.0.0> ;
-    dc:date "2026-11-29"^^xsd:date ;
-    owl:versionInfo "Version 2.0.0 - the institution is education:school, a mention:OrganizationMention, a name as written with an optional link to the organization"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/education/2.1.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionInfo "Version 2.1.0 - comment cross-reference points to other/medical.ttl"@en ;
     rdfs:label "Education Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for a domain a person merely *has* — a record of one stage of
                     their schooling — rather than *is*, kept out of persona.ttl the same way
                     pet/vehicle/identity-document domain-modeling already is. The exact parallel of
-                    other/medical-appointments.ttl's ma:MedicalAppointmentRecord: a reified record
+                    other/medical.ttl's record classes, such as med:MedicationList: a reified record
                     individual, not a property of the person.
 
                     Every property declared here has rdfs:domain education:EducationRecord, never

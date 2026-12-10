@@ -62,6 +62,8 @@ FHIR's general shapes served only as informal inspiration: `Quantity` (value plu
 
 `persona.ttl`'s ontology comment says the same: contact details align with JSContact (RFC 9553), and FHIR RDF is not used.
 
+**FHIR is not used anywhere in Elepod today, but it almost certainly will be if Elepod starts exchanging records with external electronic health record (EHR) systems.** FHIR is how those systems expose a patient's records: through patient-access APIs, patient portals, and the clinical records in platform health stores. So whatever connects Elepod to them, a provider service or a health-store connector, will have to read FHIR and map it onto Elepod's terms, and possibly write Elepod's records back out as FHIR. The decision above is about Elepod's own representation: a pod's graphs state claims in BFO/CCO-aligned terms and never in FHIR RDF. It does not rule out FHIR at the boundary. How that bridge is drawn is open item 4.
+
 ### SHACL: how a medical form reaches a pod
 
 Every medical form is a `pod:Form` declared by a template pod in `pod-category-templates.ttl`. A member gains it by Lazy Instantiation when they tag a pod with that category.

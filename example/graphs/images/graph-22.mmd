@@ -7,7 +7,7 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Self\nshape: pshapes:PossessionsShape"]:::meta
     end
 
     n0c2d12bba2cb[":Alice_DriversLicense_Card\n(PhysicalDriversLicense)"]
@@ -16,13 +16,11 @@ flowchart TD
     n2762f0f0b529[":Alice_PaymentCard\n(PhysicalPaymentCard)"]
     n0d00b883ca28[":Alice_SSNCard\n(PhysicalSocialSecurityCard)"]
     n61a8e87382f0[":Self\n(Person)"]:::person
-    n36c4ca7e0792("Alice"):::lit
 
     n0c2d12bba2cb -->|"locatedIn"| n365b0586bf68
     n35b73ad040a3 -->|"locatedIn"| n365b0586bf68
     n2762f0f0b529 -->|"locatedIn"| n365b0586bf68
     n0d00b883ca28 -->|"locatedIn"| n365b0586bf68
-    n61a8e87382f0 -->|"GivenName"| n36c4ca7e0792
     n61a8e87382f0 -->|"hasWallet"| n365b0586bf68
     n61a8e87382f0 -->|"hasPhysicalCard"| n35b73ad040a3
     n61a8e87382f0 -->|"hasPhysicalCard"| n0d00b883ca28

@@ -8,6 +8,7 @@
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix directoryprofile: <http://mee.foundation/ontologies/directory-profile#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix pshapes: <http://mee.foundation/ontologies/persona/shapes#> .
 @prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix educationshapes: <http://mee.foundation/ontologies/education/shapes#> .
 @prefix education: <http://mee.foundation/ontologies/education#> .
@@ -15,8 +16,8 @@
 
 <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes/2.1.0> ;
-    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes/2.2.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
     rdfs:label "Boston Hub Society Member SHACL Shapes"@en ;
     rdfs:comment """The Boston Hub Society's own member shape — the second half of the category
                     extension in pod-category-ext/boston-hub-society.ttl, and the shape that template's
@@ -38,6 +39,9 @@
                     member graph carrying no persona:Person at all (the society's own member stub,
                     graph-01) conforms vacuously.
 
+                    Each email, phone, address and interest takes its fields from the shared field
+                    shapes in shacl/contactinfo-shacl.ttl (sh:node), so a validator loads that file
+                    beside this one too.
                     Each schooling row is validated through educationshapes:EducationRecordShape
                     (sh:node), and each mention through other/shacl/mentions-shacl.ttl, so a
                     validator loads those two files beside this one. Apply in addition to
@@ -121,20 +125,20 @@
     # persona:contactContext, an annotation property SHACL does not see.
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
-        sh:qualifiedValueShape [ sh:class cco:ent00000024 ] ;  # EmailAddress
+        sh:qualifiedValueShape [ sh:class cco:ent00000024 ; sh:node pshapes:EmailFieldShape ] ;  # EmailAddress
         sh:qualifiedMaxCount 2 ;
         sh:message "A BHS member may have at most two email addresses (the form's Work and Home Email)."@en
     ] ;
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
-        sh:qualifiedValueShape [ sh:class cco:ent00000023 ] ;  # TelephoneNumber
+        sh:qualifiedValueShape [ sh:class cco:ent00000023 ; sh:node pshapes:PhoneFieldShape ] ;  # TelephoneNumber
         sh:qualifiedMaxCount 2 ;
         sh:message "A BHS member may have at most two phone numbers (the form's Office and Cell Phone)."@en
     ] ;
     sh:property [
-        sh:path <https://w3id.org/cco-domains/domains/AddressOntology#ent00000324> ;  # has address
-        sh:class cco:ent00000010 ;  # USPostalAddress
-        sh:maxCount 2 ;
+        sh:path [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000057> ] ;  # participant in
+        sh:qualifiedValueShape [ sh:class cco:ent00000016 ; sh:node pshapes:AddressFieldShape ] ;  # AddressDesignation
+        sh:qualifiedMaxCount 2 ;
         sh:message "A BHS member may have at most two addresses (the form's Business and Home Address)."@en
     ] ;
 
@@ -290,4 +294,12 @@
         sh:path directoryprofile:lifeExperiences ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:message "At most one interesting life experiences answer."@en
+    ] ;
+
+    # ── Interests/Hobbies (the form's "Interests/Hobbies" line) ─────────────
+    sh:property [
+        sh:path persona:hasPersonalInfo ;
+        sh:class persona:PersonalInfo ;
+        sh:node pshapes:PersonalInfoFieldShape ;
+        sh:message "Each interest or hobby is a persona:PersonalInfo with a value."@en
     ] .

@@ -11,8 +11,8 @@
 
 <http://mee.foundation/ontologies/identity-documents/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/identity-documents> ;
-    owl:versionIRI <http://mee.foundation/ontologies/identity-documents/shapes/1.5.0> ;
-    dc:date "2026-09-18"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/identity-documents/shapes/1.6.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
     rdfs:label "Identity Documents Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape idocshapes:BirthCertificateShape,
                     idocshapes:DriversLicenseShape, or idocshapes:PassportShape. Apply in
@@ -82,6 +82,16 @@
         ] ;
         sh:qualifiedMaxCount 50 ;
         sh:message "Optional name designators are allowed (up to 50 total across these types)."@en
+    ] ;
+
+    # Where the paper original or card that carries this record is kept: a
+    # place, itself possibly located in a larger one (a vault in an attic in
+    # a house). The carrier is linked by is carrier of (other/sources.ttl's
+    # carrier pattern).
+    sh:property [
+        sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ]  # carried by
+                  <http://purl.obolibrary.org/obo/BFO_0000171> ) ;               # located in
+        sh:name "Original kept in"@en
     ] .
 
 
@@ -188,6 +198,16 @@
         sh:maxCount 1 ;
         sh:datatype xsd:anyURI ;
         sh:message "A DriversLicense may record at most one photo."@en
+    ] ;
+
+    # Where the paper original or card that carries this record is kept: a
+    # place, itself possibly located in a larger one (a vault in an attic in
+    # a house). The carrier is linked by is carrier of (other/sources.ttl's
+    # carrier pattern).
+    sh:property [
+        sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ]  # carried by
+                  <http://purl.obolibrary.org/obo/BFO_0000171> ) ;               # located in
+        sh:name "Original kept in"@en
     ] .
 
 
@@ -311,4 +331,14 @@
         sh:maxCount 1 ;
         sh:datatype xsd:anyURI ;
         sh:message "A Passport may record at most one photo."@en
+    ] ;
+
+    # Where the paper original or card that carries this record is kept: a
+    # place, itself possibly located in a larger one (a vault in an attic in
+    # a house). The carrier is linked by is carrier of (other/sources.ttl's
+    # carrier pattern).
+    sh:property [
+        sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ]  # carried by
+                  <http://purl.obolibrary.org/obo/BFO_0000171> ) ;               # located in
+        sh:name "Original kept in"@en
     ] .

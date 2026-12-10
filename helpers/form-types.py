@@ -162,12 +162,13 @@ def unclassified_shapes():
     nor a component shape, nor infrastructure. A non-empty result means a shape
     was added without deciding whether the Add Tool dialog should offer it."""
     files = sorted(glob.glob(os.path.join(REPO, "**", "shacl", "*.ttl"), recursive=True))
-    referenced, shapes = set(), []
+    referenced, noded, shapes = set(), set(), []
     for path in files:
         rel = os.path.relpath(path, REPO)
         g = rdflib.Graph()
         g.parse(path, format="turtle")
         referenced.update(g.objects(None, SH["class"]))
+        noded.update(g.objects(None, SH.node))
         for s in g.subjects(rdflib.RDF.type, SH.NodeShape):
             if isinstance(s, rdflib.URIRef):
                 shapes.append((rel, str(s).rsplit("#", 1)[-1], set(g.objects(s, SH.targetClass))))
@@ -177,6 +178,8 @@ def unclassified_shapes():
             continue
         if targets and targets <= referenced:  # a component of some other shape
             continue
+        if not targets and any(str(n).endswith("#" + local_name) for n in noded):
+            continue  # an untargeted field shape another shape reaches by sh:node
         out.append("%s  (%s)" % (local_name, rel))
     return out
 

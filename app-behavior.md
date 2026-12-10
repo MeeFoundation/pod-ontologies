@@ -283,11 +283,13 @@ Because a suggestion is offered only when it falls under the chosen space's root
 
 ### Organize
 
-There are three kinds of organizing that the app does when the user selects a pod and taps "Organize":
+The app organizes a pod in three ways. Auto File and Divide and Conquer run when the user selects a pod and taps "Organize"; Tidy runs on a passage the user selects in the pod's note or chat, and when they accept a form suggestion:
 
 * **Auto File**: It examines the selected pod and suggests one or more category tags for it, from the branch its pod space uses, applying each one the user accepts.
 * **Divide and Conquer**: It looks inside the pod (especially the pod's note) and moves chunks of content out into pods or tools of their own.
-* **Tidy**: It turns a chat message that carries structured information into a form.
+* **Tidy**: It turns a selected passage that carries structured information into a form, in this pod or in the pod it belongs in.
+
+A form is the only place the app shows structured content, so every fact the ontologies can hold has a field in some kind of form (integrity.md's TTL-10), and organizing a pod means getting each such fact out of prose and into its field.
 
 #### Auto File
 
@@ -303,8 +305,20 @@ It could then ask follow-up questions: "Do you know the name of the bank that is
 
 #### Tidy
 
-The app uses entity recognition to turn a message in the pod's chat into a form tool in the same pod. Suppose a neighbor in a neighborhood pod asks whether anyone knows a good plumber, and the user replies with the name and contact information of one they like to use. Tidy turns the reply into a form holding the plumber's name, phone number and email, parsed into fields and values. For how the user's Assistant could one day go further, see [Future Experiences](assistant.md#future-experiences) in assistant.md.
+The user selects a passage in the pod's note, or a message in its chat, and taps **Tidy**. The app recognizes the facts in the selection, works out which kind of form holds them (see [Form Types](#form-types)) and what they are about, and then applies the [placement rules](README.md#the-placement-rules):
 
+- **About this pod's own topic.** The facts go into a form in this pod: one it already carries, if one fits, or else a new one of the kind that fits, about that topic, added as if by [Adding a Tool](#adding-a-tool). In the note, the passage is replaced by a block link to the form.
+- **About something else.** The selection belongs in another pod, and Tidy is [Divide and Conquer](#divide-and-conquer) for that one passage: the facts go into a form in the pod the placement rules pick, an existing one or a new one, and the passage is replaced by a pod link to it. A Social Security number jotted in the note of a pod about a friend goes into the user's own SSN pod, not into a form in the friend's pod.
+
+Suppose a neighbor in a neighborhood pod asks whether anyone knows a good plumber, and the user replies with the name and contact information of one they like to use. Tidy on that reply makes a Contact Info form holding the plumber's name, phone number and email, parsed into fields and values. The plumber is not the neighborhood pod's topic, so the form lands in a pod about the plumber, which Tidy offers to create. For how the user's Assistant could one day go further, see [Future Experiences](assistant.md#future-experiences) in assistant.md.
+
+Tidy shows the user what it recognized, each value beside the field it would fill and the pod it would go to, and changes nothing until they accept.
+
+#### Form Suggestions
+
+As the user types in a pod's note or chat, the app watches for a fact a kind of form can hold, such as a passport number, a birthday or an allergy. When it finds one that no form in the pod already holds, it underlines the passage and offers a suggestion beside it: "Make this a Passport form?" Accepting runs [Tidy](#tidy) on the passage, so the fact still goes where the placement rules say. Dismissing it leaves the text as it is, and the app does not offer the same suggestion for that passage again. The app never adds a form unasked.
+
+The Assistant applies the same rule to what the user tells it in the Assistant chat; see [What the User Types](assistant.md#what-the-user-types) in assistant.md.
 
 ### Finding Pods by Name
 

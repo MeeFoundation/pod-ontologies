@@ -12,8 +12,8 @@
 
 <http://mee.foundation/ontologies/marriages/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/marriages> ;
-    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/2.0.0> ;
-    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/2.1.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
     rdfs:label "Marriages Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
                     marriageshapes:MarriageRecordShape. Paired with other/marriages.ttl, the
@@ -140,6 +140,16 @@
         sh:datatype xsd:string ;
         sh:maxCount 1 ;
         sh:message "A MarriageRecord may have at most one marriages:certificateNumber."@en
+    ] ;
+
+    # Where the paper original or card that carries this record is kept: a
+    # place, itself possibly located in a larger one (a vault in an attic in
+    # a house). The carrier is linked by is carrier of (other/sources.ttl's
+    # carrier pattern).
+    sh:property [
+        sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ]  # carried by
+                  <http://purl.obolibrary.org/obo/BFO_0000171> ) ;               # located in
+        sh:name "Original kept in"@en
     ] .
 
 

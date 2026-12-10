@@ -161,6 +161,8 @@ SHAPE_TO_FILE = {
     "DebitCardShape":                "other/shacl/banking-shacl.ttl",
     "SSNShape":                      "shacl/persona-shacl.ttl",
     "HealthWellnessShape":           "shacl/persona-shacl.ttl",
+    "PossessionsShape":              "shacl/persona-shacl.ttl",
+    "PersonalityAssessmentShape":    "shacl/persona-shacl.ttl",
     "ContactInfoShape":      "shacl/contactinfo-shacl.ttl",
     "PetShape":                      "other/shacl/pets-shacl.ttl",
     "PetCareAndFeedingShape":       "other/shacl/pets-shacl.ttl",
@@ -182,6 +184,7 @@ SHAPE_DEPENDENCIES = {
     "persona-ext/shacl/directory-profile-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "pod-category-ext/shacl/boston-hub-society-shacl.ttl": [
         "other/shacl/mentions-shacl.ttl", "other/shacl/education-shacl.ttl",
+        "shacl/contactinfo-shacl.ttl",
     ],
     "other/shacl/education-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "other/shacl/medical-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],

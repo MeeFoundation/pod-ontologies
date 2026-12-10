@@ -10,11 +10,13 @@ flowchart TD
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n655e442e50be[":Self\n(Person)"]:::person
-    nb977f420d8af("Alice"):::lit
-    ne56147e8c63e("Acme"):::lit
-    nf8ec4e112abd("alice@acme.com"):::lit
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    n5530d22da8b5("Alice"):::lit
+    n0d515a0f2420("Acme"):::lit
+    ne117ac28d9d9("alice@acme.com"):::lit
+    n6d019174d3f0("+15108149999"):::lit
 
-    n655e442e50be -->|"GivenName"| nb977f420d8af
-    n655e442e50be -->|"OrganizationName"| ne56147e8c63e
-    n655e442e50be -->|"EmailAddress"| nf8ec4e112abd
+    n61a8e87382f0 -->|"GivenName"| n5530d22da8b5
+    n61a8e87382f0 -->|"OrganizationName"| n0d515a0f2420
+    n61a8e87382f0 -->|"EmailAddress"| ne117ac28d9d9
+    n61a8e87382f0 -->|"TelephoneNumber"| n6d019174d3f0

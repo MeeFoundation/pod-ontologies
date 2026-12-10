@@ -2,30 +2,67 @@
 id: http://www.example.org/tpod/pods/pod-11
 title: "Things"
 type: pod-databook
-version: 1.2.0
+version: 1.3.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Things" pod (category tag: podcat:Things). It is a one-member pod with one member entry about :Self.
+  Pod DataBook for the "Things" pod (category tag: podcat:Things). It is a one-member pod with one
+  member entry about :Self and one tool graph about :Self, the Possessions form podcat:Things
+  declares, carrying Alice's wallet and the cards she keeps in it.
 tpod:
   categoryTag:
     - "podcat:Things"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-22"
+    id: "http://www.example.org/tpod/graphs/graph-118"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
+  tool:
+    - id: "http://www.example.org/tpod/tools/tool-43"
+      type: "form"
+      formTopic: ":Self"
+      graph:
+        - id: "http://www.example.org/tpod/graphs/graph-22"
+          claimant: ":Self"
+          shape: "pshapes:PossessionsShape"
 ---
 
 ## Graphs
+
+<a id="graph-118"></a>
+### Graph 118
+
+#### Overview
+
+This graph is the pod's one required `member` entry — a pod with a single `member` entry always has `:Self` as that member (see YAML-6). Alice is both the claimant and the subject. It carries her given name, satisfying the `ContactInfoShape` `ctpl:ThingsTemplatePod` sets as `pod:memberShape`; her possessions are the pod's tool content, in graph 22.
+
+#### Graph
+
+```turtle
+<!-- databook:id: alice-things-member-graph -->
+<!-- databook:graph: http://www.example.org/tpod/graphs/graph-118#graph -->
+@prefix : <http://www.example.org/tpod#> .
+@prefix cco: <https://w3id.org/cco-domains/cco/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+
+:Self rdf:type owl:NamedIndividual ,
+               persona:Person .
+
+:Self <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName (ContactInfoShape)
+        rdf:type cco:ent00000002 ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Alice"
+    ] .
+```
 
 <a id="graph-22"></a>
 ### Graph 22
 
 #### Overview
 
-This graph captures Alice Walker's day-to-day physical possessions. Her wallet holds all four of her cards — her driver's license, payment card, health insurance card and Social Security card — each recorded as located in (`BFO_0000171`) the wallet, since a card kept in a wallet is not part of it; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Alice is the claimant.
+This graph is the pod's tool graph, the Possessions form `podcat:Things` declares (`pshapes:PossessionsShape`), and captures Alice Walker's day-to-day physical possessions. Her wallet holds all four of her cards — her driver's license, payment card, health insurance card and Social Security card — each recorded as located in (`BFO_0000171`) the wallet, since a card kept in a wallet is not part of it; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Alice is the claimant.
 
 #### Graph
 
@@ -42,12 +79,7 @@ This graph captures Alice Walker's day-to-day physical possessions. Her wallet h
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Self <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName (ContactInfoShape)
-        rdf:type cco:ent00000002 ;
-        <https://w3id.org/cco-domains/cco/ont00001765> "Alice"
-    ] ;
-
-    persona:hasWallet :Alice_Wallet ;
+:Self persona:hasWallet :Alice_Wallet ;
     persona:hasPhysicalCard :Alice_HealthInsuranceCard ;   # in wallet
     persona:hasPhysicalCard :Alice_SSNCard ;               # in wallet
     persona:hasPhysicalCard :Alice_DriversLicense_Card ;   # in wallet

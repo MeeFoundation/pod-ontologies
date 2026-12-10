@@ -11,8 +11,10 @@ flowchart TD
     end
 
     ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
-    n9cb687a981ea("Paula"):::lit
+    n35d57ed7e5eb("Paula"):::lit
+    nd74d99c1a375("Acme"):::lit
     n61a8e87382f0[":Self\n(Person)"]:::person
 
-    ne59288a374b5 -->|"GivenName"| n9cb687a981ea
+    ne59288a374b5 -->|"GivenName"| n35d57ed7e5eb
+    ne59288a374b5 -->|"OrganizationName"| nd74d99c1a375
     ne59288a374b5 -->|"isMotherOf"| n61a8e87382f0

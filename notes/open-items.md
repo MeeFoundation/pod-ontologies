@@ -192,3 +192,15 @@ A DICOM study is a series of many images with media type `application/dicom`, so
 ### 6. Structured conditions and allergies
 
 `med:condition` and `med:allergy` are free text, while medications are structured. To decide: whether they gain structure, and from what vocabulary. The candidate is [OGMS](http://obofoundry.org/ontology/ogms.html) (the Ontology for General Medical Science), built on BFO like DrOn, vendored as a small upper subset the way `project_files/dron-upper.ttl` is, with codes such as SNOMED CT cited rather than imported. A structured entry would remain a claim on a record (`med:MedicalHistory`), not a disease asserted to inhere in the patient.
+
+## Form coverage
+
+Raised 2026-12-10 while adding TTL-10 (see [2026-12-10-form-coverage.md](2026-12-10-form-coverage.md)).
+
+### 1. Family relationships beyond mother and daughter
+
+Contact Info's family fields are the four CCO kinship properties `persona.ttl` profiles: *has mother*, *is mother of*, *has daughter* and *is daughter of*. A user who says "Bob is my brother" or "Dave is Sophia's father" has no field for it. The rest of CCO's kinship set (father, son, sibling, spouse and their inverses) would need profiling in `persona.ttl` with `p:usesCCOProperty` and a field each on Contact Info. Still to decide is whether a form shows both directions of a pair or only one, and which way round, since the graph that records the link is about one of the two people.
+
+### 2. A form suggestion on another member's text
+
+Form Suggestions watch what the user types. Whether the app should also suggest a form for a fact in another member's chat message, which the user could then Tidy into a pod of their own, is not decided. Doing so would act on content the user did not write.

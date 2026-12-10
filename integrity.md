@@ -13,7 +13,7 @@ Checks are grouped by **what the check reads**, and numbered from 1 within each 
 | Kind | Reads | Count |
 |---|---|---|
 | **PNG-n** | a diagram image — its pixels, or the drawing compared by eye against the data | 11 (+9 sub-checks, 2 of them retired) |
-| **TTL-n** | a `.ttl` file, asking about triples; parses with `rdflib` | 9 |
+| **TTL-n** | a `.ttl` file, asking about triples; parses with `rdflib` | 10 |
 | **YAML-n** | a pod DataBook's YAML frontmatter and Markdown body, as written | 12 |
 | **FS-n** | the filesystem, and the documentation prose that refers to it | 7 |
 
@@ -414,7 +414,7 @@ DIAGRAM = {
 }
 SPLIT = {}                                    # pod sets drawn across more than one diagram
 # Pods no diagram draws, deliberately: no persistent view of Alice's needs them.
-# The Things pod's graph 22 is documented in example.md's Possessions section.
+# The Things pod's graphs 22 and 118 are documented in example.md's Possessions section.
 UNDRAWN_OK = {'Things'}
 DRAWN_IN = {}                                 # a pod may be drawn in several diagrams
 for d, pods in DIAGRAM.items():
@@ -1216,6 +1216,28 @@ print('TTL-9', 'PASS' if not errors else f'FAIL ({len(errors)})')
 ```
 
 If a violation is found: for **9a**–**9c**, fix the `tpod.space` mapping of the pods involved (a pod with no `tpod.space` is in the default space, whose subject `:Self` is synthesized and never written). For **9d**, either retag the pod with a concept under its space's root or move it to a space whose root the tag reaches. For **9e**, either correct the space's `subject` or its `root`, or — if the subject really is a person or organization nobody has typed yet — type it in the graph that introduces it.
+
+**TTL-10 — every property a user can state is a field of some form**: A form is the only place the user sees or enters structured content: the app derives each of its fields from one `sh:property` constraint of the graph's own `pod:shape` (app-behavior.md's [Form Fields from SHACL Shapes](app-behavior.md#form-fields-from-shacl-shapes)). Shapes are open, so a triple no constraint names still validates, but no form shows it, and neither the user nor the Assistant can enter it. This check closes that gap from both sides, with `helpers/form-coverage.py`:
+
+- **10a — ontology-wide.** Every property declared in `persona.ttl`, `organization.ttl`, `service.ttl`, `other/*.ttl` and `persona-ext/*.ttl`, and every CCO or BFO property `persona.ttl` profiles with `p:usesCCOProperty`, is a field of at least one form shape: one of the shapes in `helpers/validate.py`'s `SHAPE_TO_FILE` registry, which is also the Add Tool dialog's list.
+- **10b — per graph.** Every predicate a graph in `example/pod-spaces/` uses is a field reachable from that graph's own `pod:shape`, and every value of *designated by* (`cco:ont00001879`) is of a designator class one of those fields names, so an email address in a Contact Info graph needs an email field, not merely some designated-by field.
+
+A shape's fields are found by walking `sh:property`, `sh:node`, `sh:qualifiedValueShape`, `sh:and`/`sh:or`/`sh:xone`, and, for an `sh:class` value, the shapes whose `sh:targetClass` is that class (a time span's start and end dates, say), but never into a shape targeting a whole party (`p:Person`, CCO's Person, `o:Organization`): `shacl/persona-shacl.ttl`'s general Person shape validates every graph but is not a form. These are not fields, and the check passes over them:
+
+- **Values written for the user, never typed:** `rdf:type`, `rdfs:label`, `rdfs:comment`; every `sources:` term, the file metadata the app writes when a file is kept, and *represents* (`cco:ont00001938`), linking a file to the paper or card it pictures; every `s:` term, written by a joining service or by the app when the user sets up their Assistant; the topic links a form writes when its topic is the user's own (`p:hasVehicle`, `p:hasPet`, `p:hasIdentityDocument`, `p:hasBankAccount`, `p:hasMarriage`, CCO's *holds user account* and *has payment card*); and `v:modelMake`, reference data.
+- **Value slots:** *has text value*, *has decimal value* and *uses measurement unit* hold the value of the field whose node carries them.
+- **The form's own anchor:** the link from the form's topic to the node its shape targets (`:Self` *designated by* the number an SSN form holds).
+- **A linked person's card:** a person a field links to (a care summary's patient) is shown as that person's card, with the Contact Info fields, so a copy of their name or a note about them is a field of the card.
+- **A service member's presented identity:** in a member graph, a node typed as an organization or a service is the identity a joining service presents, written by that service.
+
+Run:
+
+```python
+import subprocess, sys
+sys.exit(subprocess.call([sys.executable, 'helpers/form-coverage.py']))
+```
+
+If a violation is found: for **10a**, add the property as a field of the form it belongs to, or, if no existing form suits it, a new form shape registered in `SHAPE_TO_FILE` and declared by the category whose pods hold it; add it to the exemptions only if the user never types it. For **10b**, add the missing field to the graph's own shape (rule 5 of CLAUDE.md's Where a New Term Goes: which fields a form has is a shape, not vocabulary), or, if the triple belongs to another form, move it to a graph of that form.
 
 ## YAML — pod DataBook checks
 

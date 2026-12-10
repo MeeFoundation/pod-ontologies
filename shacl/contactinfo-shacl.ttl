@@ -10,8 +10,8 @@
 
 <http://mee.foundation/ontologies/persona/shapes/contactinfo> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/persona> ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.5.0> ;
-    dc:date "2026-09-18"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.6.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
     rdfs:label "ContactInfo Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape pshapes:ContactInfoShape.
                     Apply in addition to shacl/persona-shacl.ttl when validating a Contact Info graph file."""@en .
@@ -21,8 +21,10 @@
 #  ContactInfo
 #  Required: GivenName (1..1)
 #  Optional: OrganizationName, all other name components, OrganizationUnit,
-#             JobTitle, contact channels (Email/Phone), addresses, online
-#             services, anniversaries, personalInfo, photo
+#             JobTitle, contact channels (Email/Phone/Web, each with its
+#             context and features), addresses, photo, the people this
+#             person knows and their close kin, anniversaries,
+#             personalInfo, notes
 #################################################################
 
 :ContactInfoShape
@@ -119,10 +121,215 @@
         sh:qualifiedValueShape [ sh:class persona:JobTitle ] ;
         sh:qualifiedMaxCount 1 ;
         sh:message "A ContactInfo may have at most one JobTitle."@en
+    ] ;
+
+    # ── Contact channels (optional, repeatable: JSContact allows multiples) ─
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+        sh:qualifiedValueShape [ sh:class cco:ent00000024 ; sh:node :EmailFieldShape ] ;  # EmailAddress
+        sh:qualifiedMinCount 0 ;
+        sh:name "Email"@en
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+        sh:qualifiedValueShape [ sh:class cco:ent00000023 ; sh:node :PhoneFieldShape ] ;  # TelephoneNumber
+        sh:qualifiedMinCount 0 ;
+        sh:name "Phone"@en
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+        sh:qualifiedValueShape [ sh:class persona:WebURL ; sh:node :WebURLFieldShape ] ;
+        sh:qualifiedMinCount 0 ;
+        sh:name "Web"@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000057> ] ;  # participant in
+        sh:qualifiedValueShape [ sh:class cco:ent00000016 ; sh:node :AddressFieldShape ] ;  # AddressDesignation
+        sh:qualifiedMinCount 0 ;
+        sh:name "Address"@en
+    ] ;
+    sh:property [
+        sh:path persona:hasPhoto ;
+        sh:datatype xsd:anyURI ;
+        sh:name "Photo"@en
+    ] ;
+
+    # ── People in this person's life ────────────────────────────────────────
+    sh:property [
+        sh:path persona:hasSocialNetwork ;
+        sh:class cco:ont00001183 ;  # Social Network; its members are fields of :SocialNetworkShape
+        sh:name "Knows"@en
+    ] ;
+    sh:property [
+        sh:path cco:ont00001780 ;  # has mother
+        sh:class persona:Person ;
+        sh:name "Mother"@en
+    ] ;
+    sh:property [
+        sh:path cco:ont00001786 ;  # is mother of
+        sh:class persona:Person ;
+        sh:name "Mother of"@en
+    ] ;
+    sh:property [
+        sh:path cco:ont00001987 ;  # has daughter
+        sh:class persona:Person ;
+        sh:name "Daughter"@en
+    ] ;
+    sh:property [
+        sh:path cco:ont00001858 ;  # is daughter of
+        sh:class persona:Person ;
+        sh:name "Daughter of"@en
+    ] ;
+
+    # ── About this person ───────────────────────────────────────────────────
+    sh:property [
+        sh:path persona:hasAnniversary ;
+        sh:class persona:Anniversary ;
+        sh:node :AnniversaryFieldShape ;
+        sh:name "Anniversary"@en
+    ] ;
+    sh:property [
+        sh:path persona:hasPersonalInfo ;
+        sh:class persona:PersonalInfo ;
+        sh:node :PersonalInfoFieldShape ;
+        sh:name "Personal info"@en
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001917> ;  # described by
+        sh:class cco:ent00000048 ;  # note
+        sh:node :NoteFieldShape ;
+        sh:name "Notes"@en
     ] .
-    # ── Contact channels (fully optional, no lower or upper bound) ──────────
-    # EmailAddress (ent00000024), TelephoneNumber (ent00000023),
-    # USPostalAddress (ent00000010), OnlineServiceAccount (ont00000033),
-    # WebURL (persona:WebURL), Anniversary (via persona:hasAnniversary),
-    # PersonalInfo (via persona:hasPersonalInfo), Photo (via persona:hasPhoto)
-    # — no sh:qualifiedMaxCount constraint; JSContact allows multiples.
+
+
+#################################################################
+#  Field shapes
+#  Untargeted component shapes, each the fields of one repeatable
+#  value: a phone's number, context and features, say. Reached through
+#  sh:node from :ContactInfoShape, and from any other form that lists
+#  the same values (bhsshapes:MemberShape).
+#################################################################
+
+:EmailFieldShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property :ContactContextField .
+
+:PhoneFieldShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property :ContactContextField ;
+    sh:property [
+        sh:path persona:phoneFeature ;
+        sh:datatype xsd:string ;
+        sh:in ( "voice" "fax" "text" "video" "pager" "textphone" "mobile" ) ;
+        sh:name "Features"@en
+    ] .
+
+:WebURLFieldShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path persona:serviceLabel ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Service"@en
+    ] .
+
+:AddressFieldShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/domains/AddressOntology#ent00000324> ;  # has address
+        sh:class cco:ent00000010 ;  # USPostalAddress; its parts are fields of :USPostalAddressShape
+        sh:node :AddressContextShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .
+
+:AddressContextShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path persona:contactContext ;
+        sh:datatype xsd:string ;
+        sh:in ( "work" "home" "other" "billing" "delivery" ) ;
+        sh:maxCount 1 ;
+        sh:name "Context"@en
+    ] .
+
+:ContactContextField
+    sh:path persona:contactContext ;
+    sh:datatype xsd:string ;
+    sh:in ( "work" "home" "other" ) ;
+    sh:maxCount 1 ;
+    sh:name "Context"@en .
+
+:AnniversaryFieldShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path persona:anniversaryKind ;
+        sh:datatype xsd:string ;
+        sh:in ( "wedding" "custom" ) ;
+        sh:maxCount 1 ;
+        sh:name "Kind"@en
+    ] ;
+    sh:property [
+        sh:path persona:anniversaryDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Date"@en
+    ] ;
+    sh:property [
+        sh:path persona:anniversaryLabel ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Label"@en
+    ] .
+
+:PersonalInfoFieldShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path persona:personalInfoKind ;
+        sh:datatype xsd:string ;
+        sh:in ( "expertise" "hobby" "interest" ) ;
+        sh:maxCount 1 ;
+        sh:name "Kind"@en
+    ] ;
+    sh:property [
+        sh:path persona:personalInfoValue ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Value"@en
+    ] ;
+    sh:property [
+        sh:path persona:personalInfoLevel ;
+        sh:datatype xsd:string ;
+        sh:in ( "high" "medium" "low" ) ;
+        sh:maxCount 1 ;
+        sh:name "Level"@en
+    ] .
+
+:NoteFieldShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .

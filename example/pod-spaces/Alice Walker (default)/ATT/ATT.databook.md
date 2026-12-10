@@ -36,7 +36,7 @@ tpod:
 
 #### Overview
 
-This graph is the pod's one required `member` entry — a pod with a single `member` entry always has `:Self` as that member (see YAML-6), regardless of what the pod's `subject` is — here, Alice's AT&T account itself. Alice is both the claimant and the subject. It carries her given name, plus a minimal organization name and email, so `:Self` satisfies the `ContactInfoShape` the pod's category template names as `pod:memberShape`.
+This graph is the pod's one required `member` entry — a pod with a single `member` entry always has `:Self` as that member (see YAML-6), regardless of what the pod's `subject` is — here, Alice's AT&T account itself. Alice is both the claimant and the subject. It carries her given name, plus a minimal organization name and email, so `:Self` satisfies the `ContactInfoShape` the pod's category template names as `pod:memberShape`, and her mobile phone number, the one she logs into the account with.
 
 #### Graph
 
@@ -63,6 +63,11 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
     [  # designated by → EmailAddress (ContactInfoShape)
         rdf:type cco:ent00000024 ;
         <https://w3id.org/cco-domains/cco/ont00001765> "alice@acme.com"
+    ] ,
+    [  # designated by → TelephoneNumber (ContactInfoShape)
+        rdf:type cco:ent00000023 ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "+15108149999" ;
+        persona:phoneFeature "mobile"
     ] .
 ```
 
@@ -71,7 +76,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph captures Alice's basic claim about her AT&T account itself — just enough to back the pod's `subject: ":Alice_ATT_Account"` with a real graph (see YAML-4) — and, validated by `serviceaccounts:ServiceAccount`'s SHACL shape (`other/shacl/service-accounts-shacl.ttl`'s `:ServiceAccountShape`), identifies the service (AT&T), her account username (her mobile phone number, in E.164 format — asserted here because it is a fact about the account, not about Alice as a person — AT&T accounts are logged into by phone number rather than a separate handle), her account's service URI, and her account password. `:Self` is also, separately, still designated by that same phone number directly (the `:Self`-level fact this pod's `member` graph doesn't itself carry). `:Self` carries `cco:ent00000045` (has/holds user account) to `:Alice_ATT_Account`, closing the loop from the Person side.
+This graph captures Alice's basic claim about her AT&T account itself — just enough to back the pod's `subject: ":Alice_ATT_Account"` with a real graph (see YAML-4) — and, validated by `serviceaccounts:ServiceAccount`'s SHACL shape (`other/shacl/service-accounts-shacl.ttl`'s `:ServiceAccountShape`), identifies the service (AT&T), her account username (her mobile phone number, in E.164 format — asserted here because it is a fact about the account, not about Alice as a person — AT&T accounts are logged into by phone number rather than a separate handle), her account's service URI, and her account password. That the number is also Alice's own phone is a fact about her, carried by her `member` entry (graph 11), not by this account form. `:Self` carries `cco:ent00000045` (has/holds user account) to `:Alice_ATT_Account`, closing the loop from the Person side.
 
 #### Graph
 
@@ -89,12 +94,6 @@ This graph captures Alice's basic claim about her AT&T account itself — just e
 
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
-
-:Self <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Phone
-        rdf:type cco:ent00000023 ;
-        <https://w3id.org/cco-domains/cco/ont00001765> "+15108149999" ;
-        rdfs:comment "E.164 format (international standard)"@en
-    ] .
 
 :Alice_ATT_Account rdf:type owl:NamedIndividual ,
                      serviceaccounts:ServiceAccount ,

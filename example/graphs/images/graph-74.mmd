@@ -7,20 +7,18 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\ntoolTopic: :Alice_ATT_Account\nformShape: sashapes:ServiceAccountShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Alice_ATT_Account\nshape: sashapes:ServiceAccountShape"]:::meta
     end
 
-    n404d6c29806d[":Alice_ATT_Account\n(ServiceAccount)"]
-    n61663b4ed63d("AT&T"):::lit
-    n778b62984e69("+15108149999"):::lit
-    n16e1aa46dbe5("https://www.att.com/my/"):::lit
-    n4689cb9fe606("Alice#ATT2026!"):::lit
-    n655e442e50be[":Self\n(Person)"]:::person
-    na748b0c78237("+15108149999"):::lit
+    nd0ab61dcf1a1[":Alice_ATT_Account\n(ServiceAccount)"]
+    ne70242bef7ef("AT&T"):::lit
+    n3e2b8c469c39("+15108149999"):::lit
+    n51af9a102a63("https://www.att.com/my/"):::lit
+    n4557869b28f5("Alice#ATT2026!"):::lit
+    n61a8e87382f0[":Self\n(Person)"]:::person
 
-    n404d6c29806d -->|"serviceName"| n61663b4ed63d
-    n404d6c29806d -->|"userHandle"| n778b62984e69
-    n404d6c29806d -->|"serviceURI"| n16e1aa46dbe5
-    n404d6c29806d -->|"hasPassword"| n4689cb9fe606
-    n655e442e50be -->|"TelephoneNumber"| na748b0c78237
-    n655e442e50be -->|"holdsUserAccount"| n404d6c29806d
+    nd0ab61dcf1a1 -->|"serviceName"| ne70242bef7ef
+    nd0ab61dcf1a1 -->|"userHandle"| n3e2b8c469c39
+    nd0ab61dcf1a1 -->|"serviceURI"| n51af9a102a63
+    nd0ab61dcf1a1 -->|"hasPassword"| n4557869b28f5
+    n61a8e87382f0 -->|"holdsUserAccount"| nd0ab61dcf1a1

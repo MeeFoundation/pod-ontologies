@@ -9,8 +9,8 @@
 
 <http://mee.foundation/ontologies/organization/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/organization> ;
-    owl:versionIRI <http://mee.foundation/ontologies/organization/shapes/1.7.0> ;
-    dc:date "2026-09-18"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/organization/shapes/1.8.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
     rdfs:label "Organization Ontology SHACL Validation Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the Organization Ontology."@en .
 
@@ -40,4 +40,19 @@
         sh:minInclusive 0 ;
         sh:maxCount 1 ;
         sh:message "An Organization may have at most one member count, a non-negative xsd:integer."@en
+    ] ;
+
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001917> ;  # described by
+        sh:class <https://w3id.org/cco-domains/cco/ent00000048> ;  # note
+        sh:name "Notes"@en ;
+        sh:node [
+            sh:property [
+                sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value
+                sh:datatype xsd:string ;
+                sh:minCount 1 ;
+                sh:maxCount 1
+            ]
+        ] ;
+        sh:message "Each note about the organization must carry exactly one text value."@en
     ] .

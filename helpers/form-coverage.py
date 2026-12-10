@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""
+form-coverage.py — integrity.md's TTL-10: every property a user can state is a
+field of some form.
+
+The app's forms are the only place a user sees or enters structured content:
+each field is derived from one sh:property constraint of the graph's own
+pod:shape (app-behavior.md's "Form Fields from SHACL Shapes"). Shapes are open,
+so a triple no constraint names still validates, but no form shows it, and
+neither the user nor the Assistant can enter it. This check closes that gap
+from both sides:
+
+  (a) Ontology-wide. Every property declared in persona.ttl, organization.ttl,
+      service.ttl, other/*.ttl and persona-ext/*.ttl, and every CCO/BFO
+      property persona.ttl profiles with p:usesCCOProperty, is a path in at
+      least one form shape — the shapes helpers/validate.py's SHAPE_TO_FILE
+      registry lists, which is also the Add Tool dialog's list — unless it is
+      on the EXEMPT list below.
+
+  (b) Per graph (a service member's own graph aside: the organization or
+      service identity it presents is written by the service, not typed by
+      the user). Every predicate a graph in example/pod-spaces/ uses is a path
+      reachable from that graph's own pod:shape, and every value of
+      "designated by" (cco:ont00001879) is of a designator class one of those
+      paths names — so an email address in a Contact Info graph needs an
+      email field, not merely some designated-by field. A designator's own
+      text value (cco:ont00001765) is what its field holds, so it is never
+      a field of its own.
+
+A shape's fields are found by walking sh:property, sh:node,
+sh:qualifiedValueShape, sh:and/sh:or/sh:xone, and, for an sh:class value, the
+shapes whose sh:targetClass is that class (a designator's own text-value
+shape, say). The walk never follows sh:class into a shape targeting a whole
+party (p:Person, CCO Person, o:Organization): the general Person shape in
+shacl/persona-shacl.ttl validates every graph but is not a form.
+
+Usage (from the repo root):
+    python3 helpers/form-coverage.py
+Exit: 0 when both halves pass, 1 otherwise.
+"""
+import glob
+import os
+import re
+import sys
+
+import rdflib
+import rdflib.collection
+import yaml
+from rdflib.namespace import OWL, RDF, RDFS, SH
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, "helpers"))
+
+from databook_graphs import PREFIXES  # noqa: E402
+from validate import SHAPE_NS, SHAPE_TO_FILE  # noqa: E402
+
+P = rdflib.Namespace("http://mee.foundation/ontologies/persona#")
+CCO = rdflib.Namespace("https://w3id.org/cco-domains/cco/")
+DESIGNATED_BY = CCO.ont00001879
+
+# Classes naming a whole party: the walk never follows sh:class into a shape
+# targeting one of these, since such a shape is the party's general shape,
+# not a field of the form that names the party.
+PARTY_CLASSES = {
+    P.Person,
+    CCO.ont00001262,
+    rdflib.URIRef("http://mee.foundation/ontologies/organization#Organization"),
+}
+
+# Properties no form needs a field for, because the user never types them.
+CONTACT_INFO = rdflib.URIRef("http://mee.foundation/ontologies/persona/shapes#ContactInfoShape")
+ORG = rdflib.URIRef("http://mee.foundation/ontologies/organization#Organization")
+SERVICE_NS = "http://mee.foundation/ontologies/service#"
+EXEMPT_NAMESPACES = {
+    # File metadata: the app writes it when a file is kept.
+    "http://mee.foundation/ontologies/sources#",
+    # Member identity of a service: written by the joining service, or by the
+    # app when the user sets up their Assistant.
+    "http://mee.foundation/ontologies/service#",
+}
+EXEMPT = {
+    RDF.type, RDFS.label, RDFS.comment,
+    # Topic links: written with a form whose topic is the user's own thing,
+    # tying that topic to :Self.
+    P.hasVehicle, P.hasPet, P.hasIdentityDocument, P.hasBankAccount,
+    P.hasMarriage,
+    CCO.ent00000045,  # holds user account
+    CCO.ent00000073,  # has payment card
+    # The value slot of a designator field: a designator's own text is what
+    # the field holds, not a field of its own.
+    CCO.ont00001765,  # has text value
+    CCO.ont00001769,  # has decimal value
+    CCO.ont00001863,  # uses measurement unit
+    # A file represents the paper or card it is a scan or photo of: written
+    # when the file is kept, with the rest of its sources: metadata.
+    CCO.ont00001938,  # represents
+    # Reference data: a model's make, in the vendored vehicle model subset.
+    rdflib.URIRef("http://mee.foundation/ontologies/vehicles#modelMake"),
+}
+# Documentation annotation properties (CLAUDE.md's README Coverage
+# exceptions): infrastructure for self-documenting the ontology.
+DOC_ANNOTATIONS = {
+    P.usesRequiredClass, P.usesOptionalClass, P.usesCCOClass,
+    P.usesCCOProperty, P.usagePattern, P.usesChEBIClass, P.usesDrOnClass,
+}
+
+ONTOLOGY_FILES = (["persona.ttl", "organization.ttl", "service.ttl"]
+                  + sorted(glob.glob("other/*.ttl"))
+                  + sorted(glob.glob("persona-ext/*.ttl")))
+
+
+def exempt(p):
+    return p in EXEMPT or any(str(p).startswith(ns) for ns in EXEMPT_NAMESPACES)
+
+
+def load_shapes():
+    g = rdflib.Graph()
+    for f in glob.glob("**/shacl/*.ttl", recursive=True):
+        if "under-development" in f.split(os.sep):
+            continue
+        g.parse(f)
+    return g
+
+
+class Fields:
+    """The fields reachable from one form shape: each path, and for each the
+    classes its values are constrained to (empty = unconstrained)."""
+
+    def __init__(self, shapes, by_target):
+        self.shapes = shapes
+        self.by_target = by_target
+        self.paths = {}
+
+    def add_path(self, path, classes):
+        sh = self.shapes
+        if isinstance(path, rdflib.URIRef):
+            self.paths.setdefault(path, set()).update(classes)
+            return
+        inv = sh.value(path, SH.inversePath)
+        if inv is not None:
+            self.add_path(inv, classes)
+            return
+        if (path, RDF.first, None) in sh:
+            for step in rdflib.collection.Collection(sh, path):
+                self.add_path(step, classes)
+
+    def classes_of(self, node):
+        sh = self.shapes
+        out = set()
+        for n in [node] + list(sh.objects(node, SH.qualifiedValueShape)) \
+                + list(sh.objects(node, SH.node)):
+            out |= set(sh.objects(n, SH["class"]))
+            for k in (SH["or"], SH["xone"]):
+                for lst in sh.objects(n, k):
+                    for alt in rdflib.collection.Collection(sh, lst):
+                        out |= set(sh.objects(alt, SH["class"]))
+        return out
+
+    def walk(self, node, seen=None):
+        seen = set() if seen is None else seen
+        if node in seen:
+            return self
+        seen.add(node)
+        sh = self.shapes
+        for path in sh.objects(node, SH.path):
+            self.add_path(path, self.classes_of(node))
+        for k in (SH.property, SH.node, SH.qualifiedValueShape):
+            for m in sh.objects(node, k):
+                self.walk(m, seen)
+        for k in (SH["and"], SH["or"], SH["xone"]):
+            for lst in sh.objects(node, k):
+                for m in rdflib.collection.Collection(sh, lst):
+                    self.walk(m, seen)
+        for c in sh.objects(node, SH["class"]):
+            if c in PARTY_CLASSES:
+                continue
+            for target in self.by_target.get(c, ()):
+                self.walk(target, seen)
+        return self
+
+
+def shape_iri(curie):
+    prefix, local = curie.split(":", 1)
+    return rdflib.URIRef(PREFIXES[prefix] + local)
+
+
+def form_shapes():
+    return [rdflib.URIRef(SHAPE_NS[f] + local) for local, f in SHAPE_TO_FILE.items()]
+
+
+def ontology_universe():
+    universe = {}
+    for f in ONTOLOGY_FILES:
+        g = rdflib.Graph()
+        g.parse(f)
+        for t in (OWL.ObjectProperty, OWL.DatatypeProperty,
+                  OWL.AnnotationProperty, RDF.Property):
+            for s in g.subjects(RDF.type, t):
+                if isinstance(s, rdflib.URIRef) and s not in DOC_ANNOTATIONS:
+                    universe.setdefault(s, f)
+        for o in g.objects(None, P.usesCCOProperty):
+            universe.setdefault(o, f + " (profiled)")
+    return universe
+
+
+def graph_entries(fm):
+    """(entry, is_member) for every graph of a pod."""
+    tpod = fm.get("tpod", {})
+    member = tpod.get("member") or []
+    entries = [(e, True) for e in (member if isinstance(member, list) else [member])]
+    for tool in tpod.get("tool") or []:
+        entries += [(e, False) for e in tool.get("graph") or []]
+    return entries
+
+
+def presented_identity(g):
+    """Nodes typed as an organization or a service: in a member graph, the
+    identity a joining service presents, written by that service."""
+    return {s for s, t in g.subject_objects(RDF.type)
+            if t == ORG or str(t).startswith(SERVICE_NS)}
+
+
+def main():
+    shapes = load_shapes()
+    by_target = {}
+    for s, c in shapes.subject_objects(SH.targetClass):
+        by_target.setdefault(c, []).append(s)
+    field_cache = {}
+
+    def fields_for(shape):
+        if shape not in field_cache:
+            field_cache[shape] = Fields(shapes, by_target).walk(shape).paths
+        return field_cache[shape]
+
+    failures = 0
+
+    # (a) ontology-wide
+    covered = set()
+    for s in form_shapes():
+        covered |= set(fields_for(s))
+    universe = ontology_universe()
+    missing = sorted((f, p) for p, f in universe.items()
+                     if p not in covered and not exempt(p))
+    print(f"TTL-10a: {len(universe)} properties, {len(form_shapes())} form shapes")
+    for f, p in missing:
+        print(f"  FAIL  {p}  ({f}) is a field of no form")
+        failures += 1
+
+    # (b) per graph
+    checked = 0
+    for path in sorted(glob.glob("example/pod-spaces/**/*.databook.md", recursive=True)):
+        if "under-development" in path.split(os.sep):
+            continue
+        text = open(path, encoding="utf-8").read()
+        fm = yaml.safe_load(text.split("---\n")[1])
+        for entry, is_member in graph_entries(fm):
+            shape = entry.get("shape")
+            if not shape:
+                continue
+            gid = entry["id"]
+            m = re.search(r"databook:graph: " + re.escape(gid) + r"#graph -->\n(.*?)```",
+                          text, re.S)
+            if not m:
+                continue
+            g = rdflib.Graph()
+            g.parse(data=re.sub(r"<!--.*?-->", "", m.group(1)), format="turtle")
+            allowed = {}
+            for one in (shape if isinstance(shape, list) else [shape]):
+                for p, cs in fields_for(shape_iri(one)).items():
+                    allowed.setdefault(p, set()).update(cs)
+            checked += 1
+            name = f"{os.path.relpath(path, 'example/pod-spaces')} {gid.rsplit('/', 1)[-1]}"
+            # A service member's graph is the identity it presents (its
+            # organization's name, website and notes): the service writes
+            # it, so no form of the user's needs fields for it.
+            skip = presented_identity(g) if is_member else set()
+            used = {p for s_, p in g.subject_predicates() if s_ not in skip}
+            # The link from the form's topic to the node a shape targets
+            # (:Self designated-by the SSN an SSN form holds) is the form
+            # itself, not a field of it.
+            anchors = set()
+            for one in (shape if isinstance(shape, list) else [shape]):
+                for c in shapes.objects(shape_iri(one), SH.targetClass):
+                    if c not in PARTY_CLASSES:
+                        anchors |= set(g.subjects(RDF.type, c))
+            used -= {p for s_, p, o in g if o in anchors and s_ not in anchors}
+            # A person a field links to (a care summary's patient and
+            # physician) is shown on the form as that person's card, with
+            # the Contact Info fields; a copy of their name or a note about
+            # them is a field of that card.
+            card = fields_for(CONTACT_INFO)
+            linked = {o for o in g.objects() if (o, RDF.type, P.Person) in g
+                      and any(True for _ in g.subjects(None, o))}
+            used -= {p for s_, p in g.subject_predicates()
+                     if s_ in linked and p in card}
+            for p in sorted(used - set(allowed)):
+                if not exempt(p):
+                    print(f"  FAIL  {name}: {g.qname(p)} is no field of {shape}")
+                    failures += 1
+            # A designator node may also be reached through another field
+            # (a passport number the document is carrier of), or be the node
+            # the form itself targets (an SSN), so any class this shape
+            # names will do; a linked person's may be any of their card's.
+            own = set().union(*allowed.values()) if allowed else set()
+            for one in (shape if isinstance(shape, list) else [shape]):
+                own |= set(shapes.objects(shape_iri(one), SH.targetClass))
+            on_card = own | set().union(*card.values())
+            for subj, o in sorted(g.subject_objects(DESIGNATED_BY)):
+                types = set(g.objects(o, RDF.type))
+                if types and not types & (on_card if subj in linked else own):
+                    labels = ", ".join(g.qname(t) for t in sorted(types))
+                    print(f"  FAIL  {name}: designated-by value of type {labels} "
+                          f"is no field of {shape}")
+                    failures += 1
+    print(f"TTL-10b: {checked} graphs checked")
+    print("PASS" if not failures else f"{failures} failure(s)")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

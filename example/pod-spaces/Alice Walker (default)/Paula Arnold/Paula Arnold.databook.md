@@ -2,7 +2,7 @@
 id: http://www.example.org/tpod/pods/pod-19
 title: "Paula Arnold"
 type: pod-databook
-version: 1.8.0
+version: 1.9.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Paula Arnold" pod (category tag: podcat:ImmediateFamily; user tag: "Acme"). Paula is Alice's mother and also her Acme colleague. The pod sits in Alice's default pod space, so its tags must fall under podcat:Person, and the Acme connection is carried by the user tag and by graph 06 rather than by a podcat:Employees tag. Alice also keeps a separate pod space for Paula, which holds pods about Paula's own life. Alice has not shared the pod with Paula, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Paula is held by a form tool she added by hand, whose topic is :Paula_Arnold.
@@ -35,7 +35,7 @@ tpod:
 
 #### Overview
 
-This graph captures Alice's record of Paula Arnold, her Acme colleague and her mother. Alice has not shared the pod with Paula, so Paula is not one of its members: Alice added this graph in a form tool she added herself, choosing the Contact Info template (`pshapes:ContactInfoShape`), since neither of this pod's category tags has a template that declares a tool. Paula is therefore the pod's derived subject rather than a member. The graph satisfies `ContactInfoShape`'s required GivenName alongside her existing `rdfs:label`. Alice is the claimant.
+This graph captures Alice's record of Paula Arnold, her Acme colleague and her mother. Alice has not shared the pod with Paula, so Paula is not one of its members: Alice added this graph in a form tool she added herself, choosing the Contact Info template (`pshapes:ContactInfoShape`), since neither of this pod's category tags has a template that declares a tool. Paula is therefore the pod's derived subject rather than a member. The graph satisfies `ContactInfoShape`'s required GivenName alongside her existing `rdfs:label`, and its OrganizationName "Acme" is what a search for the people Alice works with at Acme finds. Alice is the claimant.
 
 #### Graph
 
@@ -59,6 +59,10 @@ This graph captures Alice's record of Paula Arnold, her Acme colleague and her m
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName (ContactInfoShape)
         rdf:type cco:ent00000002 ;
         <https://w3id.org/cco-domains/cco/ont00001765> "Paula"
+    ] ,
+    [  # designated by → OrganizationName (ContactInfoShape)
+        rdf:type cco:ent00000047 ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Acme"
     ] ;
 
     cco:ont00001786 :Self .  # is mother of

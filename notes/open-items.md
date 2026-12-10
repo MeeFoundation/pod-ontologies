@@ -171,6 +171,8 @@ Apple HealthKit or Android Health Connect would be a per-member `pod:Connector`,
 
 FHIR RDF is not used as a vocabulary, but provider services and health stores deliver FHIR resources. To decide: the mapping from the common resources (`MedicationStatement`, `AllergyIntolerance`, `Condition`, `Immunization`, `Coverage`, `Observation`) to Elepod terms (the record classes in `other/medical.ttl`: `med:MedicationList`, `med:MedicalHistory`, `med:InsurancePolicy`, `med:Appointment`), and whether the original resource is kept as an unaltered `sources:SourceItem` file that is the structured record's authoritative source, as a verifiable credential is.
 
+The approach under consideration ([2026-12-10-fhir-bridge-approach.md](2026-12-10-fhir-bridge-approach.md)): FHIR stays a transport format, never aligned by `owl:equivalentClass`; the mapping is written as declarative rules shared by every provider service and health-store connector; each mapped record must conform to its `medshapes:` shape before it is written, recording a `sources:Extraction` with method `parser`; and FHIR's own provenance fields map onto `pod:claimant` (who asserts the record) and `sources:Extraction` (when and how it was read), not onto CCO processes. Also to decide: the rule language (RML over FHIR JSON, or SPARQL `CONSTRUCT` over FHIR JSON-LD), an engine light enough to run on a phone, and whether the same rules run in reverse to export records back to an EHR.
+
 ### 4. Which bytes each device keeps
 
 Medical imaging runs to tens or hundreds of megabytes a year, where a lifetime of structured clinical data is a few megabytes ([2026-12-10-medical-records.md](2026-12-10-medical-records.md#storage-management)). A phone could keep every graph but fetch large files' bytes on demand by `sources:contentHash`, while a desktop keeps everything. To decide: the default policy (size threshold, media types, per-pod overrides), where a device fetches bytes from (the member's own devices, their backup service, other members over the PDN), how the Files area shows an item whose bytes are not on this device, and where storage.md and app-behavior.md should state it.
@@ -178,3 +180,7 @@ Medical imaging runs to tens or hundreds of megabytes a year, where a lifetime o
 ### 5. Medical imaging as a source kind
 
 A DICOM study is a series of many images with media type `application/dicom`, so it fits neither `sources:Image` (`image/*`) nor `sources:Document`. To decide: whether `other/sources.ttl` gains a kind for it (one item per study, or per series), and how the radiologist's report, which is structured clinical data, relates to the study it describes.
+
+### 6. Structured conditions and allergies
+
+`med:condition` and `med:allergy` are free text, while medications are structured. To decide: whether they gain structure, and from what vocabulary. The candidate is [OGMS](http://obofoundry.org/ontology/ogms.html) (the Ontology for General Medical Science), built on BFO like DrOn, vendored as a small upper subset the way `project_files/dron-upper.ttl` is, with codes such as SNOMED CT cited rather than imported. A structured entry would remain a claim on a record (`med:MedicalHistory`), not a disease asserted to inhere in the patient.

@@ -73,6 +73,8 @@ FHIR's general shapes served only as informal inspiration: `Quantity` (value plu
 
 **FHIR is not used anywhere in Elepod today, but it almost certainly will be if Elepod starts exchanging records with external electronic health record (EHR) systems.** FHIR is how those systems expose a patient's records: through patient-access APIs, patient portals, and the clinical records in platform health stores. So whatever connects Elepod to them, a provider service or a health-store connector, will have to read FHIR and map it onto Elepod's terms, and possibly write Elepod's records back out as FHIR. The decision above is about Elepod's own representation: a pod's graphs state claims in BFO/CCO-aligned terms and never in FHIR RDF. It does not rule out FHIR at the boundary. The record classes in `other/medical.ttl` are what that mapping targets. How the bridge is drawn is open item 3.
 
+The approach under consideration ([2026-12-10-fhir-bridge-approach.md](2026-12-10-fhir-bridge-approach.md)) keeps FHIR at the boundary: declarative mapping rules turn each resource into a `med:` record, the record must conform to its shape before it is written, and the original bundle is kept as an unaltered source file that is the record's authoritative source. It maps onto claim records rather than shredding each resource into a disease, a diagnosis and an observation event, because an Elepod graph states its claimant's claims, and who asserted a record and when are already carried by `pod:claimant` and `sources:Extraction`.
+
 ### SHACL: how a medical form reaches a pod
 
 Every medical form is a `pod:Form` declared by a template pod in `pod-category-templates.ttl`. A member gains it by Lazy Instantiation when they tag a pod with that category.
@@ -218,3 +220,4 @@ Recorded in [open-items.md](open-items.md#medical-records):
 3. Importing FHIR.
 4. Which bytes each device keeps.
 5. Medical imaging as a source kind.
+6. Structured conditions and allergies.

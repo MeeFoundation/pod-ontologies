@@ -1,0 +1,20 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Pebbles_Flintstone\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n94545a1970e2[":Fred_Flintstone\n(Person)"]:::person
+    n3a76dded5bda[":Pebbles_Flintstone\n(Person)"]:::person
+    n6fb058fd7361("Pebbles"):::lit
+    n5d354c5887e8("Flintstone"):::lit
+
+    n3a76dded5bda -->|"GivenName"| n6fb058fd7361
+    n3a76dded5bda -->|"FamilyName"| n5d354c5887e8
+    n3a76dded5bda -->|"ont00001858"| n94545a1970e2

@@ -59,7 +59,7 @@ These read a **PNG**: either its pixels, or the drawing itself compared by eye a
 
 A pod box never names its pod space. In an all-spaces view the space is shown by the space panel the box is drawn inside (PNG-1i), since from the UI's point of view the pod is *in* the space, not labeled with it.
 
-The display-only elements are an italic two-line **view header** at the top left (`Pod space: <space name>`, then `View tags: #<tag>`), grey **space panels** in an all-spaces view, and green **group headers** (PNG-1i). Where a diagram and the DataBooks disagree, the DataBooks are authoritative: fix the diagram, unless the data is actually wrong. After any change to `example/pod-spaces/` DataBooks or to the 13 diagrams, verify all of the following:
+The display-only elements are an italic two-line **view header** at the top left (`Pod space: <space name>`, then `View tags: #<tag>`), grey **space panels** in an all-spaces view, and green **group headers** (PNG-1i). A diagram may also draw a **relationship arrow**: a thin grey curved arrow between two graph shapes, labeled with the reading of the property it stands for (`friends-others.png`'s "daughter of" from Pebbles Flintstone's [117] to Fred Flintstone's [31]). It stands for one triple and must be traceable to it: the arrow starts at the shape of the graph whose content asserts the triple, and ends at a shape of a graph, in another pod, whose `pod:subject` or whose tool's `pod:formTopic` is the triple's object (here graph 117's `:Pebbles_Flintstone cco:ont00001858 :Fred_Flintstone`, ending at graph 31, whose subject is `:Fred_Flintstone`). Like a group header it is not a pod, and it is the diagram's picture of what the app shows as a [party link](app-behavior.md#party-links). Where a diagram and the DataBooks disagree, the DataBooks are authoritative: fix the diagram, unless the data is actually wrong. After any change to `example/pod-spaces/` DataBooks or to the 13 diagrams, verify all of the following:
 
 - **PNG-1a — Every pod box has a pod DataBook**: Every pod box shown in any of the 13 diagrams must have a corresponding pod in `example/pod-spaces/` whose pod-databook's `title:` equals the box's name line verbatim. A green group header, a space panel or the view header is not a pod box and has no DataBook. Report any pod box with no DataBook rather than creating a pod to match it. PNG-10's `DIAGRAM` table records which pods each diagram draws, and its script reports any pod drawn in none, except those its `UNDRAWN_OK` set names: the *Things* pod (pod-11), which no view of Alice's needs, its graph 22 being documented in example.md instead.
 
@@ -409,7 +409,7 @@ DIAGRAM = {
     'medical':     ['Jane Starostina', 'Marcus Bell', 'Ruth Alvarez'],
     'travel':      ['Hilton', 'Kyoto Trip 2027'],
     'work':        ['Acme', 'Alice Walker', 'Paula Arnold'],
-    'friends-others': ['Bob Johnson', 'Fred Flintstone'],
+    'friends-others': ['Bob Johnson', 'Fred Flintstone', 'Pebbles Flintstone'],
     'sophia':      ['Jane Starostina', 'Appointment', "Sophia's Health", 'Sophia Walker'],
 }
 SPLIT = {}                                    # pod sets drawn across more than one diagram

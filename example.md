@@ -15,7 +15,7 @@ Alice keeps nine persistent views. A view is scoped to all spaces unless she nar
 | View | Query | Pods it gathers |
 |---|---|---|
 | Family | category tag `podcat:Family` | Sophia Walker and Paula Arnold (via `podcat:ImmediateFamily`) and Ginger (via `podcat:Pets`) |
-| Friends & Others | category tag `podcat:Others` | Bob Johnson and Fred Flintstone |
+| Friends & Others | category tag `podcat:Others` | Bob Johnson, Fred Flintstone and Pebbles Flintstone |
 | Government | category tag `podcat:Government` | Passport and SSN (via `podcat:Federal`), Birth Certificate, Drivers License and Marriage License (via `podcat:State`) |
 | Companies | category tag `podcat:Companies` | Google, ATT, Arca and Facenook directly, and PRIVO via `podcat:IdVerification` |
 | Vehicles | category tag `podcat:Vehicles`, all spaces | RAV4, and Honda in her space for Paula |
@@ -72,11 +72,11 @@ Two of Alice's views show why spaces are needed: in each, a category tag says wh
 
 Every one of Alice's pods is placed by README's [test](README.md#placing-pods-in-spaces) and [rules](README.md#the-placement-rules): a pod belongs in the space of the party whose life it is part of, and its category tag says whose. Reading each tag with a space's subject in front of it settles where the pod goes:
 
-- **Relationship pods stay in her default space.** *Sophia Walker* and *Paula Arnold* are Alice's Immediate Family, *Ginger* her Pets and *Acme* her Work, so all four sit in her default space even though Alice also keeps a space for each of those parties. So do *Bob Johnson* and *Fred Flintstone*, tagged Others.
+- **Relationship pods stay in her default space.** *Sophia Walker* and *Paula Arnold* are Alice's Immediate Family, *Ginger* her Pets and *Acme* her Work, so all four sit in her default space even though Alice also keeps a space for each of those parties. So do *Bob Johnson*, *Fred Flintstone* and *Pebbles Flintstone*, tagged Others.
 - **Pods about another party's own life go in that party's space.** *Sophia's Health* is Sophia's Health & Wellness, *Jane Starostina* her Primary Care Physician and *Appointment* her Medical Appointment. *Honda* is Paula's Vehicles and *Ruth Alvarez* her Primary Care Physician. *Medical* and *Untitled-1* are Ginger's medical care and her care & feeding. Were Alice to record Sophia's Social Security number, it would join Sophia's pods, tagged `podcat:SSN` (see [Taking Care of Sophia](#taking-care-of-sophia)).
 - **Who a pod is about does not decide.** *Sophia Walker* and *Sophia's Health* both have Sophia as their form topic, yet sit in different spaces. *Marcus Bell* is about Marcus but is Alice's own Primary Care Physician, so it sits in her default space. And Alice's *Alice Walker* pod, about nobody but herself, is one of Acme's Employees, so it sits in Acme's space.
-- **Spaces only for lives Alice helps run.** She has spaces for her daughter, her mother, her cat and her employer, the four parties whose own affairs she keeps pods about. Bob and Fred have relationship pods and no space, and need none.
-- **No untagged pods.** Every one of Alice's thirty-four pods carries a category tag, so the rule's case for an untagged pod never arises.
+- **Spaces only for lives Alice helps run.** She has spaces for her daughter, her mother, her cat and her employer, the four parties whose own affairs she keeps pods about. Bob, Fred and Pebbles have relationship pods and no space, and need none: that Pebbles is Fred's daughter is no reason for a space for Fred.
+- **No untagged pods.** Every one of Alice's thirty-five pods carries a category tag, so the rule's case for an untagged pod never arises.
 
 Run through README's [Placement Rules](README.md#the-placement-rules), the pods whose placement the possessive reading alone does not settle — those with more than one party, and those whose matter is a thing rather than a person — come out as follows. Alice is M throughout; "parties" and the "step" in the Matter column are as the Placement Rules define them.
 
@@ -102,9 +102,9 @@ The rule places pods, not claims, and Alice uses that latitude once: Paula is al
 
 ## Alice's Pods and Spaces
 
-Alice holds thirty-four pods in all. Every one carries one category tag, and each sits in one of her pod spaces (see [Pod Spaces](#pod-spaces)). The sections below walk through them one group at a time; [Pods Mentioned](#pods-mentioned) lists them all.
+Alice holds thirty-five pods in all. Every one carries one category tag, and each sits in one of her pod spaces (see [Pod Spaces](#pod-spaces)). The sections below walk through them one group at a time; [Pods Mentioned](#pods-mentioned) lists them all.
 
-### Bob and Fred
+### Bob, Fred and Pebbles
 
 Alice knows two people, Bob and Fred. She has created a two-member pod for each, tagged `podcat:Others`, sharing one with Bob and the other with Fred. Both turn up in her Friends & Others view; neither turns up in her Family view, since `podcat:Others` sits beside `podcat:Family`, not beneath it.
 
@@ -112,7 +112,9 @@ In her shared [*Bob Johnson*](<example/pod-spaces/Alice Walker (default)/Bob Joh
 
 In her [*Fred Flintstone*](<example/pod-spaces/Alice Walker (default)/Fred Flintstone/Fred Flintstone.databook.md>) pod, Alice's member entry ([graph 29](<example/pod-spaces/Alice Walker (default)/Fred Flintstone/Fred Flintstone.databook.md#graph-29>)) carries her social network with Fred, and Fred has claimed his own persona ([graph 31](<example/pod-spaces/Alice Walker (default)/Fred Flintstone/Fred Flintstone.databook.md#graph-31>)). The pod also holds both kinds of file as placeholders: `file 1.md` and `file 2.md`, `sources:Document` individuals asserted in Alice's graph, so Alice claims them and they travel with that graph; and `attachment 1.md` and `attachment 2.md`, attachments that no graph claims and that every member of the pod receives.
 
-Both are bare two-member pods, so each pod's name is its member's own rather than shared. Alice named the first "Bob Johnson" on her side, but when she shared it Bob's app did not copy that name — it is Alice's name for *him*. It took the given name from Alice's own member graph ([graph 12](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md#graph-12>)) and named the pod "Alice" on Bob's side, and either of them may rename their own copy without touching the other's (see app-behavior.md's [Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing)).
+In her [*Pebbles Flintstone*](<example/pod-spaces/Alice Walker (default)/Pebbles Flintstone/Pebbles Flintstone.databook.md>) pod, Alice keeps her own relationship with Fred's daughter Pebbles, whom she knows through Fred. Pebbles is Fred's family, not Alice's, so the pod is tagged `podcat:Others` like his, never from Family, and it sits beside Fred's pod in her default space rather than beneath it: pods do not nest. The tag says only that Pebbles is one of Alice's Friends & Others. That she is Fred's daughter is recorded in the pod's content (see README's [What categories don't do](README.md#pod-categories)): Pebbles has no instance of the app and is not a member, so Alice added a Contact Info form by hand ([graph 117](<example/pod-spaces/Alice Walker (default)/Pebbles Flintstone/Pebbles Flintstone.databook.md#graph-117>)), whose topic is `:Pebbles_Flintstone` and which carries `:Pebbles_Flintstone` *is daughter of* `:Fred_Flintstone` (`cco:ont00001858`). Its one member entry ([graph 116](<example/pod-spaces/Alice Walker (default)/Pebbles Flintstone/Pebbles Flintstone.databook.md#graph-116>)) carries Alice's given name and her social network with Pebbles, the record of Alice's own relationship with her. Because `:Fred_Flintstone` is the derived subject of the Fred Flintstone pod, the app shows a [party link](app-behavior.md#party-links) on each pod to the other, "Open pod: Fred Flintstone" and "Open pod: Pebbles Flintstone". Fred needs no space for this: a space is for a life Alice helps run, and Pebbles is part of hers as a friend.
+
+Bob's and Fred's are bare two-member pods, so each pod's name is its member's own rather than shared. Alice named the first "Bob Johnson" on her side, but when she shared it Bob's app did not copy that name — it is Alice's name for *him*. It took the given name from Alice's own member graph ([graph 12](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md#graph-12>)) and named the pod "Alice" on Bob's side, and either of them may rename their own copy without touching the other's (see app-behavior.md's [Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing)).
 
 Alice syncs both pods with her Apple Contacts address book through a `pod:Contacts` connector on her own copy of each, and Bob and Fred sit in her Apple Contacts group "Christmas List". Each pod therefore carries a hidden module tag in namespace `foundation.mee.applecontacts`, key `group`, value `Christmas List`, which is how the connector can carry a later edit back to the right group (see app-behavior.md's [Apple Contacts](app-behavior.md#apple-contacts)). Neither the tag nor the connector reaches Bob or Fred.
 
@@ -309,12 +311,13 @@ The pod carries no user tag, and needs none: `sa:loyaltyProgramID` in its own to
 
 ## Pods Mentioned
 
-A summary of all thirty-four pods under `example/pod-spaces/`, grouped by the subsection that describes each. User tags and pod spaces are Alice's own and secret to her; a pod with no space noted sits in her default space.
+A summary of all thirty-five pods under `example/pod-spaces/`, grouped by the subsection that describes each. User tags and pod spaces are Alice's own and secret to her; a pod with no space noted sits in her default space.
 
 | Subsection | Name | Pod DataBook | Subject(s) | Category Tag | Space | User Tags | Graphs |
 |---|---|---|---|---|---|---|---|
-| Bob and Fred | Bob Johnson | [Bob Johnson.databook.md](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md>) {16} | Self, Bob Johnson | `podcat:Others` | — | — | 2, 4, 8, 12 |
-| Bob and Fred | Fred Flintstone | [Fred Flintstone.databook.md](<example/pod-spaces/Alice Walker (default)/Fred Flintstone/Fred Flintstone.databook.md>) {17} | Self, Fred Flintstone | `podcat:Others` | — | — | 29, 31 |
+| Bob, Fred and Pebbles | Bob Johnson | [Bob Johnson.databook.md](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md>) {16} | Self, Bob Johnson | `podcat:Others` | — | — | 2, 4, 8, 12 |
+| Bob, Fred and Pebbles | Fred Flintstone | [Fred Flintstone.databook.md](<example/pod-spaces/Alice Walker (default)/Fred Flintstone/Fred Flintstone.databook.md>) {17} | Self, Fred Flintstone | `podcat:Others` | — | — | 29, 31 |
+| Bob, Fred and Pebbles | Pebbles Flintstone | [Pebbles Flintstone.databook.md](<example/pod-spaces/Alice Walker (default)/Pebbles Flintstone/Pebbles Flintstone.databook.md>) {59} | Pebbles Flintstone | `podcat:Others` | — | — | 116, 117 |
 | Taking Care of Sophia | Sophia Walker | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>) {12} | Sophia Walker | `podcat:ImmediateFamily` | — | "Sophia" | 5, 7, 21 |
 | Taking Care of Sophia | Sophia's Health | [Sophia's Health.databook.md](<example/pod-spaces/Sophia Walker/Sophia's Health/Sophia's Health.databook.md>) {13} | Sophia Walker | `podcat:HealthWellness` | Sophia Walker | "Sophia" | 17, 35 |
 | Taking Care of Sophia | Jane Starostina | [Jane Starostina.databook.md](<example/pod-spaces/Sophia Walker/Jane Starostina/Jane Starostina.databook.md>) {14} | Jane Starostina | `podcat:PrimaryCarePhysician` | Sophia Walker | "Sophia" | 25, 34 |
@@ -394,6 +397,7 @@ The graphs in the table below are *about* Alice and claimed *by* Alice. The "Pod
 | 109 | [Marcus Bell.databook.md](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md#graph-109>) {56} | `podcat:PrimaryCarePhysician` | The Marcus Bell pod's required `member` entry — Alice's given-name stub | [view](example/graphs/images/graph-109.png) |
 | 111 | [Ruth Alvarez.databook.md](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md#graph-111>) {57} | `podcat:PrimaryCarePhysician` | The Ruth Alvarez pod's required `member` entry — Alice's given-name stub | [view](example/graphs/images/graph-111.png) |
 | 114 | [Marriage License.databook.md](<example/pod-spaces/Alice Walker (default)/Marriage License/Marriage License.databook.md#graph-114>) {58} | `podcat:MarriageLicense` | The Marriage License pod's required `member` entry — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) | [view](example/graphs/images/graph-114.png) |
+| 116 | [Pebbles Flintstone.databook.md](<example/pod-spaces/Alice Walker (default)/Pebbles Flintstone/Pebbles Flintstone.databook.md#graph-116>) {59} | `podcat:Others` | The Pebbles Flintstone pod's required `member` entry — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) and her social network with Pebbles as member | [view](example/graphs/images/graph-116.png) |
 
 The following table lists graphs that are *about* Alice but claimed by others.
 
@@ -447,6 +451,7 @@ The following table lists graphs about anyone or anything else in Alice's pods: 
 | 112 | [Ruth Alvarez.databook.md](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md#graph-112>) {57} | `podcat:PrimaryCarePhysician` | Alice's record of Dr. Ruth Alvarez, her mother Paula's primary care physician — name and specialty (Geriatrics); the pod's form-tool graph, in her space for Paula | [view](example/graphs/images/graph-112.png) |
 | 113 | [Paradise.databook.md](<example/pod-spaces/Alice Walker (default)/Paradise/Paradise.databook.md#graph-113>) {8} | `podcat:Home` | Alice's basic claim about her PG&E utility account — service name, username, service URI, and password, typed `sa:ServiceAccount`; the pod's second form tool, added by hand beside the Residence form `podcat:Home` declares, its `formTopic: ":Alice_PGE_Account"` joining `:Self` in the pod's derived subject | [view](example/graphs/images/graph-113.png) |
 | 115 | [Marriage License.databook.md](<example/pod-spaces/Alice Walker (default)/Marriage License/Marriage License.databook.md#graph-115>) {58} | `podcat:MarriageLicense` | Alice and Dave's Texas marriage record — issuing state and county, license number and dates, marriage date, ceremony location, officiant, witnesses (as `mention:PersonMention` nodes, the witnesses linked to `:Paula_Arnold` and `:Bob_Johnson`), recorded date and certificate number, a `marriages:MarriageParty` per spouse; typed `marriages:MarriageRecord`. The certified paper copy carries the record, is its authoritative source, and is located in Alice's vault in the attic of her home, and the file `marriage-certificate.pdf`, a scan, represents it; the pod's form-tool graph, `formTopic: ":Alice_Dave_Marriage"` | [view](example/graphs/images/graph-115.png) |
+| 117 | [Pebbles Flintstone.databook.md](<example/pod-spaces/Alice Walker (default)/Pebbles Flintstone/Pebbles Flintstone.databook.md#graph-117>) {59} | `podcat:Others` | Alice's record of Pebbles Flintstone, her friend Fred's daughter — given and family name, and `cco:ont00001858` (*is daughter of*) `:Fred_Flintstone`; the pod's form-tool graph, added by hand, `formTopic: ":Pebbles_Flintstone"` | [view](example/graphs/images/graph-117.png) |
 
 ## Diagrams
 

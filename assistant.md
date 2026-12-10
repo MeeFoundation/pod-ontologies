@@ -88,7 +88,7 @@ Each time the user sends a message in the Assistant chat, the Assistant responds
 
 A query, or a turn that proposes a plan, changes no pod.
 
-The Assistant never writes to a graph another party claims: like every write through the Pod Interface, its writes are scoped to its user's own claimant identity. Executing a confirmed plan applies its steps in the same way, each a write under the user's own rights, possibly across several pods as ACRs allow. Each revision is a delete-and-re-issue at the PDN layer, exactly as for the user's own edit (see [Tool & Member Info Permissions](app-behavior.md#tool--member-info-permissions) in app-behavior.md). Nothing in the pod records that a given revision came from the Assistant rather than from the user typing it — an accepted limitation, not a defect, since the claim is the user's either way; the user's own record of it is the activity log below.
+The Assistant never writes to a graph another party claims: like every write through the Pod Interface, its writes are scoped to its user's own claimant identity. Executing a confirmed plan applies its steps in the same way, each a write under the user's own rights, possibly across several pods as ACRs allow. Each revision is a delete-and-re-issue at the PDN layer, exactly as for the user's own edit (see [Tool & Member Form Permissions](app-behavior.md#tool--member-form-permissions) in app-behavior.md). Nothing in the pod records that a given revision came from the Assistant rather than from the user typing it — an accepted limitation, not a defect, since the claim is the user's either way; the user's own record of it is the activity log below.
 
 ### Undo and the Activity Log
 

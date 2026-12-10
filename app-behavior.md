@@ -2,7 +2,7 @@
 
 This file continues [README.md](README.md) and [example.md](example.md), which describe the Category, Pod, Graph, Persona, Organization, and Service ontologies and illustrate them with a worked example. This file documents how the app behaves *on top of* that data — pod lifecycle, storage, sharing, permissions, naming/renaming, what actions a user can take on a pod, what happens when a shared pod arrives somewhere new, and so on. The user's personal agent, the Assistant, is documented separately, in [assistant.md](assistant.md).
 
-Nothing in this file changes any `.ttl` file or DataBook triple — every rule here is app-level behavior, not an ontology rule. This file is also written at the **user level** throughout: it describes what a member can do and sees in the app, not how the PDN layer beneath implements it. The two can legitimately differ, and where they do this file follows the user's view — see [Tool & Member Info Permissions](#tool--member-info-permissions) for the case where they diverge most visibly.
+Nothing in this file changes any `.ttl` file or DataBook triple — every rule here is app-level behavior, not an ontology rule. This file is also written at the **user level** throughout: it describes what a member can do and sees in the app, not how the PDN layer beneath implements it. The two can legitimately differ, and where they do this file follows the user's view — see [Tool & Member Form Permissions](#tool--member-form-permissions) for the case where they diverge most visibly.
 
 ## Pod Storage
 
@@ -70,7 +70,7 @@ A pod can have just one member (the user) or several. We don't yet know how many
 
 Pod-level capabilities are governed by two independent axes: **ownership** (`pod:owner`, pod.ttl — owner vs. regular member) and **identity type** (human or service). A pod's creator (`pod:creator`) is always its initial, and until any promotion its sole, owner; any current owner may promote any other current regular member of `p:Person` identity — never an `s:Service`, which can never hold the owner role — to owner, at which point that member's capabilities change as shown below. Any current owner may likewise demote another owner back to regular-member status, so ownership is not permanent once granted — the one limit being that a pod always retains at least one owner, so the last remaining owner cannot be demoted. A single-member pod has only its creator, who is trivially its sole owner — the owner/regular-member distinction only becomes observable once a pod gains a second member. There is no separate guest tier — every member, of any identity type, has exactly the same access as any other member of the same ownership status.
 
-Capabilities are grouped by the surface they govern, one table each: the **pod container** itself, its **attachments**, its **files**, its **note**, each member's **meta note**, and its **tool & member info** (graph claims). A capability appears in exactly one table.
+Capabilities are grouped by the surface they govern, one table each: the **pod container** itself, its **attachments**, its **files**, its **note**, each member's **meta note**, and its **tools & member forms** (graph claims). A capability appears in exactly one table.
 
 Each table has three permission columns. A pod's members are only ever people or services; the first two columns split the people by ownership:
 
@@ -197,7 +197,7 @@ Each member has **one meta note per pod**, their own (see [Pod Contents](#pod-co
 - **Export own meta note as Markdown** — save a Markdown rendering of it outside the app, lossy in the same place the note's export is: a block link becomes its display text.
 - **Read another member's meta note** — no role may, owner included. Nothing about another member's meta note reaches anyone else's copy of the pod, not even whether it is empty.
 
-#### Tool & Member Info Permissions
+#### Tool & Member Form Permissions
 
 These govern the graph claims backing a pod's `pod:member` and tool content — what Vladimir and Sergey call a *claim*. Every row is scoped by claimant: a member's own claims are the ones they themselves claim. **A claim is editable, as the user experiences it.** A member who wants to correct their email address in a `pod:member` graph just edits the field, and the app presents that as an ordinary update — which is why the `Update own claim` row below reads `yes`.
 
@@ -280,6 +280,17 @@ When a pod is shared with someone, joining it — e.g. clicking an invite link, 
 No tag of any kind is shared pod content, so the incoming pod arrives carrying none of the sender's tags. What accompanies the invitation is the sender's **category tags, as suggestions**. Nothing about the sender's pod space is sent — not its name, root or subject — since which space a pod sits in, and what that space is called, is each member's own business. The joining member chooses which of their own spaces the pod goes in, the default space preselected (see [Pod Spaces](#pod-spaces) above). Each suggested category tag is offered only if it falls under the root of the space the member chose: the joining member sees each one and accepts it or not, and may add different category tags of their own. A suggested concept from a [category extension](README.md#category-extensions) the recipient's app does not have installed is offered as the core concept it maps to by `skos:broadMatch` instead, so the suggestion is still one the recipient's app understands. The sender's **user tags are never sent**, not even as suggestions — they are secret — and neither are their module tags (see [Tags](README.md#tags) in README.md). Accepting a suggested category tag behaves exactly like adding that tag by hand, [Lazy Instantiation](#lazy-instantiation) included, so it may give the pod a tool that every member then receives.
 
 Because a suggestion is offered only when it falls under the chosen space's root, a member who puts a pet's pod in their default space, rooted at `podcat:Person`, is not offered a suggested `podcat:PetMedications`; one who first creates a Pet-rooted space for the pet and chooses it is. A joining member may equally decline every suggestion and tag with words of their own only, leaving the pod Custom on their side. For a worked join, see example.md's [Caring for Ginger](example.md#caring-for-ginger); its [Three Ways to Tag](example.md#three-ways-to-tag) has one member of each kind.
+
+#### When a Form's Topic Joins
+
+A pod about a person who is not one of its members holds the members' claims about that person in a form whose `pod:formTopic` is the person, since only a member can be the topic of a member form (see [Terminology](README.md#terminology) in README.md). When that person joins the pod, the claims would have two possible places: the form, and the new member's member form. The app therefore moves them, so that each claimant's claims about a member are only ever in that member's member form:
+
+- **Which forms move.** A form moves when its topic is the joining member and every one of its graphs has the shape the pod's templates name for member graphs (`pod:memberShape`). A form about the same person with any other shape — a physician's specialty record, say — stays a form, since a member form cannot hold its fields.
+- **Every graph moves.** Each graph in the form becomes a `pod:MemberGraph` in the joining member's member form, keeping its `pod:claimant` and taking the joining member as its `pod:subject`. No claim is changed: at the PDN layer each one is deleted from the form graph and reissued, under the same claimant, in the member graph, exactly as an edit is (see [Tool & Member Form Permissions](#tool--member-form-permissions)).
+- **The form is removed.** It has no graphs left, so the tool and its id are removed with it. A block link in the note that pointed at the tool now points at the joining member's member form.
+- **The topic becomes the member.** The IRI each member's copy minted for the form's topic is matched to the identity the person joins with.
+
+With the form gone, the pod's matter is re-derived without it, so a pod about one person often becomes a relationship pod of its members (see [The Placement Rules](README.md#the-placement-rules) in README.md). A relationship tag places it in the same space either way.
 
 ### Organize
 
@@ -400,7 +411,7 @@ When the user edits such a claim, the app shows where else it appears and asks w
 
 Keeping a copy stale is a legitimate choice, not an error. Life is messy, and the user may have reasons to leave an old email address in a pod shared with someone, or to let one pod record a value the others don't. The app never updates a copy the user did not choose, never asks again about a copy the user left behind, and never treats differing copies as a conflict to resolve.
 
-Two limits follow from the [permission rules](#tool--member-info-permissions). Only the user's own claims are offered: a copy claimed by another member or an organization is theirs to change, not the user's. And in a shared pod, updating the user's copy is an ordinary edit of their own claim, which reaches every member of that pod like any other.
+Two limits follow from the [permission rules](#tool--member-form-permissions). Only the user's own claims are offered: a copy claimed by another member or an organization is theirs to change, not the user's. And in a shared pod, updating the user's copy is an ordinary edit of their own claim, which reaches every member of that pod like any other.
 
 ### Adding a Tool
 

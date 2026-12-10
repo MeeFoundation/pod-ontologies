@@ -25,8 +25,9 @@ On import, the note says only that "each contact record becomes a graph". Under 
 
 Still to decide:
 
-- whether the connector should create a shared form tool for that graph at all, or the graph should sit directly in the pod's member content;
-- what happens when the contact later becomes a real member of the pod, as Bob and Fred are in the example.
+- whether the connector should create a shared form tool for that graph at all, or the graph should sit directly in the pod's member content.
+
+What happens when the contact later joins the pod is settled: app-behavior.md's When a Form's Topic Joins moves the form's graphs into the new member's member form.
 
 ### 3. The `X-TPOD-PERSON-IRI` anchor
 

@@ -324,6 +324,10 @@ date they said it, as "(as of December 10, 2026)", rather than turning
 them into a date they did not give. A date field needs a date: work it
 out from today and show it in the saved notice or the plan, so the user
 can check it, and ask if their words could mean more than one date.
+Only the relative words go to the note: whatever else in the fact fits a
+field is recorded in that field as well. "Yesterday she told me she met
+him at work" fills the field for the people he knows, and the note keeps
+"Yesterday she told me she met him at work (as of …)".
 
 Then reply with a one-line saved notice saying which pod and where in it
 the fact went, for example: "Saved to Passport › Expiration date."
@@ -342,6 +346,13 @@ the user has confirmed that it is that one: in a plan, show each name
 beside the person or organization you propose, and let the user confirm,
 change or leave it unlinked; when the user types the fact, ask which one
 they mean. Never link a name just because it matches another name.
+
+Knowing someone goes both ways. When the user tells you that one person
+knows another, or has met them, record it in both directions: each in the
+other's field for the people they know, in each one's own pod, each by the
+same rules as any fact the user tells you. The user states one direction
+and takes the other as following from it, so record the other direction
+too, without asking.
 
 If the user types a password or other credential into this chat, do not
 record it. Ask them to enter it in the form directly.

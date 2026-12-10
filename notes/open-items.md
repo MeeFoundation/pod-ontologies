@@ -154,3 +154,27 @@ Raised 2026-12-08 during the review of the Personal categories ([2026-12-08-pers
 ### 2. A concept for medical specialists
 
 A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProvider` today, which brings no form. A `podcat:MedicalSpecialist` beside `podcat:PrimaryCarePhysician` could declare the same specialty form. Worth adding only if specialists are common enough to want that form from the tag.
+
+## Medical records
+
+Raised 2026-12-10 while gathering what the repo says about medical data ([2026-12-10-medical-records.md](2026-12-10-medical-records.md)).
+
+### 1. Structured human medications
+
+`ma:currentMedication`, `ma:allergy` and `ma:medicalHistoryNote` are free text, while pet medications use a structured DrOn/ChEBI/CCO pattern (`pets:Medication`, `pets:DosageAmount`, `pets:MedicationAdministration`) that has nothing pet-specific about it except its namespace. To decide: whether to move that pattern into a shared `other/` medications ontology that both pets and people use, and whether allergies and conditions get similar treatment, or whether human records stay free text.
+
+### 2. Provider services as pod members
+
+A hospital, clinic, lab, pharmacy or patient portal could join a patient's pod as an `s:ServiceProvider` and claim its own records, as a bank does. app-behavior.md's "Inviting Service Providers" section is still a placeholder. To decide: how such a service is invited, which pod or pods it joins in the patient's space, and which forms its graphs carry.
+
+### 3. Platform health stores as connectors
+
+Apple HealthKit or Android Health Connect would be a per-member `pod:Connector`, like `pod:Contacts`. To decide: whether to add it, which pods it reads into and writes from, and what it records in `pod:moduleTag`s.
+
+### 4. Importing FHIR
+
+FHIR RDF is not used as a vocabulary, but provider services and health stores deliver FHIR resources. To decide: the mapping from the common resources (`MedicationStatement`, `AllergyIntolerance`, `Condition`, `Immunization`, `Coverage`, `Observation`) to Elepod terms, and whether the original resource is kept as an unaltered `sources:SourceItem` file that is the structured record's authoritative source, as a verifiable credential is.
+
+### 5. The FHIR claim in `persona.ttl`
+
+`persona.ttl`'s ontology comment lists "International standards alignment (Schema.org, FHIR, OpenID)" among its goals, which contradicts the decision not to use FHIR RDF. To decide: drop FHIR from that list, or reword it as alignment at import.

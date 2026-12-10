@@ -96,6 +96,67 @@ So medical history, insurance policies, vaccinations and vet visits currently ha
 - **A platform health store as a connector.** A capability on the member's own device (Apple HealthKit, Android Health Connect) fits `pod:Connector`, as `pod:Contacts` does for the address book. It would never be a member, would belong to one member's copy of the pod alone, would never be sent on a share, and would keep its sync bookkeeping in `pod:moduleTag`s under its own namespace (app-behavior.md's [Connectors](../app-behavior.md#connectors)). No `pod:Connector` subclass for it exists yet.
 - **FHIR as an input format.** Rejecting FHIR RDF as a vocabulary does not stop the app from reading FHIR. Both a provider service and a health-store connector would receive FHIR (HealthKit's clinical records are FHIR resources) and translate them at the boundary, as the Contacts connector maps vCard onto Persona terms. No mapping is defined: which FHIR resources (`MedicationStatement`, `AllergyIntolerance`, `Condition`, `Immunization`, `Coverage`, `Observation`) map to which Elepod terms, and what is kept as an unaltered source file beside the structured record.
 
+## Storage management
+
+Medical records vary in size by three orders of magnitude depending on whether imaging is included. A pod is held in the app's own store on the member's own devices (storage.md's [Where pod content lives](../storage.md#where-pod-content-lives)), and a phone has far less room than a desktop. So how much of a record each device keeps is a real design question.
+
+### How large medical records are
+
+The figures below are industry and benchmark estimates gathered on 2026-12-10, not measurements made in this project.
+
+**Structured clinical data (FHIR, C-CDA).** Demographics, encounters, vitals, lab results, conditions, medications and clinical notes, without image binaries.
+
+| Form | Typical size |
+|---|---|
+| Uncompressed FHIR R4 JSON, lifetime history | about 650 KB–1.3 MB per patient (Synthea synthetic patients, roughly 500–600 FHIR resources each); a working range of 500 KB–3.5 MB |
+| Older patients with chronic conditions and decades of visits | 3–5 MB or more of raw JSON |
+| The same bundle compressed | gzip shrinks FHIR JSON by 80–90%, to about 100–200 KB; columnar formats (Parquet, Avro) go further |
+| One C-CDA document (such as a Continuity of Care Document, XML) | 50–500 KB uncompressed |
+
+**Unstructured data and medical imaging (scans, PDFs, DICOM).** In real hospital electronic health records, structured text is under 20% of the volume. Scanned documents and images, including those embedded as base64 in FHIR `Binary` or `DocumentReference` resources, make up the rest.
+
+| Item | Typical size |
+|---|---|
+| An active hospital patient, per year | about 80 MB: roughly 4 MB of text and 76 MB of imaging |
+| One chest X-ray | about 15 MB |
+| One 3D mammogram | about 300 MB |
+| One whole-slide digital pathology image | more than 3 GB |
+
+Pet records are far smaller in practice: a medication list, vaccination certificates and the occasional radiograph.
+
+### What each kind becomes in a pod
+
+- **Structured clinical data becomes graphs.** Once mapped onto Elepod terms (open item 4), a lifetime of structured data is a few megabytes of triples, small enough for any device. RDF is wordier than the JSON it comes from, so the graphs may be larger than the source bundle. If the original FHIR bundle or C-CDA document is also kept as an unaltered `sources:Document` file, its authoritative source, the record is stored twice; at these sizes that costs little.
+- **Scanned documents and PDFs become `sources:Document` or `sources:Image` files.** Each is typically hundreds of kilobytes to a few megabytes, the same scale as the insurance-card scan and the identity-document scans already in the example.
+- **Medical imaging has no source kind yet.** A DICOM study is not one file: it is a series of many images, with media type `application/dicom` rather than `image/*`, so it fits neither `sources:Image` nor `sources:Document` cleanly. Its useful text is the radiologist's report, which is structured clinical data. The pixels add the bulk.
+
+### Different devices, different holdings
+
+Structured data and imaging can be treated differently on different platforms:
+
+- **Every device holds all structured data.** It is small, it is what the forms render, and it is what the Assistant reads and searches.
+- **A desktop holds everything,** imaging included.
+- **A phone can omit the imaging bytes.** It keeps the graph that asserts each image, and with it the image's `sources:mediaType`, `sources:byteSize`, `sources:contentHash` and any `sources:extractedText` (such as the report). It fetches the bytes only when the member opens the image, from another of the member's own devices or from their backup service.
+
+What makes this safe is already in the model:
+
+- **Content addressing.** A source item is immutable and stored under its BLAKE3 `sources:contentHash`, so a device can drop the bytes and fetch them again later, and verify on arrival that they are the same bytes. Nothing can diverge.
+- **Metadata separate from bytes.** `sources:byteSize` lets the app decide whether to fetch before fetching, and the graph is complete whether or not the bytes are present.
+- **It is a property of a device, not of the pod.** The pod's content is identical on every device and for every member; only which bytes are stored locally differs. Like views, which bytes a device keeps is app-level and is not modeled in the ontologies. Nothing in `pod.ttl` or `other/sources.ttl` needs to change.
+
+A per-device policy could be:
+
+- a size threshold above which a phone fetches on demand (a scanned page stays local, an X-ray does not);
+- media-type rules (`application/dicom` is always on demand on a phone);
+- per-pod overrides ("keep this pod's images on this phone");
+- an indicator in the Files area marking an item whose bytes are not on this device.
+
+### Constraints
+
+- **The bytes must exist somewhere the member can reach.** storage.md allows no cloud copy except a backup service the member has invited. A member whose only device is a phone either keeps imaging on the phone, invites a backup service to hold it, or does not import it.
+- **Sharing multiplies storage.** A file travels with the graph that holds it, so every member of a pod receives each imaging study in it. The same per-device policy applies to them, but where a member who joined on a phone fetches bytes from (another member's device over the PDN, or only their own devices) is not defined.
+- **Imports should not pull imaging by default on a phone.** A provider service or health-store connector importing a patient's history to a phone should fetch structured data and leave imaging, or embedded base64 binaries, for a device with room, or for when the member opens them.
+
 ## (c) What the main docs already cover
 
 - **README.md**
@@ -145,3 +206,5 @@ Recorded in [open-items.md](open-items.md#medical-records):
 3. Platform health stores as connectors.
 4. Importing FHIR.
 5. The FHIR claim in `persona.ttl`.
+6. Which bytes each device keeps.
+7. Medical imaging as a source kind.

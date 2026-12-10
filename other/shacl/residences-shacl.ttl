@@ -8,11 +8,12 @@
 @prefix residences: <http://mee.foundation/ontologies/residences#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix pod: <http://mee.foundation/ontologies/pod#> .
 
 <http://mee.foundation/ontologies/residences/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/residences> ;
-    owl:versionIRI <http://mee.foundation/ontologies/residences/shapes/1.3.0> ;
-    dc:date "2026-09-18"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/residences/shapes/1.4.0> ;
+    dc:date "2026-12-10"^^xsd:date ;
     rdfs:label "Residences Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape residenceshapes:ResidenceShape.
                     Apply in addition to shacl/persona-shacl.ttl when validating a residence graph file.
@@ -27,13 +28,15 @@
 #  Targets residences:Residence individuals (also typed cco:ent00000016).
 #  Required: address (AddressOntology#ent00000324 has address, 1..1)
 #            occupies temporal region (BFO_0000199, 1..1)
-#  Optional: has participant (BFO_0000057, 0..1) — the resident, usually :Self
+#            has participant (BFO_0000057, 1..1) — the resident, the form's
+#            topic (pod:topicProperty): written by the app, never a field
 #################################################################
 
 :ResidenceShape
     a sh:NodeShape ;
+    pod:topicProperty <http://purl.obolibrary.org/obo/BFO_0000057> ;  # has participant
     sh:targetClass residences:Residence ;
-    sh:message "A Residence must have exactly one address and occupy exactly one temporal region."@en ;
+    sh:message "A Residence must have exactly one address, occupy exactly one temporal region, and have exactly one participant, the resident."@en ;
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/domains/AddressOntology#ent00000324> ;  # has address
@@ -51,10 +54,10 @@
         sh:message "A Residence must occupy exactly one temporal region (TemporalInterval)."@en
     ] ;
 
-    # ── Optional fields ──────────────────────────────────────────────────────
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000057> ;  # has participant
         sh:class persona:Person ;
+        sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "A Residence may have at most one participant (the resident)."@en
+        sh:message "A Residence must have exactly one participant (the resident), the form's topic."@en
     ] .

@@ -1239,6 +1239,15 @@ sys.exit(subprocess.call([sys.executable, 'helpers/form-coverage.py']))
 
 If a violation is found: for **10a**, add the property as a field of the form it belongs to, or, if no existing form suits it, a new form shape registered in `SHAPE_TO_FILE` and declared by the category whose pods hold it; add it to the exemptions only if the user never types it. For **10b**, add the missing field to the graph's own shape (rule 5 of CLAUDE.md's Where a New Term Goes: which fields a form has is a shape, not vocabulary), or, if the triple belongs to another form, move it to a graph of that form.
 
+**TTL-11 — a form's record points at the form's own topic**: A form shape may name a `pod:topicProperty` (`pod.ttl`), the property by which the record it targets points at the form's topic, such as `med:forPatient` on the medical record shapes and *has participant* (`BFO_0000057`, the resident) on `residenceshapes:ResidenceShape`. The app writes that property's value from the holding tool's `pod:formTopic` and renders no field for it (app-behavior.md's [Form Fields from SHACL Shapes](app-behavior.md#form-fields-from-shacl-shapes)), so in the app the two cannot disagree. The example data is written by hand, so this check holds it to the same rule. For every form tool in a pod-databook under `example/pod-spaces/` (excluding `under-development/`), and every graph beneath it whose `shape:` names a shape carrying `pod:topicProperty` (found in the recursive `**/shacl/*.ttl` glob), every individual of that shape's `sh:targetClass` in the graph's own embedded Turtle must carry the property exactly once, and its value must be the tool's `formTopic`. A shape carrying the annotation whose graph holds no record of its target class fails too. This compares a graph's triples with its YAML, which no SHACL shape can do, so it is checked here instead. Run:
+
+```python
+import subprocess, sys
+sys.exit(subprocess.call([sys.executable, 'helpers/topic-property.py']))
+```
+
+If a violation is found: set the record's topic property to the tool's `formTopic`. If the record really is about someone else, the graph belongs under a form tool whose topic is that party, in the pod the placement rules pick.
+
 ## YAML — pod DataBook checks
 
 These read a pod DataBook's **YAML frontmatter**, and sometimes its Markdown body, exactly as written — before any triple is synthesized from it. That is the point: several of them hunt malformations that synthesis would coerce, drop, or collapse away.

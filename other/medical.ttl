@@ -11,9 +11,9 @@
 
 <http://mee.foundation/ontologies/medical> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/dron-upper-subset> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/1.0.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/1.1.0> ;
     dc:date "2026-12-10"^^xsd:date ;
-    owl:versionInfo "Version 1.0.0 - medical records for people and pets: medication lists, medical history, insurance policies, appointments, and the care summary carers share"@en ;
+    owl:versionInfo "Version 1.1.0 - the patient a record is for is the form's topic"@en ;
     persona:usesDrOnClass <http://purl.obolibrary.org/obo/DRON_00000074> ,  # drug product
                     <http://purl.obolibrary.org/obo/DRON_00000028> ,  # active ingredient (role)
                     <http://purl.obolibrary.org/obo/DRON_00000022> ,  # drug tablet
@@ -60,8 +60,11 @@ med:forPatient rdf:type owl:ObjectProperty ;
     rdfs:comment """Links a record to the patient it is about: a persona:Person or a pets:Pet. Carries
                     no rdfs:domain or rdfs:range, being shared by every record class in this file and
                     taking both kinds of patient; the shapes in other/shacl/medical-shacl.ttl
-                    constrain both. The patient individual is copied into the record's graph with at
-                    least its type, keeping the graph self-contained."""@en .
+                    constrain both. It is the topic property of every record shape that uses it
+                    (pod:topicProperty): the patient is the form's own pod:formTopic, which the app
+                    writes here when it creates the graph, so the form shows no patient field. The
+                    patient individual is copied into the record's graph with at least its type,
+                    keeping the graph self-contained."""@en .
 
 med:hasPrimaryCarePhysician rdf:type owl:ObjectProperty ;
     rdfs:domain med:CareSummary ;

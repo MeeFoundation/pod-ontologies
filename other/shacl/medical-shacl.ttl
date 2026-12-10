@@ -5,6 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix med: <http://mee.foundation/ontologies/medical#> .
+@prefix pod: <http://mee.foundation/ontologies/pod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix pets: <http://mee.foundation/ontologies/pets#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
@@ -13,7 +14,7 @@
 
 <http://mee.foundation/ontologies/medical/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/medical> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.0.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.1.0> ;
     dc:date "2026-12-10"^^xsd:date ;
     rdfs:label "Medical Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graphs whose pod:shape is one of
@@ -30,12 +31,14 @@
 #################################################################
 #  Medication List Shape
 #  Targets med:MedicationList individuals.
-#  Required: forPatient (med:forPatient, 1..1, a patient)
+#  Required: forPatient (med:forPatient, 1..1, a patient) — the form's topic
+#            (pod:topicProperty): written by the app, never a field
 #            hasMedication (med:hasMedication, 1..n, med:Medication)
 #################################################################
 
 :MedicationListShape
     a sh:NodeShape ;
+    pod:topicProperty med:forPatient ;
     sh:targetClass med:MedicationList ;
     sh:message "A Medications list must name one patient and at least one medication."@en ;
 
@@ -196,13 +199,15 @@
 #################################################################
 #  Medical History Shape
 #  Targets med:MedicalHistory individuals.
-#  Required: forPatient (med:forPatient, 1..1, a patient)
+#  Required: forPatient (med:forPatient, 1..1, a patient) — the form's topic
+#            (pod:topicProperty): written by the app, never a field
 #  Optional: allergy (med:allergy, 0..n), condition (med:condition, 0..n),
 #            medicalHistoryNote (med:medicalHistoryNote, 0..1)
 #################################################################
 
 :MedicalHistoryShape
     a sh:NodeShape ;
+    pod:topicProperty med:forPatient ;
     sh:targetClass med:MedicalHistory ;
     sh:message "Medical History validation: a patient is required; allergies, conditions, and a history note are optional."@en ;
 
@@ -282,7 +287,8 @@
 #################################################################
 #  Appointment Shape
 #  Targets med:Appointment individuals.
-#  Required: forPatient (med:forPatient, 1..1, a patient)
+#  Required: forPatient (med:forPatient, 1..1, a patient) — the form's topic
+#            (pod:topicProperty): written by the app, never a field
 #            appointmentTime (med:appointmentTime, 1..1, xsd:dateTime)
 #  Optional: withProvider (med:withProvider, 0..1, a persona:Person or a mention:Mention)
 #            appointmentLocation (med:appointmentLocation, 0..1)
@@ -291,6 +297,7 @@
 
 :AppointmentShape
     a sh:NodeShape ;
+    pod:topicProperty med:forPatient ;
     sh:targetClass med:Appointment ;
     sh:message "Medical Appointment validation: a patient and a start time are required."@en ;
 
@@ -338,7 +345,8 @@
 #################################################################
 #  Care Summary Shape
 #  Targets med:CareSummary individuals.
-#  Required: forPatient (med:forPatient, 1..1, a patient)
+#  Required: forPatient (med:forPatient, 1..1, a patient) — the form's topic
+#            (pod:topicProperty): written by the app, never a field
 #            Insurer (med:insurer, 1..1, an OrganizationMention)
 #            InsurancePolicyNumber (med:insurancePolicyNumber, 1..1)
 #  Optional: PrimaryCarePhysician (med:hasPrimaryCarePhysician, 0..1)
@@ -351,6 +359,7 @@
 
 :CareSummaryShape
     a sh:NodeShape ;
+    pod:topicProperty med:forPatient ;
     sh:targetClass med:CareSummary ;
     sh:message "Care Summary validation: patient, insurer, and policy number are required."@en ;
 

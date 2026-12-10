@@ -163,7 +163,7 @@ A first draft of the Assistant instructions themselves, carrying out the [Assist
 | `{{ASSISTANT_MEMORY}}` | the user's [Assistant memory](#assistant-memory), one preference per line |
 | `{{CATEGORY_TAXONOMY}}` | the category taxonomy under each of the three space roots, generated from `pod-categories.ttl` and any installed category extensions |
 | `{{PLACEMENT_RULE}}` | README's [placement rules](README.md#the-placement-rules), in plain words: the matter and principal derivations and the numbered procedure |
-| `{{FORM_TYPES}}` | each kind of form a pod can carry — every form shape a category's template declares, and any other the app offers when a member adds a form by hand — with its fields and each field's kind of value, generated from `pod-category-templates.ttl` and the form shapes |
+| `{{FORM_TYPES}}` | each kind of form a pod can carry — every form shape a category's template declares, and any other the app offers when a member adds a form by hand — with its fields and each field's kind of value, leaving out a field the app fills from the form's topic, generated from `pod-category-templates.ttl` and the form shapes |
 | `{{APP_HELP}}` | a short guide to using Elepod: creating, sharing, tagging and finding pods, spaces, forms, the note and the meta note |
 
 The recent Assistant-chat turns and the user's new message travel with the instructions as the turn's context, and pod content arrives only in the results of the actions that read it (see [Each Turn's Context](#each-turns-context)); none of these is part of the instructions.

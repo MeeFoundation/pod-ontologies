@@ -17,12 +17,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.31.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.32.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
     dc:date "2026-12-10"^^xsd:date ;
-    owl:versionInfo "Version 4.31.0 - the header names JSContact as the standard contact details align with, and says FHIR RDF is not used"@en ;
+    owl:versionInfo "Version 4.32.0 - the header says FHIR records from external health systems may be mapped onto these terms at import"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -43,7 +43,8 @@
                     FEATURES:
                     - Peer name architecture (not hierarchical PersonName)
                     - Slash URIs (content negotiation enabled)
-                    - Contact details aligned with JSContact (RFC 9553); FHIR RDF is not used
+                    - Contact details aligned with JSContact (RFC 9553); FHIR RDF is not used,
+                      though FHIR records from external health systems may be mapped onto these terms at import
                     - Address history tracking (N addresses over lifetime with temporal bounds)
                     """@en ;
 

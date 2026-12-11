@@ -213,3 +213,7 @@ Contact Info's family fields are the four CCO kinship properties `persona.ttl` p
 ### 2. A form suggestion on another member's text
 
 Form Suggestions watch what the user types. Whether the app should also suggest a form for a fact in another member's chat message, which the user could then Tidy into a pod of their own, is not decided. Doing so would act on content the user did not write.
+
+### 3. Facts an upper ontology can say but no form offers
+
+Every fact a user states is a field of a registered form (TTL-10), so the forms close what can be entered, while OWL and the open shapes leave the data itself open. A term that CCO or another upper ontology defines, but that no shape names, cannot be entered. CCO's Skin Type (`cco:ont00000102`, a quality of a portion of skin, graded on the Fitzpatrick scale) is one: "my skin is fair" lands in the pod's note or in Contact Info's Notes field as prose that no query can read. Adding a field is a release-time change: profile the term in `persona.ttl` and add a field to the form it belongs to. To decide: whether that is the only route, or whether the app also lets a user or the Assistant state a fact with a term no form names — a generic "other attribute" field taking a profiled term and a value, a user-defined field kept in the member's own copy, or forms published in a `pod-category-ext/` bundle — and how TTL-10 treats a term entered that way.

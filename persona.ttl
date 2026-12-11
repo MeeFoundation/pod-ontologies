@@ -17,12 +17,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.33.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.34.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
     dc:date "2026-12-10"^^xsd:date ;
-    owl:versionInfo "Version 4.33.0 - p:specialty's comment points to other/medical.ttl"@en ;
+    owl:versionInfo "Version 4.34.0 - profiled eleven more BFO/CCO properties the form shapes use, and labeled the CCO properties no vendored ontology declares"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -95,7 +95,18 @@
                             <https://w3id.org/cco-domains/cco/ont00001780> ,            # has mother
                             <https://w3id.org/cco-domains/cco/ont00001786> ,            # is mother of
                             <https://w3id.org/cco-domains/cco/ont00001987> ,            # has daughter
-                            <https://w3id.org/cco-domains/cco/ont00001858> .            # is daughter of
+                            <https://w3id.org/cco-domains/cco/ont00001858> ,            # is daughter of
+                            <http://purl.obolibrary.org/obo/BFO_0000115> ,  # has member part (Social Network → members)
+                            <https://w3id.org/cco-domains/cco/ent00000017> ,            # has start date
+                            <https://w3id.org/cco-domains/cco/ent00000018> ,            # has end date
+                            <https://w3id.org/cco-domains/cco/ent00000069> ,            # has issue date
+                            <https://w3id.org/cco-domains/cco/ent00000070> ,            # has expiration date
+                            <https://w3id.org/cco-domains/cco/ont00001769> ,            # has decimal value
+                            <https://w3id.org/cco-domains/cco/ont00001773> ,            # has integer value
+                            <https://w3id.org/cco-domains/cco/ont00001863> ,            # uses measurement unit
+                            <https://w3id.org/cco-domains/cco/ont00001917> ,            # described by
+                            <https://w3id.org/cco-domains/cco/ont00001983> ,            # is a ratio measurement of
+                            <https://w3id.org/cco-domains/domains/AddressOntology#ent00000324> .  # has address
 
 
 #################################################################
@@ -556,6 +567,26 @@ p:specialty rdf:type owl:DatatypeProperty ;
                     whose properties describe a medical record individual rather than a Person. Backs
                     podcat:PrimaryCarePhysician's own pod:formShape,
                     pshapes:PrimaryCarePhysicianShape (shacl/persona-shacl.ttl)."""@en .
+
+
+#################################################################
+#    Labels for Profiled Properties No Vendored Ontology Declares
+#################################################################
+
+# These CCO properties are profiled above but declared in none of the
+# ontologies vendored in project_files/, so their labels are given here.
+# Labels only: the properties stay CCO's, and are not redeclared.
+
+<https://w3id.org/cco-domains/cco/ent00000017> rdfs:label "has start date"@en .
+<https://w3id.org/cco-domains/cco/ent00000018> rdfs:label "has end date"@en .
+<https://w3id.org/cco-domains/cco/ent00000034> rdfs:label "has service name"@en .
+<https://w3id.org/cco-domains/cco/ent00000035> rdfs:label "has user handle"@en .
+<https://w3id.org/cco-domains/cco/ent00000036> rdfs:label "has service URI"@en .
+<https://w3id.org/cco-domains/cco/ent00000045> rdfs:label "holds user account"@en .
+<https://w3id.org/cco-domains/cco/ent00000069> rdfs:label "has issue date"@en .
+<https://w3id.org/cco-domains/cco/ent00000070> rdfs:label "has expiration date"@en .
+<https://w3id.org/cco-domains/cco/ent00000073> rdfs:label "has payment card"@en .
+<https://w3id.org/cco-domains/domains/AddressOntology#ent00000324> rdfs:label "has address"@en .
 
 
 #################################################################

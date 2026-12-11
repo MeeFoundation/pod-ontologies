@@ -13,7 +13,7 @@
 
 <http://mee.foundation/ontologies/marriages/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/marriages> ;
-    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/2.2.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/2.3.0> ;
     dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Marriages Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
@@ -166,8 +166,10 @@
 #  MarriageParty Shape
 #  Targets marriages:MarriageParty individuals; also reached from
 #  :MarriageRecordShape via sh:node on marriages:party.
-#  Required: spouse (1..1, a persona:Person)
-#  Optional: nameBeforeMarriage, nameAfterMarriage, birthDate, birthPlace,
+#  A mention:PersonMention, so :PersonMentionShape applies too:
+#  Required: nameAsWritten (1..1, the name before the marriage)
+#  Optional: person (0..1, the confirmed persona:Person),
+#            nameAfterMarriage, birthDate, birthPlace,
 #            residence, previousMarriages (each 0..1),
 #            parent (0..2 PersonMentions)
 #################################################################
@@ -175,23 +177,8 @@
 :MarriagePartyShape
     a sh:NodeShape ;
     sh:targetClass marriages:MarriageParty ;
-    sh:message "A MarriageParty must name exactly one spouse."@en ;
-
-    sh:property [
-        sh:path marriages:spouse ;
-        dash:editor dash:InstancesSelectEditor ;
-        sh:class persona:Person ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "A MarriageParty must have exactly one marriages:spouse, a persona:Person."@en
-    ] ;
-
-    sh:property [
-        sh:path marriages:nameBeforeMarriage ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1 ;
-        sh:message "A MarriageParty may have at most one marriages:nameBeforeMarriage."@en
-    ] ;
+    sh:node mentionshapes:PersonMentionShape ;  # the name before the marriage, and the confirmed person
+    sh:message "A MarriageParty is a person mention: the applicant's name as written, and the person once confirmed."@en ;
 
     sh:property [
         sh:path marriages:nameAfterMarriage ;

@@ -566,7 +566,7 @@ If a violation is found, the diagram is still on an older legend and needs it re
 These read a `.ttl` file and ask a question about **triples**, so every one parses with `rdflib` rather than regex. See [Which checks use `rdflib`](#which-checks-use-rdflib) above for why that matters and why no other kind may follow suit.
 
 
-**TTL-1 — No orphan Persons**: Every `persona:Person` individual other than `:Self` must be reachable via `BFO_0000115` (has member part) from a Social Network individual linked to another `persona:Person` via `persona:hasSocialNetwork`. `:Self` is always the root and needs no incoming link. Since graphs are embedded graph sections across every pod-databook under `example/pod-spaces/**`, this check's scope is the merged whole-example dump (example.md's "Merged whole-example dump"), which spans every embedded graph. **Exception**: a `persona:Person` referenced only via a professional/service-designation property (`med:hasPrimaryCarePhysician` and `med:withProvider`) rather than social-network membership is exempt — it represents a service relationship (e.g. a physician), not a social connection, so it has no social network to be reachable from. Example: `:Jane_Starostina`, Sophia Walker's primary care physician — introduced as a `persona:Person` in graph #25 and reached by that property from graph #26. A `persona:Person` that itself carries a professional property is exempt for the same reason — `persona:specialty`, which only the Primary Care Physician form records, is the only one so far. Example: `:Marcus_Bell` and `:Ruth_Alvarez`, Alice's and her mother's primary care physicians, each introduced in a form graph of its own (graphs #110 and #112) that no appointment record yet points at. The exempting properties are listed in `DESIGNATION` and `PROFESSIONAL` in the script below, and those lists are the whole of what keeps the exemption honest: a property minted later and left out of it will surface its subject as an orphan, which is the intended failure rather than a false positive. Run:
+**TTL-1 — No orphan Persons**: Every `persona:Person` individual other than `:Self` must be reachable via `BFO_0000115` (has member part) from a Social Network individual linked to another `persona:Person` via `persona:hasSocialNetwork`. `:Self` is always the root and needs no incoming link. Since graphs are embedded graph sections across every pod-databook under `example/pod-spaces/**`, this check's scope is the merged whole-example dump (example.md's "Merged whole-example dump"), which spans every embedded graph. **Exception**: a `persona:Person` referenced only via a professional/service-designation property (`med:hasPrimaryCarePhysician` and `med:withProvider`) rather than social-network membership is exempt — it represents a service relationship (e.g. a physician), not a social connection, so it has no social network to be reachable from. Example: `:Jane_Starostina`, Sophia Walker's primary care physician — introduced as a `persona:Person` in graph #25 and reached from graph #26 by that property, through the confirmed `mention:PersonMention` it takes. A `persona:Person` that itself carries a professional property is exempt for the same reason — `persona:specialty`, which only the Primary Care Physician form records, is the only one so far. Example: `:Marcus_Bell` and `:Ruth_Alvarez`, Alice's and her mother's primary care physicians, each introduced in a form graph of its own (graphs #110 and #112) that no appointment record yet points at. The exempting properties are listed in `DESIGNATION` and `PROFESSIONAL` in the script below, and those lists are the whole of what keeps the exemption honest: a property minted later and left out of it will surface its subject as an orphan, which is the intended failure rather than a false positive. Run:
 
 ```python
 import subprocess, sys
@@ -584,6 +584,9 @@ DESIGNATION = [
     rdflib.URIRef('http://mee.foundation/ontologies/medical#hasPrimaryCarePhysician'),
     rdflib.URIRef('http://mee.foundation/ontologies/medical#withProvider'),
 ]
+# A designation may name its person through a mention: the person a confirmed
+# mention links to is reached by the designation all the same.
+MENTION_PERSON = rdflib.URIRef('http://mee.foundation/ontologies/mention#person')
 # Professional properties a Person carries itself: a Person that carries one is
 # exempt too, being recorded as a professional rather than a social connection.
 PROFESSIONAL = [
@@ -597,7 +600,9 @@ g = rdflib.Graph(); g.parse(data=dump, format='turtle')
 name    = lambda u: str(u).split('#')[-1]
 persons = {s for s in g.subjects(rdflib.RDF.type, PER)}
 reached = {m for p in persons for n in g.objects(p, SN) for m in g.objects(n, PART)}
-exempt  = ({o for prop in DESIGNATION for o in g.objects(None, prop)}
+designated = {o for prop in DESIGNATION for o in g.objects(None, prop)}
+designated |= {p for m in designated for p in g.objects(m, MENTION_PERSON)}
+exempt  = (designated
            | {s for prop in PROFESSIONAL for s in g.subjects(prop, None)})
 
 orphans = sorted(name(p) for p in persons - reached - exempt - {TPOD.Self})
@@ -1226,7 +1231,7 @@ If a violation is found: for **9a**–**9c**, fix the `tpod.space` mapping of th
 
 A shape's fields are found by walking `sh:property`, `sh:node`, `sh:qualifiedValueShape`, `sh:and`/`sh:or`/`sh:xone`, and, for an `sh:class` value, the shapes whose `sh:targetClass` is that class (a time span's start and end dates, say), but never into a shape targeting a whole party (`p:Person`, CCO's Person, `o:Organization`): `shacl/persona-shacl.ttl`'s general Person shape validates every graph but is not a form. These are not fields, and the check passes over them:
 
-- **Values written for the user, never typed:** `rdf:type`, `rdfs:label`, `rdfs:comment`; every `sources:` term, the file metadata the app writes when a file is kept, and *represents* (`cco:ont00001938`), linking a file to the paper or card it pictures; every `s:` term, written by a joining service or by the app when the user sets up their Assistant; the topic links a form writes when its topic is the user's own (`p:hasVehicle`, `p:hasPet`, `p:hasIdentityDocument`, `p:hasBankAccount`, `p:hasMarriage`, CCO's *holds user account* and *has payment card*); and `v:modelMake`, reference data.
+- **Values written for the user, never typed:** `rdf:type`, `rdfs:label`, `rdfs:comment`; every `sources:` term, the file metadata the app writes when a file is kept, and *represents* (`cco:ont00001938`), linking a file to the paper or card it pictures; every `s:` term, written by a joining service or by the app when the user sets up their Assistant; the CCO kinship links the app writes from a confirmed relative mention (*has mother*, *is mother of*, *has daughter*, *is daughter of*); the topic links a form writes when its topic is the user's own (`p:hasVehicle`, `p:hasPet`, `p:hasIdentityDocument`, `p:hasBankAccount`, `p:hasMarriage`, CCO's *holds user account* and *has payment card*); and `v:modelMake`, reference data.
 - **Value slots:** *has text value*, *has decimal value* and *uses measurement unit* hold the value of the field whose node carries them.
 - **The form's own anchor:** the link from the form's topic to the node its shape targets (`:Self` *designated by* the number an SSN form holds).
 - **A linked person's card:** a person a field links to (a care summary's patient) is shown as that person's card, with the Contact Info fields, so a copy of their name or a note about them is a field of the card.

@@ -15,7 +15,7 @@
 
 <http://mee.foundation/ontologies/medical/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/medical> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.2.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.3.0> ;
     dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Medical Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graphs whose pod:shape is one of
@@ -360,7 +360,7 @@
 #            (pod:topicProperty): written by the app, never a field
 #            Insurer (med:insurer, 1..1, an OrganizationMention)
 #            InsurancePolicyNumber (med:insurancePolicyNumber, 1..1)
-#  Optional: PrimaryCarePhysician (med:hasPrimaryCarePhysician, 0..1)
+#  Optional: PrimaryCarePhysician (med:hasPrimaryCarePhysician, 0..1 PersonMention)
 #            Medication (med:hasMedication, 0..n, med:Medication)
 #            Allergy (med:allergy, 0..n)
 #            MedicalHistoryNote (med:medicalHistoryNote, 0..1)
@@ -402,10 +402,12 @@
 
     sh:property [
         sh:path med:hasPrimaryCarePhysician ;
-        dash:editor dash:InstancesSelectEditor ;
+        dash:editor dash:DetailsEditor ;
         sh:maxCount 1 ;
-        sh:class persona:Person ;
-        sh:message "A Care Summary may link to at most one primary care physician."@en
+        sh:class mention:PersonMention ;
+        sh:node mentionshapes:PersonMentionShape ;
+        sh:name "Primary care physician"@en ;
+        sh:message "A Care Summary may name at most one primary care physician, a PersonMention."@en
     ] ;
 
     sh:property [

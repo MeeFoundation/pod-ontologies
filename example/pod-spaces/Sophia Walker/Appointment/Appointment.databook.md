@@ -107,7 +107,11 @@ This graph captures Alice's shared care summary for their daughter, Sophia Walke
     rdfs:comment "What Alice and Dave share to look after Sophia and arrange her medical appointments."@en ;
 
     med:forPatient :Sophia_Walker ;
-    med:hasPrimaryCarePhysician :Jane_Starostina ;
+    med:hasPrimaryCarePhysician [
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Dr. Jane Starostina" ;
+        mention:person :Jane_Starostina   # confirmed by Alice
+    ] ;
 
     med:hasMedication :Sophia_Medication_Albuterol ,
                       :Sophia_Medication_Cetirizine ;

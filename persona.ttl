@@ -14,15 +14,16 @@
 @prefix banking: <http://mee.foundation/ontologies/banking#> .
 @prefix education: <http://mee.foundation/ontologies/education#> .
 @prefix marriages: <http://mee.foundation/ontologies/marriages#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.35.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.36.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
     dc:date "2026-12-11"^^xsd:date ;
-    owl:versionInfo "Version 4.35.0 - profiled the place classes (Site, Residential Facility) a card or document can be located in"@en ;
+    owl:versionInfo "Version 4.36.0 - relatives as mentions: p:hasRelative, p:RelativeMention and p:kinship, the CCO kinship link written once the match is confirmed"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -236,6 +237,46 @@ p:hasIdentityDocument rdf:type owl:ObjectProperty ;
                     referenced by name only, no owl:imports either direction."""@en .
 
 #################################################################
+#    Relatives
+#################################################################
+
+p:hasRelative rdf:type owl:ObjectProperty ;
+    rdfs:domain p:Person ;
+    rdfs:range p:RelativeMention ;
+    rdfs:label "has relative"@en ;
+    rdfs:comment """Links a Person to one family member of theirs, as a p:RelativeMention: the
+                    relationship, the name as the user gave it, and, once the user has confirmed
+                    who that is, the p:Person it names. Repeat the property for each relative.
+                    This, not a CCO kinship property, is the form's field: a name the user types
+                    is never turned into a person without their confirmation."""@en .
+
+p:RelativeMention rdf:type owl:Class ;
+    rdfs:subClassOf mention:PersonMention ;    # other/mentions.ttl, referenced by name — no owl:imports
+    rdfs:label "Relative Mention"@en ;
+    rdfs:comment """One family member of the person who holds it, as the user names them: the family
+                    relationship (p:kinship), the name exactly as given (mention:nameAsWritten), and
+                    optionally the p:Person it refers to (mention:person), stated only once the user
+                    has confirmed the match. A mention rather than a direct link because CCO's
+                    kinship properties range over CCO Person, so they cannot point at a name.
+                    Once the match is confirmed, the app also asserts the CCO kinship property
+                    p:kinship names, from the holder to the confirmed person, so that a query over
+                    CCO kinship sees it. The two always agree: shacl/contactinfo-shacl.ttl's
+                    :RelativeMentionShape requires the CCO triple for every confirmed mention, and
+                    shacl/persona-shacl.ttl's :KinshipFromRelativeShape a confirmed mention for every
+                    CCO kinship triple."""@en .
+
+p:kinship rdf:type owl:ObjectProperty ;
+    rdfs:domain p:RelativeMention ;
+    rdfs:label "kinship"@en ;
+    rdfs:comment """How the relative is related to the person who holds the mention, given as the
+                    CCO kinship property that would link the two, read from the holder to the
+                    relative: has mother (cco:ont00001780), is mother of (cco:ont00001786), has
+                    daughter (cco:ont00001987) or is daughter of (cco:ont00001858). The property IRI
+                    is used as a value (OWL 2 punning). shacl/contactinfo-shacl.ttl's
+                    :RelativeMentionShape lists the allowed values and requires exactly one."""@en .
+
+
+#################################################################
 #    Banking-related
 #################################################################
 
@@ -279,7 +320,7 @@ p:hasMarriage rdf:type owl:ObjectProperty ;
     rdfs:comment """Links a Person to the record of a marriage they are a party to — a US marriage
                     license and the certificate it becomes. Repeat the property for each marriage.
                     Either spouse may assert it to the same record; which persons the record names as
-                    its two spouses is carried there, by marriages:party and marriages:spouse, not by
+                    its two spouses is carried there, by each marriages:party and its confirmed mention:person, not by
                     this link. What a marriage record *is* lives in the peer other/marriages.ttl
                     ontology, not here — the same thin has-link pattern
                     p:hasPet/p:hasVehicle/p:hasIdentityDocument/p:hasEducation already establish;

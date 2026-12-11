@@ -111,6 +111,12 @@ EXEMPT = {
     CCO.ont00001765,  # has text value
     CCO.ont00001769,  # has decimal value
     CCO.ont00001863,  # uses measurement unit
+    # CCO kinship: written by the app from a confirmed p:RelativeMention,
+    # whose relationship and person are the form's fields.
+    CCO.ont00001780,  # has mother
+    CCO.ont00001786,  # is mother of
+    CCO.ont00001987,  # has daughter
+    CCO.ont00001858,  # is daughter of
     # A file represents the paper or card it is a scan or photo of: written
     # when the file is kept, with the rest of its sources: metadata.
     CCO.ont00001938,  # represents

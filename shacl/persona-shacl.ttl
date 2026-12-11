@@ -747,3 +747,37 @@
         sh:name "Date taken"@en ;
         sh:message "An assessment may have at most one date, an xsd:date."@en
     ] .
+
+
+#################################################################
+#  Kinship from a confirmed relative
+#  Every CCO kinship link the forms offer (has mother, is mother
+#  of, has daughter, is daughter of) is written by the app from a
+#  confirmed persona:RelativeMention, never typed: the holder must
+#  carry a relative mention naming that relationship and that
+#  person. shacl/contactinfo-shacl.ttl's :RelativeMentionShape
+#  checks the other direction.
+#################################################################
+
+:KinshipFromRelativeShape
+    a sh:NodeShape ;
+    sh:targetClass persona:Person ;
+    sh:sparql [
+        sh:message "A CCO kinship link must come from a confirmed relative mention naming the same relationship and person."@en ;
+        sh:select """
+            SELECT $this ?kin ?person
+            WHERE {
+                VALUES ?kin {
+                    <https://w3id.org/cco-domains/cco/ont00001780>
+                    <https://w3id.org/cco-domains/cco/ont00001786>
+                    <https://w3id.org/cco-domains/cco/ont00001987>
+                    <https://w3id.org/cco-domains/cco/ont00001858>
+                }
+                $this ?kin ?person .
+                FILTER NOT EXISTS {
+                    $this <http://mee.foundation/ontologies/persona#hasRelative> ?m .
+                    ?m <http://mee.foundation/ontologies/persona#kinship> ?kin ;
+                       <http://mee.foundation/ontologies/mention#person> ?person .
+                }
+            }"""
+    ] .

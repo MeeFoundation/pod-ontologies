@@ -44,6 +44,7 @@ This graph captures Alice's record of Paula Arnold, her Acme colleague and her m
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-06#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -65,7 +66,14 @@ This graph captures Alice's record of Paula Arnold, her Acme colleague and her m
         <https://w3id.org/cco-domains/cco/ont00001765> "Acme"
     ] ;
 
-    cco:ont00001786 :Self .  # is mother of
+    persona:hasRelative [  # relative, confirmed → :Self
+        rdf:type persona:RelativeMention ;
+        persona:kinship cco:ont00001786 ;  # is mother of
+        mention:nameAsWritten "Alice Walker" ;
+        mention:person :Self
+    ] ;
+
+    cco:ont00001786 :Self .  # is mother of, written by the app from the confirmed relative
 ```
 
 <a id="graph-20"></a>

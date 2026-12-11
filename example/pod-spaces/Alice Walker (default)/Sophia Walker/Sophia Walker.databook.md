@@ -111,6 +111,7 @@ This graph captures Alice Walker's family relationships. It records that Sophia 
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-21#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -137,7 +138,14 @@ This graph captures Alice Walker's family relationships. It records that Sophia 
         <https://w3id.org/cco-domains/cco/ont00001765> "Alice Walker"
     ] ;
 
-    cco:ont00001987 :Sophia_Walker ;  # has daughter
+    persona:hasRelative [  # relative, confirmed → :Sophia_Walker
+        rdf:type persona:RelativeMention ;
+        persona:kinship cco:ont00001987 ;  # has daughter
+        mention:nameAsWritten "Sophia Walker" ;
+        mention:person :Sophia_Walker
+    ] ;
+
+    cco:ont00001987 :Sophia_Walker ;  # has daughter, written by the app from the confirmed relative
 
     persona:hasSocialNetwork :Alice_Family_Network .
 

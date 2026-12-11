@@ -11,9 +11,9 @@
 
 <http://mee.foundation/ontologies/medical> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/dron-upper-subset> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/1.1.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
-    owl:versionInfo "Version 1.1.0 - the patient a record is for is the form's topic"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/1.2.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
+    owl:versionInfo "Version 1.2.0 - a care summary's primary care physician is a person mention"@en ;
     persona:usesDrOnClass <http://purl.obolibrary.org/obo/DRON_00000074> ,  # drug product
                     <http://purl.obolibrary.org/obo/DRON_00000028> ,  # active ingredient (role)
                     <http://purl.obolibrary.org/obo/DRON_00000022> ,  # drug tablet
@@ -68,11 +68,14 @@ med:forPatient rdf:type owl:ObjectProperty ;
 
 med:hasPrimaryCarePhysician rdf:type owl:ObjectProperty ;
     rdfs:domain med:CareSummary ;
-    rdfs:range persona:Person ;
+    rdfs:range mention:PersonMention ;
     rdfs:label "has primary care physician"@en ;
-    rdfs:comment """Links a care summary to the patient's primary care physician, a persona:Person
-                    copied into the graph with their identity claims. The physician's own specialty is
-                    persona:specialty, a fact about the physician rather than about the patient."""@en .
+    rdfs:comment """Links a care summary to the patient's primary care physician, as a
+                    mention:PersonMention (other/mentions.ttl): the physician's name as given and,
+                    once the claimant has confirmed who that is, the persona:Person it refers to,
+                    copied into the graph with their identity claims. The physician's own specialty
+                    is persona:specialty, a fact about the physician rather than about the
+                    patient."""@en .
 
 med:hasMedication rdf:type owl:ObjectProperty ;
     rdfs:range med:Medication ;

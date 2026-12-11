@@ -10,16 +10,21 @@ flowchart TD
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    nc9c36369e5d0[":Alice_Family_Network\n(SocialNetwork)"]
-    ndcbfaa4fbe46[":Sophia_Walker\n(Person)"]:::person
-    nb69bdc5e9e9b[":Dave\n(Person)"]:::person
-    n655e442e50be[":Self\n(Person)"]:::person
-    nf3943ad751eb("Alice"):::lit
-    n4d46a94a1861("Alice Walker"):::lit
+    n67e7c0c53783[":Alice_Family_Network\n(SocialNetwork)"]
+    n5c342cd9b178[":Sophia_Walker\n(Person)"]:::person
+    n5385e460d2e9[":Dave\n(Person)"]:::person
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    n9b74f5a5504e("Alice"):::lit
+    n5037783f83a2("Alice Walker"):::lit
+    n69aa376fb26d{"RelativeMention"}
+    n2e4e9ea2b91b("Sophia Walker"):::lit
 
-    nc9c36369e5d0 -->|"hasMemberPart"| ndcbfaa4fbe46
-    nc9c36369e5d0 -->|"hasMemberPart"| nb69bdc5e9e9b
-    n655e442e50be -->|"GivenName"| nf3943ad751eb
-    n655e442e50be -->|"AlternateName"| n4d46a94a1861
-    n655e442e50be -->|"hasDaughter"| ndcbfaa4fbe46
-    n655e442e50be -->|"hasSocialNetwork"| nc9c36369e5d0
+    n67e7c0c53783 -->|"hasMemberPart"| n5c342cd9b178
+    n67e7c0c53783 -->|"hasMemberPart"| n5385e460d2e9
+    n61a8e87382f0 -->|"GivenName"| n9b74f5a5504e
+    n61a8e87382f0 -->|"AlternateName"| n5037783f83a2
+    n61a8e87382f0 -->|"hasRelative"| n69aa376fb26d
+    n69aa376fb26d -->|"nameAsWritten"| n2e4e9ea2b91b
+    n69aa376fb26d -->|"person"| n5c342cd9b178
+    n61a8e87382f0 -->|"hasDaughter"| n5c342cd9b178
+    n61a8e87382f0 -->|"hasSocialNetwork"| n67e7c0c53783

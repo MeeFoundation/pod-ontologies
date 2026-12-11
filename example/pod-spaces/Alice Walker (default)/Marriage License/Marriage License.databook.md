@@ -131,8 +131,8 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 
     marriages:party [
         rdf:type marriages:MarriageParty ;
-        marriages:spouse :Self ;
-        marriages:nameBeforeMarriage "Margery Alice Arnold" ;
+        mention:nameAsWritten "Margery Alice Arnold" ;  # the name before the marriage
+        mention:person :Self ;  # confirmed by Alice
         marriages:nameAfterMarriage "Margery Alice Walker" ;
         marriages:birthPlace "Texas" ;
         marriages:residence "Austin, Texas" ;
@@ -141,8 +141,8 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 
     marriages:party [
         rdf:type marriages:MarriageParty ;
-        marriages:spouse :Dave ;
-        marriages:nameBeforeMarriage "David Walker" ;
+        mention:nameAsWritten "David Walker" ;  # the name before the marriage
+        mention:person :Dave ;  # confirmed by Alice
         marriages:nameAfterMarriage "David Walker" ;
         marriages:residence "Austin, Texas" ;
         marriages:previousMarriages "0"^^xsd:nonNegativeInteger

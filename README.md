@@ -740,16 +740,21 @@ This section describes the most fundamental properties and classes in the Person
 
 ### Social Classes and Properties
 
-This section describes classes and properties related to a person's social network. These, with CCO's kinship properties (such as *is mother of* and *is daughter of*), are where relationships between people are recorded; a pod's category tags say only what its party is to the member holding it (see [What categories don't do](#pod-categories)).
+This section describes classes and properties related to a person's social network and their relatives. These, with CCO's kinship properties (such as *is mother of* and *is daughter of*), are where relationships between people are recorded; a pod's category tags say only what its party is to the member holding it (see [What categories don't do](#pod-categories)).
 
 **Classes:**
 
 - `cco:ont00001183` — Social Network
+- `p:RelativeMention` — one family member of the `p:Person` who holds it, as the user names them: a `mention:PersonMention` (see [Mentions Ontology](other-ontologies.md#mentions-ontology)) carrying the relationship (`p:kinship`), the name as given, and, only once the user has confirmed who that is, the `p:Person` it refers to.
 
 **Properties:**
 
 - `p:hasSocialNetwork` — a social network — other people known by the `p:Person` carrying the social network. The holder is not included as a member part of the social network object, but *is* considered to be a part of it by virtue of holding the network entity.
 - `BFO_0000115` — has member part. Links to `p:Person` members of this network.
+- `p:hasRelative` — links a `p:Person` to a `p:RelativeMention`, one per relative. This is the Contact Info form's Relatives field: a name the user types is recorded as written and is never turned into a person until the user confirms the match.
+- `p:kinship` — how the relative is related to the holder, given as the CCO kinship property that would link the two, read from the holder: *has mother*, *is mother of*, *has daughter* or *is daughter of*. Exactly one.
+
+A relative is a mention rather than a direct link because CCO's kinship properties range over CCO `Person`, so they cannot point at a name. Once the user confirms the match, the app also writes the CCO kinship link from the holder to the confirmed person, so a query over CCO kinship sees every confirmed relative. The two always agree: a confirmed relative mention requires its CCO link, and a CCO kinship link requires a confirmed relative mention naming the same relationship and person.
 
 #### Named Graph Scoping and Graph-Specific Membership
 
@@ -932,11 +937,13 @@ The SSN designator class `cco:ent00000008` has no template label class of its ow
 
 - **`shacl/contactinfo-shacl.ttl`** — SHACL shapes for ContactInfo graphs (`pod:shape pshapes:ContactInfoShape`) — a standalone file, since ContactInfo is reused across many unrelated categories with no single category concept of its own to attach a template pod to. Validates `p:Person` instances:
   - GivenName required (exactly 1); every other name component, OrganizationName, OrganizationUnit and JobTitle optional, at most one each; contact channels (emails, phones), addresses and the rest optional and repeatable.
+  - `:RelativeMentionShape` — each relative (`p:hasRelative`) carries exactly one `p:kinship`, one of the four CCO kinship properties, and, once its match is confirmed, requires the CCO kinship link it names from the holder to the confirmed person (a SHACL-SPARQL constraint); its name and confirmed person are `mentionshapes:PersonMentionShape`'s fields
 
 - **`shacl/persona-shacl.ttl`** — SHACL constraint rules for all `p:Person` individuals across all graphs. Validates properties including:
   - *All `p:Person` instances*: SSN format (`NNN-NN-NNNN`), email format, phone (E.164), address cardinality, payment cards, wallet, social network, bank account (the `:DebitCardShape`/`:CheckingAccountShape` themselves live in `other/shacl/banking-shacl.ttl` — see [Banking Ontology](other-ontologies.md#banking-ontology))
   - *US Postal Address*: required street, city, state (USPS 2-letter), ZIP; optional country
   - *`p:Person`*: scalp hair (0..1); the kinship properties `has mother` (0..1), `is mother of`, `has daughter` and `is daughter of` must each point to a `p:Person`
+  - `:KinshipFromRelativeShape` — targets `p:Person`: every CCO kinship link it carries (`has mother`, `is mother of`, `has daughter`, `is daughter of`) must come from a confirmed `p:RelativeMention` naming the same relationship and person (a SHACL-SPARQL constraint)
   - `:HealthWellnessShape` — the `pod:formShape` of the tool `podcat:HealthWellness` declares — targets `p:Person` directly. Formalizes a person's physical-characteristics graph: height (a CCO Height quality plus its Ratio Measurement ICE, linked to the quality by `cco:ont00001983` "is a ratio measurement of" — not a `bearer of` value — with the decimal value and unit on a separate Information Bearing Entity that is carrier of it), eye color, and scalp hair/hair color (self-contained, duplicating `:ScalpHairShape`/`:HairColorShape`'s own constraints inline rather than deferring to them) — every property optional
   - *Social Network*: sub-groups (via `has part`) must be Social Networks; members (via `has member part`) must be `p:Person` instances
   - `:PrimaryCarePhysicianShape` — one of the two `pod:formShape` values on the tool `podcat:PrimaryCarePhysician` declares, alongside `pshapes:ContactInfoShape` — targets `p:Person` directly, since a physician has no reified document individual of their own. One optional property: `p:specialty` (e.g. "Cardiology"). Since both shapes target `p:Person`, a physician's own tool graph is validated as a contact-info profile in addition to their specialty
@@ -1113,7 +1120,7 @@ The last column names the categories whose template declares that shape up front
 <!-- BEGIN GENERATED: form-types (helpers/form-types.py) -->
 | Form type | `pod:shape` value — file | What the form records | Declared by |
 |---|---|---|---|
-| **Contact Info** | `pshapes:ContactInfoShape` — [`shacl/contactinfo-shacl.ttl`](shacl/contactinfo-shacl.ttl) | A person's names, organization name and unit, job title, emails, phones and web addresses (each with its work, home or other context, and a phone's features), postal addresses, photo, the people they know, their mother and daughters, anniversaries, personal info and notes. Given name required, at most one of each name and organization component. The dialog's default, and the same shape every core template names as its `pod:memberShape` | `podcat:PrimaryCarePhysician` |
+| **Contact Info** | `pshapes:ContactInfoShape` — [`shacl/contactinfo-shacl.ttl`](shacl/contactinfo-shacl.ttl) | A person's names, organization name and unit, job title, emails, phones and web addresses (each with its work, home or other context, and a phone's features), postal addresses, photo, the people they know, their relatives (each by name and relationship, and as the person once confirmed), anniversaries, personal info and notes. Given name required, at most one of each name and organization component. The dialog's default, and the same shape every core template names as its `pod:memberShape` | `podcat:PrimaryCarePhysician` |
 | **Health & Wellness** | `pshapes:HealthWellnessShape` — [`shacl/persona-shacl.ttl`](shacl/persona-shacl.ttl) | A person's physical characteristics — height, eye color, hair color; all optional | `podcat:HealthWellness` |
 | **Primary Care Physician** | `pshapes:PrimaryCarePhysicianShape` — [`shacl/persona-shacl.ttl`](shacl/persona-shacl.ttl) | A physician's medical specialty; optional, and paired with Contact Info on the same form | `podcat:PrimaryCarePhysician` |
 | **Directory Profile** | `dpshapes:DirectoryProfileShape` — [`persona-ext/shacl/directory-profile-shacl.ttl`](persona-ext/shacl/directory-profile-shacl.ttl) | What a membership directory asks of a member — member since, sponsor, industry, job function, previous positions, directorships, non-profit positions, recognitions, spouse or partner, family, hometown, dietary restrictions, personal goals, life experiences; nothing required | — |

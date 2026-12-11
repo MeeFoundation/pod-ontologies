@@ -12,9 +12,14 @@ flowchart TD
 
     n94545a1970e2[":Fred_Flintstone\n(Person)"]:::person
     n3a76dded5bda[":Pebbles_Flintstone\n(Person)"]:::person
-    n6fb058fd7361("Pebbles"):::lit
-    n5d354c5887e8("Flintstone"):::lit
+    nd45afbb288cd("Pebbles"):::lit
+    n050e6dffc886("Flintstone"):::lit
+    n583ec02fb90a{"RelativeMention"}
+    n0d91962acbdb("Fred Flintstone"):::lit
 
-    n3a76dded5bda -->|"GivenName"| n6fb058fd7361
-    n3a76dded5bda -->|"FamilyName"| n5d354c5887e8
+    n3a76dded5bda -->|"GivenName"| nd45afbb288cd
+    n3a76dded5bda -->|"FamilyName"| n050e6dffc886
+    n3a76dded5bda -->|"hasRelative"| n583ec02fb90a
+    n583ec02fb90a -->|"nameAsWritten"| n0d91962acbdb
+    n583ec02fb90a -->|"person"| n94545a1970e2
     n3a76dded5bda -->|"ont00001858"| n94545a1970e2

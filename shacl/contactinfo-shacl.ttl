@@ -7,11 +7,13 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/persona/shapes/contactinfo> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/persona> ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.7.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.8.0> ;
     dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "ContactInfo Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape pshapes:ContactInfoShape.
@@ -180,28 +182,12 @@
         sh:name "Knows"@en
     ] ;
     sh:property [
-        sh:path cco:ont00001780 ;  # has mother
-        dash:editor dash:InstancesSelectEditor ;
-        sh:class persona:Person ;
-        sh:name "Mother"@en
-    ] ;
-    sh:property [
-        sh:path cco:ont00001786 ;  # is mother of
-        dash:editor dash:InstancesSelectEditor ;
-        sh:class persona:Person ;
-        sh:name "Mother of"@en
-    ] ;
-    sh:property [
-        sh:path cco:ont00001987 ;  # has daughter
-        dash:editor dash:InstancesSelectEditor ;
-        sh:class persona:Person ;
-        sh:name "Daughter"@en
-    ] ;
-    sh:property [
-        sh:path cco:ont00001858 ;  # is daughter of
-        dash:editor dash:InstancesSelectEditor ;
-        sh:class persona:Person ;
-        sh:name "Daughter of"@en
+        sh:path persona:hasRelative ;
+        dash:editor dash:DetailsEditor ;
+        sh:class persona:RelativeMention ;
+        sh:node :RelativeMentionShape , mentionshapes:PersonMentionShape ;
+        sh:name "Relatives"@en ;
+        sh:message "Each relative is a persona:RelativeMention: the relationship, the name as given, and the person once confirmed."@en
     ] ;
 
     # ── About this person ───────────────────────────────────────────────────
@@ -359,4 +345,45 @@
         sh:datatype xsd:string ;
         sh:minCount 1 ;
         sh:maxCount 1
+    ] .
+
+
+#################################################################
+#  Relative Mention
+#  One family member on a Contact Info form, reached from
+#  :ContactInfoShape's Relatives field. Its name, and its link to
+#  the persona:Person once confirmed, are mentionshapes:
+#  PersonMentionShape's fields; this shape adds the relationship,
+#  and requires that a confirmed relative is also linked by the CCO
+#  kinship property the relationship names, from the holder to the
+#  confirmed person. The app writes that link when the user confirms
+#  the match. shacl/persona-shacl.ttl's :KinshipFromRelativeShape
+#  checks the other direction.
+#################################################################
+
+:RelativeMentionShape
+    a sh:NodeShape ;
+    sh:message "A relative: exactly one relationship, and once confirmed, the CCO kinship link it names."@en ;
+    sh:property [
+        sh:path persona:kinship ;
+        dash:editor dash:EnumSelectEditor ;
+        sh:in ( cco:ont00001780     # has mother
+                cco:ont00001786     # is mother of
+                cco:ont00001987     # has daughter
+                cco:ont00001858 ) ; # is daughter of
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Relationship"@en ;
+        sh:message "A relative has exactly one relationship: mother, mother of, daughter or daughter of."@en
+    ] ;
+    sh:sparql [
+        sh:message "A confirmed relative must also be linked from its holder by the CCO kinship property its relationship names."@en ;
+        sh:select """
+            SELECT $this ?holder ?kin ?person
+            WHERE {
+                ?holder <http://mee.foundation/ontologies/persona#hasRelative> $this .
+                $this <http://mee.foundation/ontologies/persona#kinship> ?kin ;
+                      <http://mee.foundation/ontologies/mention#person> ?person .
+                FILTER NOT EXISTS { ?holder ?kin ?person }
+            }"""
     ] .

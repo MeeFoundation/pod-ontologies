@@ -208,7 +208,7 @@ Raised 2026-12-10 while adding TTL-10 (see [2026-12-10-form-coverage.md](2026-12
 
 ### 1. Family relationships beyond mother and daughter
 
-Contact Info's family fields are the four CCO kinship properties `persona.ttl` profiles: *has mother*, *is mother of*, *has daughter* and *is daughter of*. A user who says "Bob is my brother" or "Dave is Sophia's father" has no field for it. The rest of CCO's kinship set (father, son, sibling, spouse and their inverses) would need profiling in `persona.ttl` with `p:usesCCOProperty` and a field each on Contact Info. Still to decide is whether a form shows both directions of a pair or only one, and which way round, since the graph that records the link is about one of the two people.
+Contact Info's Relatives field (`p:hasRelative`) offers four relationships, the CCO kinship properties `persona.ttl` profiles: *has mother*, *is mother of*, *has daughter* and *is daughter of*. A user who says "Bob is my brother" or "Dave is Sophia's father" has no relationship to pick. Each further one (father, son, sibling, spouse and their inverses) needs profiling in `persona.ttl` with `p:usesCCOProperty`, a value in `:RelativeMentionShape`'s `p:kinship` list, and a place in the two kinship-agreement constraints and TTL-10's exemptions. Still to decide is whether a form shows both directions of a pair or only one, and which way round, since the graph that records the link is about one of the two people.
 
 ### 2. A form suggestion on another member's text
 
@@ -220,10 +220,6 @@ Every fact a user states is a field of a registered form (TTL-10), so the forms 
 
 This item is about a *property* no form offers. A *value* no graph names yet, such as a place the user has never mentioned, is settled: a pick-or-create field creates it (see [2026-12-11-forms-that-create-individuals.md](2026-12-11-forms-that-create-individuals.md)).
 
-### 4. Party fields that name a person directly rather than through a mention
-
-Raised 2026-12-11 while giving every individual-valued field a DASH editor. A document's witnesses, school, insurer and pharmacy are `mention:Mention`s: the name as written, linked to a `p:Person` or `o:Organization` only once the user confirms the match. Other party fields point straight at a `p:Person`: `marriages:spouse`, `med:hasPrimaryCarePhysician`, `med:covers`, the CCO kinship fields on Contact Info, and a social network's members. They are pick-or-create, so a new person is created by name with no confirmed match. To decide: whether these fields should take a mention as well, as `med:withProvider` already does (a `p:Person` or a mention), so that a name the user types is never silently turned into a person.
-
-### 5. Coverage of a created individual's own fields
+### 4. Coverage of a created individual's own fields
 
 Raised 2026-12-11. TTL-10b checks that each predicate a graph uses is some field of its shape, not that each node's triples are fields of the sub-form that node was created with. A place's *located in* passes because the card's Kept in field uses the same predicate, whether or not the place itself was created through `pshapes:PlaceShape`. To decide: whether 10b should walk node by node, checking each created individual's triples against the shape that creates its class.

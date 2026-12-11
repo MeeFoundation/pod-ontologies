@@ -217,3 +217,13 @@ Form Suggestions watch what the user types. Whether the app should also suggest 
 ### 3. Facts an upper ontology can say but no form offers
 
 Every fact a user states is a field of a registered form (TTL-10), so the forms close what can be entered, while OWL and the open shapes leave the data itself open. A term that CCO or another upper ontology defines, but that no shape names, cannot be entered. CCO's Skin Type (`cco:ont00000102`, a quality of a portion of skin, graded on the Fitzpatrick scale) is one: "my skin is fair" lands in the pod's note or in Contact Info's Notes field as prose that no query can read. Adding a field is a release-time change: profile the term in `persona.ttl` and add a field to the form it belongs to. To decide: whether that is the only route, or whether the app also lets a user or the Assistant state a fact with a term no form names — a generic "other attribute" field taking a profiled term and a value, a user-defined field kept in the member's own copy, or forms published in a `pod-category-ext/` bundle — and how TTL-10 treats a term entered that way.
+
+This item is about a *property* no form offers. A *value* no graph names yet, such as a place the user has never mentioned, is settled: a pick-or-create field creates it (see [2026-12-11-forms-that-create-individuals.md](2026-12-11-forms-that-create-individuals.md)).
+
+### 4. Party fields that name a person directly rather than through a mention
+
+Raised 2026-12-11 while giving every individual-valued field a DASH editor. A document's witnesses, school, insurer and pharmacy are `mention:Mention`s: the name as written, linked to a `p:Person` or `o:Organization` only once the user confirms the match. Other party fields point straight at a `p:Person`: `marriages:spouse`, `med:hasPrimaryCarePhysician`, `med:covers`, the CCO kinship fields on Contact Info, and a social network's members. They are pick-or-create, so a new person is created by name with no confirmed match. To decide: whether these fields should take a mention as well, as `med:withProvider` already does (a `p:Person` or a mention), so that a name the user types is never silently turned into a person.
+
+### 5. Coverage of a created individual's own fields
+
+Raised 2026-12-11. TTL-10b checks that each predicate a graph uses is some field of its shape, not that each node's triples are fields of the sub-form that node was created with. A place's *located in* passes because the card's Kept in field uses the same predicate, whether or not the place itself was created through `pshapes:PlaceShape`. To decide: whether 10b should walk node by node, checking each created individual's triples against the shape that creates its class.

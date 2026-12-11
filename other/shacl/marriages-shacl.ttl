@@ -9,11 +9,12 @@
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dash: <http://datashapes.org/dash#> .
 
 <http://mee.foundation/ontologies/marriages/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/marriages> ;
-    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/2.1.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/marriages/shapes/2.2.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Marriages Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
                     marriageshapes:MarriageRecordShape. Paired with other/marriages.ttl, the
@@ -45,6 +46,7 @@
 
     sh:property [
         sh:path marriages:party ;
+        dash:editor dash:DetailsEditor ;
         sh:class marriages:MarriageParty ;
         sh:node :MarriagePartyShape ;
         sh:minCount 2 ;
@@ -107,6 +109,7 @@
 
     sh:property [
         sh:path marriages:officiant ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ;
         sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
@@ -123,6 +126,7 @@
     # No sh:maxCount — how many witnesses sign, if any, varies by state.
     sh:property [
         sh:path marriages:witness ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ;
         sh:node mentionshapes:PersonMentionShape ;
         sh:message "Each marriages:witness value must be a PersonMention."@en
@@ -149,7 +153,12 @@
     sh:property [
         sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ]  # carried by
                   <http://purl.obolibrary.org/obo/BFO_0000171> ) ;               # located in
-        sh:name "Original kept in"@en
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class <https://w3id.org/cco-domains/cco/ont00000020> ]   # Container
+                [ sh:class <http://purl.obolibrary.org/obo/BFO_0000029> ]     # Site
+                [ sh:class <https://w3id.org/cco-domains/cco/ont00000410> ] ) ; # Residential Facility
+        sh:name "Original kept in"@en ;
+        dash:editor dash:InstancesSelectEditor  # pick a place, or create one with pshapes:PlaceShape
     ] .
 
 
@@ -170,6 +179,7 @@
 
     sh:property [
         sh:path marriages:spouse ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:class persona:Person ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -213,6 +223,7 @@
 
     sh:property [
         sh:path marriages:parent ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ;
         sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 2 ;

@@ -478,9 +478,30 @@ When the app renders an editable form for a pod's `pod:member` content or for a 
 
 The one exception is a shape's `pod:topicProperty`, the property by which its record points at the form's topic, such as the patient on a medication list. It becomes no field. The app writes its value from the tool's `pod:formTopic` when it creates the graph and keeps it equal to that topic, so a form about one patient can never name another.
 
+#### How a Field's Value Comes to Exist
+
+A field whose value is an individual rather than a literal says how that individual comes to exist, with an editor from the [DASH](https://datashapes.org/forms.html) form vocabulary on its `sh:property` constraint (`dash:editor`). The shape's class and cardinality constraints cannot say it themselves: a passport number and a bank account are both reached through an `sh:class` constraint, but the number is created with the passport, while the account exists in its own right. There are four kinds of individual-valued field, each with its own editor:
+
+| Kind | Editor | The value is | Examples |
+|---|---|---|---|
+| Vocabulary | `dash:EnumSelectEditor`, `dash:AutoCompleteEditor` | picked from a list the shape or the ontology supplies, and never created | `v:hasVehicleType`, `v:hasMake`, `pets:hasSpecies`, a measurement's unit |
+| Part | `dash:DetailsEditor` | created with the record as a nested sub-form, and belongs to it alone | a name or identifier (*designated by*), a date, `med:hasMedication`, `v:hasEngineSpecification`, a mention |
+| Party | `dash:InstancesSelectEditor` | a person or organization, picked or created | `marriages:spouse`, `med:hasPrimaryCarePhysician`, CCO kinship, `mention:person` |
+| Shared thing | `dash:InstancesSelectEditor` | a thing in its own right that several records may point at, picked or created | a place a card is kept in, `banking:accessesBankAccount`, the record a physical card carries |
+
+An `InstancesSelectEditor` field is **pick-or-create**. Its picker lists the individuals of its class (`sh:class`, or each class of an `sh:or`) that the user's graphs already name, each by its `rdfs:label`, and ends with **New ⟨class⟩…**. Choosing that opens, as a sub-form, the shape whose `sh:targetClass` is the class, and the app mints a fresh IRI for the new individual. Where the field allows several classes, or a class no shape targets whose subclasses some shapes do, the user first picks which kind of thing to create: a Container, a Site or a Residential Facility for a place, a person or an organization for a mention. The app always asks for a name, since a picker shows an individual by its name.
+
+A place is the case that makes this necessary. A user who says they moved a card from their wallet to a filing cabinet in their bedroom has named two places nothing records yet. The card's Kept in field creates the cabinet with `pshapes:PlaceShape` (a name, and the place it is located in), and the cabinet's own Located in field creates the bedroom the same way, chaining as far up as the user names places. Nothing has to be defined ahead of time.
+
+**A created individual's own facts live in the graph that created it.** The type, name and enclosing place of a new place are asserted in the graph whose field created it. Any other graph that later names the place, by picking it, re-asserts only its bare type ([Self-Containment](pod-databook.md#self-containment)), so the place has one statement of its facts and nothing to keep in step. The same holds for every Shared thing a field creates.
+
+integrity.md's TTL-10c checks that every individual-valued field of a form names its editor, and TTL-10d that every pick-or-create field has a shape to create its value with. For a worked case, see example.md's [Possessions (Things)](example.md#possessions-things).
+
+#### Vocabulary Fields
+
 A property whose `sh:property` constraint carries an `sh:in` list renders as a closed dropdown populated directly from that list, with no further query needed — the shape itself is authoritative for what's selectable. This covers both a literal-value enumeration (e.g. `v:fuelType`, `v:driveWheelConfiguration`) and a class-value-punned one (e.g. `v:hasVehicleType`, whose `sh:in` list is the four concrete classes `v:Car`/`v:BusOrCoach`/`v:Motorcycle`/`v:MotorizedBicycle` rather than a set of literals).
 
-A property constrained only by `sh:nodeKind sh:IRI`, with no `sh:in` list — e.g. `v:hasMake`, `v:hasModel` — tells the app the field's *shape* but not its *legal values*. For a field like this, the app instead queries the ontology graph for every individual typed the property's expected range class, and uses each one's `rdfs:label` as the dropdown's display text and its IRI as the stored value: every `v:Make` individual for `v:hasMake`, every `v:Model` individual for `v:hasModel`. This is a general pattern, not special-cased to vehicles — it applies to any `sh:nodeKind sh:IRI`-only property with an open, ontology-defined vocabulary rather than a small fixed one.
+A Vocabulary property constrained only by `sh:nodeKind sh:IRI`, with no `sh:in` list (e.g. `v:hasMake`, `v:hasModel`), tells the app the field's *shape* but not its *legal values*. For a field like this, the app instead queries the ontology graph for every individual typed the property's expected range class, and uses each one's `rdfs:label` as the dropdown's display text and its IRI as the stored value: every `v:Make` individual for `v:hasMake`, every `v:Model` individual for `v:hasModel`. This is a general pattern, not special-cased to vehicles — it applies to any `sh:nodeKind sh:IRI`-only property with an open, ontology-defined vocabulary rather than a small fixed one.
 
 Where one such field's legal values depend on another field already filled in, the app narrows the query accordingly rather than presenting two independent pickers. `v:hasModel`'s dropdown is filtered to only the `v:Model` individuals whose `v:modelMake` points back at the already-selected `v:hasMake` value — a cascading, make-then-model picker. Choosing a make such as "Toyota" narrows the model dropdown to that make's own vendored models. For a worked case, see example.md's [Vehicles](example.md#vehicles).
 

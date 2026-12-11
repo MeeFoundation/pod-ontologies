@@ -769,6 +769,7 @@ This section describes properties and classes related to things a person has, ho
 
 - Physical plastic/paper cards are `MaterialArtifact` subclasses that include driver's license, health insurance card, payment card, etc.
 - Physical wallets — `p:hasPhysicalCard` records that a `p:Person` possesses a card, wallet-contained or not; BFO `located in` separately records that a specific card is currently inside a specific `p:Wallet`. It is `located in` rather than `continuant part of`, because a card kept in a wallet is not part of the wallet. These are independent, complementary facts, not alternatives — a wallet-contained card carries both.
+- Places — where a card or a document's paper original is kept is the place it is `located in`: a CCO Container (a wallet, a filing cabinet, a vault), a BFO Site (a bedroom, an attic) or a CCO Residential Facility (a home), each itself possibly `located in` a larger place. No class is defined for them. A place is an individual the user names, created on the fly the first time a field names it, and its name and enclosing place are asserted in the graph that created it (see [How a Field's Value Comes to Exist](app-behavior.md#how-a-fields-value-comes-to-exist) in app-behavior.md).
 
 <p align="center"><img src="images/persona-ontology/persona-card.png" alt="Card possessions model"></p>
 
@@ -940,7 +941,8 @@ The SSN designator class `cco:ent00000008` has no template label class of its ow
   - *Social Network*: sub-groups (via `has part`) must be Social Networks; members (via `has member part`) must be `p:Person` instances
   - `:PrimaryCarePhysicianShape` — one of the two `pod:formShape` values on the tool `podcat:PrimaryCarePhysician` declares, alongside `pshapes:ContactInfoShape` — targets `p:Person` directly, since a physician has no reified document individual of their own. One optional property: `p:specialty` (e.g. "Cardiology"). Since both shapes target `p:Person`, a physician's own tool graph is validated as a contact-info profile in addition to their specialty
   - *`p:Wallet`*: items declaring themselves `located in` this wallet must be `p:PhysicalCard` instances
-  - *`p:PhysicalCard`*: each record it is carrier of must be an IRI; `located in` target, if present, must be an IRI (max 1) — a wallet, or any other place the card is kept
+  - *`p:PhysicalCard`*: each record it is carrier of must be an IRI; `located in` target, if present, must be a place (max 1), a Container, Site or Residential Facility — a wallet, or any other place the card is kept
+  - `:PlaceShape` — targets CCO Container, BFO Site and CCO Residential Facility: at most one name and at most one enclosing place (`located in`). Not a form a pod declares, but the creation sub-form a Kept in or Located in field opens for a place that does not exist yet
 
 ### Persona Ontology Validation
 
@@ -1098,9 +1100,11 @@ A **form shape** is an `sh:NodeShape` that the content of a `pod:Form` tool's `p
 
 Each shape is defined in the `*-shacl.ttl` file paired with the ontology that declares the class it targets; the second column links to that file, and the same file is described in that ontology's own *Validation* section above and listed in [core-files.md](core-files.md). The repo declares many more `sh:NodeShape`s than appear here; three kinds are deliberately not form shapes:
 
-- **Component shapes**, which validate a node nested inside a form rather than the form itself — `petshapes:BodyWeightShape`, `medshapes:MedicationShape`, `vehicleshapes:OdometerReadingShape`, and the name-, address- and physical-trait-component shapes in `shacl/persona-shacl.ttl`. A parent shape reaches them; the user never picks one.
+- **Component shapes**, which validate a node nested inside a form rather than the form itself — `petshapes:BodyWeightShape`, `medshapes:MedicationShape`, `vehicleshapes:OdometerReadingShape`, and the name-, address- and physical-trait-component shapes in `shacl/persona-shacl.ttl`. A parent shape reaches them; the user never picks one. `pshapes:PlaceShape` is one too, reached as the creation sub-form of a field that names a place.
 - **Structural shapes**, which validate the pod, tool and graph skeleton or a service rather than any form's content — all of `shacl/pod-shacl.ttl` (see [Pod Ontology Validation](#pod-ontology-validation) above) and all of `shacl/service-shacl.ttl`.
 - **A shape named only as a template's `pod:memberShape`**, which governs that category's member graphs rather than a form — today `bhsshapes:MemberShape` alone. The converse is not an exclusion: `pshapes:ContactInfoShape` is both every core template's `pod:memberShape` *and* a form shape, so it is listed.
+
+Every field of a form whose value is an individual rather than a literal names an editor from TopBraid's [DASH](https://datashapes.org/forms.html) form vocabulary (`dash:editor`), which says how the value comes to exist: picked from a vocabulary, created with the record as a nested part, or picked from the individuals the user's graphs already name, or created if it is new. Reusing DASH, rather than minting a property of this project's own, follows the same external-vocabulary-reuse pattern as PROV-O and SKOS. See [How a Field's Value Comes to Exist](app-behavior.md#how-a-fields-value-comes-to-exist) in app-behavior.md.
 
 Membership is not an editorial judgment. It is exactly `helpers/validate.py`'s own shape registry — the registry that resolves a graph's `pod:shape` value — minus the member-shape-only entries, which is what generates the table below.
 

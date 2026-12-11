@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/organization/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -9,8 +10,8 @@
 
 <http://mee.foundation/ontologies/organization/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/organization> ;
-    owl:versionIRI <http://mee.foundation/ontologies/organization/shapes/1.8.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/organization/shapes/1.9.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Organization Ontology SHACL Validation Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the Organization Ontology."@en .
 
@@ -44,6 +45,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001917> ;  # described by
+        dash:editor dash:DetailsEditor ;
         sh:class <https://w3id.org/cco-domains/cco/ent00000048> ;  # note
         sh:name "Notes"@en ;
         sh:node [

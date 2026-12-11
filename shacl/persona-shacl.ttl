@@ -12,10 +12,11 @@
 @prefix banking: <http://mee.foundation/ontologies/banking#> .
 @prefix marriages: <http://mee.foundation/ontologies/marriages#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dash: <http://datashapes.org/dash#> .
 
 <http://mee.foundation/ontologies/persona/shapes> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/4.25.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/4.26.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Elepod's SHACL Validation Shapes"@en ;
     rdfs:comment """SHACL validation shapes for Elepod, a free, open-source application under development at The Mee Foundation.
 
@@ -27,7 +28,7 @@
                     Key property IRIs:
                     - ont00001879  = designated by   (Person ← Name/Identifier)
                     - ont00001765  = has text value   (Identifier → literal string)
-                    - BFO_0000171  = located in      (PhysicalCard → Wallet)
+                    - BFO_0000171  = located in      (PhysicalCard → place; place → enclosing place)
                     - BFO_0000178  = has continuant part (Address → components; Person → ScalpHair)
                     - BFO_0000196  = bearer of        (Person/Hair → quality/role)
 """@en .
@@ -253,6 +254,7 @@
     # Exactly one StreetAddress part
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000178> ;  # has continuant part
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000011 ] ;
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -262,6 +264,7 @@
     # Exactly one CityName part
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000178> ;  # has continuant part
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000012 ] ;
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -271,6 +274,7 @@
     # Exactly one StateName part
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000178> ;  # has continuant part
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000013 ] ;
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -280,6 +284,7 @@
     # Exactly one PostalCode part
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000178> ;  # has continuant part
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000015 ] ;
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -289,6 +294,7 @@
     # Optional CountryName part (0..1)
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000178> ;  # has continuant part
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000014 ] ;
         sh:qualifiedMaxCount 1 ;
         sh:message "May have at most one CountryName part."@en
@@ -353,6 +359,7 @@
     sh:message "ScalpHair must bear exactly one HairColor with a non-empty text value."@en ;
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000196> ;  # bearer of
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ont00000026 ] ;  # Hair Color
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -395,6 +402,7 @@
     # Optional: height quality (0..1)
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000196> ;  # bearer of
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ont00000967 ] ;  # Height
         sh:qualifiedMinCount 0 ;
         sh:qualifiedMaxCount 1 ;
@@ -410,6 +418,7 @@
     # the measurement (see the Health & Wellness example graph).
     sh:property [
         sh:path ( <http://purl.obolibrary.org/obo/BFO_0000196> [ sh:inversePath cco:ont00001983 ] ) ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [
             sh:class cco:ont00001022 ;  # Ratio Measurement ICE
             sh:property [
@@ -430,6 +439,7 @@
     # class hierarchy isn't vendored in this repo.
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000196> ;  # bearer of
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000040 ] ;  # Blue Eye Color
         sh:qualifiedMinCount 0 ;
         sh:qualifiedMaxCount 1 ;
@@ -439,6 +449,7 @@
     # Optional: scalp hair (0..1), with its own nested hair-color check.
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000178> ;  # has continuant part
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [
             sh:class cco:ont00000058 ;  # Scalp Hair
             sh:property [
@@ -478,6 +489,7 @@
     # graphs) — not both at once.
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000115> ;  # has member part
+        dash:editor dash:InstancesSelectEditor ;
         sh:or (
             [ sh:class cco:ont00001183 ]  # Social Network (sub-group)
             [ sh:class persona:Person ]   # ordinary member
@@ -549,14 +561,60 @@
     sh:message "PhysicalCard validation: the record a card carries must be an IRI; the place it is located in must be an IRI."@en ;
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000101> ;  # is carrier of → the record printed on the card
+        dash:editor dash:InstancesSelectEditor ;
         sh:nodeKind sh:IRI ;
         sh:message "A PhysicalCard's is carrier of values must be IRIs of the records it bears."@en
     ] ;
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000171> ;  # located in → a wallet, or wherever else the card is kept
         sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class <https://w3id.org/cco-domains/cco/ont00000020> ]   # Container
+                [ sh:class <http://purl.obolibrary.org/obo/BFO_0000029> ]     # Site
+                [ sh:class <https://w3id.org/cco-domains/cco/ont00000410> ] ) ; # Residential Facility
         sh:maxCount 1 ;
-        sh:message "A PhysicalCard is located in at most one place, named by IRI."@en
+        sh:name "Kept in"@en ;
+        dash:editor dash:InstancesSelectEditor ;  # pick a place, or create one with :PlaceShape
+        sh:message "A PhysicalCard is located in at most one place: a Container, Site or Residential Facility, named by IRI."@en
+    ] .
+
+
+#################################################################
+#  Place
+#  Where a thing is kept: a Container (a wallet, a filing cabinet,
+#  a vault), a Site (a bedroom, an attic) or a Residential Facility
+#  (a home), each possibly located in a larger place. Not a form a
+#  pod declares: it is the creation sub-form a "Kept in" or "Located
+#  in" field opens when the user names a place that does not exist
+#  yet (app-behavior.md's Form Fields from SHACL Shapes). A new
+#  place's own facts are asserted in the graph whose field created
+#  it; any other graph naming it re-asserts only its bare type, so
+#  the name is not required here, though the app asks for one when
+#  it creates a place, since a picker shows a place by its name.
+#################################################################
+
+:PlaceShape
+    a sh:NodeShape ;
+    sh:targetClass <https://w3id.org/cco-domains/cco/ont00000020> ,  # Container
+                   <http://purl.obolibrary.org/obo/BFO_0000029> ,    # Site
+                   <https://w3id.org/cco-domains/cco/ont00000410> ;  # Residential Facility
+    sh:message "Place: a name, and at most one enclosing place."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:maxCount 1 ;
+        sh:name "Name"@en ;
+        sh:message "A place has at most one name."@en
+    ] ;
+    sh:property [
+        sh:path <http://purl.obolibrary.org/obo/BFO_0000171> ;  # located in → the enclosing place
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class <https://w3id.org/cco-domains/cco/ont00000020> ]   # Container
+                [ sh:class <http://purl.obolibrary.org/obo/BFO_0000029> ]     # Site
+                [ sh:class <https://w3id.org/cco-domains/cco/ont00000410> ] ) ; # Residential Facility
+        sh:maxCount 1 ;
+        sh:name "Located in"@en ;
+        dash:editor dash:InstancesSelectEditor ;  # pick a place, or create one with :PlaceShape
+        sh:message "A place is located in at most one enclosing place: a Container, Site or Residential Facility, named by IRI."@en
     ] .
 
 
@@ -578,6 +636,7 @@
     ] ;
     sh:property [
         sh:path cco:ont00001863 ;  # uses measurement unit
+        dash:editor dash:AutoCompleteEditor ;
         sh:nodeKind sh:IRI ;
         sh:maxCount 1 ;
         sh:message "A measurement value may name at most one unit."@en
@@ -627,6 +686,7 @@
     sh:message "Possessions form: wallet and physical cards, all optional."@en ;
     sh:property [
         sh:path persona:hasWallet ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:class persona:Wallet ;
         sh:name "Wallet"@en ;
         sh:message "A wallet must be a persona:Wallet."@en
@@ -636,6 +696,7 @@
         sh:class persona:PhysicalCard ;
         sh:node :PhysicalCardShape ;
         sh:name "Cards"@en ;
+        dash:editor dash:DetailsEditor ;
         sh:message "Each card held must be a persona:PhysicalCard."@en
     ] .
 
@@ -654,6 +715,7 @@
     sh:message "Personality Assessment form: one or more self-assessments."@en ;
     sh:property [
         sh:path persona:hasPersonalityAssessment ;
+        dash:editor dash:DetailsEditor ;
         sh:class persona:PersonalityAssessment ;
         sh:node :PersonalityAssessmentEntryShape ;
         sh:name "Assessments"@en ;

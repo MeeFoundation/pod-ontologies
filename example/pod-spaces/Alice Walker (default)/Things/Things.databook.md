@@ -2,12 +2,12 @@
 id: http://www.example.org/tpod/pods/pod-11
 title: "Things"
 type: pod-databook
-version: 1.3.0
+version: 1.4.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Things" pod (category tag: podcat:Things). It is a one-member pod with one
   member entry about :Self and one tool graph about :Self, the Possessions form podcat:Things
-  declares, carrying Alice's wallet and the cards she keeps in it.
+  declares, carrying Alice's wallet, her cards, and the places she keeps them.
 tpod:
   categoryTag:
     - "podcat:Things"
@@ -62,7 +62,7 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 #### Overview
 
-This graph is the pod's tool graph, the Possessions form `podcat:Things` declares (`pshapes:PossessionsShape`), and captures Alice Walker's day-to-day physical possessions. Her wallet holds all four of her cards — her driver's license, payment card, health insurance card and Social Security card — each recorded as located in (`BFO_0000171`) the wallet, since a card kept in a wallet is not part of it; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Alice is the claimant.
+This graph is the pod's tool graph, the Possessions form `podcat:Things` declares (`pshapes:PossessionsShape`), and captures Alice Walker's day-to-day physical possessions. Her wallet holds three of her four cards — her driver's license, payment card and health insurance card — each recorded as located in (`BFO_0000171`) the wallet, since a card kept in a wallet is not part of it. Her Social Security card she moved out of the wallet, into a filing cabinet in her bedroom: `:Alice_SSNCard` is located in `:Alice_Bedroom_FilingCabinet`, a CCO Container, which is located in `:Alice_Bedroom`, a BFO Site, which is located in `:Alice_Home`. The cabinet and the bedroom were created by the move itself, through the card's Kept in field and `pshapes:PlaceShape`, so their names and enclosing places are asserted here, in the graph that created them; `:Alice_Home`'s own facts live in the Marriage License pod's graph 115, and this graph re-asserts only its bare type; the driver's license card is the same `:Alice_DriversLicense_Card` that the Drivers License pod's graph 79 records as a carrier of her license, so this graph says where the card is kept and graph 79 says what it carries. Alice is the claimant.
 
 #### Graph
 
@@ -81,7 +81,7 @@ This graph is the pod's tool graph, the Possessions form `podcat:Things` declare
 
 :Self persona:hasWallet :Alice_Wallet ;
     persona:hasPhysicalCard :Alice_HealthInsuranceCard ;   # in wallet
-    persona:hasPhysicalCard :Alice_SSNCard ;               # in wallet
+    persona:hasPhysicalCard :Alice_SSNCard ;               # in the bedroom filing cabinet
     persona:hasPhysicalCard :Alice_DriversLicense_Card ;   # in wallet
     persona:hasPhysicalCard :Alice_PaymentCard .           # in wallet
 
@@ -116,5 +116,21 @@ This graph is the pod's tool graph, the Possessions form `podcat:Things` declare
                         persona:PhysicalSocialSecurityCard ;
     rdfs:label "Alice Walker's Social Security Card"@en ;
     rdfs:comment "Alice Walker's Social Security card."@en ;
-    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .            # located in → in wallet
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Bedroom_FilingCabinet .  # located in → the filing cabinet
+
+
+:Alice_Bedroom_FilingCabinet rdf:type owl:NamedIndividual ,
+                                      cco:ont00000020 ;  # Container
+    rdfs:label "Filing cabinet in Alice's bedroom"@en ;
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Bedroom .  # located in → the bedroom
+
+
+:Alice_Bedroom rdf:type owl:NamedIndividual ,
+                        <http://purl.obolibrary.org/obo/BFO_0000029> ;  # Site
+    rdfs:label "Alice's bedroom"@en ;
+    <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home .  # located in → the house
+
+
+:Alice_Home rdf:type owl:NamedIndividual ,
+                     cco:ont00000410 .  # Residential Facility
 ```

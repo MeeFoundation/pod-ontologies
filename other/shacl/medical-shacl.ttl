@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/medical/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -14,8 +15,8 @@
 
 <http://mee.foundation/ontologies/medical/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/medical> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.1.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.2.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Medical Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graphs whose pod:shape is one of
                     medshapes:MedicationListShape, medshapes:MedicalHistoryShape,
@@ -52,6 +53,7 @@
 
     sh:property [
         sh:path med:hasMedication ;
+        dash:editor dash:DetailsEditor ;
         sh:minCount 1 ;
         sh:class med:Medication ;
         sh:node :MedicationShape ;
@@ -79,6 +81,7 @@
 
     sh:property [
         sh:path med:hasActiveIngredient ;
+        dash:editor dash:AutoCompleteEditor ;
         sh:minCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:message "A Medication must link to at least one active ingredient (a ChEBI class IRI) via hasActiveIngredient."@en
@@ -86,6 +89,7 @@
 
     sh:property [
         sh:path med:hasDosageAmount ;
+        dash:editor dash:DetailsEditor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class med:DosageAmount ;
@@ -95,6 +99,7 @@
 
     sh:property [
         sh:path med:hasAdministration ;
+        dash:editor dash:DetailsEditor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class med:MedicationAdministration ;
@@ -104,6 +109,7 @@
 
     sh:property [
         sh:path med:hasDoseForm ;
+        dash:editor dash:AutoCompleteEditor ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:message "A Medication may link to at most one dose form (a DrOn dose-form class IRI) via hasDoseForm."@en
@@ -163,6 +169,7 @@
 
     sh:property [
         sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ] <https://w3id.org/cco-domains/cco/ont00001863> ) ;  # uses measurement unit
+        dash:editor dash:AutoCompleteEditor ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:message "A Dosage Amount may use at most one measurement unit."@en
@@ -189,6 +196,7 @@
 
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000199> ;  # occupies temporal region
+        dash:editor dash:DetailsEditor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class <http://purl.obolibrary.org/obo/BFO_0000038> ;  # one-dimensional temporal region
@@ -255,6 +263,7 @@
 
     sh:property [
         sh:path med:insurer ;
+        dash:editor dash:DetailsEditor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class mention:OrganizationMention ;
@@ -279,6 +288,7 @@
 
     sh:property [
         sh:path med:covers ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:or ( [ sh:class persona:Person ] [ sh:class pets:Pet ] ) ;
         sh:message "Each patient a Health Insurance Policy covers must be a persona:Person or a pets:Pet."@en
     ] .
@@ -319,6 +329,7 @@
 
     sh:property [
         sh:path med:withProvider ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:maxCount 1 ;
         sh:or (
             [ sh:class persona:Person ]
@@ -373,6 +384,7 @@
 
     sh:property [
         sh:path med:insurer ;
+        dash:editor dash:DetailsEditor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class mention:OrganizationMention ;
@@ -390,6 +402,7 @@
 
     sh:property [
         sh:path med:hasPrimaryCarePhysician ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:maxCount 1 ;
         sh:class persona:Person ;
         sh:message "A Care Summary may link to at most one primary care physician."@en
@@ -397,6 +410,7 @@
 
     sh:property [
         sh:path med:hasMedication ;
+        dash:editor dash:DetailsEditor ;
         sh:class med:Medication ;
         sh:node :MedicationShape ;
         sh:message "Each medication in a Care Summary must be a valid med:Medication."@en
@@ -424,6 +438,7 @@
 
     sh:property [
         sh:path med:preferredPharmacy ;
+        dash:editor dash:DetailsEditor ;
         sh:maxCount 1 ;
         sh:class mention:OrganizationMention ;
         sh:node mentionshapes:OrganizationMentionShape ;

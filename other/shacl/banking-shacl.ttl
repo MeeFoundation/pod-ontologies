@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/banking/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -10,8 +11,8 @@
 
 <http://mee.foundation/ontologies/banking/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/banking> ;
-    owl:versionIRI <http://mee.foundation/ontologies/banking/shapes/1.3.0> ;
-    dc:date "2026-09-18"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/banking/shapes/1.4.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Banking Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
                     bankingshapes:DebitCardShape or bankingshapes:CheckingAccountShape. Apply in addition
@@ -32,6 +33,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by → Card Number (PAN)
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000052 ] ;
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -40,6 +42,7 @@
 
     sh:property [
         sh:path cco:ent00000070 ;  # has expiration date → Calendar Date Identifier
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ont00001340 ] ;  # Calendar Date Identifier
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -48,6 +51,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by → CVV (optional)
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000053 ] ;
         sh:qualifiedMaxCount 1 ;
         sh:message "A DebitCard may have at most one CVV."@en
@@ -56,6 +60,7 @@
     # Optional: linked checking account (0..1)
     sh:property [
         sh:path banking:accessesBankAccount ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:class banking:CheckingAccount ;
         sh:maxCount 1 ;
         sh:message "A DebitCard may access at most one CheckingAccount."@en
@@ -72,6 +77,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by → Account Number
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000071 ] ;  # Checking Account Number
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -80,6 +86,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by → Routing Number
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000072 ] ;  # Routing Number
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;

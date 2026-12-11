@@ -27,6 +27,22 @@ from both sides:
       text value (cco:ont00001765) is what its field holds, so it is never
       a field of its own.
 
+  (c) Every individual-valued field of a form says how its value comes to
+      exist, with a DASH editor (dash:editor): a field is individual-valued
+      when its constraint names a class (sh:class, sh:or of classes), a node
+      shape (sh:node) or sh:nodeKind sh:IRI. Only a constraint hung directly
+      on a named shape is a field; one nested inside another field's
+      qualified value shape is part of that field's sub-form. A pure inverse
+      path is validation, not a field, and a shape's pod:topicProperty is
+      written by the app, not typed.
+
+  (d) Every field whose editor is dash:InstancesSelectEditor (pick an
+      existing individual, or create one) names classes some shape targets,
+      so the app has a creation sub-form to open for "New ...". A class no
+      shape targets passes when shapes target subclasses of it: "New ..."
+      then offers a choice among them (a mention: a person or an
+      organization).
+
 A shape's fields are found by walking sh:property, sh:node,
 sh:qualifiedValueShape, sh:and/sh:or/sh:xone, and, for an sh:class value, the
 shapes whose sh:targetClass is that class (a designator's own text-value
@@ -47,6 +63,9 @@ import rdflib
 import rdflib.collection
 import yaml
 from rdflib.namespace import OWL, RDF, RDFS, SH
+
+DASH = rdflib.Namespace("http://datashapes.org/dash#")
+POD_TOPIC_PROPERTY = rdflib.URIRef("http://mee.foundation/ontologies/pod#topicProperty")
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
@@ -314,6 +333,75 @@ def main():
                           f"is no field of {shape}")
                     failures += 1
     print(f"TTL-10b: {checked} graphs checked")
+
+    # (c) and (d): every individual-valued field names its DASH editor, and
+    # every pick-or-create field has a shape to create its value with.
+    named = set()
+    for s0 in form_shapes():
+        stack, seen = [s0], set()
+        while stack:
+            n = stack.pop()
+            if n in seen:
+                continue
+            seen.add(n)
+            if isinstance(n, rdflib.URIRef):
+                named.add(n)
+            for k in (SH.property, SH.node, SH.qualifiedValueShape):
+                stack += list(shapes.objects(n, k))
+            for c in shapes.objects(n, SH["class"]):
+                if c not in PARTY_CLASSES:
+                    stack += by_target.get(c, [])
+            for c in shapes.objects(n, SH["or"]):
+                for alt in rdflib.collection.Collection(shapes, c):
+                    for cc in shapes.objects(alt, SH["class"]):
+                        if cc not in PARTY_CLASSES:
+                            stack += by_target.get(cc, [])
+    sub = {}
+    for f in ONTOLOGY_FILES:
+        og = rdflib.Graph()
+        og.parse(f)
+        for a, b in og.subject_objects(RDFS.subClassOf):
+            sub.setdefault(b, set()).add(a)
+
+    def creatable(c, seen=()):
+        return c in by_target or any(creatable(d, seen + (c,))
+                                     for d in sub.get(c, ()) if d not in seen)
+
+    fields = 0
+    for shp in sorted(named):
+        topic = set(shapes.objects(shp, POD_TOPIC_PROPERTY))
+        for ps in shapes.objects(shp, SH.property):
+            path = shapes.value(ps, SH.path)
+            if path is None or path in topic:
+                continue
+            if shapes.value(path, SH.inversePath) is not None:
+                continue
+            classes = set(shapes.objects(ps, SH["class"]))
+            for lst in shapes.objects(ps, SH["or"]):
+                for alt in rdflib.collection.Collection(shapes, lst):
+                    classes |= set(shapes.objects(alt, SH["class"]))
+            for q in shapes.objects(ps, SH.qualifiedValueShape):
+                classes |= set(shapes.objects(q, SH["class"]))
+            individual = (classes or (ps, SH.node, None) in shapes
+                          or (ps, SH.nodeKind, SH.IRI) in shapes
+                          or (ps, SH["in"], None) in shapes
+                          and not any(isinstance(v, rdflib.Literal) for v in
+                                      rdflib.collection.Collection(shapes, shapes.value(ps, SH["in"]))))
+            if not individual:
+                continue
+            fields += 1
+            label = f"{shapes.qname(shp)} {shapes.qname(path) if isinstance(path, rdflib.URIRef) else '(path)'}"
+            editor = shapes.value(ps, DASH.editor)
+            if editor is None:
+                print(f"  FAIL  TTL-10c: {label} names no dash:editor")
+                failures += 1
+            elif editor == DASH.InstancesSelectEditor:
+                for c in sorted(classes):
+                    if not creatable(c):
+                        print(f"  FAIL  TTL-10d: {label}: no shape targets {shapes.qname(c)}, "
+                              f"so no value of it can be created")
+                        failures += 1
+    print(f"TTL-10c/d: {fields} individual-valued fields")
     print("PASS" if not failures else f"{failures} failure(s)")
     return 1 if failures else 0
 

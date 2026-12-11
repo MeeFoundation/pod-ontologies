@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/education/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -11,8 +12,8 @@
 
 <http://mee.foundation/ontologies/education/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/education> ;
-    owl:versionIRI <http://mee.foundation/ontologies/education/shapes/2.0.0> ;
-    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/education/shapes/2.1.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Education Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
                     educationshapes:EducationRecordShape. Paired with other/education.ttl, the
@@ -45,6 +46,7 @@
 
     sh:property [
         sh:path education:school ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:OrganizationMention ;
         sh:node mentionshapes:OrganizationMentionShape ;
         sh:minCount 1 ;

@@ -129,6 +129,7 @@ The instructions carry the app's own vocabulary for organizing a life, so that w
 - **Placement.** Which space a pod belongs in follows README's [placement rules](README.md#the-placement-rules): whose life the pod's matter is part of, not merely what kind of thing it is or whom it is about. The instructions state the rules, the matter and principal derivations included, so the Assistant can explain a suggestion in its own terms ("this reads as your daughter's health rather than yours").
 - **Form types.** Many categories have a `pod:TemplatePod` declaring a form tool, each with its own form shape — a passport, a vehicle, a pet, a service account, a residence and many more (see [TemplatePod](README.md#templatepod) and [Form Shapes](README.md#form-shapes) in README.md). The instructions list them with their fields, so that a claim goes into the right field of the right kind of form, and so the Assistant knows which facts a given kind of pod is expected to hold.
 - **People and organizations a document names.** A record that names parties other than its subject — a marriage record's witnesses and officiant, a school, an insurer, a pharmacy — keeps each one as a `mention:Mention`: the name exactly as written and, optionally, the `p:Person` or `o:Organization` it refers to (see [Mentions Ontology](other-ontologies.md#mentions-ontology)). The Assistant links a name only once the user has confirmed the match, never because the names are spelled alike. In the plan for an uploaded file, each name it read appears beside the person or organization it proposes, if any ("Pat Morgan → your sister, Pat Morgan?", "Lincoln High School → Lincoln High School, Springfield?"), and the user confirms each match, picks another, or leaves the name unlinked. When the user types such a fact, the Assistant asks which person or organization is meant before recording a link. A name the user has not confirmed is recorded as the name alone.
+- **Places and other things a field points at.** A field whose value is a thing in its own right, such as the place a card is kept in or the account a debit card draws on, is pick-or-create (see [How a Field's Value Comes to Exist](app-behavior.md#how-a-fields-value-comes-to-exist) in app-behavior.md). The Assistant reuses an individual the user's graphs already name when the user's words name it, and otherwise creates one, with the kind and name the user gave and, for a place, the place it is in, chaining up through every place the user names. Nothing needs to have been mentioned before. A move replaces where a thing is kept, so it is a plan, like any change that replaces a value.
 
 ### Coaching and Auto-Filing
 
@@ -363,6 +364,15 @@ beside the person or organization you propose, and let the user confirm,
 change or leave it unlinked; when the user types the fact, ask which one
 they mean. Never link a name just because it matches another name.
 
+When a field's value is a thing rather than a name or a date, such as
+the place a card is kept in, use the one the user's pods already record if
+the user's words name it ("my wallet", "the filing cabinet"); ask if more
+than one could be meant. If none does, create it in the same step: its
+kind, the name the user gave, and for a place, the place it is in, which
+you create the same way if it is new ("a filing cabinet in my bedroom" is
+a cabinet in a bedroom in the user's home). Never invent a place the user
+did not name.
+
 Knowing someone goes both ways. When the user tells you that one person
 knows another, or has met them, record it in both directions: each in the
 other's field for the people they know, in each one's own pod, each by the
@@ -525,7 +535,7 @@ These are the actions the Assistant calls itself. Only `execute_plan` and `roll_
 |---|---|---|
 | `search_pods` | any of a name, a category tag, a user tag, a space, or a property and value | Finds the user's pods that match (see [Finding Pods by Name](app-behavior.md#finding-pods-by-name), [Finding Pods by Tag](app-behavior.md#finding-pods-by-tag) and [Finding Pods by Property](app-behavior.md#finding-pods-by-property) in app-behavior.md). Returns each pod's id, name, space, category tags and user tags. Changes nothing. |
 | `read_pod` | a pod | Returns the pod's content as described in [Each Turn's Context](#each-turns-context). Changes nothing. |
-| `record_value` | pod, form, field, value | Adds the value to the user's own entry in a form of that pod. Refused if another member will see it there, if it would replace a value, if the value was read in another pod rather than stated by the user, if the form is neither one the pod's category template declares nor one the user added by hand whose shape the value fits, or if it does not fit the field, the result saying which. Returns the log id, and the app posts the saved notice. |
+| `record_value` | pod, form, field, value | Adds the value to the user's own entry in a form of that pod. For a pick-or-create field the value is the id of an individual the user's graphs already name, or a new one: its kind, its name, and the values of its own fields, nested the same way, so one call can create a cabinet in a new bedroom. Refused if another member will see it there, if it would replace a value, if the value was read in another pod rather than stated by the user, if the form is neither one the pod's category template declares nor one the user added by hand whose shape the value fits, or if it does not fit the field, the result saying which. Returns the log id, and the app posts the saved notice. |
 | `edit_draft` | pod, form, and the values to set, add or remove | Revises the user's draft of their entry in that form, starting one from the entry if there is none. Returns the log id. |
 | `add_to_note` | pod, and text to add | Adds the text to the pod's note. Refused if another member will see it there. Returns the log id, and the app posts the saved notice. |
 | `edit_meta_note` | pod, and text to add or a passage and its replacement | Edits the user's meta note on that pod. Returns the log id. |
@@ -561,7 +571,7 @@ In later releases a web look-up, `look_up`, may join them; its results would be 
 | user step | a description of what the user does by hand | always |
 | create space, move a pod to another space, delete the user's own copy of a pod, post in a pod's chat | — | later releases, as the ACR rows for creating spaces, moving pods, deleting the user's copy and pod chats allow |
 
-The card shows a set-value step's expected value beside its new one. A file the user uploads to the Assistant chat stays there, secret to the user, until a keep-file or keep-attachment step adds it to a pod; if no plan keeps it, it remains only in the Assistant chat.
+The card shows a set-value step's expected value beside its new one. In a set-value or add-value step, the new value of a pick-or-create field may be a new individual, given as for `record_value`, and the card marks each individual the step will create as new. A file the user uploads to the Assistant chat stays there, secret to the user, until a keep-file or keep-attachment step adds it to a pod; if no plan keeps it, it remains only in the Assistant chat.
 
 ### Never
 

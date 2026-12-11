@@ -8,11 +8,12 @@
 @prefix identitydocuments: <http://mee.foundation/ontologies/identity-documents#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dash: <http://datashapes.org/dash#> .
 
 <http://mee.foundation/ontologies/identity-documents/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/identity-documents> ;
-    owl:versionIRI <http://mee.foundation/ontologies/identity-documents/shapes/1.6.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/identity-documents/shapes/1.7.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Identity Documents Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape idocshapes:BirthCertificateShape,
                     idocshapes:DriversLicenseShape, or idocshapes:PassportShape. Apply in
@@ -41,6 +42,7 @@
         [
             sh:property [
                 sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+                dash:editor dash:DetailsEditor ;
                 sh:qualifiedValueShape [ sh:class cco:ent00000001 ] ;
                 sh:qualifiedMinCount 1 ;
                 sh:message "Birth certificate must record at least one FullName, OR provide GivenName + FamilyName."@en
@@ -51,6 +53,7 @@
                 [
                     sh:property [
                         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+                        dash:editor dash:DetailsEditor ;
                         sh:qualifiedValueShape [ sh:class cco:ent00000002 ] ;
                         sh:qualifiedMinCount 1 ;
                         sh:message "If no FullName is recorded, birth certificate must include at least one GivenName."@en
@@ -59,6 +62,7 @@
                 [
                     sh:property [
                         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+                        dash:editor dash:DetailsEditor ;
                         sh:qualifiedValueShape [ sh:class cco:ent00000004 ] ;
                         sh:qualifiedMinCount 1 ;
                         sh:message "If no FullName is recorded, birth certificate must include at least one FamilyName."@en
@@ -71,6 +75,7 @@
     # Optional name components
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [
             sh:or (
                 [ sh:class cco:ent00000003 ]
@@ -91,7 +96,12 @@
     sh:property [
         sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ]  # carried by
                   <http://purl.obolibrary.org/obo/BFO_0000171> ) ;               # located in
-        sh:name "Original kept in"@en
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class <https://w3id.org/cco-domains/cco/ont00000020> ]   # Container
+                [ sh:class <http://purl.obolibrary.org/obo/BFO_0000029> ]     # Site
+                [ sh:class <https://w3id.org/cco-domains/cco/ont00000410> ] ) ; # Residential Facility
+        sh:name "Original kept in"@en ;
+        dash:editor dash:InstancesSelectEditor  # pick a place, or create one with pshapes:PlaceShape
     ] .
 
 
@@ -118,6 +128,7 @@
         [
             sh:property [
                 sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+                dash:editor dash:DetailsEditor ;
                 sh:qualifiedValueShape [ sh:class cco:ent00000001 ] ;
                 sh:qualifiedMinCount 1 ;
                 sh:message "A DriversLicense must record a FullName, OR provide GivenName + FamilyName."@en
@@ -128,6 +139,7 @@
                 [
                     sh:property [
                         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+                        dash:editor dash:DetailsEditor ;
                         sh:qualifiedValueShape [ sh:class cco:ent00000002 ] ;
                         sh:qualifiedMinCount 1 ;
                         sh:message "If no FullName is recorded, a DriversLicense must include at least one GivenName."@en
@@ -136,6 +148,7 @@
                 [
                     sh:property [
                         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+                        dash:editor dash:DetailsEditor ;
                         sh:qualifiedValueShape [ sh:class cco:ent00000004 ] ;
                         sh:qualifiedMinCount 1 ;
                         sh:message "If no FullName is recorded, a DriversLicense must include at least one FamilyName."@en
@@ -148,6 +161,7 @@
     # ── Required: DateOfBirth, LicenseNumber, ExpirationDate ─────────────────
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000046 ] ;  # Birthdate
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -157,6 +171,7 @@
     sh:property [
         # Two-relation form: the document is-carrier-of the number node (Person is designated-by it).
         sh:path <http://purl.obolibrary.org/obo/BFO_0000101> ;  # is carrier of
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000065 ] ;  # Drivers License Number
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -165,6 +180,7 @@
 
     sh:property [
         sh:path cco:ent00000070 ;  # has expiration date → Calendar Date Identifier
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ont00001340 ] ;  # Calendar Date Identifier
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -174,6 +190,7 @@
     # ── Optional fields ──────────────────────────────────────────────────────
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000003 ] ;  # AdditionalName
         sh:qualifiedMaxCount 1 ;
         sh:message "A DriversLicense may record at most one AdditionalName."@en
@@ -181,6 +198,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000010 ] ;  # USPostalAddress
         sh:qualifiedMaxCount 1 ;
         sh:message "A DriversLicense may record at most one residential address."@en
@@ -188,6 +206,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000068 ] ;  # Issuing Jurisdiction
         sh:qualifiedMaxCount 1 ;
         sh:message "A DriversLicense may record at most one IssuingJurisdiction."@en
@@ -207,7 +226,12 @@
     sh:property [
         sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ]  # carried by
                   <http://purl.obolibrary.org/obo/BFO_0000171> ) ;               # located in
-        sh:name "Original kept in"@en
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class <https://w3id.org/cco-domains/cco/ont00000020> ]   # Container
+                [ sh:class <http://purl.obolibrary.org/obo/BFO_0000029> ]     # Site
+                [ sh:class <https://w3id.org/cco-domains/cco/ont00000410> ] ) ; # Residential Facility
+        sh:name "Original kept in"@en ;
+        dash:editor dash:InstancesSelectEditor  # pick a place, or create one with pshapes:PlaceShape
     ] .
 
 
@@ -237,6 +261,7 @@
         [
             sh:property [
                 sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+                dash:editor dash:DetailsEditor ;
                 sh:qualifiedValueShape [ sh:class cco:ent00000001 ] ;
                 sh:qualifiedMinCount 1 ;
                 sh:message "A Passport must record a FullName, OR provide GivenName + FamilyName."@en
@@ -247,6 +272,7 @@
                 [
                     sh:property [
                         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+                        dash:editor dash:DetailsEditor ;
                         sh:qualifiedValueShape [ sh:class cco:ent00000002 ] ;
                         sh:qualifiedMinCount 1 ;
                         sh:message "If no FullName is recorded, a Passport must include at least one GivenName."@en
@@ -255,6 +281,7 @@
                 [
                     sh:property [
                         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+                        dash:editor dash:DetailsEditor ;
                         sh:qualifiedValueShape [ sh:class cco:ent00000004 ] ;
                         sh:qualifiedMinCount 1 ;
                         sh:message "If no FullName is recorded, a Passport must include at least one FamilyName."@en
@@ -267,6 +294,7 @@
     # ── Required: DateOfBirth, PassportNumber, ExpirationDate ────────────────
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000046 ] ;  # Birthdate
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -276,6 +304,7 @@
     sh:property [
         # Two-relation form: the document is-carrier-of the number node (Person is designated-by it).
         sh:path <http://purl.obolibrary.org/obo/BFO_0000101> ;  # is carrier of
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000066 ] ;  # Passport Number
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -284,6 +313,7 @@
 
     sh:property [
         sh:path cco:ent00000070 ;  # has expiration date → Calendar Date Identifier
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ont00001340 ] ;  # Calendar Date Identifier
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -293,6 +323,7 @@
     # ── Optional fields ──────────────────────────────────────────────────────
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000003 ] ;  # AdditionalName
         sh:qualifiedMaxCount 1 ;
         sh:message "A Passport may record at most one AdditionalName."@en
@@ -300,6 +331,7 @@
 
     sh:property [
         sh:path cco:ent00000069 ;  # has issue date → Calendar Date Identifier
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ont00001340 ] ;  # Calendar Date Identifier
         sh:qualifiedMaxCount 1 ;
         sh:message "A Passport may record at most one issue date."@en
@@ -307,6 +339,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000068 ] ;  # Issuing Jurisdiction (collapsed from IssuingCountry)
         sh:qualifiedMaxCount 1 ;
         sh:message "A Passport may record at most one IssuingCountry."@en
@@ -314,6 +347,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000067 ] ;  # Place of Birth
         sh:qualifiedMaxCount 1 ;
         sh:message "A Passport may record at most one PlaceOfBirth."@en
@@ -321,6 +355,7 @@
 
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class identitydocuments:GenderMarker ] ;
         sh:qualifiedMaxCount 1 ;
         sh:message "A Passport may record at most one GenderMarker."@en
@@ -340,5 +375,10 @@
     sh:property [
         sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ]  # carried by
                   <http://purl.obolibrary.org/obo/BFO_0000171> ) ;               # located in
-        sh:name "Original kept in"@en
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class <https://w3id.org/cco-domains/cco/ont00000020> ]   # Container
+                [ sh:class <http://purl.obolibrary.org/obo/BFO_0000029> ]     # Site
+                [ sh:class <https://w3id.org/cco-domains/cco/ont00000410> ] ) ; # Residential Facility
+        sh:name "Original kept in"@en ;
+        dash:editor dash:InstancesSelectEditor  # pick a place, or create one with pshapes:PlaceShape
     ] .

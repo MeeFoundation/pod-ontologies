@@ -204,14 +204,14 @@ The *Paradise* pod also carries a second form, the example's one pod with more t
 
 ### Possessions (Things)
 
-Alice, like everyone, owns (or borrows, or rents) zillions of things. A few of them are described in her *Things* pod (`podcat:Things`), in [graph 22](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md#graph-22>), the Possessions form the category declares, which concentrates on cards: a plastic driver's license card, a payment card, a health insurance card, and a Social Security card. Alice also has a wallet, and keeps all four cards in it. She has a vehicle too — see [Vehicles](#vehicles) below. Everything else she owns is out of scope for this example.
+Alice, like everyone, owns (or borrows, or rents) zillions of things. A few of them are described in her *Things* pod (`podcat:Things`), in [graph 22](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md#graph-22>), the Possessions form the category declares, which concentrates on cards: a plastic driver's license card, a payment card, a health insurance card, and a Social Security card. Alice also has a wallet, and keeps three of the cards in it. She told her Assistant she had moved her Social Security card from her wallet to a filing cabinet in her bedroom, though she had never mentioned either before. The card's Kept in field is pick-or-create (see app-behavior.md's [How a Field's Value Comes to Exist](app-behavior.md#how-a-fields-value-comes-to-exist)): no place she had named matched "filing cabinet", so the Assistant's plan created `:Alice_Bedroom_FilingCabinet`, a CCO Container, located in a new `:Alice_Bedroom`, a BFO Site, located in `:Alice_Home`, the home her Marriage License pod already records (graph 115, where her vault in the attic is too). Since the move replaced where the card was kept, it was a plan rather than a direct recording. The cabinet's and the bedroom's names and enclosing places are asserted in graph 22, the graph that created them; graph 22 re-asserts only `:Alice_Home`'s bare type. She has a vehicle too — see [Vehicles](#vehicles) below. Everything else she owns is out of scope for this example.
 
 Here are a few lines from [graph 22](<example/pod-spaces/Alice Walker (default)/Things/Things.databook.md#graph-22>):
 
 ```turtle
 :Self persona:hasWallet :Alice_Wallet ;
     persona:hasPhysicalCard :Alice_HealthInsuranceCard ;   # in wallet
-    persona:hasPhysicalCard :Alice_SSNCard ;               # in wallet
+    persona:hasPhysicalCard :Alice_SSNCard ;               # in the bedroom filing cabinet
     persona:hasPhysicalCard :Alice_DriversLicense_Card ;   # in wallet
     persona:hasPhysicalCard :Alice_PaymentCard .           # in wallet
 
@@ -225,7 +225,15 @@ Here are a few lines from [graph 22](<example/pod-spaces/Alice Walker (default)/
     BFO_0000171 :Alice_Wallet .                            # located in the wallet
 
 :Alice_SSNCard rdf:type persona:PhysicalSocialSecurityCard ;
-    BFO_0000171 :Alice_Wallet .                            # located in the wallet
+    BFO_0000171 :Alice_Bedroom_FilingCabinet .             # located in the filing cabinet
+
+:Alice_Bedroom_FilingCabinet rdf:type cco:ont00000020 ;    # Container, created by the move
+    rdfs:label "Filing cabinet in Alice's bedroom"@en ;
+    BFO_0000171 :Alice_Bedroom .                           # located in the bedroom
+
+:Alice_Bedroom rdf:type BFO_0000029 ;                      # Site, created by the move
+    rdfs:label "Alice's bedroom"@en ;
+    BFO_0000171 :Alice_Home .                              # located in her home (graph 115)
 ```
 
 #### Vehicles

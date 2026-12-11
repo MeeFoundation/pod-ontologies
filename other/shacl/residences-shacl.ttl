@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/residences/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -12,8 +13,8 @@
 
 <http://mee.foundation/ontologies/residences/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/residences> ;
-    owl:versionIRI <http://mee.foundation/ontologies/residences/shapes/1.4.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/residences/shapes/1.5.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Residences Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape residenceshapes:ResidenceShape.
                     Apply in addition to shacl/persona-shacl.ttl when validating a residence graph file.
@@ -41,6 +42,7 @@
     sh:property [
         sh:path <https://w3id.org/cco-domains/domains/AddressOntology#ent00000324> ;  # has address
         sh:class cco:ent00000010 ;  # USPostalAddress
+        dash:editor dash:DetailsEditor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A Residence must have exactly one address."@en
@@ -48,6 +50,7 @@
 
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000199> ;  # occupies temporal region
+        dash:editor dash:DetailsEditor ;
         sh:class <http://purl.obolibrary.org/obo/BFO_0000038> ;  # TemporalInterval
         sh:minCount 1 ;
         sh:maxCount 1 ;

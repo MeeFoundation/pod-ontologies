@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/pets/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -10,8 +11,8 @@
 
 <http://mee.foundation/ontologies/pets/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/pets> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pets/shapes/1.12.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pets/shapes/1.13.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Pets Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape petshapes:PetShape or
                     petshapes:PetCareAndFeedingShape. Apply in addition to shacl/persona-shacl.ttl when
@@ -47,6 +48,7 @@
 
     sh:property [
         sh:path pets:hasSpecies ;
+        dash:editor dash:AutoCompleteEditor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
@@ -55,6 +57,7 @@
 
     sh:property [
         sh:path pets:hasBreed ;
+        dash:editor dash:AutoCompleteEditor ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:message "A Pet may link to at most one breed (a VBO class IRI) via hasBreed."@en
@@ -76,6 +79,7 @@
 
     sh:property [
         sh:path pets:hasBodyWeight ;
+        dash:editor dash:DetailsEditor ;
         sh:maxCount 1 ;
         sh:class pets:BodyWeight ;
         sh:node :BodyWeightShape ;
@@ -120,6 +124,7 @@
 
     sh:property [
         sh:path pets:hasSpecies ;
+        dash:editor dash:AutoCompleteEditor ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:message "A Pet may link to at most one species (an NCBITaxon class IRI) via hasSpecies."@en
@@ -127,6 +132,7 @@
 
     sh:property [
         sh:path pets:hasBreed ;
+        dash:editor dash:AutoCompleteEditor ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:message "A Pet may link to at most one breed (a VBO class IRI) via hasBreed."@en
@@ -146,6 +152,7 @@
 
     sh:property [
         sh:path pets:hasBodyWeight ;
+        dash:editor dash:DetailsEditor ;
         sh:maxCount 1 ;
         sh:class pets:BodyWeight ;
         sh:node :BodyWeightShape ;
@@ -191,6 +198,7 @@
 
     sh:property [
         sh:path ( [ sh:inversePath <http://purl.obolibrary.org/obo/BFO_0000101> ] <https://w3id.org/cco-domains/cco/ont00001863> ) ;  # uses measurement unit
+        dash:editor dash:AutoCompleteEditor ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;

@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -11,8 +12,8 @@
 
 <http://mee.foundation/ontologies/mention/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/mention> ;
-    owl:versionIRI <http://mee.foundation/ontologies/mention/shapes/1.1.0> ;
-    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/mention/shapes/1.2.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Mentions SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for mention:PersonMention and mention:OrganizationMention nodes.
                     Paired with other/mentions.ttl, the ontology it validates. Neither shape is tied
@@ -46,6 +47,7 @@
 
     sh:property [
         sh:path mention:person ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:class persona:Person ;
         sh:maxCount 1 ;
         sh:message "A PersonMention may have at most one mention:person, a persona:Person."@en
@@ -75,6 +77,7 @@
 
     sh:property [
         sh:path mention:organization ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:class o:Organization ;
         sh:maxCount 1 ;
         sh:message "An OrganizationMention may have at most one mention:organization, an o:Organization."@en

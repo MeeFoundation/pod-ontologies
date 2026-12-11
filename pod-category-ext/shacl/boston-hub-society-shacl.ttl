@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -16,8 +17,8 @@
 
 <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes/2.2.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes/2.3.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Boston Hub Society Member SHACL Shapes"@en ;
     rdfs:comment """The Boston Hub Society's own member shape — the second half of the category
                     extension in pod-category-ext/boston-hub-society.ttl, and the shape that template's
@@ -70,6 +71,7 @@
     # ── Name components ──────────────────────────────────────────────────────
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000002 ] ;  # GivenName
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -77,6 +79,7 @@
     ] ;
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000004 ] ;  # FamilyName
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
@@ -89,18 +92,21 @@
     # cardinality is what is checked; the single-letter convention is advisory.
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000003 ] ;  # AdditionalName
         sh:qualifiedMaxCount 1 ;
         sh:message "A BHS member may have at most one AdditionalName (the form's 'Middle Initial', conventionally a single letter)."@en
     ] ;
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000006 ] ;  # AlternateName
         sh:qualifiedMaxCount 1 ;
         sh:message "A BHS member may have at most one AlternateName (the form's 'Preferred first name')."@en
     ] ;
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000046 ] ;  # Birthdate
         sh:qualifiedMaxCount 1 ;
         sh:message "A BHS member may have at most one Birthdate."@en
@@ -109,12 +115,14 @@
     # ── Employment ───────────────────────────────────────────────────────────
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000047 ] ;  # OrganizationName
         sh:qualifiedMaxCount 1 ;
         sh:message "A BHS member may have at most one OrganizationName (the form's 'Business Name')."@en
     ] ;
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class persona:JobTitle ] ;
         sh:qualifiedMaxCount 1 ;
         sh:message "A BHS member may have at most one JobTitle (the form's 'Current Title')."@en
@@ -125,12 +133,14 @@
     # persona:contactContext, an annotation property SHACL does not see.
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000024 ; sh:node pshapes:EmailFieldShape ] ;  # EmailAddress
         sh:qualifiedMaxCount 2 ;
         sh:message "A BHS member may have at most two email addresses (the form's Work and Home Email)."@en
     ] ;
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+        dash:editor dash:DetailsEditor ;
         sh:qualifiedValueShape [ sh:class cco:ent00000023 ; sh:node pshapes:PhoneFieldShape ] ;  # TelephoneNumber
         sh:qualifiedMaxCount 2 ;
         sh:message "A BHS member may have at most two phone numbers (the form's Office and Cell Phone)."@en
@@ -151,6 +161,7 @@
     ] ;
     sh:property [
         sh:path directoryprofile:sponsoredBy ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ;
         sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
@@ -206,12 +217,14 @@
     # so its school (an organization mention) is validated with the member.
     sh:property [
         sh:path persona:hasEducation ;
+        dash:editor dash:DetailsEditor ;
         sh:class education:EducationRecord ;
         sh:node educationshapes:EducationRecordShape ;
         sh:message "Each BHS member education record must conform to EducationRecordShape."@en
     ] ;
     sh:property [
         sh:path persona:hasEducation ;
+        dash:editor dash:DetailsEditor ;
         sh:class education:EducationRecord ;
         sh:qualifiedValueShape [
             sh:property [ sh:path education:educationLevel ; sh:hasValue "high school" ]
@@ -221,6 +234,7 @@
     ] ;
     sh:property [
         sh:path persona:hasEducation ;
+        dash:editor dash:DetailsEditor ;
         sh:class education:EducationRecord ;
         sh:qualifiedValueShape [
             sh:property [ sh:path education:educationLevel ; sh:hasValue "college" ]
@@ -232,6 +246,7 @@
     # ── The remaining directory questions, one answer each ────────────────────
     sh:property [
         sh:path directoryprofile:assistant ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ; sh:node mentionshapes:PersonMentionShape ; sh:maxCount 1 ;
         sh:message "At most one work assistant, a PersonMention."@en
     ] ;
@@ -262,6 +277,7 @@
     ] ;
     sh:property [
         sh:path directoryprofile:spousePartner ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ; sh:node mentionshapes:PersonMentionShape ; sh:maxCount 1 ;
         sh:message "At most one spouse/partner, a PersonMention."@en
     ] ;
@@ -299,6 +315,7 @@
     # ── Interests/Hobbies (the form's "Interests/Hobbies" line) ─────────────
     sh:property [
         sh:path persona:hasPersonalInfo ;
+        dash:editor dash:DetailsEditor ;
         sh:class persona:PersonalInfo ;
         sh:node pshapes:PersonalInfoFieldShape ;
         sh:message "Each interest or hobby is a persona:PersonalInfo with a value."@en

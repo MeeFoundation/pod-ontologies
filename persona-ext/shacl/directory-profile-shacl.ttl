@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/directory-profile/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -12,8 +13,8 @@
 
 <http://mee.foundation/ontologies/directory-profile/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/directory-profile> ;
-    owl:versionIRI <http://mee.foundation/ontologies/directory-profile/shapes/2.0.0> ;
-    dc:date "2026-11-29"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/directory-profile/shapes/2.1.0> ;
+    dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Directory Profile SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for persona-ext/directory-profile.ttl, the ontology they validate.
 
@@ -61,6 +62,7 @@
     ] ;
     sh:property [
         sh:path directoryprofile:sponsoredBy ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ;
         sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
@@ -131,6 +133,7 @@
     ] ;
     sh:property [
         sh:path directoryprofile:assistant ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ;
         sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;
@@ -170,6 +173,7 @@
     # ── Family ───────────────────────────────────────────────────────────────
     sh:property [
         sh:path directoryprofile:spousePartner ;
+        dash:editor dash:DetailsEditor ;
         sh:class mention:PersonMention ;
         sh:node mentionshapes:PersonMentionShape ;
         sh:maxCount 1 ;

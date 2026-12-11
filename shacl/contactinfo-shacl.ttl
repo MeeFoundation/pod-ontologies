@@ -13,7 +13,7 @@
 
 <http://mee.foundation/ontologies/persona/shapes/contactinfo> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/persona> ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.8.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.9.0> ;
     dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "ContactInfo Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape pshapes:ContactInfoShape.
@@ -369,12 +369,29 @@
         dash:editor dash:EnumSelectEditor ;
         sh:in ( cco:ont00001780     # has mother
                 cco:ont00001786     # is mother of
+                cco:ont00001946     # has father
+                cco:ont00001985     # is father of
+                cco:ont00001953     # has parent
+                cco:ont00001995     # is parent of
                 cco:ont00001987     # has daughter
-                cco:ont00001858 ) ; # is daughter of
+                cco:ont00001858     # is daughter of
+                cco:ont00001839     # has son
+                cco:ont00001835     # is son of
+                cco:ont00001842     # is child of
+                cco:ont00001902     # is sibling of
+                cco:ont00001774     # has brother
+                cco:ont00001883     # is brother of
+                cco:ont00001792     # has sister
+                cco:ont00001851     # is sister of
+                cco:ont00001804     # is spouse of
+                cco:ont00001802     # has husband
+                cco:ont00001957     # is husband of
+                cco:ont00001871     # has wife
+                cco:ont00001887 ) ; # is wife of
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:name "Relationship"@en ;
-        sh:message "A relative has exactly one relationship: mother, mother of, daughter or daughter of."@en
+        sh:message "A relative has exactly one relationship, one of the CCO kinship properties listed."@en
     ] ;
     sh:sparql [
         sh:message "A confirmed relative must also be linked from its holder by the CCO kinship property its relationship names."@en ;

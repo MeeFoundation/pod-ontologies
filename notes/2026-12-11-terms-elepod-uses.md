@@ -4,7 +4,7 @@
 
 ## What this lists
 
-Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 207 properties and 142 classes in all.
+Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 225 properties and 142 classes in all.
 
 **Used as** says how a term gets into a pod. For a property:
 
@@ -58,6 +58,7 @@ Prefixes: `obo:` = `http://purl.obolibrary.org/obo/`, `cco:` = `https://w3id.org
 | `p:hasVehicle` | has vehicle | written by app |
 | `p:hasWallet` | holds wallet | form field |
 | `p:kinship` | kinship | form field |
+| `p:namedMember` | named member | form field |
 | `p:personalInfoKind` | personal info kind | form field |
 | `p:personalInfoLevel` | personal info level | form field |
 | `p:personalInfoValue` | personal info value | form field |
@@ -293,10 +294,27 @@ The vendored file declares these under `https://purl.org/cco/`, not the `https:/
 
 | Property | Label | Used as |
 |---|---|---|
+| `cco:ont00001774` | has brother | profiled; shape constraint; written by app |
 | `cco:ont00001780` | has mother | profiled; shape constraint; written by app |
 | `cco:ont00001786` | is mother of | example graph; profiled; shape constraint; written by app |
+| `cco:ont00001792` | has sister | profiled; shape constraint; written by app |
+| `cco:ont00001802` | has husband | profiled; shape constraint; written by app |
+| `cco:ont00001804` | is spouse of | profiled; shape constraint; written by app |
+| `cco:ont00001835` | is son of | profiled; shape constraint; written by app |
+| `cco:ont00001839` | has son | profiled; shape constraint; written by app |
+| `cco:ont00001842` | is child of | profiled; shape constraint; written by app |
+| `cco:ont00001851` | is sister of | profiled; shape constraint; written by app |
 | `cco:ont00001858` | is daughter of | example graph; profiled; shape constraint; written by app |
+| `cco:ont00001871` | has wife | profiled; shape constraint; written by app |
+| `cco:ont00001883` | is brother of | profiled; shape constraint; written by app |
+| `cco:ont00001887` | is wife of | profiled; shape constraint; written by app |
+| `cco:ont00001902` | is sibling of | profiled; shape constraint; written by app |
+| `cco:ont00001946` | has father | profiled; shape constraint; written by app |
+| `cco:ont00001953` | has parent | profiled; shape constraint; written by app |
+| `cco:ont00001957` | is husband of | profiled; shape constraint; written by app |
+| `cco:ont00001985` | is father of | profiled; shape constraint; written by app |
 | `cco:ont00001987` | has daughter | example graph; profiled; shape constraint; written by app |
+| `cco:ont00001995` | is parent of | profiled; shape constraint; written by app |
 
 #### CCO (`project_files/InformationEntityOntology.ttl`)
 

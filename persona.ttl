@@ -18,12 +18,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.36.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.37.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
     dc:date "2026-12-11"^^xsd:date ;
-    owl:versionInfo "Version 4.36.0 - relatives as mentions: p:hasRelative, p:RelativeMention and p:kinship, the CCO kinship link written once the match is confirmed"@en ;
+    owl:versionInfo "Version 4.37.0 - social network members as mentions (p:namedMember), and relatives of every immediate kind: father, son, parent, child, sibling, brother, sister, spouse, husband, wife"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -97,9 +97,26 @@
                             <http://purl.obolibrary.org/obo/BFO_0000101> ,  # is carrier of (PhysicalCard → Person)
                             <https://w3id.org/cco-domains/cco/ont00001780> ,            # has mother
                             <https://w3id.org/cco-domains/cco/ont00001786> ,            # is mother of
+                            <https://w3id.org/cco-domains/cco/ont00001946> ,            # has father
+                            <https://w3id.org/cco-domains/cco/ont00001985> ,            # is father of
+                            <https://w3id.org/cco-domains/cco/ont00001953> ,            # has parent
+                            <https://w3id.org/cco-domains/cco/ont00001995> ,            # is parent of
                             <https://w3id.org/cco-domains/cco/ont00001987> ,            # has daughter
                             <https://w3id.org/cco-domains/cco/ont00001858> ,            # is daughter of
-                            <http://purl.obolibrary.org/obo/BFO_0000115> ,  # has member part (Social Network → members)
+                            <https://w3id.org/cco-domains/cco/ont00001839> ,            # has son
+                            <https://w3id.org/cco-domains/cco/ont00001835> ,            # is son of
+                            <https://w3id.org/cco-domains/cco/ont00001842> ,            # is child of
+                            <https://w3id.org/cco-domains/cco/ont00001902> ,            # is sibling of
+                            <https://w3id.org/cco-domains/cco/ont00001774> ,            # has brother
+                            <https://w3id.org/cco-domains/cco/ont00001883> ,            # is brother of
+                            <https://w3id.org/cco-domains/cco/ont00001792> ,            # has sister
+                            <https://w3id.org/cco-domains/cco/ont00001851> ,            # is sister of
+                            <https://w3id.org/cco-domains/cco/ont00001804> ,            # is spouse of
+                            <https://w3id.org/cco-domains/cco/ont00001802> ,            # has husband
+                            <https://w3id.org/cco-domains/cco/ont00001957> ,            # is husband of
+                            <https://w3id.org/cco-domains/cco/ont00001871> ,            # has wife
+                            <https://w3id.org/cco-domains/cco/ont00001887> ,            # is wife of
+                            <http://purl.obolibrary.org/obo/BFO_0000115> ,  # has member part (Social Network → sub-groups; members written from confirmed p:namedMember)
                             <https://w3id.org/cco-domains/cco/ent00000017> ,            # has start date
                             <https://w3id.org/cco-domains/cco/ent00000018> ,            # has end date
                             <https://w3id.org/cco-domains/cco/ent00000069> ,            # has issue date
@@ -200,6 +217,20 @@ p:hasSocialNetwork rdf:type owl:ObjectProperty ;
                     not a member of the network; the network contains only the people they
                     relate to."""@en .
 
+p:namedMember rdf:type owl:ObjectProperty ;
+    rdfs:domain cco:ont00001183 ;    # Social Network
+    rdfs:range mention:PersonMention ;    # other/mentions.ttl, referenced by name — no owl:imports
+    rdfs:label "named member"@en ;
+    rdfs:comment """One person in a Social Network, as the user names them: a mention:PersonMention
+                    carrying the name as given and, only once the user has confirmed who that is,
+                    the p:Person it refers to (mention:person). This, not has member part
+                    (BFO_0000115), is the form's field: a name the user types is never turned into a
+                    person without their confirmation. A mention cannot itself be a member part,
+                    which must be a continuant, so once the match is confirmed the app also writes
+                    has member part from the network to the confirmed person. The two always agree:
+                    shacl/persona-shacl.ttl's :SocialNetworkShape requires each in turn of the
+                    other. A sub-group Social Network is a member part directly, with no mention."""@en .
+
 p:hasPet rdf:type owl:ObjectProperty ;
     rdfs:domain p:Person ;
     rdfs:range pets:Pet ;    # other/pets.ttl, referenced by name — no owl:imports either direction
@@ -270,8 +301,9 @@ p:kinship rdf:type owl:ObjectProperty ;
     rdfs:label "kinship"@en ;
     rdfs:comment """How the relative is related to the person who holds the mention, given as the
                     CCO kinship property that would link the two, read from the holder to the
-                    relative: has mother (cco:ont00001780), is mother of (cco:ont00001786), has
-                    daughter (cco:ont00001987) or is daughter of (cco:ont00001858). The property IRI
+                    relative: one of the CCO kinship properties persona.ttl profiles above, for a
+                    mother, father, parent, daughter, son, child, sibling, brother, sister, spouse,
+                    husband or wife, in either direction. The property IRI
                     is used as a value (OWL 2 punning). shacl/contactinfo-shacl.ttl's
                     :RelativeMentionShape lists the allowed values and requires exactly one."""@en .
 

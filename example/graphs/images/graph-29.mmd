@@ -21,11 +21,13 @@ flowchart TD
     nb1e32ab6c3ac("0"):::lit
     n793adaecf998("2026-12-05T10:00:00-05:00"):::lit
     n466a2be54903[":Alice_Fred_Network\n(SocialNetwork)"]
+    n8de4ae27f55b{"PersonMention"}
+    nfdc0f75b53fb("Fred Flintstone"):::lit
     n3bc20fff52c4[":Fred_Flintstone"]
     n61a8e87382f0[":Self\n(Person)"]:::person
-    n5ee62ea14028("Alice Walker"):::lit
-    n52f299035657("Alice"):::lit
-    nd51d20ddcc87("Walker"):::lit
+    nd19bfcfe954f("Alice Walker"):::lit
+    n65d8628c962c("Alice"):::lit
+    n83d39c79d167("Walker"):::lit
 
     n3a4a1ded31a5 -->|"fileName"| nb959cfd0179a
     n3a4a1ded31a5 -->|"mediaType"| n270a80b354b7
@@ -35,8 +37,10 @@ flowchart TD
     n7fd08b4bf8fa -->|"mediaType"| n88a6aabc066c
     n7fd08b4bf8fa -->|"byteSize"| nb1e32ab6c3ac
     n7fd08b4bf8fa -->|"addedAt"| n793adaecf998
+    n466a2be54903 -->|"namedMember"| n8de4ae27f55b
+    n8de4ae27f55b -->|"nameAsWritten"| nfdc0f75b53fb
     n466a2be54903 -->|"hasMemberPart"| n3bc20fff52c4
-    n61a8e87382f0 -->|"AlternateName"| n5ee62ea14028
-    n61a8e87382f0 -->|"GivenName"| n52f299035657
-    n61a8e87382f0 -->|"FamilyName"| nd51d20ddcc87
+    n61a8e87382f0 -->|"AlternateName"| nd19bfcfe954f
+    n61a8e87382f0 -->|"GivenName"| n65d8628c962c
+    n61a8e87382f0 -->|"FamilyName"| n83d39c79d167
     n61a8e87382f0 -->|"hasSocialNetwork"| n466a2be54903

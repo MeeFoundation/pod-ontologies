@@ -55,6 +55,7 @@ This graph captures Alice Walker's Chestnut Hill Village Association profile —
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-09#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -92,6 +93,16 @@ This graph captures Alice Walker's Chestnut Hill Village Association profile —
 :Alice_CHVA_Network rdf:type owl:NamedIndividual ,
                              cco:ont00001183 ;  # Social Network
     rdfs:label "Alice Walker's Chestnut Hill Village Association connections"@en ;
+    persona:namedMember [  # confirmed → :Marcy
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Marcy" ;
+        mention:person :Marcy
+    ] ;
+    persona:namedMember [  # confirmed → :Henry
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Henry" ;
+        mention:person :Henry
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Marcy ,  # has member part
                                                  :Henry .
 ```

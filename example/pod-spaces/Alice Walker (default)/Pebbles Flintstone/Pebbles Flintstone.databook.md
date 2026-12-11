@@ -42,6 +42,7 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-116#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -64,6 +65,11 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 :Alice_Pebbles_Network rdf:type owl:NamedIndividual ,
                                 cco:ont00001183 ;  # Social Network
     rdfs:label "Alice Walker's Pebbles connection"@en ;
+    persona:namedMember [  # confirmed → :Pebbles_Flintstone
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Pebbles Flintstone" ;
+        mention:person :Pebbles_Flintstone
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Pebbles_Flintstone .  # has member part
 ```
 

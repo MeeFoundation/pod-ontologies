@@ -153,6 +153,16 @@ This graph captures Alice Walker's family relationships. It records that Sophia 
 :Alice_Family_Network rdf:type owl:NamedIndividual ,
                                cco:ont00001183 ;  # Social Network
     rdfs:label "Alice Walker's family connections"@en ;
+    persona:namedMember [  # confirmed → :Sophia_Walker
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Sophia Walker" ;
+        mention:person :Sophia_Walker
+    ] ;
+    persona:namedMember [  # confirmed → :Dave
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Dave" ;
+        mention:person :Dave
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Sophia_Walker ,  # has member part
                                                   :Dave .  # has member part (Alice's husband)
 ```

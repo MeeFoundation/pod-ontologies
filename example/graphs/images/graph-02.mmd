@@ -10,13 +10,17 @@ flowchart TD
         ctx_meta["claimant: :Bob_Johnson\nsubject: :Bob_Johnson\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    neae384a4670c[":Bob_Bob_Network\n(SocialNetwork)"]
-    nca0dda0e6750[":Self"]
-    ncec7d6304e56[":Bob_Johnson\n(Person)"]:::person
-    n70109c923182("Bob"):::lit
-    n00743738fdff("Johnson"):::lit
+    n9e28728a76e3[":Bob_Bob_Network\n(SocialNetwork)"]
+    n8b1d96cbf5de{"PersonMention"}
+    n58922c5df2ce("Alice Walker"):::lit
+    nc2e6b8891fe9[":Self"]
+    n4404ad7c4d94[":Bob_Johnson\n(Person)"]:::person
+    n113735cff028("Bob"):::lit
+    n71988c2fadbc("Johnson"):::lit
 
-    neae384a4670c -->|"hasMemberPart"| nca0dda0e6750
-    ncec7d6304e56 -->|"GivenName"| n70109c923182
-    ncec7d6304e56 -->|"FamilyName"| n00743738fdff
-    ncec7d6304e56 -->|"hasSocialNetwork"| neae384a4670c
+    n9e28728a76e3 -->|"namedMember"| n8b1d96cbf5de
+    n8b1d96cbf5de -->|"nameAsWritten"| n58922c5df2ce
+    n9e28728a76e3 -->|"hasMemberPart"| nc2e6b8891fe9
+    n4404ad7c4d94 -->|"GivenName"| n113735cff028
+    n4404ad7c4d94 -->|"FamilyName"| n71988c2fadbc
+    n4404ad7c4d94 -->|"hasSocialNetwork"| n9e28728a76e3

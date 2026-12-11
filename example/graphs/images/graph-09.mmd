@@ -11,16 +11,26 @@ flowchart TD
     end
 
     n1e1eadb53143[":Alice_CHVA_Network\n(SocialNetwork)"]
+    n6f96942d20a5{"PersonMention"}
+    n7fae656cdf33("Marcy"):::lit
     n4008df41e896[":Marcy\n(Person)"]:::person
+    ne6c99556720d{"PersonMention"}
+    n98c73b7c8768("Henry"):::lit
     na3fc0f8310d5[":Henry\n(Person)"]:::person
     n61a8e87382f0[":Self\n(Person)"]:::person
-    nf9d57d06a90d("Alice"):::lit
-    n428af92ec82c("Alice Walker"):::lit
-    nc726693ed2da("awalker@gmail.com"):::lit
+    n1773fbea72f1("Alice"):::lit
+    n1b0fa3208fe7("Alice Walker"):::lit
+    n04ab910b33d5("awalker@gmail.com"):::lit
 
+    n1e1eadb53143 -->|"namedMember"| n6f96942d20a5
+    n6f96942d20a5 -->|"nameAsWritten"| n7fae656cdf33
+    n6f96942d20a5 -->|"person"| n4008df41e896
+    n1e1eadb53143 -->|"namedMember"| ne6c99556720d
+    ne6c99556720d -->|"nameAsWritten"| n98c73b7c8768
+    ne6c99556720d -->|"person"| na3fc0f8310d5
     n1e1eadb53143 -->|"hasMemberPart"| n4008df41e896
     n1e1eadb53143 -->|"hasMemberPart"| na3fc0f8310d5
-    n61a8e87382f0 -->|"GivenName"| nf9d57d06a90d
-    n61a8e87382f0 -->|"AlternateName"| n428af92ec82c
-    n61a8e87382f0 -->|"EmailAddress"| nc726693ed2da
+    n61a8e87382f0 -->|"GivenName"| n1773fbea72f1
+    n61a8e87382f0 -->|"AlternateName"| n1b0fa3208fe7
+    n61a8e87382f0 -->|"EmailAddress"| n04ab910b33d5
     n61a8e87382f0 -->|"hasSocialNetwork"| n1e1eadb53143

@@ -10,13 +10,18 @@ flowchart TD
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n51f59fdbffe5[":Alice_Dave_Network\n(SocialNetwork)"]
-    nb69bdc5e9e9b[":Dave\n(Person)"]:::person
-    ne3dd8dece97f("Dave"):::lit
-    n655e442e50be[":Self\n(Person)"]:::person
-    n6ec81ce1f96e("Alice"):::lit
+    n297367f4c64f[":Alice_Dave_Network\n(SocialNetwork)"]
+    n680d9352839b{"PersonMention"}
+    n0ffc92afc2e0("Dave"):::lit
+    n5385e460d2e9[":Dave\n(Person)"]:::person
+    n47c9dc26f8d4("Dave"):::lit
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    nc18714f7fcaf("Alice"):::lit
 
-    n51f59fdbffe5 -->|"hasMemberPart"| nb69bdc5e9e9b
-    nb69bdc5e9e9b -->|"GivenName"| ne3dd8dece97f
-    n655e442e50be -->|"GivenName"| n6ec81ce1f96e
-    n655e442e50be -->|"hasSocialNetwork"| n51f59fdbffe5
+    n297367f4c64f -->|"namedMember"| n680d9352839b
+    n680d9352839b -->|"nameAsWritten"| n0ffc92afc2e0
+    n680d9352839b -->|"person"| n5385e460d2e9
+    n297367f4c64f -->|"hasMemberPart"| n5385e460d2e9
+    n5385e460d2e9 -->|"GivenName"| n47c9dc26f8d4
+    n61a8e87382f0 -->|"GivenName"| nc18714f7fcaf
+    n61a8e87382f0 -->|"hasSocialNetwork"| n297367f4c64f

@@ -45,6 +45,7 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-29#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -78,6 +79,11 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
 :Alice_Fred_Network rdf:type owl:NamedIndividual ,
                              cco:ont00001183 ;  # Social Network
     rdfs:label "Alice Walker's Fred connection"@en ;
+    persona:namedMember [  # confirmed → :Fred_Flintstone
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Fred Flintstone" ;
+        mention:person :Fred_Flintstone
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Fred_Flintstone .  # has member part
 
 # ── Files: source items asserted in this graph, so claims Alice makes ───
@@ -111,6 +117,7 @@ This graph captures Fred Flintstone's self-claimed persona, transmitted from Fre
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-31#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -137,5 +144,10 @@ This graph captures Fred Flintstone's self-claimed persona, transmitted from Fre
 :Fred_Fred_Network rdf:type owl:NamedIndividual ,
                           cco:ont00001183 ;  # Social Network
     rdfs:label "Fred Flintstone's Alice connection"@en ;
+    persona:namedMember [  # confirmed → :Self
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Alice Walker" ;
+        mention:person :Self
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Self .  # has member part → Alice
 ```

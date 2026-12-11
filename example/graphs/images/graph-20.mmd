@@ -11,14 +11,19 @@ flowchart TD
     end
 
     nec933683354f[":Alice_Acme_Network\n(SocialNetwork)"]
+    n490a82078167{"PersonMention"}
+    n68ed851c0bc2("Paula Arnold"):::lit
     ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
     n61a8e87382f0[":Self\n(Person)"]:::person
-    nd38b78170e63("Alice"):::lit
-    n89effde9ef4a("Alice Walker"):::lit
-    n292187a761fc("alice@acme.com"):::lit
+    ndad1b0dd7497("Alice"):::lit
+    n9f116c82e73c("Alice Walker"):::lit
+    nc3b3a0c863a9("alice@acme.com"):::lit
 
+    nec933683354f -->|"namedMember"| n490a82078167
+    n490a82078167 -->|"nameAsWritten"| n68ed851c0bc2
+    n490a82078167 -->|"person"| ne59288a374b5
     nec933683354f -->|"hasMemberPart"| ne59288a374b5
-    n61a8e87382f0 -->|"GivenName"| nd38b78170e63
-    n61a8e87382f0 -->|"AlternateName"| n89effde9ef4a
-    n61a8e87382f0 -->|"EmailAddress"| n292187a761fc
+    n61a8e87382f0 -->|"GivenName"| ndad1b0dd7497
+    n61a8e87382f0 -->|"AlternateName"| n9f116c82e73c
+    n61a8e87382f0 -->|"EmailAddress"| nc3b3a0c863a9
     n61a8e87382f0 -->|"hasSocialNetwork"| nec933683354f

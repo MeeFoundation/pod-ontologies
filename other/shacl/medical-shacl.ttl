@@ -15,7 +15,7 @@
 
 <http://mee.foundation/ontologies/medical/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/medical> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.3.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.4.0> ;
     dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Medical Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graphs whose pod:shape is one of
@@ -288,9 +288,11 @@
 
     sh:property [
         sh:path med:covers ;
-        dash:editor dash:InstancesSelectEditor ;
-        sh:or ( [ sh:class persona:Person ] [ sh:class pets:Pet ] ) ;
-        sh:message "Each patient a Health Insurance Policy covers must be a persona:Person or a pets:Pet."@en
+        dash:editor dash:InstancesSelectEditor ;  # pick one of the user's pets, or name a person (a new PersonMention)
+        sh:or ( [ sh:class mention:PersonMention ; sh:node mentionshapes:PersonMentionShape ]
+                [ sh:class pets:Pet ] ) ;
+        sh:name "Covers"@en ;
+        sh:message "Each patient a Health Insurance Policy covers must be a PersonMention or a pets:Pet."@en
     ] .
 
 

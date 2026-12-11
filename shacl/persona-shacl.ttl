@@ -13,9 +13,10 @@
 @prefix marriages: <http://mee.foundation/ontologies/marriages#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dash: <http://datashapes.org/dash#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 
 <http://mee.foundation/ontologies/persona/shapes> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/4.26.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/4.27.0> ;
     dc:date "2026-12-11"^^xsd:date ;
     rdfs:label "Elepod's SHACL Validation Shapes"@en ;
     rdfs:comment """SHACL validation shapes for Elepod, a free, open-source application under development at The Mee Foundation.
@@ -52,14 +53,8 @@
         sh:message "At most one ScalpHair continuant part may be asserted on a Person."@en
     ] ;
 
-    # Optional: mother relationship (0..many)
-    sh:property [
-        sh:path cco:ont00001786 ;  # is mother of
-        sh:class persona:Person ;
-        sh:message "The object of 'is mother of' must be a Person."@en
-    ] ;
-
-    # Optional: has mother (0..1)
+    # Optional: CCO kinship, each value a Person; written by the app from a
+    # confirmed persona:RelativeMention (see :KinshipFromRelativeShape)
     sh:property [
         sh:path cco:ont00001780 ;  # has mother
         sh:class persona:Person ;
@@ -67,18 +62,125 @@
         sh:message "The object of 'has mother' must be a Person."@en
     ] ;
 
-    # Optional: daughter relationship (0..many)
+    sh:property [
+        sh:path cco:ont00001786 ;  # is mother of
+        sh:class persona:Person ;
+        sh:message "The object of 'is mother of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001946 ;  # has father
+        sh:class persona:Person ;
+        sh:maxCount 1 ;
+        sh:message "The object of 'has father' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001985 ;  # is father of
+        sh:class persona:Person ;
+        sh:message "The object of 'is father of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001953 ;  # has parent
+        sh:class persona:Person ;
+        sh:message "The object of 'has parent' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001995 ;  # is parent of
+        sh:class persona:Person ;
+        sh:message "The object of 'is parent of' must be a Person."@en
+    ] ;
+
     sh:property [
         sh:path cco:ont00001987 ;  # has daughter
         sh:class persona:Person ;
         sh:message "The object of 'has daughter' must be a Person."@en
     ] ;
 
-    # Optional: is daughter of (0..many)
     sh:property [
         sh:path cco:ont00001858 ;  # is daughter of
         sh:class persona:Person ;
         sh:message "The object of 'is daughter of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001839 ;  # has son
+        sh:class persona:Person ;
+        sh:message "The object of 'has son' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001835 ;  # is son of
+        sh:class persona:Person ;
+        sh:message "The object of 'is son of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001842 ;  # is child of
+        sh:class persona:Person ;
+        sh:message "The object of 'is child of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001902 ;  # is sibling of
+        sh:class persona:Person ;
+        sh:message "The object of 'is sibling of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001774 ;  # has brother
+        sh:class persona:Person ;
+        sh:message "The object of 'has brother' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001883 ;  # is brother of
+        sh:class persona:Person ;
+        sh:message "The object of 'is brother of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001792 ;  # has sister
+        sh:class persona:Person ;
+        sh:message "The object of 'has sister' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001851 ;  # is sister of
+        sh:class persona:Person ;
+        sh:message "The object of 'is sister of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001804 ;  # is spouse of
+        sh:class persona:Person ;
+        sh:message "The object of 'is spouse of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001802 ;  # has husband
+        sh:class persona:Person ;
+        sh:message "The object of 'has husband' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001957 ;  # is husband of
+        sh:class persona:Person ;
+        sh:message "The object of 'is husband of' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001871 ;  # has wife
+        sh:class persona:Person ;
+        sh:message "The object of 'has wife' must be a Person."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ont00001887 ;  # is wife of
+        sh:class persona:Person ;
+        sh:message "The object of 'is wife of' must be a Person."@en
     ] ;
 
     # Optional: SSN (0..1); validity enforced by :SSNShape
@@ -482,19 +584,54 @@
 :SocialNetworkShape
     a sh:NodeShape ;
     sh:targetClass cco:ont00001183 ;  # Social Network
-    sh:message "Social Network validation: each member part must be either a sub-group Social Network or a Person."@en ;
+    sh:message "Social Network validation: people as confirmed-first mentions, member parts agreeing with them."@en ;
 
-    # Each BFO has member part value must be EITHER a sub-group Social Network (e.g. Family,
-    # Colleague, Other) OR an ordinary Person member (unified IRI for same person across
-    # graphs) — not both at once.
+    # The people the holder knows: each a PersonMention, the name as given and
+    # the person once confirmed. The form's Knows field.
+    sh:property [
+        sh:path persona:namedMember ;
+        dash:editor dash:DetailsEditor ;
+        sh:class mention:PersonMention ;
+        sh:name "People"@en ;
+        sh:message "Each named member of a Social Network must be a PersonMention."@en
+    ] ;
+
+    # Each has member part value is EITHER a sub-group Social Network (e.g. Family,
+    # Colleague, Other), entered directly, OR a Person, which the app writes from a
+    # confirmed persona:namedMember (unified IRI for the same person across graphs).
     sh:property [
         sh:path <http://purl.obolibrary.org/obo/BFO_0000115> ;  # has member part
         dash:editor dash:InstancesSelectEditor ;
         sh:or (
             [ sh:class cco:ont00001183 ]  # Social Network (sub-group)
-            [ sh:class persona:Person ]   # ordinary member
+            [ sh:class persona:Person ]   # a person, written from a confirmed named member
         ) ;
+        sh:name "Sub-groups"@en ;
         sh:message "Every Social Network member part must be either a sub-group Social Network or a Person."@en
+    ] ;
+
+    sh:sparql [
+        sh:message "A confirmed named member must also be a member part of the network."@en ;
+        sh:select """
+            SELECT $this ?person
+            WHERE {
+                $this <http://mee.foundation/ontologies/persona#namedMember> ?m .
+                ?m <http://mee.foundation/ontologies/mention#person> ?person .
+                FILTER NOT EXISTS { $this <http://purl.obolibrary.org/obo/BFO_0000115> ?person }
+            }"""
+    ] ;
+    sh:sparql [
+        sh:message "A person who is a member part of the network must come from a confirmed named member."@en ;
+        sh:select """
+            SELECT $this ?person
+            WHERE {
+                $this <http://purl.obolibrary.org/obo/BFO_0000115> ?person .
+                ?person a <http://mee.foundation/ontologies/persona#Person> .
+                FILTER NOT EXISTS {
+                    $this <http://mee.foundation/ontologies/persona#namedMember> ?m .
+                    ?m <http://mee.foundation/ontologies/mention#person> ?person .
+                }
+            }"""
     ] .
 
 
@@ -751,8 +888,8 @@
 
 #################################################################
 #  Kinship from a confirmed relative
-#  Every CCO kinship link the forms offer (has mother, is mother
-#  of, has daughter, is daughter of) is written by the app from a
+#  Every CCO kinship link a relative can name (persona:kinship's
+#  list in shacl/contactinfo-shacl.ttl) is written by the app from a
 #  confirmed persona:RelativeMention, never typed: the holder must
 #  carry a relative mention naming that relationship and that
 #  person. shacl/contactinfo-shacl.ttl's :RelativeMentionShape
@@ -768,10 +905,27 @@
             SELECT $this ?kin ?person
             WHERE {
                 VALUES ?kin {
-                    <https://w3id.org/cco-domains/cco/ont00001780>
-                    <https://w3id.org/cco-domains/cco/ont00001786>
-                    <https://w3id.org/cco-domains/cco/ont00001987>
-                    <https://w3id.org/cco-domains/cco/ont00001858>
+                    <https://w3id.org/cco-domains/cco/ont00001780>  # has mother
+                    <https://w3id.org/cco-domains/cco/ont00001786>  # is mother of
+                    <https://w3id.org/cco-domains/cco/ont00001946>  # has father
+                    <https://w3id.org/cco-domains/cco/ont00001985>  # is father of
+                    <https://w3id.org/cco-domains/cco/ont00001953>  # has parent
+                    <https://w3id.org/cco-domains/cco/ont00001995>  # is parent of
+                    <https://w3id.org/cco-domains/cco/ont00001987>  # has daughter
+                    <https://w3id.org/cco-domains/cco/ont00001858>  # is daughter of
+                    <https://w3id.org/cco-domains/cco/ont00001839>  # has son
+                    <https://w3id.org/cco-domains/cco/ont00001835>  # is son of
+                    <https://w3id.org/cco-domains/cco/ont00001842>  # is child of
+                    <https://w3id.org/cco-domains/cco/ont00001902>  # is sibling of
+                    <https://w3id.org/cco-domains/cco/ont00001774>  # has brother
+                    <https://w3id.org/cco-domains/cco/ont00001883>  # is brother of
+                    <https://w3id.org/cco-domains/cco/ont00001792>  # has sister
+                    <https://w3id.org/cco-domains/cco/ont00001851>  # is sister of
+                    <https://w3id.org/cco-domains/cco/ont00001804>  # is spouse of
+                    <https://w3id.org/cco-domains/cco/ont00001802>  # has husband
+                    <https://w3id.org/cco-domains/cco/ont00001957>  # is husband of
+                    <https://w3id.org/cco-domains/cco/ont00001871>  # has wife
+                    <https://w3id.org/cco-domains/cco/ont00001887>  # is wife of
                 }
                 $this ?kin ?person .
                 FILTER NOT EXISTS {

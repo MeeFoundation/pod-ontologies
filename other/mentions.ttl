@@ -9,9 +9,9 @@
 @base <http://mee.foundation/ontologies/mention> .
 
 <http://mee.foundation/ontologies/mention> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/mention/1.2.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/mention/1.3.0> ;
     dc:date "2026-12-11"^^xsd:date ;
-    owl:versionInfo "Version 1.2.0 - person mentions subclassed for a marriage party and a relative, and used for a primary care physician"@en ;
+    owl:versionInfo "Version 1.3.0 - also used by a covered person (med:covers) and a social network's named member (persona:namedMember)"@en ;
     rdfs:label "Mentions Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for one thing every record or document ontology needs: a
@@ -36,7 +36,7 @@
 
                     Another ontology uses it by declaring an object property whose range is one of
                     the two kinds (marriages:witness, education:school, med:hasPrimaryCarePhysician,
-                    for example), or a subclass of one that carries more fields
+                    med:covers, persona:namedMember, for example), or a subclass of one that carries more fields
                     (marriages:MarriageParty, persona:RelativeMention), and reaching
                     :PersonMentionShape or :OrganizationMentionShape in
                     other/shacl/mentions-shacl.ttl through sh:node from its own shape."""@en .

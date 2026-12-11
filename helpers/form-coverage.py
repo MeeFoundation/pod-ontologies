@@ -43,6 +43,15 @@ from both sides:
       then offers a choice among them (a mention: a person or an
       organization).
 
+  (e) Node by node. Every individual a graph creates — one whose class some
+      shape targets, or that a field reaches through its sh:node (directly or
+      in a qualified value shape) — carries only predicates that are
+      top-level fields of those creating shapes. (b) asks only whether a
+      predicate is a field somewhere in the form, so a place's located-in
+      would pass on a card's Kept in field alone; (e) asks it of the place
+      shape. Parties are checked as member entries, and files (sources:
+      classes) carry metadata the app writes when a file is kept.
+
 A shape's fields are found by walking sh:property, sh:node,
 sh:qualifiedValueShape, sh:and/sh:or/sh:xone, and, for an sh:class value, the
 shapes whose sh:targetClass is that class (a designator's own text-value
@@ -91,6 +100,7 @@ PARTY_CLASSES = {
 CONTACT_INFO = rdflib.URIRef("http://mee.foundation/ontologies/persona/shapes#ContactInfoShape")
 ORG = rdflib.URIRef("http://mee.foundation/ontologies/organization#Organization")
 SERVICE_NS = "http://mee.foundation/ontologies/service#"
+SOURCES_NS = "http://mee.foundation/ontologies/sources#"
 EXEMPT_NAMESPACES = {
     # File metadata: the app writes it when a file is kept.
     "http://mee.foundation/ontologies/sources#",
@@ -115,8 +125,25 @@ EXEMPT = {
     # whose relationship and person are the form's fields.
     CCO.ont00001780,  # has mother
     CCO.ont00001786,  # is mother of
+    CCO.ont00001946,  # has father
+    CCO.ont00001985,  # is father of
+    CCO.ont00001953,  # has parent
+    CCO.ont00001995,  # is parent of
     CCO.ont00001987,  # has daughter
     CCO.ont00001858,  # is daughter of
+    CCO.ont00001839,  # has son
+    CCO.ont00001835,  # is son of
+    CCO.ont00001842,  # is child of
+    CCO.ont00001902,  # is sibling of
+    CCO.ont00001774,  # has brother
+    CCO.ont00001883,  # is brother of
+    CCO.ont00001792,  # has sister
+    CCO.ont00001851,  # is sister of
+    CCO.ont00001804,  # is spouse of
+    CCO.ont00001802,  # has husband
+    CCO.ont00001957,  # is husband of
+    CCO.ont00001871,  # has wife
+    CCO.ont00001887,  # is wife of
     # A file represents the paper or card it is a scan or photo of: written
     # when the file is kept, with the rest of its sources: metadata.
     CCO.ont00001938,  # represents
@@ -273,6 +300,7 @@ def main():
         failures += 1
 
     # (b) per graph
+    created_graphs = []
     checked = 0
     for path in sorted(glob.glob("example/pod-spaces/**/*.databook.md", recursive=True)):
         if "under-development" in path.split(os.sep):
@@ -300,6 +328,7 @@ def main():
             # organization's name, website and notes): the service writes
             # it, so no form of the user's needs fields for it.
             skip = presented_identity(g) if is_member else set()
+            created_graphs.append((name, g, skip))
             used = {p for s_, p in g.subject_predicates() if s_ not in skip}
             # The link from the form's topic to the node a shape targets
             # (:Self designated-by the SSN an SSN form holds) is the form
@@ -408,6 +437,80 @@ def main():
                               f"so no value of it can be created")
                         failures += 1
     print(f"TTL-10c/d: {fields} individual-valued fields")
+
+    # (e) every created individual's own triples are fields of the shape that
+    # creates its class: a place's name and enclosing place are fields of the
+    # place shape, a mention's of the mention shape, whatever field of the
+    # form reached it.
+    sup = {}
+    for c, subs in sub.items():
+        for d in subs:
+            sup.setdefault(d, set()).add(c)
+
+    def ancestors(c, seen=None):
+        seen = set() if seen is None else seen
+        for d in sup.get(c, ()):
+            if d not in seen:
+                seen.add(d)
+                ancestors(d, seen)
+        return seen
+
+    direct_cache = {}
+
+    def direct_fields(shape):
+        """The predicates a node a shape targets may carry: each top-level
+        constraint's path (its first step, for a sequence), through the
+        shape's own sh:node/sh:and/sh:or/sh:xone, never into a field's value."""
+        if shape in direct_cache:
+            return direct_cache[shape]
+        out, stack, seen = set(), [shape], set()
+        while stack:
+            n = stack.pop()
+            if n in seen:
+                continue
+            seen.add(n)
+            for ps in shapes.objects(n, SH.property):
+                path = shapes.value(ps, SH.path)
+                if (path, RDF.first, None) in shapes:
+                    path = shapes.value(path, RDF.first)
+                if isinstance(path, rdflib.URIRef):
+                    out.add(path)
+            stack += list(shapes.objects(n, SH.node))
+            for k in (SH["and"], SH["or"], SH["xone"]):
+                for lst in shapes.objects(n, k):
+                    stack += list(rdflib.collection.Collection(shapes, lst))
+        direct_cache[shape] = out
+        return out
+
+    nodes = 0
+    for name, g, skip in created_graphs:
+        for n in set(g.subjects(RDF.type, None)):
+            if n in skip:
+                continue
+            classes = set(g.objects(n, RDF.type))
+            classes |= set().union(*(ancestors(c) for c in classes)) if classes else set()
+            # A party is checked as a member entry; a file's metadata is
+            # written by the app when the file is kept, never through a field.
+            if classes & PARTY_CLASSES or any(str(c).startswith(SOURCES_NS) for c in classes):
+                continue
+            # The shapes that create it: each shape targeting its class, and
+            # the sh:node of each field that reaches it.
+            creating = set().union(*(set(by_target.get(c, ())) for c in classes)) if classes else set()
+            for p_in in set(g.predicates(None, n)):
+                for ps in shapes.subjects(SH.path, p_in):
+                    creating |= set(shapes.objects(ps, SH.node))
+                    for q in shapes.objects(ps, SH.qualifiedValueShape):
+                        creating |= set(shapes.objects(q, SH.node))
+            if not creating:
+                continue
+            nodes += 1
+            allowed = set().union(*(direct_fields(t) for t in creating))
+            for p_ in sorted(set(g.predicates(n, None))):
+                if p_ not in allowed and not exempt(p_):
+                    print(f"  FAIL  TTL-10e: {name}: {g.qname(n) if isinstance(n, rdflib.URIRef) else 'a ' + g.qname(sorted(classes)[0])} "
+                          f"carries {g.qname(p_)}, no field of the shape that creates it")
+                    failures += 1
+    print(f"TTL-10e: {nodes} created individuals checked")
     print("PASS" if not failures else f"{failures} failure(s)")
     return 1 if failures else 0
 

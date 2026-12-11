@@ -11,20 +11,30 @@ flowchart TD
     end
 
     n67e7c0c53783[":Alice_Family_Network\n(SocialNetwork)"]
+    n121ef873c9a2{"PersonMention"}
+    n38a7c20980b7("Sophia Walker"):::lit
     n5c342cd9b178[":Sophia_Walker\n(Person)"]:::person
+    n93e0afd023dd{"PersonMention"}
+    n8a34604b971d("Dave"):::lit
     n5385e460d2e9[":Dave\n(Person)"]:::person
     n61a8e87382f0[":Self\n(Person)"]:::person
-    n9b74f5a5504e("Alice"):::lit
-    n5037783f83a2("Alice Walker"):::lit
-    n69aa376fb26d{"RelativeMention"}
-    n2e4e9ea2b91b("Sophia Walker"):::lit
+    n5649b030f8a1("Alice"):::lit
+    n77ec79d40254("Alice Walker"):::lit
+    n7ad2390f91aa{"RelativeMention"}
+    naf91ea713e3a("Sophia Walker"):::lit
 
+    n67e7c0c53783 -->|"namedMember"| n121ef873c9a2
+    n121ef873c9a2 -->|"nameAsWritten"| n38a7c20980b7
+    n121ef873c9a2 -->|"person"| n5c342cd9b178
+    n67e7c0c53783 -->|"namedMember"| n93e0afd023dd
+    n93e0afd023dd -->|"nameAsWritten"| n8a34604b971d
+    n93e0afd023dd -->|"person"| n5385e460d2e9
     n67e7c0c53783 -->|"hasMemberPart"| n5c342cd9b178
     n67e7c0c53783 -->|"hasMemberPart"| n5385e460d2e9
-    n61a8e87382f0 -->|"GivenName"| n9b74f5a5504e
-    n61a8e87382f0 -->|"AlternateName"| n5037783f83a2
-    n61a8e87382f0 -->|"hasRelative"| n69aa376fb26d
-    n69aa376fb26d -->|"nameAsWritten"| n2e4e9ea2b91b
-    n69aa376fb26d -->|"person"| n5c342cd9b178
+    n61a8e87382f0 -->|"GivenName"| n5649b030f8a1
+    n61a8e87382f0 -->|"AlternateName"| n77ec79d40254
+    n61a8e87382f0 -->|"hasRelative"| n7ad2390f91aa
+    n7ad2390f91aa -->|"nameAsWritten"| naf91ea713e3a
+    n7ad2390f91aa -->|"person"| n5c342cd9b178
     n61a8e87382f0 -->|"hasDaughter"| n5c342cd9b178
     n61a8e87382f0 -->|"hasSocialNetwork"| n67e7c0c53783

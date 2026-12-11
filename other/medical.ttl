@@ -11,9 +11,9 @@
 
 <http://mee.foundation/ontologies/medical> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/dron-upper-subset> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/1.2.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/1.3.0> ;
     dc:date "2026-12-11"^^xsd:date ;
-    owl:versionInfo "Version 1.2.0 - a care summary's primary care physician is a person mention"@en ;
+    owl:versionInfo "Version 1.3.0 - a person an insurance policy covers is a person mention; a pet stays a direct link"@en ;
     persona:usesDrOnClass <http://purl.obolibrary.org/obo/DRON_00000074> ,  # drug product
                     <http://purl.obolibrary.org/obo/DRON_00000028> ,  # active ingredient (role)
                     <http://purl.obolibrary.org/obo/DRON_00000022> ,  # drug tablet
@@ -289,9 +289,11 @@ med:InsurancePolicy rdf:type owl:Class ;
 med:covers rdf:type owl:ObjectProperty ;
     rdfs:domain med:InsurancePolicy ;
     rdfs:label "covers"@en ;
-    rdfs:comment """Links a policy to a patient it covers: a persona:Person or a pets:Pet, copied into
-                    the graph. Repeat the property for each. No rdfs:range, taking both kinds of
-                    patient."""@en .
+    rdfs:comment """Links a policy to a patient it covers. A person is a mention:PersonMention: the
+                    name as the policy gives it and, once the claimant has confirmed who that is, the
+                    persona:Person it refers to. A pet is a pets:Pet, linked directly, since a pet on
+                    the user's policy is one of the user's own animals, recorded in its own pod.
+                    Repeat the property for each. No rdfs:range, taking both kinds of patient."""@en .
 
 
 #################################################################

@@ -90,6 +90,7 @@ This graph captures Alice Walker's employee identity at Acme. It records her wor
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-20#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -124,5 +125,10 @@ This graph captures Alice Walker's employee identity at Acme. It records her wor
 :Alice_Acme_Network rdf:type owl:NamedIndividual ,
                              cco:ont00001183 ;  # Social Network
     rdfs:label "Alice Walker's Acme connections"@en ;
+    persona:namedMember [  # confirmed → :Paula_Arnold
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Paula Arnold" ;
+        mention:person :Paula_Arnold
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Paula_Arnold .  # has member part
 ```

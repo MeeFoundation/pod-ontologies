@@ -26,4 +26,4 @@ Giving every form field a DASH editor showed that some fields naming a person po
 
 ## Still open
 
-Further relationships (father, son, sibling, spouse) remain open item 1 under Form coverage. Each now needs a value in `p:kinship`'s list as well as a profiled CCO property. `med:covers` and a social network's members still point straight at a person.
+Further relationships, `med:covers` and a social network's members were settled the same day: see [2026-12-11-relatives-network-members-node-coverage.md](2026-12-11-relatives-network-members-node-coverage.md).

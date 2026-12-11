@@ -11,12 +11,16 @@ flowchart TD
     end
 
     n94545a1970e2[":Fred_Flintstone\n(Person)"]:::person
-    n553f5b454fcd("Fred"):::lit
-    nd22bb71067ab("Flintstone"):::lit
+    na43752290c8f("Fred"):::lit
+    n27c19316e61c("Flintstone"):::lit
     n837ae3c3a58e[":Fred_Fred_Network\n(SocialNetwork)"]
+    n715298374fe4{"PersonMention"}
+    n4b32a82bee2d("Alice Walker"):::lit
     nc2e6b8891fe9[":Self"]
 
-    n94545a1970e2 -->|"GivenName"| n553f5b454fcd
-    n94545a1970e2 -->|"FamilyName"| nd22bb71067ab
+    n94545a1970e2 -->|"GivenName"| na43752290c8f
+    n94545a1970e2 -->|"FamilyName"| n27c19316e61c
     n94545a1970e2 -->|"hasSocialNetwork"| n837ae3c3a58e
+    n837ae3c3a58e -->|"namedMember"| n715298374fe4
+    n715298374fe4 -->|"nameAsWritten"| n4b32a82bee2d
     n837ae3c3a58e -->|"hasMemberPart"| nc2e6b8891fe9

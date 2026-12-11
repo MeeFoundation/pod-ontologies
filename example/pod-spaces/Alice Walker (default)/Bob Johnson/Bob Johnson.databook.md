@@ -53,6 +53,7 @@ This graph captures Bob Johnson's self-claimed Bob-graph persona, transmitted fr
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-02#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -79,6 +80,11 @@ This graph captures Bob Johnson's self-claimed Bob-graph persona, transmitted fr
 :Bob_Bob_Network rdf:type owl:NamedIndividual ,
                           cco:ont00001183 ;  # Social Network
     rdfs:label "Bob Johnson's Bob connection"@en ;
+    persona:namedMember [  # confirmed → :Self
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Alice Walker" ;
+        mention:person :Self
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Self .  # has member part → Alice
 ```
 
@@ -163,6 +169,7 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-12#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -194,5 +201,10 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
 :Alice_Bob_Network rdf:type owl:NamedIndividual ,
                              cco:ont00001183 ;  # Social Network
     rdfs:label "Alice Walker's Bob connection"@en ;
+    persona:namedMember [  # confirmed → :Bob_Johnson
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Bob Johnson" ;
+        mention:person :Bob_Johnson
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Bob_Johnson .  # has member part
 ```

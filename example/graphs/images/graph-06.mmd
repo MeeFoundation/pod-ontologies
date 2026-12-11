@@ -11,15 +11,15 @@ flowchart TD
     end
 
     ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
-    n7641f6c0892d("Paula"):::lit
-    n92a3bd7feb9a("Acme"):::lit
-    n501ce75b1fea{"RelativeMention"}
-    na3023190ab34("Alice Walker"):::lit
+    n75a98977d4a2("Paula"):::lit
+    n07b588ca35bc("Acme"):::lit
+    n0e06430cb993{"RelativeMention"}
+    n83d795acbc47("Alice Walker"):::lit
     n61a8e87382f0[":Self\n(Person)"]:::person
 
-    ne59288a374b5 -->|"GivenName"| n7641f6c0892d
-    ne59288a374b5 -->|"OrganizationName"| n92a3bd7feb9a
-    ne59288a374b5 -->|"hasRelative"| n501ce75b1fea
-    n501ce75b1fea -->|"nameAsWritten"| na3023190ab34
-    n501ce75b1fea -->|"person"| n61a8e87382f0
+    ne59288a374b5 -->|"GivenName"| n75a98977d4a2
+    ne59288a374b5 -->|"OrganizationName"| n07b588ca35bc
+    ne59288a374b5 -->|"hasRelative"| n0e06430cb993
+    n0e06430cb993 -->|"nameAsWritten"| n83d795acbc47
+    n0e06430cb993 -->|"person"| n61a8e87382f0
     ne59288a374b5 -->|"isMotherOf"| n61a8e87382f0

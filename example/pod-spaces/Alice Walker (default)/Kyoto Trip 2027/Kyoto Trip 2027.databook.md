@@ -57,6 +57,7 @@ This graph is one of the pod's two required `member` entries — Alice's own bar
 <!-- databook:graph: http://www.example.org/tpod/graphs/graph-66#graph -->
 @prefix : <http://www.example.org/tpod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -81,6 +82,11 @@ This graph is one of the pod's two required `member` entries — Alice's own bar
 :Alice_Dave_Network rdf:type owl:NamedIndividual ,
                              cco:ont00001183 ;  # Social Network
     rdfs:label "Alice Walker's Dave connection"@en ;
+    persona:namedMember [  # confirmed → :Dave
+        rdf:type mention:PersonMention ;
+        mention:nameAsWritten "Dave" ;
+        mention:person :Dave
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000115> :Dave .  # has member part
 ```
 

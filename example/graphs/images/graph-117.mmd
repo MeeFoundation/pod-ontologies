@@ -12,14 +12,14 @@ flowchart TD
 
     n94545a1970e2[":Fred_Flintstone\n(Person)"]:::person
     n3a76dded5bda[":Pebbles_Flintstone\n(Person)"]:::person
-    nd45afbb288cd("Pebbles"):::lit
-    n050e6dffc886("Flintstone"):::lit
-    n583ec02fb90a{"RelativeMention"}
-    n0d91962acbdb("Fred Flintstone"):::lit
+    n4617474b9bb0("Pebbles"):::lit
+    ncddbdccb26b6("Flintstone"):::lit
+    nc528761037c3{"RelativeMention"}
+    nd94b12f39139("Fred Flintstone"):::lit
 
-    n3a76dded5bda -->|"GivenName"| nd45afbb288cd
-    n3a76dded5bda -->|"FamilyName"| n050e6dffc886
-    n3a76dded5bda -->|"hasRelative"| n583ec02fb90a
-    n583ec02fb90a -->|"nameAsWritten"| n0d91962acbdb
-    n583ec02fb90a -->|"person"| n94545a1970e2
-    n3a76dded5bda -->|"ont00001858"| n94545a1970e2
+    n3a76dded5bda -->|"GivenName"| n4617474b9bb0
+    n3a76dded5bda -->|"FamilyName"| ncddbdccb26b6
+    n3a76dded5bda -->|"hasRelative"| nc528761037c3
+    nc528761037c3 -->|"nameAsWritten"| nd94b12f39139
+    nc528761037c3 -->|"person"| n94545a1970e2
+    n3a76dded5bda -->|"isDaughterOf"| n94545a1970e2

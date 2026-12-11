@@ -20,8 +20,10 @@ and one of these names it:
   - the SKOS category scheme (pod-categories.ttl, pod-category-templates.ttl,
     extensions).
 The documentation annotation properties (p:usesCCOProperty and its siblings),
-and the OWL, RDFS and SHACL schema vocabulary the files are written in, are
-left out.
+the OWL, RDFS and SHACL schema vocabulary the files are written in, and the
+DASH form annotations on the shapes (dash:editor and its editors, which say
+how a form field's value comes to exist, never anything written into a pod),
+are left out.
 
 Labels are each term's rdfs:label in the file that declares it: Elepod's own
 file, or, for upper ontologies, the vendored module in project_files/ (matched
@@ -397,7 +399,10 @@ def render(prop, cls):
         "shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's "
         "exemptions), that an example graph uses, or that the category scheme is built from. The "
         "documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and "
-        f"SHACL schema vocabulary the ontology files themselves are written in are left out. {n_props} "
+        "SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the "
+        "[DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its "
+        "editors), which say how a form field's value comes to exist and are never written into a pod. "
+        f"{n_props} "
         f"properties and {n_classes} classes in all.", "",
         "**Used as** says how a term gets into a pod. For a property:", "",
         "- **form field** — a field of at least one registered form shape, so the user or the Assistant can enter it.",

@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.31.1> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.32.0> ;
     dc:date "2026-12-14"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -141,7 +141,7 @@ podcat:Colleagues rdf:type skos:Concept ;
     skos:prefLabel "Colleagues"@en ;
     skos:broader podcat:Work ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A catch-all for the people you know through your work whom none of your organization spaces already holds, one pod per person — coworkers at your employer and your professional contacts at other organizations, such as clients, suppliers, partners, and the firms your organization engages. A person who has a pod in a pod space you keep for an organization (tagged podcat:Employees, podcat:Consultants, podcat:Contacts or another People (org) concept), or who is named in a customer's, supplier's or partner's pod there, has that pod as their one pod and no Colleagues pod. A colleague is someone you have met at least once, online or in person, and had an exchange with; a work contact you have never met is kept in the organization's space if you keep one, and otherwise under Friends & Others. A pod between you and a colleague is about your relationship and stays in your default space; an organization's own business with them belongs in that organization's pod. Work, its broader concept, holds your employer itself. A colleague who is also a friend carries podcat:Others as well; a friend whom an organization space holds has a pod in your default space tagged podcat:Others alone. When you no longer work together, the Colleagues tag is removed rather than the pod being marked podcat:Former, since Former would mark the whole pod, friendship included; a friend keeps Friends & Others. A relative you work with is tagged from podcat:Family only, since family takes precedence over work."@en .
+    rdfs:comment "A catch-all for the people you know through your work whom none of your organization spaces already holds, one pod per person — coworkers at your employer and your professional contacts at other organizations, such as clients, suppliers, partners, and the firms your organization engages. A person who has a pod in a pod space you keep for an organization (tagged podcat:Employees, podcat:Consultants, podcat:Contacts, podcat:ClientEmployees or another People (org) concept), or who is named in a customer's, supplier's or partner's pod there, has that pod as their one pod and no Colleagues pod. A colleague is someone you have met at least once, online or in person, and had an exchange with; a work contact you have never met is kept in the organization's space if you keep one, and otherwise under Friends & Others. A pod between you and a colleague is about your relationship and stays in your default space; an organization's own business with them belongs in that organization's pod. Work, its broader concept, holds your employer itself. A colleague who is also a friend carries podcat:Others as well; a friend whom an organization space holds has a pod in your default space tagged podcat:Others alone. When you no longer work together, the Colleagues tag is removed rather than the pod being marked podcat:Former, since Former would mark the whole pod, friendship included; a friend keeps Friends & Others. A relative you work with is tagged from podcat:Family only, since family takes precedence over work."@en .
 
 
 #################################################################
@@ -826,7 +826,7 @@ podcat:Customers rdf:type skos:Concept ;
     skos:prefLabel "Customers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Customer organizations. Can be renamed, e.g. to \"Clients\". A customer the organization has lost carries the podcat:Former tag. See podcat:Prospects for those not yet customers."@en .
+    rdfs:comment "Customer organizations. Can be renamed, e.g. to \"Clients\". A customer the organization has lost carries the podcat:Former tag. See podcat:Prospects for those not yet customers, and podcat:ClientEmployees for the people who work for them."@en .
 
 podcat:SalesMarketing rdf:type skos:Concept ;
     skos:prefLabel "Sales & Marketing"@en ;
@@ -844,7 +844,7 @@ podcat:Contacts rdf:type skos:Concept ;
     skos:prefLabel "Contacts"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:Prospects, podcat:Customers, podcat:Suppliers and podcat:Partners), and one who works for the organization itself is tagged podcat:Employees. This pod remains the person's one pod once you have met them and had an exchange with them: a person an organization space holds is never also tagged podcat:Colleagues. Someone associated with the organization in another capacity who fits none of the narrower People (org) concepts is tagged People (org) itself."@en .
+    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:Prospects, podcat:Customers, podcat:Suppliers and podcat:Partners), and one who works for the organization itself is tagged podcat:Employees. A customer's employee whom you have met and had an exchange with has a pod of their own, tagged podcat:ClientEmployees. This pod remains the person's one pod once you have met them and had an exchange with them: a person an organization space holds is never also tagged podcat:Colleagues. Someone associated with the organization in another capacity who fits none of the narrower People (org) concepts is tagged People (org) itself."@en .
 
 podcat:ProductsServices rdf:type skos:Concept ;
     skos:prefLabel "Products & Services"@en ;
@@ -893,6 +893,12 @@ podcat:Candidates rdf:type skos:Concept ;
     skos:broader podcat:People\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees; one who is not hired or withdraws carries the podcat:Former tag."@en .
+
+podcat:ClientEmployees rdf:type skos:Concept ;
+    skos:prefLabel "Client Employees"@en ;
+    skos:broader podcat:People\(org\) ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "People who work for the organization's customers, one pod per person — the client staff you work with directly, with their role, contact information, and notes on working together. A client's employee has a pod here once you have met them and had an exchange with them; until then they are named in their firm's pod (see podcat:Customers), which stays the firm's pod, and their employer is recorded in this pod's content. Like anyone an organization space holds, they have no podcat:Colleagues pod in your default space. When their firm is no longer a customer, or they leave it, the pod carries the podcat:Former tag. The people at the organization's suppliers and partners are named in those firms' pods (see podcat:Suppliers and podcat:Partners)."@en .
 
 podcat:Advisors rdf:type skos:Concept ;
     skos:prefLabel "Advisors"@en ;

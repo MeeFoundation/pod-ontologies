@@ -135,7 +135,10 @@ This graph captures Alice's shared care summary for their daughter, Sophia Walke
 
 :Sophia_Medication_Albuterol rdf:type owl:NamedIndividual ,
                med:Medication ;
-    rdfs:label "Albuterol inhaler"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Albuterol inhaler"
+    ] ;
     med:hasActiveIngredient obo:CHEBI_2549 ;  # albuterol
     med:hasDosageAmount :Sophia_Medication_Albuterol_Dosage ;
     med:hasAdministration :Sophia_Medication_Albuterol_Administration .
@@ -160,7 +163,10 @@ This graph captures Alice's shared care summary for their daughter, Sophia Walke
 
 :Sophia_Medication_Cetirizine rdf:type owl:NamedIndividual ,
                med:Medication ;
-    rdfs:label "Cetirizine"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Cetirizine"
+    ] ;
     med:hasActiveIngredient obo:CHEBI_3561 ;  # cetirizine
     med:hasDosageAmount :Sophia_Medication_Cetirizine_Dosage ;
     med:hasAdministration :Sophia_Medication_Cetirizine_Administration .

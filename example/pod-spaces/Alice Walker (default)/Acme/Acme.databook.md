@@ -87,7 +87,10 @@ about Acme.
 
 :Acme rdf:type owl:NamedIndividual ,
                o:Organization ;
-    rdfs:label "Acme"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → OrganizationName
+        rdf:type <https://w3id.org/cco-domains/cco/ent00000047> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Acme"
+    ] ;
 
     o:numMembers 2400 ;
     o:hasWebsite "https://acme.example.com"^^xsd:anyURI .

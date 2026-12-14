@@ -13,7 +13,7 @@ Checks are grouped by **what the check reads**, and numbered from 1 within each 
 | Kind | Reads | Count |
 |---|---|---|
 | **PNG-n** | a diagram image — its pixels, or the drawing compared by eye against the data | 11 (+9 sub-checks, 2 of them retired) |
-| **TTL-n** | a `.ttl` file, asking about triples; parses with `rdflib` | 10 |
+| **TTL-n** | a `.ttl` file, asking about triples; parses with `rdflib` | 12 |
 | **YAML-n** | a pod DataBook's YAML frontmatter and Markdown body, as written | 12 |
 | **FS-n** | the filesystem, and the documentation prose that refers to it | 7 |
 
@@ -1232,7 +1232,7 @@ If a violation is found: for **9a**–**9c**, fix the `tpod.space` mapping of th
 
 A shape's fields are found by walking `sh:property`, `sh:node`, `sh:qualifiedValueShape`, `sh:and`/`sh:or`/`sh:xone`, and, for an `sh:class` value, the shapes whose `sh:targetClass` is that class (a time span's start and end dates, say), but never into a shape targeting a whole party (`p:Person`, CCO's Person, `o:Organization`): `shacl/persona-shacl.ttl`'s general Person shape validates every graph but is not a form. These are not fields, and the check passes over them:
 
-- **Values written for the user, never typed:** `rdf:type`, `rdfs:label`, `rdfs:comment`; every `sources:` term, the file metadata the app writes when a file is kept, and *represents* (`cco:ont00001938`), linking a file to the paper or card it pictures; every `s:` term, written by a joining service or by the app when the user sets up their Assistant; the CCO kinship links the app writes from a confirmed relative mention (the 21 `persona.ttl` profiles, from *has mother* to *is wife of*); the topic links a form writes when its topic is the user's own (`p:hasVehicle`, `p:hasPet`, `p:hasIdentityDocument`, `p:hasBankAccount`, `p:hasMarriage`, CCO's *holds user account* and *has payment card*); and `v:modelMake`, reference data.
+- **Values written for the user, never typed:** `rdf:type`; `rdfs:label` and `rdfs:comment`, which hold no content and are never a field (TTL-12); every `sources:` term, the file metadata the app writes when a file is kept, and *represents* (`cco:ont00001938`), linking a file to the paper or card it pictures; every `s:` term, written by a joining service or by the app when the user sets up their Assistant; the CCO kinship links the app writes from a confirmed relative mention (the 21 `persona.ttl` profiles, from *has mother* to *is wife of*); the topic links a form writes when its topic is the user's own (`p:hasVehicle`, `p:hasPet`, `p:hasIdentityDocument`, `p:hasBankAccount`, `p:hasMarriage`, CCO's *holds user account* and *has payment card*); and `v:modelMake`, reference data.
 - **Value slots:** *has text value*, *has decimal value* and *uses measurement unit* hold the value of the field whose node carries them.
 - **The form's own anchor:** the link from the form's topic to the node its shape targets (`:Self` *designated by* the number an SSN form holds).
 - **A linked person's card:** a person a field links to (a care summary's patient) is shown as that person's card, with the Contact Info fields, so a copy of their name or a note about them is a field of the card.
@@ -1255,6 +1255,20 @@ sys.exit(subprocess.call([sys.executable, 'helpers/topic-property.py']))
 ```
 
 If a violation is found: set the record's topic property to the tool's `formTopic`. If the record really is about someone else, the graph belongs under a form tool whose topic is that party, in the pod the placement rules pick.
+
+**TTL-12 — `rdfs:label` and `rdfs:comment` carry no content**: Nothing a user writes is held by either annotation (README's [Graphs](README.md#graphs)): no form offers one as a field, and `read_pod` and `search_pods` leave both out of what they send to the Assistant's language model (assistant.md's [Each Turn's Context](assistant.md#each-turns-context)), so a fact held only there could be neither seen nor found. A name is a designator its bearer is *designated by* (`cco:ont00001879`), and a description a note it is *described by* (`cco:ont00001917`). With `helpers/label-content.py`:
+
+- **12a — no shape makes either a field.** No shape in the recursive `**/shacl/*.ttl` glob names `rdfs:label` or `rdfs:comment` as an `sh:path`, at any depth.
+- **12b — a label never holds a name alone.** In every graph under `example/pod-spaces/` (excluding `under-development/`), an individual of a kind whose name has no other home — `o:Organization`, `itineraries:Itinerary`, `med:Medication`, and the places (CCO Container, BFO Site, CCO Residential Facility, with their subclasses, `p:Wallet` among them) — that carries `rdfs:label` also carries, in the same graph, a name of the designator class its kind uses: an OrganizationName (`cco:ent00000047`) for an organization, a CCO Designative Name (`cco:ont00000003`) for the rest. A label may repeat that name for ontology tools and diagrams.
+
+Run:
+
+```python
+import subprocess, sys
+sys.exit(subprocess.call([sys.executable, 'helpers/label-content.py']))
+```
+
+If a violation is found: for **12a**, replace the field with one whose path is *designated by* (for a name) or *described by* (for a note). For **12b**, move the name into a designator of the right class in the graph that describes the individual, and drop the label or keep it as a copy; a graph that only refers to the individual re-asserts its bare type and needs neither.
 
 ## YAML — pod DataBook checks
 

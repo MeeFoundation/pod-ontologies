@@ -112,21 +112,21 @@ Raised in the same session. The direct-recording rule names "a field of a form t
 
 Raised 2026-11-29 by the role-play test "We just neutered Ginger". The fact that a pet has been spayed or neutered has a field, `pets:isSpayedOrNeutered`, on the `pets:Pet` form that `podcat:Pets`' template declares, and that form sits in the pet's pod in the user's default space. The placement rule, though, sends a pet's medical care to a pod in the pet's own space, whose `podcat:Medical`-style forms have no such field. The Assistant chose the existing field in the default space. To decide: whether a pet's procedures and medical status belong in the pet's own space, in which case they need a form there, or whether `pets:isSpayedOrNeutered` and similar attributes count as facts about the pet itself, as opposed to its medical care, and the placement rule should say so.
 
-### 7. Names held only in `rdfs:label`
-
-Raised 2026-12-10 by the role-play session "How many colleagues". The Assistant reads `rdfs:label` values like any other, so a label must say only what the user would have written. The example pods' labels have been reduced to plain names for that reason. The alternative, keeping labels away from the model altogether, would hide data that has no other home: an `o:Organization`'s name (`organization.ttl` has no name property), an `itineraries:Itinerary`'s title (`ItineraryShape` accepts `rdfs:label` as its title field), a `med:Medication`'s display name (the record otherwise names only its active ingredient), and the names of places such as a vault or an attic. To decide: whether each of these gets a real property of its own, leaving `rdfs:label` as a name for ontology tools and diagrams that `read_pod` and `search_pods` could then leave out.
-
-### 8. Plan steps for user tags
+### 7. Plan steps for user tags
 
 The Assistant can search by the user's own user tags and sees them on each pod it reads, but no plan step adds or removes one, though the user can do both by hand and "whatever the user could do by hand" is the Assistant's bound. To decide: whether *add user tag* and *remove user tag* join the plan steps, whether a user tag, being secret, may instead change directly without a plan, and whether the Assistant should ever suggest one, given that user tags are the user's own vocabulary rather than the app's.
 
-### 9. A person's likes and dislikes
+### 8. A person's likes and dislikes
 
 Raised 2026-12-10 in the started-working-with-bugs-2 session, where "Paula likes Bugs" fit no field and went to Paula's Contact Info › Notes. No published property fits a one-way "person A likes person B": the Relationship vocabulary (`rel:`) has only `rel:enemyOf`, `rel:antagonistOf`, `rel:ambivalentOf` and `rel:wouldLikeToKnow`; schema.org has `knows` and `follows` but no likes, its `LikeAction` being an act rather than a relation; Activity Streams' `as:Like` and `as:Dislike` are activities; FOAF's `foaf:topic_interest` is interest in a topic; CCO has nothing, and the emotion classes in other OBO ontologies (NCIT and SIO "affection", NBO "liking") carry no relation to what the feeling is directed at. MFOEM was not checked. The likely answer is a property minted in a `persona-ext/` file (rule 3 of Where a New Term Goes), and, unlike Knows, the Assistant would never record its reverse. To decide: whether its range is a person or anything (the Bob Johnson pod's favorite drink suggests anything), whether `dislikes` comes with it, and whether Contact Info's free-text Notes field should count as a field the fact fits, which leaves a person pod's shared note almost unreachable under the recording rule.
 
-### 10. A fact that bears on another pod's content
+### 9. A fact that bears on another pod's content
 
 Raised 2026-12-10 in the ginger-sneezing-a-lot session. Alice said her vet had found Ginger allergic to chicken, and the Assistant recorded it in his medical history. But the Care & Feeding pod in Ginger's space, which Paula shares and feeds him from, names Purina Pro Plan and wet food, which may well contain chicken. The Assistant read that pod earlier in the session and said nothing. Every fact still has one home; the question is whether the Assistant should point out other content the fact may make wrong. To decide: whether it should flag such a conflict, and if so whether only in pods it has already read or after searching for them; whether to flag it in the reply that proposes the plan or only after it has run, given that the getting-to-know rule keeps anything else out of a reply that proposes a plan; and whether the flag is only a remark, or a plan step that edits the other pod, which reading one pod to change another would require.
+
+### 10. Content still held in `rdfs:comment`, and service names
+
+Raised 2026-12-13 when names moved out of `rdfs:label` ([2026-12-13-names-not-labels.md](2026-12-13-names-not-labels.md)). `read_pod` now leaves out every `rdfs:label` and `rdfs:comment`, and integrity.md's TTL-12 keeps both out of every shape and requires the name of an organization, itinerary, medication or place to be a designator. Two things are still unchecked. First, many example graphs carry an `rdfs:comment` on a person, a residence or a card (`"Hair color: Brown"`, `"Alice has lived at this Paradise address since September 2025."`), which read as commentary that repeats other triples. Each needs confirming as no fact's only holder, or the fact moved to a field. Second, a service (`s:ServiceProvider`, `s:WebsiteService`) is named only by `rdfs:label` (`"Citibank consumer banking service"`, `"Facenook"`). To decide: whether a service needs a name of its own, or whether its `s:providedBy` organization's name and its `s:siteDomain` are enough to show it by.
 
 ## Mentions
 

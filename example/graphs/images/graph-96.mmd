@@ -10,11 +10,13 @@ flowchart TD
         ctx_meta["claimant: :Arca_Backup\nsubject: :Arca_Backup\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    na72da163727c[":Arca\n(Organization)"]:::org
-    n5819b726ea63("https://arca.example.com"):::lit
-    n67ff82f1dbeb[":Arca_Backup\n(ArcaBackup)"]:::service
-    n655e442e50be[":Self\n(Person)"]:::person
+    n77721ff4ca52[":Arca\n(Organization)"]:::org
+    n928cddc31590("Arca"):::lit
+    n310fe2a1c766("https://arca.example.com"):::lit
+    nba9c35ee001f[":Arca_Backup\n(ArcaBackup)"]:::service
+    n61a8e87382f0[":Self\n(Person)"]:::person
 
-    na72da163727c -->|"hasWebsite"| n5819b726ea63
-    n67ff82f1dbeb -->|"actsFor"| n655e442e50be
-    n67ff82f1dbeb -->|"providedBy"| na72da163727c
+    n77721ff4ca52 -->|"OrganizationName"| n928cddc31590
+    n77721ff4ca52 -->|"hasWebsite"| n310fe2a1c766
+    nba9c35ee001f -->|"actsFor"| n61a8e87382f0
+    nba9c35ee001f -->|"providedBy"| n77721ff4ca52

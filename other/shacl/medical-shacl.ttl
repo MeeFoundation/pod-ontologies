@@ -15,8 +15,8 @@
 
 <http://mee.foundation/ontologies/medical/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/medical> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.4.0> ;
-    dc:date "2026-12-11"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/shapes/1.5.0> ;
+    dc:date "2026-12-13"^^xsd:date ;
     rdfs:label "Medical Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graphs whose pod:shape is one of
                     medshapes:MedicationListShape, medshapes:MedicalHistoryShape,
@@ -113,6 +113,15 @@
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:message "A Medication may link to at most one dose form (a DrOn dose-form class IRI) via hasDoseForm."@en
+    ] ;
+
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+        dash:editor dash:DetailsEditor ;
+        sh:qualifiedValueShape [ sh:class <https://w3id.org/cco-domains/cco/ont00000003> ] ;  # Designative Name
+        sh:qualifiedMaxCount 1 ;
+        sh:name "Name"@en ;
+        sh:message "A Medication may have at most one name, the one the user knows it by."@en
     ] ;
 
     sh:property [

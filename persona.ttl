@@ -18,12 +18,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.37.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.38.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
-    dc:date "2026-12-11"^^xsd:date ;
-    owl:versionInfo "Version 4.37.0 - social network members as mentions (p:namedMember), and relatives of every immediate kind: father, son, parent, child, sibling, brother, sister, spouse, husband, wife"@en ;
+    dc:date "2026-12-13"^^xsd:date ;
+    owl:versionInfo "Version 4.38.0 - CCO Designative Name profiled for the names of medications, places and itineraries, which rdfs:label no longer holds"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -76,6 +76,7 @@
     p:usesCCOClass <https://w3id.org/cco-domains/cco/ont00001262> ,  # Person (superclass of persona:Person)
                          <https://w3id.org/cco-domains/cco/ont00001331> ,  # Legal Name
                          <https://w3id.org/cco-domains/cco/ont00000990> ,  # Nickname
+                         <https://w3id.org/cco-domains/cco/ont00000003> ,  # Designative Name (a medication's, a place's or an itinerary's name)
                          <https://w3id.org/cco-domains/cco/ent00000033> ,  # Online Service Account (StagingOntology)
                          <https://w3id.org/cco-domains/cco/ont00000995> ,  # MaterialArtifact
                          <https://w3id.org/cco-domains/cco/ont00000020> ,  # Container (a place: wallet, filing cabinet, vault)

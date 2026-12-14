@@ -10,9 +10,11 @@ flowchart TD
         ctx_meta["claimant: :BHS\nsubject: :BHS_Service\nshape: bhsshapes:MemberShape"]:::meta
     end
 
-    n8eb8cf796f42[":BHS\n(Organization)"]:::org
-    n99e4395e400f("An informal Boston-area professional networking society. Current members include Alice Walker and Bob Johnson."):::lit
-    n4b40da4ec70f[":BHS_Service\n(ServiceProvider)"]:::service
+    n97f3e362ef18[":BHS\n(Organization)"]:::org
+    n1b11c93500bd("Boston Hub Society"):::lit
+    n57b84032ef49("An informal Boston-area professional networking society. Current members include Alice Walker and Bob Johnson."):::lit
+    n65d6a1808e93[":BHS_Service\n(ServiceProvider)"]:::service
 
-    n8eb8cf796f42 -->|"ont00001917"| n99e4395e400f
-    n4b40da4ec70f -->|"providedBy"| n8eb8cf796f42
+    n97f3e362ef18 -->|"OrganizationName"| n1b11c93500bd
+    n97f3e362ef18 -->|"ont00001917"| n57b84032ef49
+    n65d6a1808e93 -->|"providedBy"| n97f3e362ef18

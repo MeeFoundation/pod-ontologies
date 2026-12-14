@@ -139,8 +139,14 @@ This graph is one of the pod's two tool graphs — Alice's own claim about the t
 
 :Kyoto_Trip_2027 rdf:type owl:NamedIndividual ,
                           itineraries:Itinerary ;
-    rdfs:label "Kyoto Trip, Spring 2027"@en ;
-    rdfs:comment "Draft itinerary, refined turn by turn with Alice's Assistant: cherry blossom season in Kyoto and Nara, proposed late-March dates, and a shortlist of ryokan lodging near Higashiyama."@en .
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Kyoto Trip, Spring 2027"
+    ] ;
+    <https://w3id.org/cco-domains/cco/ont00001917> [  # described by → note
+        rdf:type <https://w3id.org/cco-domains/cco/ent00000048> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Draft itinerary, refined turn by turn with Alice's Assistant: cherry blossom season in Kyoto and Nara, proposed late-March dates, and a shortlist of ryokan lodging near Higashiyama."
+    ] .
 ```
 
 <a id="graph-91"></a>
@@ -164,5 +170,8 @@ This graph is the pod's second tool graph — Dave's own contribution to the tri
 
 :Kyoto_Trip_2027 rdf:type owl:NamedIndividual ,
                           itineraries:Itinerary ;
-    rdfs:comment "Dave's own requests for the trip: a day trip to Fushimi Inari Taisha, and at least one dinner reservation at a kaiseki restaurant in Gion."@en .
+    <https://w3id.org/cco-domains/cco/ont00001917> [  # described by → note
+        rdf:type <https://w3id.org/cco-domains/cco/ent00000048> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Dave's own requests for the trip: a day trip to Fushimi Inari Taisha, and at least one dinner reservation at a kaiseki restaurant in Gion."
+    ] .
 ```

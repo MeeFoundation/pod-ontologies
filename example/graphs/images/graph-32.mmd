@@ -12,6 +12,7 @@ flowchart TD
 
     n43c9cc44a97c[":Ginger\n(Pet)"]
     n6fb6d680dc83[":Ginger_Medication_Clavamox\n(Medication)"]
+    ndcd2b4ddefaf("Amoxicillin/clavulanate"):::lit
     n8fee0d0e5b62("CHEBI_2676"):::lit
     na5492949564b("CHEBI_48947"):::lit
     na82670cc74b7("DRON_00000022"):::lit
@@ -26,6 +27,7 @@ flowchart TD
     n61f5e838d518("2026-08-10"):::lit
     nd2a5ec099851("2026-08-20"):::lit
     nf277630c34aa[":Ginger_Medication_Glucosamine\n(Medication)"]
+    n22a0d649880d("Glucosamine/chondroitin"):::lit
     n5b90de5930b9("CHEBI_5417"):::lit
     nbc96cfb7fc1c("CHEBI_37397"):::lit
     n6e80a2bb7f05[":Ginger_Medication_Glucosamine_Dosage\n(DosageAmount)"]
@@ -38,6 +40,7 @@ flowchart TD
     n4d3289bc6e4e("2026-01-15"):::lit
     nab5aa1d8dc53[":Ginger_Medications\n(MedicationList)"]
 
+    n6fb6d680dc83 -->|"ont00000003"| ndcd2b4ddefaf
     n6fb6d680dc83 -->|"hasActiveIngredient"| n8fee0d0e5b62
     n6fb6d680dc83 -->|"hasActiveIngredient"| na5492949564b
     n6fb6d680dc83 -->|"hasDoseForm"| na82670cc74b7
@@ -51,6 +54,7 @@ flowchart TD
     n82e38acbdefb -->|"ont00001773"| n21733f6bb658
     n6cae6fb60d73 -->|"hasStartDate"| n61f5e838d518
     n6cae6fb60d73 -->|"hasEndDate"| nd2a5ec099851
+    nf277630c34aa -->|"ont00000003"| n22a0d649880d
     nf277630c34aa -->|"hasActiveIngredient"| n5b90de5930b9
     nf277630c34aa -->|"hasActiveIngredient"| nbc96cfb7fc1c
     nf277630c34aa -->|"hasDosageAmount"| n6e80a2bb7f05

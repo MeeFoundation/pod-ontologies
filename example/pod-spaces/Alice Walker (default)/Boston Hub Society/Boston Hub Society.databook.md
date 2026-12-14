@@ -71,7 +71,10 @@ This graph captures the identity the Boston Hub Society presents as one of the p
 
 :BHS rdf:type owl:NamedIndividual ,
              o:Organization ;
-    rdfs:label "Boston Hub Society"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → OrganizationName
+        rdf:type <https://w3id.org/cco-domains/cco/ent00000047> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Boston Hub Society"
+    ] ;
 
     <https://w3id.org/cco-domains/cco/ont00001917> [  # described by → Organization Note
         rdf:type cco:ent00000048 ;
@@ -437,7 +440,6 @@ BHS presents as one of the three parties to this pod. BHS is the claimant.
 
 :BHS rdf:type owl:NamedIndividual ,
              o:Organization ;
-    rdfs:label "Boston Hub Society"@en ;
 
     o:numMembers 80 ;
     o:hasWebsite "https://bostonhubsociety.example.org"^^xsd:anyURI .

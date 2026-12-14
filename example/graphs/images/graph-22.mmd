@@ -11,21 +11,27 @@ flowchart TD
     end
 
     nce2c443c7055[":Alice_Bedroom\n(Site)"]
+    n55b023a82bb2("Bedroom"):::lit
     n3e03d6e5fa34[":Alice_Home\n(ResidentialFacility)"]
     n66f81a6bb0d5[":Alice_Bedroom_FilingCabinet\n(Container)"]
+    n7988ce393a7e("Filing cabinet"):::lit
     n0c2d12bba2cb[":Alice_DriversLicense_Card\n(PhysicalDriversLicense)"]
     n365b0586bf68[":Alice_Wallet\n(Wallet)"]
     n35b73ad040a3[":Alice_HealthInsuranceCard\n(PhysicalHealthInsuranceCard)"]
     n2762f0f0b529[":Alice_PaymentCard\n(PhysicalPaymentCard)"]
     n0d00b883ca28[":Alice_SSNCard\n(PhysicalSocialSecurityCard)"]
+    n275ced7e0584("Wallet"):::lit
     n61a8e87382f0[":Self\n(Person)"]:::person
 
+    nce2c443c7055 -->|"ont00000003"| n55b023a82bb2
     nce2c443c7055 -->|"locatedIn"| n3e03d6e5fa34
+    n66f81a6bb0d5 -->|"ont00000003"| n7988ce393a7e
     n66f81a6bb0d5 -->|"locatedIn"| nce2c443c7055
     n0c2d12bba2cb -->|"locatedIn"| n365b0586bf68
     n35b73ad040a3 -->|"locatedIn"| n365b0586bf68
     n2762f0f0b529 -->|"locatedIn"| n365b0586bf68
     n0d00b883ca28 -->|"locatedIn"| n66f81a6bb0d5
+    n365b0586bf68 -->|"ont00000003"| n275ced7e0584
     n61a8e87382f0 -->|"hasWallet"| n365b0586bf68
     n61a8e87382f0 -->|"hasPhysicalCard"| n35b73ad040a3
     n61a8e87382f0 -->|"hasPhysicalCard"| n0d00b883ca28

@@ -7,12 +7,14 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\ntoolTopic: :Acme\nformShape: oshapes:OrganizationShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Acme\nshape: oshapes:OrganizationShape"]:::meta
     end
 
-    n45f84c28301d[":Acme\n(Organization)"]:::org
-    n10f32227a649("2400"):::lit
-    n7a3902c14602("https://acme.example.com"):::lit
+    n7a522b8e461c[":Acme\n(Organization)"]:::org
+    n6b5e8692e703("Acme"):::lit
+    n5b965a396b4d("2400"):::lit
+    nceed10b48147("https://acme.example.com"):::lit
 
-    n45f84c28301d -->|"numMembers"| n10f32227a649
-    n45f84c28301d -->|"hasWebsite"| n7a3902c14602
+    n7a522b8e461c -->|"OrganizationName"| n6b5e8692e703
+    n7a522b8e461c -->|"numMembers"| n5b965a396b4d
+    n7a522b8e461c -->|"hasWebsite"| nceed10b48147

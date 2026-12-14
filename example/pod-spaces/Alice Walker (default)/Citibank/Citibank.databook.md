@@ -72,7 +72,10 @@ This graph captures the identity Citibank presents as one of the pod's two membe
 
 :Citibank rdf:type owl:NamedIndividual ,
                    o:Organization ;
-    rdfs:label "Citibank"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → OrganizationName
+        rdf:type <https://w3id.org/cco-domains/cco/ent00000047> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Citibank"
+    ] ;
     o:hasWebsite "https://citibank.com"^^xsd:anyURI ;
 
     <https://w3id.org/cco-domains/cco/ont00001917> [  # described by → Organization Note
@@ -111,8 +114,6 @@ This graph is one of the pod's two required `member` entries, claimed by and abo
 
 :Citibank rdf:type owl:NamedIndividual ,
                    o:Organization ;
-    rdfs:label "Citibank"@en ;
-
     <https://w3id.org/cco-domains/cco/ont00001917> [  # described by → Organization Note
         rdf:type cco:ent00000048 ;
         <https://w3id.org/cco-domains/cco/ont00001765> "My primary checking account is here — used for rent and bill-pay autopay. Opened 2019."
@@ -177,8 +178,7 @@ This graph captures Alice Walker's financial relationship with Citibank. Citiban
                persona:Person .
 
 :Citibank rdf:type owl:NamedIndividual ,
-                   o:Organization ;
-    rdfs:label "Citibank"@en .
+                   o:Organization .
 
 :Self rdfs:comment "Alice Walker regarding her Citibank relationship."@en ;
     cco:ent00000073 :Alice_Debit_Card ;             # has payment card

@@ -148,7 +148,10 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
 
 :Ginger_Medication_Clavamox rdf:type owl:NamedIndividual ,
                med:Medication ;
-    rdfs:label "Amoxicillin/Clavulanate (Clavamox)"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Amoxicillin/clavulanate"
+    ] ;
 
     med:hasActiveIngredient <http://purl.obolibrary.org/obo/CHEBI_2676> ,   # amoxicillin
                               <http://purl.obolibrary.org/obo/CHEBI_48947> ; # clavulanic acid
@@ -182,7 +185,10 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
 
 :Ginger_Medication_Glucosamine rdf:type owl:NamedIndividual ,
                med:Medication ;
-    rdfs:label "Glucosamine/Chondroitin"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Glucosamine/chondroitin"
+    ] ;
 
     med:hasActiveIngredient <http://purl.obolibrary.org/obo/CHEBI_5417> ,   # glucosamine
                               <http://purl.obolibrary.org/obo/CHEBI_37397> ; # chondroitin sulfate

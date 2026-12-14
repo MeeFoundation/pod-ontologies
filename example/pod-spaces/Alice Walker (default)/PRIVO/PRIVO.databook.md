@@ -96,7 +96,10 @@ Like graph 96, this `member` graph declares `pshapes:ContactInfoShape` (required
 
 :PRIVO rdf:type owl:NamedIndividual ,
                 o:Organization ;
-    rdfs:label "PRIVO Inc."@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → OrganizationName
+        rdf:type <https://w3id.org/cco-domains/cco/ent00000047> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "PRIVO Inc."
+    ] ;
     o:hasWebsite "https://www.privo.com"^^xsd:anyURI .
 
 # ── The credential PRIVO issued: a file of this graph, so PRIVO Inc.'s claim ──

@@ -88,7 +88,10 @@ This graph is the pod's tool graph, the Possessions form `podcat:Things` declare
 
 :Alice_Wallet rdf:type owl:NamedIndividual ,
                         persona:Wallet ;
-    rdfs:label "Alice Walker's Wallet"@en .
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Wallet"
+    ] .
 
 
 :Alice_DriversLicense_Card rdf:type owl:NamedIndividual ,
@@ -121,13 +124,19 @@ This graph is the pod's tool graph, the Possessions form `podcat:Things` declare
 
 :Alice_Bedroom_FilingCabinet rdf:type owl:NamedIndividual ,
                                       cco:ont00000020 ;  # Container
-    rdfs:label "Filing cabinet in Alice's bedroom"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Filing cabinet"
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Bedroom .  # located in → the bedroom
 
 
 :Alice_Bedroom rdf:type owl:NamedIndividual ,
                         <http://purl.obolibrary.org/obo/BFO_0000029> ;  # Site
-    rdfs:label "Alice's bedroom"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Bedroom"
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home .  # located in → the house
 
 

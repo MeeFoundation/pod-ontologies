@@ -164,17 +164,26 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 
 :Alice_Home_Vault rdf:type owl:NamedIndividual ,
                            cco:ont00000020 ;  # Container
-    rdfs:label "Alice's vault"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Vault"
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home_Attic .  # located in → the attic
 
 :Alice_Home_Attic rdf:type owl:NamedIndividual ,
                            <http://purl.obolibrary.org/obo/BFO_0000029> ;  # Site
-    rdfs:label "The attic of Alice's home"@en ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Attic"
+    ] ;
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Home .  # located in → the house
 
 :Alice_Home rdf:type owl:NamedIndividual ,
                      cco:ont00000410 ;  # Residential Facility
-    rdfs:label "Alice's home in Paradise, California"@en .
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → Designative Name
+        rdf:type <https://w3id.org/cco-domains/cco/ont00000003> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Home"
+    ] .
 
 :Alice_Dave_Marriage_Scan rdf:type owl:NamedIndividual ,
                                     sources:Document ;

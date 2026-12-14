@@ -10,8 +10,8 @@
 
 <http://mee.foundation/ontologies/organization/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/organization> ;
-    owl:versionIRI <http://mee.foundation/ontologies/organization/shapes/1.9.0> ;
-    dc:date "2026-12-11"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/organization/shapes/1.10.0> ;
+    dc:date "2026-12-13"^^xsd:date ;
     rdfs:label "Organization Ontology SHACL Validation Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the Organization Ontology."@en .
 
@@ -25,10 +25,21 @@
     sh:targetClass o:Organization ;
     sh:message "Organization validation."@en ;
 
-    # Both properties are optional — most organizations in the example data are
+    # Every field is optional — most organizations in the example data are
     # named only as a pod:claimant or a tool's own pod:formTopic, with
     # no profile of their own — an organization is never a pod:subject, since it
-    # participates in a pod through the service:ServiceProvider it provides.
+    # participates in a pod through the service:ServiceProvider it provides. A graph
+    # that only refers to an organization re-asserts its bare type; the graph that
+    # describes it carries its name, as an OrganizationName designator, never as
+    # rdfs:label.
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+        dash:editor dash:DetailsEditor ;
+        sh:qualifiedValueShape [ sh:class <https://w3id.org/cco-domains/cco/ent00000047> ] ;  # OrganizationName
+        sh:qualifiedMaxCount 1 ;
+        sh:name "Name"@en ;
+        sh:message "An Organization may have at most one OrganizationName."@en
+    ] ;
     sh:property [
         sh:path o:hasWebsite ;
         sh:datatype xsd:anyURI ;

@@ -8,10 +8,10 @@
 @base <http://mee.foundation/ontologies/organization> .
 
 <http://mee.foundation/ontologies/organization> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/organization/1.11.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/organization/1.12.0> ;
     owl:imports <https://w3id.org/cco-domains/cco/AgentOntology> ;
-    dc:date "2026-11-28"^^xsd:date ;
-    owl:versionInfo "Version 1.11.0 - the app renamed to Elepod"@en ;
+    dc:date "2026-12-13"^^xsd:date ;
+    owl:versionInfo "Version 1.12.0 - an organization's name is a CCO OrganizationName, not rdfs:label"@en ;
     rdfs:label "Organization Ontology"@en ;
     rdfs:comment """Organization Ontology for the Elepod App.
                     Describes organizations that participate in the Personal Data Network.
@@ -26,7 +26,10 @@ o:Organization rdf:type owl:Class ;
     rdfs:subClassOf cco:ont00001180 ;  # CCO Organization (Group of Agents)
     rdfs:label "Organization"@en ;
     rdfs:comment """An organization (company, government agency, non-profit, etc.)
-                    that participates in the Personal Data Network."""@en .
+                    that participates in the Personal Data Network. Its name is a CCO
+                    OrganizationName (cco:ent00000047) it is designated by (cco:ont00001879), the
+                    same designator a person's Contact Info uses for an employer's name, never
+                    rdfs:label."""@en .
 
 o:hasWebsite rdf:type owl:DatatypeProperty ;
     rdfs:domain o:Organization ;

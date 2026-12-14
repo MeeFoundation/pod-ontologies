@@ -10,11 +10,13 @@ flowchart TD
         ctx_meta["claimant: :Citibank\nsubject: :Citibank_Service\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n6889d2df6624[":Citibank\n(Organization)"]:::org
-    n51e2d53579af("https://citibank.com"):::lit
-    n49e06d959e59("A national consumer bank offering checking and savings accounts, debit and credit cards, lending, and online banking."):::lit
-    n2b31cae95ec3[":Citibank_Service\n(ServiceProvider)"]:::service
+    n0f96cd0cb768[":Citibank\n(Organization)"]:::org
+    n547028861246("Citibank"):::lit
+    nd36cc1969622("https://citibank.com"):::lit
+    n7eed6effa75b("A national consumer bank offering checking and savings accounts, debit and credit cards, lending, and online banking."):::lit
+    n2bedb42e362b[":Citibank_Service\n(ServiceProvider)"]:::service
 
-    n6889d2df6624 -->|"hasWebsite"| n51e2d53579af
-    n6889d2df6624 -->|"ont00001917"| n49e06d959e59
-    n2b31cae95ec3 -->|"providedBy"| n6889d2df6624
+    n0f96cd0cb768 -->|"OrganizationName"| n547028861246
+    n0f96cd0cb768 -->|"hasWebsite"| nd36cc1969622
+    n0f96cd0cb768 -->|"ont00001917"| n7eed6effa75b
+    n2bedb42e362b -->|"providedBy"| n0f96cd0cb768

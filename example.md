@@ -228,11 +228,13 @@ Here are a few lines from [graph 22](<example/pod-spaces/Alice Walker (default)/
     BFO_0000171 :Alice_Bedroom_FilingCabinet .             # located in the filing cabinet
 
 :Alice_Bedroom_FilingCabinet rdf:type cco:ont00000020 ;    # Container, created by the move
-    rdfs:label "Filing cabinet in Alice's bedroom"@en ;
+    ont00001879 [ rdf:type cco:ont00000003 ;               # designated by a Designative Name
+                  ont00001765 "Filing cabinet" ] ;
     BFO_0000171 :Alice_Bedroom .                           # located in the bedroom
 
 :Alice_Bedroom rdf:type BFO_0000029 ;                      # Site, created by the move
-    rdfs:label "Alice's bedroom"@en ;
+    ont00001879 [ rdf:type cco:ont00000003 ;
+                  ont00001765 "Bedroom" ] ;
     BFO_0000171 :Alice_Home .                              # located in her home (graph 115)
 ```
 

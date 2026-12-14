@@ -1,5 +1,6 @@
 @prefix : <http://mee.foundation/ontologies/itineraries/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -9,28 +10,54 @@
 
 <http://mee.foundation/ontologies/itineraries/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/itineraries> ;
-    owl:versionIRI <http://mee.foundation/ontologies/itineraries/shapes/1.3.0> ;
-    dc:date "2026-09-18"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/itineraries/shapes/1.4.0> ;
+    dc:date "2026-12-13"^^xsd:date ;
     rdfs:label "Itineraries Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape itineraryshapes:ItineraryShape.
                     Apply in addition to shacl/persona-shacl.ttl when validating a trip itinerary graph
                     file. Targets itineraries:Itinerary individuals directly — no existing CCO/domain
-                    class to multi-type alongside, so this shape requires only a human-readable
-                    description rather than any structured trip-planning fields. Paired with
+                    class to multi-type alongside, so this shape requires only a name or a note, or
+                    both, rather than any structured trip-planning fields. Paired with
                     other/itineraries.ttl, the ontology it validates."""@en .
 
 
 #################################################################
 #  Itinerary Shape
 #  Targets itineraries:Itinerary individuals.
-#  Required: at least one of rdfs:label or rdfs:comment (free-text description)
+#  Required: a name (a CCO Designative Name), a note (a CCO note,
+#  reached by described by), or both.
 #################################################################
 
 :ItineraryShape
     a sh:NodeShape ;
     sh:targetClass itineraries:Itinerary ;
-    sh:message "An Itinerary must have at least a human-readable label or description."@en ;
+    sh:message "An Itinerary must have a name, a note, or both."@en ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by
+        dash:editor dash:DetailsEditor ;
+        sh:qualifiedValueShape [ sh:class <https://w3id.org/cco-domains/cco/ont00000003> ] ;  # Designative Name
+        sh:qualifiedMaxCount 1 ;
+        sh:name "Name"@en ;
+        sh:message "An Itinerary may have at most one name."@en
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001917> ;  # described by
+        dash:editor dash:DetailsEditor ;
+        sh:class <https://w3id.org/cco-domains/cco/ent00000048> ;  # note
+        sh:name "Notes"@en ;
+        sh:node [
+            sh:property [
+                sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value
+                sh:datatype xsd:string ;
+                sh:minCount 1 ;
+                sh:maxCount 1
+            ]
+        ] ;
+        sh:message "Each note about the itinerary must carry exactly one text value."@en
+    ] ;
     sh:or (
-        [ sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ]
-        [ sh:property [ sh:path rdfs:comment ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;
+                        sh:qualifiedValueShape [ sh:class <https://w3id.org/cco-domains/cco/ont00000003> ] ;
+                        sh:qualifiedMinCount 1 ] ]
+        [ sh:property [ sh:path <https://w3id.org/cco-domains/cco/ont00001917> ; sh:minCount 1 ] ]
     ) .

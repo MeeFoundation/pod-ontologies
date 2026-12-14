@@ -5,7 +5,7 @@ type: pod-databook
 version: 1.0.0
 created: 2026-11-28
 description: >
-  Pod DataBook for the "Marriage License" pod (category tag: podcat:MarriageLicense). It is a
+  Pod DataBook for the "Marriage License" pod (category tag: podcat:MarriageLicenses). It is a
   one-member pod with one member entry about :Self and one tool graph about
   :Alice_Dave_Marriage (the pod's subject), typed marriages:MarriageRecord, carrying the Texas
   marriage license and certificate recording Alice's marriage to Dave. The certified paper copy is
@@ -15,7 +15,7 @@ description: >
   value in the graph.
 tpod:
   categoryTag:
-    - "podcat:MarriageLicense"
+    - "podcat:MarriageLicenses"
   creator: ":Self"
   owner: ":Self"
   member:

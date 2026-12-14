@@ -5,7 +5,7 @@ type: pod-databook
 version: 2.1.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Birth Certificate" pod (category tag: podcat:BirthCertificate). It is a
+  Pod DataBook for the "Birth Certificate" pod (category tag: podcat:BirthCertificates). It is a
   one-member pod with one member entry about :Self and one tool graph about :Self (the pod's
   subject), typed identitydocuments:BirthCertificate, carrying Alice's Texas birth certificate
   identity data. The paper certificate is the record's carrier and its authoritative source; the
@@ -13,7 +13,7 @@ description: >
   the record's values by OCR, so the scan is Alice's claim like every other value in the graph.
 tpod:
   categoryTag:
-    - "podcat:BirthCertificate"
+    - "podcat:BirthCertificates"
   creator: ":Self"
   owner: ":Self"
   member:

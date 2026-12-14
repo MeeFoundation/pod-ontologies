@@ -5,7 +5,7 @@ type: pod-databook
 version: 2.1.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Drivers License" pod (category tag: podcat:DriversLicense). It is a
+  Pod DataBook for the "Drivers License" pod (category tag: podcat:DriversLicenses). It is a
   one-member pod with one member entry about :Self and one tool graph about :Self (the pod's
   subject), typed identitydocuments:DriversLicense, carrying Alice's California driver's license
   identity data. The California DMV issued the license twice over: as a signed verifiable
@@ -15,7 +15,7 @@ description: >
   parsed the record's values, and drivers-license-front.png, Alice's photo of the card's front.
 tpod:
   categoryTag:
-    - "podcat:DriversLicense"
+    - "podcat:DriversLicenses"
   creator: ":Self"
   owner: ":Self"
   member:

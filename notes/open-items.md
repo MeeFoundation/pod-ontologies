@@ -109,7 +109,7 @@ Raised 2026-12-08 during the review of the Personal categories ([2026-12-08-pers
 
 ### 2. A concept for medical specialists
 
-A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProvider` today, which brings no form. A `podcat:MedicalSpecialist` beside `podcat:PrimaryCarePhysician` could declare the same specialty form. Worth adding only if specialists are common enough to want that form from the tag.
+A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProviders` today, which brings no form. A `podcat:MedicalSpecialist` beside `podcat:PrimaryCarePhysicians` could declare the same specialty form. Worth adding only if specialists are common enough to want that form from the tag.
 
 ## Medical records
 

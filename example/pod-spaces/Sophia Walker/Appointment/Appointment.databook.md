@@ -5,10 +5,10 @@ type: pod-databook
 version: 2.5.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Appointment" pod (category tag: podcat:MedicalAppointment; user tag: "Sophia"). It sits in Alice's pod space for Sophia; Dave places it in a space of his own. It is a two-member pod with two members about :Dave and :Self and one tool graph about :Sophia_Walker, Alice and Dave's daughter.
+  Pod DataBook for the "Appointment" pod (category tag: podcat:MedicalAppointments; user tag: "Sophia"). It sits in Alice's pod space for Sophia; Dave places it in a space of his own. It is a two-member pod with two members about :Dave and :Self and one tool graph about :Sophia_Walker, Alice and Dave's daughter.
 tpod:
   categoryTag:
-    - "podcat:MedicalAppointment"
+    - "podcat:MedicalAppointments"
   space:
     id: "http://www.example.org/tpod/spaces/space-1"
     name: "Sophia Walker"
@@ -46,7 +46,7 @@ tpod:
 
 #### Overview
 
-This graph captures Alice's shared care summary for their daughter, Sophia Walker — what both parents need in order to look after her and arrange her medical appointments — together with her next appointment. Alice maintains this record on her own instance of the app and syncs it to Dave's over the PDN so both parents can coordinate Sophia's care. Because each graph's named graph must be self-contained for p2p sync to work, the claims about Sophia and about her primary care physician, Dr. Jane Starostina, are copied directly into this graph rather than merely linked — Alice already holds Dr. Jane's information in her own instance, so it is Alice's own app that copies it over. Sophia's two medications are structured `med:Medication` entries — the same model Ginger's medications use — each citing its active ingredient by ChEBI class (albuterol, cetirizine) and its dose and schedule by CCO and DrOn terms; her allergy and history stay free text. The insurer and the preferred pharmacy are each a `mention:OrganizationMention` carrying the name as written and nothing more, since neither is an organization Alice keeps track of. The `med:Appointment` records her annual checkup with Dr. Starostina. Validated by `medshapes:CareSummaryShape` and `medshapes:AppointmentShape`, the two shapes on the form `podcat:MedicalAppointment` declares. Alice is the claimant.
+This graph captures Alice's shared care summary for their daughter, Sophia Walker — what both parents need in order to look after her and arrange her medical appointments — together with her next appointment. Alice maintains this record on her own instance of the app and syncs it to Dave's over the PDN so both parents can coordinate Sophia's care. Because each graph's named graph must be self-contained for p2p sync to work, the claims about Sophia and about her primary care physician, Dr. Jane Starostina, are copied directly into this graph rather than merely linked — Alice already holds Dr. Jane's information in her own instance, so it is Alice's own app that copies it over. Sophia's two medications are structured `med:Medication` entries — the same model Ginger's medications use — each citing its active ingredient by ChEBI class (albuterol, cetirizine) and its dose and schedule by CCO and DrOn terms; her allergy and history stay free text. The insurer and the preferred pharmacy are each a `mention:OrganizationMention` carrying the name as written and nothing more, since neither is an organization Alice keeps track of. The `med:Appointment` records her annual checkup with Dr. Starostina. Validated by `medshapes:CareSummaryShape` and `medshapes:AppointmentShape`, the two shapes on the form `podcat:MedicalAppointments` declares. Alice is the claimant.
 
 #### Graph
 

@@ -5,10 +5,10 @@ type: pod-databook
 version: 1.0.0
 created: 2026-11-16
 description: >
-  Pod DataBook for the "Ruth Alvarez" pod (category tag: podcat:PrimaryCarePhysician). It sits in Alice's pod space for Paula: Dr. Ruth Alvarez is Paula's primary care physician, whom Alice keeps on record so she can help her mother with appointments. It is a one-member pod with one member entry about :Self and one graph about :Ruth_Alvarez (the pod's subject).
+  Pod DataBook for the "Ruth Alvarez" pod (category tag: podcat:PrimaryCarePhysicians). It sits in Alice's pod space for Paula: Dr. Ruth Alvarez is Paula's primary care physician, whom Alice keeps on record so she can help her mother with appointments. It is a one-member pod with one member entry about :Self and one graph about :Ruth_Alvarez (the pod's subject).
 tpod:
   categoryTag:
-    - "podcat:PrimaryCarePhysician"
+    - "podcat:PrimaryCarePhysicians"
   space:
     id: "http://www.example.org/tpod/spaces/space-2"
     name: "Paula Arnold"
@@ -67,7 +67,7 @@ This graph captures Alice's own bare identity claim (just her given name) — th
 
 #### Overview
 
-This graph captures Alice's record of Dr. Ruth Alvarez, her mother Paula's primary care physician, including her medical specialty (Geriatrics), via `persona:specialty` — the `pod:formShape` of the tool `podcat:PrimaryCarePhysician` declares (`:PrimaryCarePhysicianShape`). The pod carries the same category tag as Alice's own doctor's pod and Sophia's; it is the pod space it sits in, Alice's space for Paula, that makes Ruth Paula's doctor. Alice is the claimant; Ruth is the pod's derived subject, held by its form tool.
+This graph captures Alice's record of Dr. Ruth Alvarez, her mother Paula's primary care physician, including her medical specialty (Geriatrics), via `persona:specialty` — the `pod:formShape` of the tool `podcat:PrimaryCarePhysicians` declares (`:PrimaryCarePhysicianShape`). The pod carries the same category tag as Alice's own doctor's pod and Sophia's; it is the pod space it sits in, Alice's space for Paula, that makes Ruth Paula's doctor. Alice is the claimant; Ruth is the pod's derived subject, held by its form tool.
 
 #### Graph
 

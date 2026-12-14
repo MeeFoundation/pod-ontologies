@@ -18,12 +18,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.39.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.40.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
-    dc:date "2026-12-13"^^xsd:date ;
-    owl:versionInfo "Version 4.39.0 - added p:contactLabel, the JSContact label on an email, phone or address"@en ;
+    dc:date "2026-12-14"^^xsd:date ;
+    owl:versionInfo "Version 4.40.0 - category references follow the plural category names"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -648,7 +648,7 @@ p:specialty rdf:type owl:DatatypeProperty ;
                     'Endocrinology') — asserted on the physician's own Person individual
                     directly, which is why it stays here rather than in other/medical.ttl,
                     whose properties describe a medical record individual rather than a Person. Backs
-                    podcat:PrimaryCarePhysician's own pod:formShape,
+                    podcat:PrimaryCarePhysicians's own pod:formShape,
                     pshapes:PrimaryCarePhysicianShape (shacl/persona-shacl.ttl)."""@en .
 
 

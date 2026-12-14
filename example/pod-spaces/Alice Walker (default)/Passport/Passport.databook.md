@@ -5,12 +5,12 @@ type: pod-databook
 version: 2.1.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Passport" pod (category tag: podcat:Passport). It is a one-member pod with
+  Pod DataBook for the "Passport" pod (category tag: podcat:Passports). It is a one-member pod with
   one member entry about :Self and one tool graph about :Self (the pod's subject), typed
   identitydocuments:Passport, carrying Alice's US passport identity data.
 tpod:
   categoryTag:
-    - "podcat:Passport"
+    - "podcat:Passports"
   creator: ":Self"
   owner: ":Self"
   member:

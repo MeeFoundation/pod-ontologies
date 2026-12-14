@@ -1,0 +1,8 @@
+# Plural Category Names
+
+- **The rule.** A category's name is plural when it names a countable kind and singular when it names an uncountable or abstract domain, following ANSI/NISO Z39.19 and ISO 25964. It applies to the IRI as well as the `skos:prefLabel`. The top concepts (Person, Organization, Pet) stay singular, since each names the kind of party a pod space is about, and the qualifiers (Former, Deceased) are adjectives. Descriptions still name the unit one pod holds, in the singular. Form types and shapes are named for one record and stay singular. The rule is CLAUDE.md's fourth Rule for Category Concepts.
+- **Renamed, IRI and label:** BirthCertificates, DriversLicenses, MarriageLicenses, Passports, SSNs, PrimaryCarePhysicians, Dentists, EyeDoctors, Therapists, PersonalTrainers, the three …Appointments, Homes, PetMicrochips ("Microchips"), PetRegistrations ("Registrations"), KnowledgeBases (formerly `podcat:KB`), and the ten …Providers ("Providers"). Their template pods were renamed to match.
+- **Label only:** Managers, formerly "Manager(s)".
+- **Unchanged:** uncountable or abstract domains such as History, Insurance, Health & Wellness, Travel, Research and Care & Feeding, and the labels that already differ from their IRIs, such as Friends & Others and Investment Firms.
+- **Not renamed:** pod names and folders (Passport, SSN, Birth Certificate and the rest), form-type classes and shapes, the dated notes, and the saved Assistant sessions and tests, which are fixed records.
+- **Diagrams:** the tag text in medical.png, sophia.png, gov-federal.png, gov-state.png, home.png, travel.png and representative-pods.png was redrawn.

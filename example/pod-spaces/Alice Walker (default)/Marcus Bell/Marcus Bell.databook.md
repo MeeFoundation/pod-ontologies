@@ -5,10 +5,10 @@ type: pod-databook
 version: 1.0.0
 created: 2026-11-16
 description: >
-  Pod DataBook for the "Marcus Bell" pod (category tag: podcat:PrimaryCarePhysician), in Alice's default pod space: Dr. Marcus Bell is Alice's own primary care physician. It is a one-member pod with one member entry about :Self and one graph about :Marcus_Bell (the pod's subject).
+  Pod DataBook for the "Marcus Bell" pod (category tag: podcat:PrimaryCarePhysicians), in Alice's default pod space: Dr. Marcus Bell is Alice's own primary care physician. It is a one-member pod with one member entry about :Self and one graph about :Marcus_Bell (the pod's subject).
 tpod:
   categoryTag:
-    - "podcat:PrimaryCarePhysician"
+    - "podcat:PrimaryCarePhysicians"
   creator: ":Self"
   owner: ":Self"
   member:
@@ -62,7 +62,7 @@ This graph captures Alice's own bare identity claim (just her given name) — th
 
 #### Overview
 
-This graph captures Alice's record of Dr. Marcus Bell, her own primary care physician, including his medical specialty (Internal Medicine), via `persona:specialty` — the `pod:formShape` of the tool `podcat:PrimaryCarePhysician` declares (`:PrimaryCarePhysicianShape`). The pod sits in Alice's default space, which is what makes him her doctor rather than Sophia's or Paula's: the category tag alone, `podcat:PrimaryCarePhysician`, says only that he is someone's. Alice is the claimant; Marcus is the pod's derived subject, held by its form tool.
+This graph captures Alice's record of Dr. Marcus Bell, her own primary care physician, including his medical specialty (Internal Medicine), via `persona:specialty` — the `pod:formShape` of the tool `podcat:PrimaryCarePhysicians` declares (`:PrimaryCarePhysicianShape`). The pod sits in Alice's default space, which is what makes him her doctor rather than Sophia's or Paula's: the category tag alone, `podcat:PrimaryCarePhysicians`, says only that he is someone's. Alice is the claimant; Marcus is the pod's derived subject, held by its form tool.
 
 #### Graph
 

@@ -11,9 +11,9 @@
 
 <http://mee.foundation/ontologies/medical> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/dron-upper-subset> ;
-    owl:versionIRI <http://mee.foundation/ontologies/medical/1.4.0> ;
-    dc:date "2026-12-13"^^xsd:date ;
-    owl:versionInfo "Version 1.4.0 - a medication's name is a CCO Designative Name, not rdfs:label"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/medical/1.5.0> ;
+    dc:date "2026-12-14"^^xsd:date ;
+    owl:versionInfo "Version 1.5.0 - category references follow the plural category names (podcat:PrimaryCarePhysicians, podcat:MedicalAppointments)"@en ;
     persona:usesDrOnClass <http://purl.obolibrary.org/obo/DRON_00000074> ,  # drug product
                     <http://purl.obolibrary.org/obo/DRON_00000028> ,  # active ingredient (role)
                     <http://purl.obolibrary.org/obo/DRON_00000022> ,  # drug tablet
@@ -308,7 +308,7 @@ med:Appointment rdf:type owl:Class ;
                     (med:forPatient), whom it is with (med:withProvider), when (med:appointmentTime),
                     where (med:appointmentLocation) and why (med:appointmentReason). Also a template
                     type label class, validated by :AppointmentShape in other/shacl/medical-shacl.ttl,
-                    one of the two pod:formShape values on the tool podcat:MedicalAppointment's
+                    one of the two pod:formShape values on the tool podcat:MedicalAppointments's
                     template pod declares, beside :CareSummaryShape."""@en .
 
 med:withProvider rdf:type owl:ObjectProperty ;
@@ -353,5 +353,5 @@ med:CareSummary rdf:type owl:Class ;
                     hold separately, because carers need them together and copied into a graph they
                     all hold. Also the class of the record individual itself. Validated by
                     :CareSummaryShape in other/shacl/medical-shacl.ttl, one of the two pod:formShape
-                    values on the tool podcat:MedicalAppointment's template pod declares, beside
+                    values on the tool podcat:MedicalAppointments's template pod declares, beside
                     :AppointmentShape."""@en .

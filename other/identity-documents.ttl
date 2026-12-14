@@ -8,9 +8,9 @@
 @base <http://mee.foundation/ontologies/identity-documents> .
 
 <http://mee.foundation/ontologies/identity-documents> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/identity-documents/1.8.0> ;
-    dc:date "2026-12-05"^^xsd:date ;
-    owl:versionInfo "Version 1.8.0 - an identity document is a Descriptive ICE, borne by its paper original or credential and pictured by a scan"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/identity-documents/1.9.0> ;
+    dc:date "2026-12-14"^^xsd:date ;
+    owl:versionInfo "Version 1.9.0 - category references follow the plural category names (podcat:Passports, podcat:DriversLicenses, podcat:BirthCertificates)"@en ;
     rdfs:label "Identity Documents Ontology"@en ;
     rdfs:comment """The third of this project's other/ peer ontologies (after other/pets.ttl and
                     other/vehicles.ttl) — government-issued identity document classes for what a
@@ -59,10 +59,10 @@ identitydocuments:BirthCertificate rdf:type owl:Class ;
     rdfs:comment """Label for a graph whose purpose is to carry a person's legal
                     birth certificate name record. Asserted via rdf:type directly on the graph
                     file's own document individual, validated by the SHACL shape :BirthCertificateShape
-                    in other/shacl/identity-documents-shacl.ttl, linked from podcat:BirthCertificate's own
+                    in other/shacl/identity-documents-shacl.ttl, linked from podcat:BirthCertificates's own
                     class-level pod (pod-category-templates.ttl) via pod:formShape — IRI
                     http://mee.foundation/ontologies/identity-documents/shapes/birthcertificate — for
-                    validation. Shares a local name with the unrelated podcat:BirthCertificate concept
+                    validation. Shares a local name with the unrelated podcat:BirthCertificates concept
                     (pod-categories.ttl), which classifies a pod rather than describing a document — the
                     two are told apart by namespace alone."""@en .
 
@@ -79,12 +79,12 @@ identitydocuments:DriversLicense rdf:type owl:Class ;
                     driver's license number, and expiration date. Residential address is optional.
                     Asserted via rdf:type directly on the graph file's own document individual,
                     validated by the SHACL shape :DriversLicenseShape in other/shacl/identity-documents-shacl.ttl,
-                    linked from podcat:DriversLicense's own class-level pod (pod-category-templates.ttl) via
+                    linked from podcat:DriversLicenses's own class-level pod (pod-category-templates.ttl) via
                     pod:formShape — IRI
                     http://mee.foundation/ontologies/identity-documents/shapes/driverslicense — for validation.
                     Note: p:PhysicalDriversLicense (in persona.ttl) models the physical card
                     object carried in a wallet; this class models the identity data the
-                    license claims, which the card is carrier of (BFO_0000101). Shares a local name with the unrelated podcat:DriversLicense
+                    license claims, which the card is carrier of (BFO_0000101). Shares a local name with the unrelated podcat:DriversLicenses
                     concept (pod-categories.ttl), which classifies a pod rather than describing a
                     document — the two are told apart by namespace alone."""@en .
 
@@ -101,10 +101,10 @@ identitydocuments:Passport rdf:type owl:Class ;
                     number, issue date, expiration date, issuing country, place of birth, and
                     gender marker. Photo is optional. Asserted via rdf:type directly on
                     the graph file's own document individual, validated by the SHACL shape :PassportShape
-                    in other/shacl/identity-documents-shacl.ttl, linked from podcat:Passport's own
+                    in other/shacl/identity-documents-shacl.ttl, linked from podcat:Passports's own
                     class-level pod (pod-category-templates.ttl) via pod:formShape — IRI
                     http://mee.foundation/ontologies/identity-documents/shapes/passport — for
-                    validation. Shares a local name with the unrelated podcat:Passport concept
+                    validation. Shares a local name with the unrelated podcat:Passports concept
                     (pod-categories.ttl), which classifies a pod rather than describing a document — the
                     two are told apart by namespace alone."""@en .
 

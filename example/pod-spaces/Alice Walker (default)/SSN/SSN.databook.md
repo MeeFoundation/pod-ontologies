@@ -5,12 +5,12 @@ type: pod-databook
 version: 2.1.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "SSN" pod (category tag: podcat:SSN). It is a one-member pod with one
+  Pod DataBook for the "SSN" pod (category tag: podcat:SSNs). It is a one-member pod with one
   member entry about :Self and one tool graph about :Self (the pod's subject), carrying
   Alice's Social Security number.
 tpod:
   categoryTag:
-    - "podcat:SSN"
+    - "podcat:SSNs"
   creator: ":Self"
   owner: ":Self"
   member:

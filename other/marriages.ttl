@@ -9,9 +9,9 @@
 @base <http://mee.foundation/ontologies/marriages> .
 
 <http://mee.foundation/ontologies/marriages> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/marriages/2.3.0> ;
-    dc:date "2026-12-11"^^xsd:date ;
-    owl:versionInfo "Version 2.3.0 - each spouse is a person mention: MarriageParty is a mention:PersonMention, its name as written the name before the marriage"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/marriages/2.4.0> ;
+    dc:date "2026-12-14"^^xsd:date ;
+    owl:versionInfo "Version 2.4.0 - category references follow the plural category names (podcat:MarriageLicenses)"@en ;
     rdfs:label "Marriages Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for a domain a person merely *has* — the record of a marriage —
@@ -76,7 +76,7 @@ marriages:MarriageRecord rdf:type owl:Class ;
 
                     Asserted via rdf:type directly on the record individual, validated by the SHACL
                     shape :MarriageRecordShape in other/shacl/marriages-shacl.ttl, linked from
-                    podcat:MarriageLicense's own class-level pod (pod-category-templates.ttl) via
+                    podcat:MarriageLicenses's own class-level pod (pod-category-templates.ttl) via
                     pod:formShape."""@en .
 
 marriages:party rdf:type owl:ObjectProperty ;

@@ -5,17 +5,17 @@ type: pod-databook
 version: 1.4.0
 created: 2026-09-11
 description: >
-  Pod DataBook for the "Hilton" pod (category tag: podcat:TravelProvider). A pod
+  Pod DataBook for the "Hilton" pod (category tag: podcat:TravelProviders). A pod
   for one travel provider Alice books with, tagged with the generic Travel Provider
   category. It is a one-member pod with one member entry about :Self and one tool graph about
-  her Hilton Honors account. podcat:TravelProvider's own pod:TemplatePod
+  her Hilton Honors account. podcat:TravelProviders's own pod:TemplatePod
   declares a form tool carrying pod:formShape sashapes:ServiceAccountShape, so
   that tool is template-driven and the pod carries it from the start.
   The pod carries no user tag: what makes it findable beyond its category tag is the loyaltyProgramID in its
   own tool graph, which a search for that property returns directly.
 tpod:
   categoryTag:
-    - "podcat:TravelProvider"
+    - "podcat:TravelProviders"
   creator: ":Self"
   owner: ":Self"
   member:
@@ -40,7 +40,7 @@ tpod:
 
 #### Overview
 
-This graph is the pod's one required `member` entry, claimed by and about `:Self`. It carries Alice's given name, satisfying the `ContactInfoShape` `ctpl:TravelProviderTemplatePod` sets as `pod:memberShape`. Everything specific to the Hilton relationship lives in the pod's tool graph instead (graph 84), since the member baseline is only ever a contact-info view of the pod's members.
+This graph is the pod's one required `member` entry, claimed by and about `:Self`. It carries Alice's given name, satisfying the `ContactInfoShape` `ctpl:TravelProvidersTemplatePod` sets as `pod:memberShape`. Everything specific to the Hilton relationship lives in the pod's tool graph instead (graph 84), since the member baseline is only ever a contact-info view of the pod's members.
 
 #### Graph
 
@@ -67,7 +67,7 @@ This graph is the pod's one required `member` entry, claimed by and about `:Self
 
 #### Overview
 
-This graph captures Alice's own claim about her Hilton Honors account — the pod's sole tool graph, so its tool's own `formTopic: ":Alice_Hilton_Account"` is what the pod's derived subject resolves to (see YAML-4). It is typed `serviceaccounts:ServiceAccount` and multi-typed `cco:ent00000033` (Online Service Account), the same pattern her Google, AT&T and Arca account graphs use, and is validated by `other/shacl/service-accounts-shacl.ttl`'s `:ServiceAccountShape`. Alongside the usual service name, username, service URI and password, it carries `serviceaccounts:loyaltyProgramID` — her Hilton Honors membership number, the value she quotes when booking or claiming points, distinct from the username she logs in with. It is the one example graph exercising that property; every other service-account graph here (Google, AT&T, Arca, Citibank) belongs to a provider running no loyalty program, so all of them legitimately omit it. `podcat:TravelProvider`'s own `pod:TemplatePod` declares a form tool carrying `pod:formShape sashapes:ServiceAccountShape`, so this tool is template-driven rather than hand-added: [Lazy Instantiation](../../../../app-behavior.md#lazy-instantiation) stamps its `template:` value straight from that shape, and TTL-4 checks the two agree. Its real upper bound is the pod's own member count (YAML-8) — one topic per member, each with a distinct claimant — which for this one-member pod means exactly this one. Alice is both the claimant and the account holder.
+This graph captures Alice's own claim about her Hilton Honors account — the pod's sole tool graph, so its tool's own `formTopic: ":Alice_Hilton_Account"` is what the pod's derived subject resolves to (see YAML-4). It is typed `serviceaccounts:ServiceAccount` and multi-typed `cco:ent00000033` (Online Service Account), the same pattern her Google, AT&T and Arca account graphs use, and is validated by `other/shacl/service-accounts-shacl.ttl`'s `:ServiceAccountShape`. Alongside the usual service name, username, service URI and password, it carries `serviceaccounts:loyaltyProgramID` — her Hilton Honors membership number, the value she quotes when booking or claiming points, distinct from the username she logs in with. It is the one example graph exercising that property; every other service-account graph here (Google, AT&T, Arca, Citibank) belongs to a provider running no loyalty program, so all of them legitimately omit it. `podcat:TravelProviders`'s own `pod:TemplatePod` declares a form tool carrying `pod:formShape sashapes:ServiceAccountShape`, so this tool is template-driven rather than hand-added: [Lazy Instantiation](../../../../app-behavior.md#lazy-instantiation) stamps its `template:` value straight from that shape, and TTL-4 checks the two agree. Its real upper bound is the pod's own member count (YAML-8) — one topic per member, each with a distinct claimant — which for this one-member pod means exactly this one. Alice is both the claimant and the account holder.
 
 #### Graph
 

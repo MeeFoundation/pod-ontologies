@@ -5,15 +5,15 @@ type: pod-databook
 version: 2.2.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Paradise" pod (category tag: podcat:Home). It is a one-member pod with one
-  member entry about :Self and two form tools. The first, declared by podcat:Home's template, holds
+  Pod DataBook for the "Paradise" pod (category tag: podcat:Homes). It is a one-member pod with one
+  member entry about :Self and two form tools. The first, declared by podcat:Homes's template, holds
   one graph about :Self, typed residences:Residence, carrying Alice's current Paradise address. The
   second, added by hand, holds one graph about :Alice_PGE_Account, typed
   serviceaccounts:ServiceAccount, carrying her PG&E utility account. The pod's derived subject is
   both topics together.
 tpod:
   categoryTag:
-    - "podcat:Home"
+    - "podcat:Homes"
   creator: ":Self"
   owner: ":Self"
   member:
@@ -137,7 +137,7 @@ This graph captures Alice Walker's current residential address: 123 Sleepy Hollo
 
 #### Overview
 
-This graph captures Alice's account with PG&E, the gas and electric utility serving her Paradise home — this pod's second form tool's content. `podcat:Home`'s template declares only the Residence form (graph 83), so Alice added this one by hand with **Add Tool**, picking the Service Account form type; the app stamped its `pod:shape` as `sashapes:ServiceAccountShape` from her pick. Its tool's `formTopic` is `:Alice_PGE_Account`, so the pod's derived subject is `:Self` and `:Alice_PGE_Account` together (see YAML-4). The account is typed `serviceaccounts:ServiceAccount` and multi-typed `cco:ent00000033` (Online Service Account): service name, username, service URI, and password. `:Self` carries `cco:ent00000045` (holds user account) to it. Alice is the claimant.
+This graph captures Alice's account with PG&E, the gas and electric utility serving her Paradise home — this pod's second form tool's content. `podcat:Homes`'s template declares only the Residence form (graph 83), so Alice added this one by hand with **Add Tool**, picking the Service Account form type; the app stamped its `pod:shape` as `sashapes:ServiceAccountShape` from her pick. Its tool's `formTopic` is `:Alice_PGE_Account`, so the pod's derived subject is `:Self` and `:Alice_PGE_Account` together (see YAML-4). The account is typed `serviceaccounts:ServiceAccount` and multi-typed `cco:ent00000033` (Online Service Account): service name, username, service URI, and password. `:Self` carries `cco:ent00000045` (holds user account) to it. Alice is the claimant.
 
 #### Graph
 

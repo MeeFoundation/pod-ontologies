@@ -4,7 +4,7 @@
 
 ## Apple Contacts connector
 
-Raised 2026-11-20 while reviewing [apple-contacts-connector.md](apple-contacts-connector.md). Items 1 and 2 affect `app-behavior.md`'s Apple Contacts section as well as the note; item 3 affects the note alone.
+Raised 2026-11-20 while reviewing [apple-contacts-connector.md](apple-contacts-connector.md). Item 1 affects `app-behavior.md`'s Apple Contacts section as well as the note; item 2 affects the note alone.
 
 ### 1. Where an exported value's vCard label comes from
 
@@ -16,20 +16,7 @@ On export, the note and app-behavior.md both say that each vCard field value "ca
 
 The same section should also say how "all of a person's graphs" are found. Those are the `pod:MemberGraph`s whose `pod:subject` is the person, plus the `pod:FormGraph`s under any tool whose `pod:formTopic` is the person, across every pod the user holds. It should also say whether graphs claimed by someone other than the user are merged in or left out.
 
-### 2. What kind of graph an imported contact becomes, and in which pod
-
-On import, the note says only that "each contact record becomes a graph". Under the current model, an imported contact is the user's own claim about someone who is usually not a pod member, which suggests:
-
-- a pod of its own for the contact, carrying the user's `:Self` member entry, and, in the user's own copy, a `pod:Contacts` connector and the group module tags;
-- the contact's data as a `pod:FormGraph` (claimant `:Self`) under a form tool whose `pod:formTopic` is the contact, rather than as a `pod:MemberGraph`, since the contact is not a member.
-
-Still to decide:
-
-- whether the connector should create a shared form tool for that graph at all, or the graph should sit directly in the pod's member content.
-
-What happens when the contact later joins the pod is settled: app-behavior.md's When a Form's Topic Joins moves the form's graphs into the new member's member form.
-
-### 3. The `X-TPOD-PERSON-IRI` anchor
+### 2. The `X-TPOD-PERSON-IRI` anchor
 
 The anchor stores a person's IRI, which means something only in the user's own copy of the app. `:Self` is never exposed, and other people's IRIs are minted locally. So:
 
@@ -41,7 +28,7 @@ The anchor stores a person's IRI, which means something only in the user's own c
 
 Raised 2026-11-20 with the connector split ([2026-11-20-connectors.md](2026-11-20-connectors.md)).
 
-### 4. How a member adds a connector by hand
+### 3. How a member adds a connector by hand
 
 A member gains a connector by Lazy Instantiation when a category tag they add declares one (`podcat:IdVerification` declares a `pod:Browser`), and the app adds a `pod:Browser` itself during the credential flows. Nothing settles how a member adds one deliberately, say to start syncing a pod with their address book. The Add Tool dialog offers tools only, and connectors are explicitly excluded from it. `app-behavior.md`'s Connectors section currently says a member adds one "from the pod's own menu", which was written without a decision. Options:
 
@@ -51,7 +38,7 @@ A member gains a connector by Lazy Instantiation when a category tag they add de
 
 Once decided, fix the wording in `app-behavior.md`.
 
-### 5. What `pod:toolData` holds
+### 4. What `pod:toolData` holds
 
 `pod.png` draws a `toolData → TBD 0..1` arrow off `SecretPod`, documented for now as a documentation-only placeholder, like `pod:metaNote`. To decide:
 

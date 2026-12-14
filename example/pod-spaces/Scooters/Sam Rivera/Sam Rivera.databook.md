@@ -5,7 +5,7 @@ type: pod-databook
 version: 1.0.0
 created: 2026-12-14
 description: >
-  Pod DataBook for the "Sam Rivera" pod (category tag: podcat:Employees; user tag: "Acme"). Sam works for Scooters, Inc., one of Acme's customers, and Alice works with Sam on Acme's business. Having met Sam and had an exchange with them, Alice keeps a pod about Sam, so Scooters has a pod space of its own, whose subject is :Scooters, and Sam's pod sits there, tagged podcat:Employees: Sam is one of Scooters' employees, not Acme's. The Scooters pod, tagged podcat:Customers, stays in Alice's Acme space and links to this space. This is Sam's one pod, and Sam has no Colleagues pod in Alice's default space. Sam has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Sam is held by a form tool she added by hand, whose topic is :Sam_Rivera.
+  Pod DataBook for the "Sam Rivera" pod (category tag: podcat:Employees; user tags: "Acme" and "Scooters"). Alice tags the pod "Acme" because Scooters is one of Acme's customers, and "Scooters" for the firm Sam works for. Sam works for Scooters, Inc., one of Acme's customers, and Alice works with Sam on Acme's business. Having met Sam and had an exchange with them, Alice keeps a pod about Sam, so Scooters has a pod space of its own, whose subject is :Scooters, and Sam's pod sits there, tagged podcat:Employees: Sam is one of Scooters' employees, not Acme's. The Scooters pod, tagged podcat:Customers, stays in Alice's Acme space and links to this space. This is Sam's one pod, and Sam has no Colleagues pod in Alice's default space. Sam has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Sam is held by a form tool she added by hand, whose topic is :Sam_Rivera.
 tpod:
   categoryTag:
     - "podcat:Employees"
@@ -18,6 +18,7 @@ tpod:
   owner: ":Self"
   userTag:
     - "Acme"
+    - "Scooters"
   member:
     id: "http://www.example.org/tpod/graphs/graph-123"
     claimant: ":Self"

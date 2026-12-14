@@ -283,7 +283,7 @@ search_pods by that property and value, not by category tag alone, and
 count everyone it finds. A relative the user works with is tagged from
 Family, not Colleagues, and is still a colleague. So is a person one of
 the user's organization spaces holds, whether as a pod tagged under
-People (org) or Contacts or as a name in a firm's pod there: Colleagues
+People or Contacts or as a name in a firm's pod there: Colleagues
 holds only the work people no organization space holds.
 
 When a note keeps relative words with the date they were said, answer

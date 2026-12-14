@@ -97,28 +97,28 @@ This graph is the pod's tool graph, the Possessions form `podcat:Things` declare
 :Alice_DriversLicense_Card rdf:type owl:NamedIndividual ,
                                     persona:PhysicalDriversLicense ;
     rdfs:label "Alice Walker's Driver's License"@en ;
-    rdfs:comment "Alice Walker's physical California driver's license card."@en ;
+    # Alice Walker's physical California driver's license card.
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .            # located in → in wallet
 
 
 :Alice_PaymentCard rdf:type owl:NamedIndividual ,
                             persona:PhysicalPaymentCard ;
     rdfs:label "Alice Walker's Payment Card"@en ;
-    rdfs:comment "Alice Walker's physical debit card."@en ;
+    # Alice Walker's physical debit card.
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .            # located in → in wallet
 
 
 :Alice_HealthInsuranceCard rdf:type owl:NamedIndividual ,
                                     persona:PhysicalHealthInsuranceCard ;
     rdfs:label "Alice Walker's Health Insurance Card"@en ;
-    rdfs:comment "Alice Walker's physical health insurance membership card."@en ;
+    # Alice Walker's physical health insurance membership card.
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Wallet .            # located in → in wallet
 
 
 :Alice_SSNCard rdf:type owl:NamedIndividual ,
                         persona:PhysicalSocialSecurityCard ;
     rdfs:label "Alice Walker's Social Security Card"@en ;
-    rdfs:comment "Alice Walker's Social Security card."@en ;
+    # Alice Walker's Social Security card.
     <http://purl.obolibrary.org/obo/BFO_0000171> :Alice_Bedroom_FilingCabinet .  # located in → the filing cabinet
 
 

@@ -108,8 +108,8 @@ This graph captures Alice Walker's Texas birth certificate identity data — thi
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → AlternateName (maiden name)
         rdf:type cco:ent00000006 ;  # AlternateName
-        <https://w3id.org/cco-domains/cco/ont00001765> "Margery Alice Arnold" ;  # has text value
-        rdfs:comment "Maiden name (former legal name before marriage)"@en
+        <https://w3id.org/cco-domains/cco/ont00001765> "Margery Alice Arnold"  # has text value
+        # Maiden name (former legal name before marriage)
     ] .
 
 # ── Paper original, scan, and how the record was read ───────────────────

@@ -139,7 +139,7 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
 :Ginger_Medications rdf:type owl:NamedIndividual ,
                med:MedicationList ;
     rdfs:label "Ginger's Medications"@en ;
-    rdfs:comment "Alice's record of medications for her cat, Ginger."@en ;
+    # Alice's record of medications for her cat, Ginger.
 
     med:forPatient :Ginger ;
 
@@ -164,9 +164,9 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
     med:hasDosageAmount :Ginger_Medication_Clavamox_Dosage ;
     med:hasAdministration :Ginger_Medication_Clavamox_Administration .
 
+# 1 tablet — a count of discrete dose-form units (see hasDoseForm above), not a measured quantity, so no 'uses measurement unit' link (per UCUM's own stance that 'tablet' is not a real unit).
 :Ginger_Medication_Clavamox_Dosage rdf:type owl:NamedIndividual ,
-               med:DosageAmount ;
-    rdfs:comment "1 tablet — a count of discrete dose-form units (see hasDoseForm above), not a measured quantity, so no 'uses measurement unit' link (per UCUM's own stance that 'tablet' is not a real unit)."@en .
+               med:DosageAmount .
 
 :Ginger_Medication_Clavamox_Dosage_Bearer rdf:type owl:NamedIndividual ,
                cco:ont00000253 ;                 # Information Bearing Entity
@@ -196,9 +196,9 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
     med:hasDosageAmount :Ginger_Medication_Glucosamine_Dosage ;
     med:hasAdministration :Ginger_Medication_Glucosamine_Administration .
 
+# 1 teaspoon — a true measured liquid quantity, so it carries a real CCO measurement unit (unlike the tablet count above).
 :Ginger_Medication_Glucosamine_Dosage rdf:type owl:NamedIndividual ,
-               med:DosageAmount ;
-    rdfs:comment "1 teaspoon — a true measured liquid quantity, so it carries a real CCO measurement unit (unlike the tablet count above)."@en .
+               med:DosageAmount .
 
 :Ginger_Medication_Glucosamine_Dosage_Bearer rdf:type owl:NamedIndividual ,
                cco:ont00000253 ;                 # Information Bearing Entity

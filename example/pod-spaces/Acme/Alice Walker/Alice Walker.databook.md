@@ -49,7 +49,8 @@ This graph captures Alice Walker's professional contact info in ContactInfo form
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Self rdfs:comment "Alice Walker's Contact Info persona — professional contact details taking details from her Acme graph."@en ;
+# Alice Walker's Contact Info persona — professional contact details taking details from her Acme graph.
+:Self
 
     # ── Name components ──────────────────────────────────────────────────────
 

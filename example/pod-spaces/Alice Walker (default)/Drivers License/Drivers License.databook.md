@@ -93,7 +93,7 @@ This graph captures Alice Walker's California driver's license identity data —
 :Alice_CA_DriversLicense rdf:type owl:NamedIndividual ,
                                    identitydocuments:DriversLicense ;
     rdfs:label "Alice Walker's California Driver's License"@en ;
-    rdfs:comment "Alice Walker's California state-issued driver's licence identity data."@en ;
+    # Alice Walker's California state-issued driver's licence identity data.
 
     # ── Legal name (matches Texas Birth Certificate) ─────────────────────────
 

@@ -102,9 +102,9 @@ This graph captures Alice's basic claim about Ginger himself — just enough to 
     pets:sex "Male" ;
     pets:isSpayedOrNeutered false .
 
+# Ginger's weight at his most recent vet visit.
 :Ginger_Weight rdf:type owl:NamedIndividual ,
-               pets:BodyWeight ;
-    rdfs:comment "Ginger's weight at his most recent vet visit."@en .
+               pets:BodyWeight .
 
 :Ginger_Weight_Bearer rdf:type owl:NamedIndividual ,
                cco:ont00000253 ;                 # Information Bearing Entity

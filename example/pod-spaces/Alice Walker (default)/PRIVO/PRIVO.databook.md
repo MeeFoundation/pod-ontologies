@@ -90,7 +90,6 @@ Like graph 96, this `member` graph declares `pshapes:ContactInfoShape` (required
 :PRIVO_Site rdf:type owl:NamedIndividual ,
                      service:WebsiteService ,
                      service:ServiceProvider ;
-    rdfs:label "PRIVO"@en ;
     service:siteDomain "privo.com" ;
     service:providedBy :PRIVO .
 

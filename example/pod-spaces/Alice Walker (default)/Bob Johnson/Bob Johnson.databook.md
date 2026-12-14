@@ -62,7 +62,7 @@ This graph captures Bob Johnson's self-claimed Bob-graph persona, transmitted fr
 :Bob_Johnson rdf:type owl:NamedIndividual ,
               persona:Person ;
     rdfs:label "Bob Johnson"@en ;
-    rdfs:comment "Bob Johnson's self-claimed persona in the 1:1 Bob graph."@en ;
+    # Bob Johnson's self-claimed persona in the 1:1 Bob graph.
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName
@@ -178,7 +178,8 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Self rdfs:comment "Alice Walker's persona for her 1:1 relationship with Bob."@en ;
+# Alice Walker's persona for her 1:1 relationship with Bob.
+:Self
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → AlternateName
         rdf:type cco:ent00000006 ;  # AlternateName

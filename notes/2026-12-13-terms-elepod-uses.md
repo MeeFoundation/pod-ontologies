@@ -4,12 +4,12 @@
 
 ## What this lists
 
-Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 225 properties and 143 classes in all.
+Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 224 properties and 143 classes in all.
 
 **Used as** says how a term gets into a pod. For a property:
 
 - **form field** — a field of at least one registered form shape, so the user or the Assistant can enter it.
-- **written by app** — written for the user, never typed (TTL-10's exemptions: file metadata, a joining service's identity, the topic links, value slots).
+- **written by app** — written for the user, never typed (TTL-10's exemptions: file metadata, a joining service's identity, the topic links, value slots). `rdfs:label` is one, and holds no content: it may only repeat a name its subject is already *designated by*, and `read_pod` leaves it out (TTL-12). `rdfs:comment` appears nowhere in a pod.
 - **shape constraint** — named by a shape but not as a form field: a general shape checks it.
 - **pod structure** — `pod.ttl`'s pod, tool, graph, space and tag vocabulary, written by the app as the user creates, shares and tags pods.
 - **category scheme** — the SKOS links tag search runs on.
@@ -365,7 +365,6 @@ No file in the repo declares these: `project_files/` holds no module that define
 
 | Property | Label | Used as |
 |---|---|---|
-| `rdfs:comment` | comment | example graph; written by app |
 | `rdfs:label` | label | example graph; written by app |
 
 #### SKOS

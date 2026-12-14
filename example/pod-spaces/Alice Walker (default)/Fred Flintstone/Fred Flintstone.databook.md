@@ -56,7 +56,8 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Self rdfs:comment "Alice Walker's persona for her 1:1 relationship with Fred."@en ;
+# Alice Walker's persona for her 1:1 relationship with Fred.
+:Self
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → AlternateName
         rdf:type cco:ent00000006 ;  # AlternateName
@@ -126,7 +127,7 @@ This graph captures Fred Flintstone's self-claimed persona, transmitted from Fre
 :Fred_Flintstone rdf:type owl:NamedIndividual ,
               persona:Person ;
     rdfs:label "Fred Flintstone"@en ;
-    rdfs:comment "Fred Flintstone's self-claimed persona in his 1:1 relationship with Alice."@en ;
+    # Fred Flintstone's self-claimed persona in his 1:1 relationship with Alice.
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
         rdf:type cco:ent00000002 ;  # GivenName

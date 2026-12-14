@@ -102,7 +102,8 @@ This graph captures Alice Walker's employee identity at Acme. It records her wor
 :Paula_Arnold rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Self rdfs:comment "Alice Walker's persona for her employment at Acme."@en ;
+# Alice Walker's persona for her employment at Acme.
+:Self
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName (ContactInfoShape)
         rdf:type cco:ent00000002 ;

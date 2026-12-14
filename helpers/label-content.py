@@ -13,13 +13,20 @@ a place or an itinerary.
 
   12a  No shape in the recursive **/shacl/*.ttl glob names rdfs:label or
        rdfs:comment as an sh:path, at any depth.
-  12b  In every graph under example/pod-spaces/, an individual of one of the
-       kinds whose name has no other home (o:Organization, itineraries:Itinerary,
-       med:Medication, and the places: CCO Container, BFO Site, CCO Residential
-       Facility, with their subclasses) that carries rdfs:label also carries,
-       in the same graph, a name of the designator class its kind uses. A
-       label may repeat a name for ontology tools and diagrams; it may never be
-       the name's only holder.
+  12b  No graph under example/pod-spaces/ carries an rdfs:comment: the app
+       never writes one, and a description the user wrote is a note its subject
+       is described by (cco:ont00001917). Explanations for readers of the
+       scaffolding are Turtle # comments, which are not triples.
+  12c  In every such graph, an individual of one of the kinds whose name has
+       no other home (o:Organization, itineraries:Itinerary, med:Medication,
+       and the places: CCO Container, BFO Site, CCO Residential Facility, with
+       their subclasses) that carries rdfs:label also carries, in the same
+       graph, a name of the designator class its kind uses. A label may repeat
+       a name for ontology tools and diagrams; it may never be the name's only
+       holder.
+  12d  No service (s:Service or a subclass) carries rdfs:label: a service has
+       no name of its own, and is shown by its s:providedBy organization's
+       name, or else by its s:siteDomain.
 
 Usage (from the repo root):
     python3 helpers/label-content.py
@@ -45,6 +52,8 @@ CCO = "https://w3id.org/cco-domains/cco/"
 DESIGNATED_BY = rdflib.URIRef(CCO + "ont00001879")
 ORG_NAME = rdflib.URIRef(CCO + "ent00000047")
 DESIGNATIVE_NAME = rdflib.URIRef(CCO + "ont00000003")
+
+SERVICE = rdflib.URIRef("http://mee.foundation/ontologies/service#Service")
 
 # kind → the designator class its name must use
 KINDS = {
@@ -75,7 +84,7 @@ def check_shapes():
 
 def ontology():
     g = rdflib.Graph()
-    for f in ["persona.ttl", "organization.ttl", "other/itineraries.ttl", "other/medical.ttl"]:
+    for f in ["persona.ttl", "organization.ttl", "service.ttl", "other/itineraries.ttl", "other/medical.ttl"]:
         g.parse(f, format="turtle")
     return g
 
@@ -113,8 +122,15 @@ def check_graphs():
             if lines is None:
                 continue
             g = rdflib.Graph().parse(data="\n".join(lines), format="turtle")
+            for s, o in g.subject_objects(RDFS.comment):
+                failures.append(f"12b {path} {gid}: {s} carries rdfs:comment {str(o)[:60]!r}")
             for ind in set(g.subjects(RDF.type, None)):
-                designator = kind_of(set(g.objects(ind, RDF.type)), onto)
+                types = set(g.objects(ind, RDF.type))
+                if any(SERVICE in set(onto.transitive_objects(t, RDFS.subClassOf)) for t in types):
+                    if (ind, RDFS.label, None) in g:
+                        failures.append(f"12d {path} {gid}: service {ind} carries rdfs:label")
+                    continue
+                designator = kind_of(types, onto)
                 if designator is None:
                     continue
                 checked += 1
@@ -123,7 +139,7 @@ def check_graphs():
                 named = any((d, RDF.type, designator) in g for d in g.objects(ind, DESIGNATED_BY))
                 if not named:
                     failures.append(
-                        f"12b {path} {gid}: {ind} carries rdfs:label but no "
+                        f"12c {path} {gid}: {ind} carries rdfs:label but no "
                         f"{designator.split('/')[-1]} name in the same graph")
     return failures, checked
 

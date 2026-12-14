@@ -67,7 +67,6 @@ This graph captures the identity Citibank presents as one of the pod's two membe
 
 :Citibank_Service rdf:type owl:NamedIndividual ,
                    service:ServiceProvider ;
-    rdfs:label "Citibank consumer banking service"@en ;
     service:providedBy :Citibank .
 
 :Citibank rdf:type owl:NamedIndividual ,
@@ -180,7 +179,8 @@ This graph captures Alice Walker's financial relationship with Citibank. Citiban
 :Citibank rdf:type owl:NamedIndividual ,
                    o:Organization .
 
-:Self rdfs:comment "Alice Walker regarding her Citibank relationship."@en ;
+# Alice Walker regarding her Citibank relationship.
+:Self
     cco:ent00000073 :Alice_Debit_Card ;             # has payment card
     persona:hasBankAccount :Alice_Checking_Account ;
     cco:ent00000045 :Alice_Citibank_Online .  # holds user account

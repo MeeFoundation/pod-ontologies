@@ -126,7 +126,8 @@ This graph captures Alice Walker's family relationships. It records that Sophia 
 :Dave rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Self rdfs:comment "Alice Walker's persona for her family relationships."@en ;
+# Alice Walker's persona for her family relationships.
+:Self
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName (ContactInfoShape)
         rdf:type cco:ent00000002 ;

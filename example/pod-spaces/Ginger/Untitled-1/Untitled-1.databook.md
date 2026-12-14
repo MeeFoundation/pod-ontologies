@@ -96,7 +96,7 @@ This pod was created by Alice and later shared with Paula, making the pod a two-
 
 #### Overview
 
-This graph captures Alice's day-to-day care and feeding instructions for her cat Ginger — what to feed him and when, and where he sleeps — so that Paula (or anyone else looking after Ginger) knows how to care for him. Alice is the claimant; Ginger is the pod's `subject` but, since he has no `p:Person` individual of his own, his graph is held by the pod's form tool rather than being one of the required `member` entries (graphs 58 and 59, above, fill those slots instead). The pod's form tool comes from `ctpl:PetCareAndFeedingTemplatePod`, whose declared tool carries `pod:formShape petshapes:PetCareAndFeedingShape`, so this graph records that shape. The shape targets `pets:Pet` with the same fields as `petshapes:PetShape`, every one optional: the graph identifies Ginger by name only, and carries the instructions themselves as a comment on him, since no pet property models them.
+This graph captures Alice's day-to-day care and feeding instructions for her cat Ginger — what to feed him and when, and where he sleeps — so that Paula (or anyone else looking after Ginger) knows how to care for him. Alice is the claimant; Ginger is the pod's `subject` but, since he has no `p:Person` individual of his own, his graph is held by the pod's form tool rather than being one of the required `member` entries (graphs 58 and 59, above, fill those slots instead). The pod's form tool comes from `ctpl:PetCareAndFeedingTemplatePod`, whose declared tool carries `pod:formShape petshapes:PetCareAndFeedingShape`, so this graph records that shape. The shape targets `pets:Pet` with the same fields as `petshapes:PetShape`, every one optional: the graph identifies Ginger by name only. The instructions themselves are the form's one field of its own, Care instructions: a CCO note Ginger is *described by*.
 
 #### Graph
 
@@ -112,5 +112,8 @@ This graph captures Alice's day-to-day care and feeding instructions for her cat
 :Ginger rdf:type owl:NamedIndividual ,
                pets:Pet ;
     pets:name "Ginger" ;
-    rdfs:comment "Fed twice daily, 7am and 6pm: half a cup of dry food (Purina Pro Plan) plus a spoonful of wet food. Fresh water bowl refilled daily. Sleeps in a cat bed in Alice's bedroom. Litter box is in the laundry room and is scooped daily."@en .
+    <https://w3id.org/cco-domains/cco/ont00001917> [  # described by → Care instructions note
+        rdf:type <https://w3id.org/cco-domains/cco/ent00000048> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Fed twice daily, 7am and 6pm: half a cup of dry food (Purina Pro Plan) plus a spoonful of wet food. Fresh water bowl refilled daily. Sleeps in a cat bed in Alice's bedroom. Litter box is in the laundry room and is scooped daily."
+    ] .
 ```

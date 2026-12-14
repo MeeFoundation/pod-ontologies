@@ -11,8 +11,8 @@
 
 <http://mee.foundation/ontologies/pets/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/pets> ;
-    owl:versionIRI <http://mee.foundation/ontologies/pets/shapes/1.13.0> ;
-    dc:date "2026-12-11"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pets/shapes/1.14.0> ;
+    dc:date "2026-12-13"^^xsd:date ;
     rdfs:label "Pets Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape petshapes:PetShape or
                     petshapes:PetCareAndFeedingShape. Apply in addition to shacl/persona-shacl.ttl when
@@ -107,13 +107,14 @@
 #  own pet-identity graph (graph-37) actually asserts — but with every
 #  property optional, including name/hasSpecies (required by :PetShape
 #  itself): a Care & Feeding form may reference a pet by any subset of
-#  these properties, or none at all.
+#  these properties, or none at all. Adds the one field the form exists
+#  for: Care instructions, free-text notes the pet is described by.
 #################################################################
 
 :PetCareAndFeedingShape
     a sh:NodeShape ;
     sh:targetClass pets:Pet ;
-    sh:message "Care & Feeding form: name, species, breed, birth date, body weight, sex, and spay/neuter status, all optional."@en ;
+    sh:message "Care & Feeding form: name, species, breed, birth date, body weight, sex, spay/neuter status, and care instructions, all optional."@en ;
 
     sh:property [
         sh:path pets:name ;
@@ -171,6 +172,22 @@
         sh:maxCount 1 ;
         sh:datatype xsd:boolean ;
         sh:message "A Pet may record at most one spayed/neutered status, as a boolean."@en
+    ] ;
+
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001917> ;  # described by
+        dash:editor dash:DetailsEditor ;
+        sh:class <https://w3id.org/cco-domains/cco/ent00000048> ;  # note
+        sh:name "Care instructions"@en ;
+        sh:node [
+            sh:property [
+                sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value
+                sh:datatype xsd:string ;
+                sh:minCount 1 ;
+                sh:maxCount 1
+            ]
+        ] ;
+        sh:message "Each care instruction note must carry exactly one text value."@en
     ] .
 
 

@@ -79,7 +79,8 @@ This graph captures Alice Walker's Social Security Administration record — thi
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Self rdfs:comment "Alice Walker's persona for her Social Security Administration record."@en ;
+# Alice Walker's persona for her Social Security Administration record.
+:Self
 
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → SSN
         rdf:type cco:ent00000008 ;

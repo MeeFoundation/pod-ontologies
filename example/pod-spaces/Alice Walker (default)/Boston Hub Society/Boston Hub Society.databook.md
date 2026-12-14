@@ -66,7 +66,6 @@ This graph captures the identity the Boston Hub Society presents as one of the p
 
 :BHS_Service rdf:type owl:NamedIndividual ,
              service:ServiceProvider ;
-    rdfs:label "Boston Hub Society membership service"@en ;
     service:providedBy :BHS .
 
 :BHS rdf:type owl:NamedIndividual ,
@@ -178,7 +177,8 @@ Her sponsor and her spouse are each a `mention:PersonMention`: the name she gave
 :Dave rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Self rdfs:comment "Alice Walker's persona for her BHS directory profile."@en ;
+# Alice Walker's persona for her BHS directory profile.
+:Self
 
     # ── Name components (BHS form, page 1) ──────────────────────────────────
     <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName ("First full Name")
@@ -263,8 +263,8 @@ Her sponsor and her spouse are each a `mention:PersonMention`: the name she gave
     # ── Job function — one of the 23 SOC/O*NET job families ──────────────────
     <http://purl.obolibrary.org/obo/BFO_0000196> [  # bearer of → Occupation Role
         rdf:type cco:ont00000984 ;  # Occupation Role
-        directoryprofile:jobFunction "Computer and Mathematical" ;
-        rdfs:comment "Job function: Computer and Mathematical (SOC major group 15-0000)"@en
+        directoryprofile:jobFunction "Computer and Mathematical"
+        # Job function: Computer and Mathematical (SOC major group 15-0000)
     ] ;
 
     # ── Schooling ("High School", "College") ─────────────────────────────────

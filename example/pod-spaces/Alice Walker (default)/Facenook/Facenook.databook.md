@@ -98,7 +98,6 @@ Like graph 103, it declares `pshapes:ContactInfoShape` while carrying no `person
 
 :Facenook_Site rdf:type owl:NamedIndividual ,
                         service:WebsiteService ;
-    rdfs:label "Facenook"@en ;
     service:siteDomain "facenook.com" .
 ```
 

@@ -109,9 +109,9 @@ This graph captures Alice's basic claim about her car itself — just enough to 
     vehicles:hasOdometerReading :Alice_RAV4_Odometer ;
     vehicles:hasEngineSpecification :Alice_RAV4_Engine .
 
+# Alice's RAV4's odometer reading as of its most recent service.
 :Alice_RAV4_Odometer rdf:type owl:NamedIndividual ,
-                     vehicles:OdometerReading ;
-    rdfs:comment "Alice's RAV4's odometer reading as of its most recent service."@en .
+                     vehicles:OdometerReading .
 
 :Alice_RAV4_Odometer_Bearer rdf:type owl:NamedIndividual ,
                      cco:ont00000253 ;           # Information Bearing Entity

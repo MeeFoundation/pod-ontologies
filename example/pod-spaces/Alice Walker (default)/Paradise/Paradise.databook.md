@@ -95,17 +95,17 @@ This graph captures Alice Walker's current residential address: 123 Sleepy Hollo
                             residences:Residence ,
                             cco:ent00000016 ;  # AddressDesignation
     rdfs:label "Alice's Paradise Residence (2025-present)"@en ;
-    rdfs:comment "Alice has lived at this Paradise address since September 2025. No end date indicates current residence."@en ;
+    # Alice has lived at this Paradise address since September 2025. No end date indicates current residence.
     <http://purl.obolibrary.org/obo/BFO_0000057> :Self ;  # has participant
     <https://w3id.org/cco-domains/domains/AddressOntology#ent00000324> :Address_Paradise ;  # has address
     <http://purl.obolibrary.org/obo/BFO_0000199> :Interval_2025_Present .  # occupies temporal region
 
+# No cco:ent00000018 = still current
 :Interval_2025_Present rdf:type owl:NamedIndividual ,
                                 <http://purl.obolibrary.org/obo/BFO_0000038> ;  # TemporalInterval
     rdfs:label "September 2025 to present"@en ;
-    rdfs:comment "Open-ended interval — absence of end date indicates current/ongoing."@en ;
+    # Open-ended interval — absence of end date indicates current/ongoing.
     cco:ent00000017 "2025-09-01"^^xsd:date .
-    # No cco:ent00000018 = still current
 
 :Address_Paradise rdf:type owl:NamedIndividual ,
                           cco:ent00000010 ;  # USPostalAddress

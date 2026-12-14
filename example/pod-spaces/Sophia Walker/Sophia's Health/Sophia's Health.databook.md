@@ -85,7 +85,8 @@ This graph captures Sophia Walker's physical body characteristics — properties
 :Sophia_Walker rdf:type owl:NamedIndividual ,
                persona:Person .
 
-:Sophia_Walker rdfs:comment "Sophia Walker's physical body characteristics."@en ;
+# Sophia Walker's physical body characteristics.
+:Sophia_Walker
 
     # ── Height ───────────────────────────────────────────────────────────────
 
@@ -94,8 +95,8 @@ This graph captures Sophia Walker's physical body characteristics — properties
     # ── Eye color ────────────────────────────────────────────────────────────
 
     <http://purl.obolibrary.org/obo/BFO_0000196> [  # bearer of → Eye Color
-        rdf:type cco:ent00000040 ;  # Blue Eye Color
-        rdfs:comment "Eye color: Blue"@en
+        rdf:type cco:ent00000040  # Blue Eye Color
+        # Eye color: Blue
     ] ;
 
     # ── Hair ─────────────────────────────────────────────────────────────────
@@ -104,8 +105,8 @@ This graph captures Sophia Walker's physical body characteristics — properties
         rdf:type cco:ont00000058 ;  # Scalp Hair
         <http://purl.obolibrary.org/obo/BFO_0000196> [  # bearer of → Hair Color
             rdf:type cco:ont00000026 ;  # Hair Color
-            <https://w3id.org/cco-domains/cco/ont00001765> "Brown" ;
-            rdfs:comment "Hair color: Brown"@en
+            <https://w3id.org/cco-domains/cco/ont00001765> "Brown"
+            # Hair color: Brown
         ]
     ] .
 

@@ -87,7 +87,7 @@ This graph captures Alice Walker's US passport identity data — this pod's tool
 :Alice_US_Passport rdf:type owl:NamedIndividual ,
                              identitydocuments:Passport ;
     rdfs:label "Alice Walker's US Passport"@en ;
-    rdfs:comment "Alice Walker's US passport identity data."@en ;
+    # Alice Walker's US passport identity data.
 
     # ── Legal name (matches Texas Birth Certificate and Driver's License) ────
 

@@ -407,7 +407,9 @@ def render(prop, cls):
         "**Used as** says how a term gets into a pod. For a property:", "",
         "- **form field** — a field of at least one registered form shape, so the user or the Assistant can enter it.",
         "- **written by app** — written for the user, never typed (TTL-10's exemptions: file metadata, a "
-        "joining service's identity, the topic links, value slots).",
+        "joining service's identity, the topic links, value slots). `rdfs:label` is one, and holds no content: "
+        "it may only repeat a name its subject is already *designated by*, and `read_pod` leaves it out "
+        "(TTL-12). `rdfs:comment` appears nowhere in a pod.",
         "- **shape constraint** — named by a shape but not as a form field: a general shape checks it.",
         "- **pod structure** — `pod.ttl`'s pod, tool, graph, space and tag vocabulary, written by the app as "
         "the user creates, shares and tags pods.",

@@ -95,7 +95,6 @@ Like graph 01 and graph 27, this `member` graph declares `pshapes:ContactInfoSha
 
 :Arca_Backup rdf:type owl:NamedIndividual ,
                       service:ArcaBackup ;
-    rdfs:label "Arca pod backup service"@en ;
     service:actsFor :Self ;
     service:providedBy :Arca .
 

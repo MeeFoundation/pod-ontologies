@@ -104,7 +104,7 @@ This graph captures Alice's shared care summary for their daughter, Sophia Walke
 :Sophia_Care_Summary rdf:type owl:NamedIndividual ,
                med:CareSummary ;
     rdfs:label "Sophia Walker's Care Summary"@en ;
-    rdfs:comment "What Alice and Dave share to look after Sophia and arrange her medical appointments."@en ;
+    # What Alice and Dave share to look after Sophia and arrange her medical appointments.
 
     med:forPatient :Sophia_Walker ;
     med:hasPrimaryCarePhysician [
@@ -143,9 +143,9 @@ This graph captures Alice's shared care summary for their daughter, Sophia Walke
     med:hasDosageAmount :Sophia_Medication_Albuterol_Dosage ;
     med:hasAdministration :Sophia_Medication_Albuterol_Administration .
 
+# 2 puffs — a count of inhaler actuations, not a measured quantity, so no measurement unit.
 :Sophia_Medication_Albuterol_Dosage rdf:type owl:NamedIndividual ,
-               med:DosageAmount ;
-    rdfs:comment "2 puffs — a count of inhaler actuations, not a measured quantity, so no measurement unit."@en .
+               med:DosageAmount .
 
 :Sophia_Medication_Albuterol_Dosage_Bearer rdf:type owl:NamedIndividual ,
                cco:ont00000253 ;                 # Information Bearing Entity
@@ -171,9 +171,9 @@ This graph captures Alice's shared care summary for their daughter, Sophia Walke
     med:hasDosageAmount :Sophia_Medication_Cetirizine_Dosage ;
     med:hasAdministration :Sophia_Medication_Cetirizine_Administration .
 
+# 5 mg — a measured quantity, so it carries a CCO measurement unit.
 :Sophia_Medication_Cetirizine_Dosage rdf:type owl:NamedIndividual ,
-               med:DosageAmount ;
-    rdfs:comment "5 mg — a measured quantity, so it carries a CCO measurement unit."@en .
+               med:DosageAmount .
 
 :Sophia_Medication_Cetirizine_Dosage_Bearer rdf:type owl:NamedIndividual ,
                cco:ont00000253 ;                 # Information Bearing Entity

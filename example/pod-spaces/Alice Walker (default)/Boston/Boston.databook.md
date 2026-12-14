@@ -87,7 +87,7 @@ This graph captures Alice Walker's previous residential address: 456 Commonwealt
                            residences:Residence ,
                            cco:ent00000016 ;  # AddressDesignation
     rdfs:label "Alice's Boston Residence (2020-2025)"@en ;
-    rdfs:comment "Alice lived at this Boston address from 2020 to 2025."@en ;
+    # Alice lived at this Boston address from 2020 to 2025.
     <http://purl.obolibrary.org/obo/BFO_0000057> :Self ;  # has participant
     <https://w3id.org/cco-domains/domains/AddressOntology#ent00000324> :Address_Boston ;  # has address
     <http://purl.obolibrary.org/obo/BFO_0000199> :Interval_2020_2025 .   # occupies temporal region

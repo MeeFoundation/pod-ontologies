@@ -109,7 +109,7 @@ EXEMPT_NAMESPACES = {
     "http://mee.foundation/ontologies/service#",
 }
 EXEMPT = {
-    RDF.type, RDFS.label, RDFS.comment,
+    RDF.type, RDFS.label,
     # Topic links: written with a form whose topic is the user's own thing,
     # tying that topic to :Self.
     P.hasVehicle, P.hasPet, P.hasIdentityDocument, P.hasBankAccount,

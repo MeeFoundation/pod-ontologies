@@ -56,13 +56,18 @@ The connector is per-member for the same reason. `pod:connector` sits on `pod:Se
 
 ## Anchor Strategy (Key to Losslessness)
 
-vCard supports custom extension fields (`X-` prefix). Storing app IRIs in these fields lets the app re-identify records on re-import without duplication or drift:
+vCard allows custom extension fields with an `X-` prefix, which Apple Contacts and other vCard consumers ignore but keep through export and import. The connector writes two of them on every contact card it exports, except the user's own:
 
-- `X-TPOD-PERSON-IRI` on a contact record — points to the `p:Person` individual IRI
+- `X-ELEPOD-PERSON-IRI`: the IRI of the `p:Person` individual the card was exported from.
+- `X-ELEPOD-INSTANCE`: a random identifier for the user's copy of the app, generated once and the same on all of the user's devices and after a restore from backup.
+
+On import, a card whose `X-ELEPOD-INSTANCE` matches the user's own copy is matched to the person its IRI names, updating that person rather than creating a duplicate, with no confirmation needed. This is what makes round-tripping lossless.
+
+The anchor is honored only in the copy of the app that wrote it. Other people's IRIs are minted locally, so `:Bob_Johnson` in one copy has nothing to do with a `:Bob_Johnson` in another. A card that reaches another copy of the app (shared by AirDrop, say, or imported into another user's address book) carries an instance id that copy doesn't recognize, and is imported as an unanchored card, matched only when the user confirms it, as described under Import above.
+
+**The user's own card carries no anchor.** `:Self` is never exposed outside the app, and it is the same IRI in every copy, so a card stamped with it would match the receiving user themselves. The connector writes neither field on the card it exports for `:Self`. On import, the app recognizes the user's own card as the one the address book marks as the user's own (Apple Contacts' My Card), and otherwise handles it like any unmatched card.
 
 Groups need no anchor field of their own: the hidden module tag already holds the group's name verbatim on the pod, and re-identification is by that value (see the rename-safety note above for when a `groupID` tag is worth writing alongside it).
-
-These fields are ignored by Apple Contacts and other vCard consumers but survive export/import cycles, making true lossless round-tripping achievable.
 
 ---
 
@@ -70,7 +75,7 @@ These fields are ignored by Apple Contacts and other vCard consumers but survive
 
 | Dimension | Import | Export | Lossless? |
 |-----------|--------|--------|-----------|
-| Contact fields | Direct field mapping | Merge all graphs into one vCard | Yes, with `X-TPOD-PERSON-IRI` anchor |
+| Contact fields | Direct field mapping | Merge all graphs into one vCard | Yes, in the user's own copy of the app, with the `X-ELEPOD-PERSON-IRI` anchor |
 | Multiple graphs per person | Each card → the user's graph about the person: their member form, or a Contact Info form about them | Flatten to single vCard; multiple values per label are correct | Yes |
 | Group membership | Each group → one hidden module tag on the pod | Tags in this module's namespace with key `group` → group membership | Yes — the group name round-trips verbatim |
-| App-specific metadata | Stored in a graph | Store IRI in `X-TPOD-*` vCard field | Yes, with anchor fields |
+| App-specific metadata | Stored in a graph | Store IRI and instance id in `X-ELEPOD-*` vCard fields | Yes, with anchor fields |

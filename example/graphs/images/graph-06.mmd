@@ -4,6 +4,7 @@ flowchart TD
     classDef service fill:#e6e6e6,stroke:#aaa,color:#333
     classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
     classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
 
     subgraph ctx["Graph"]
         direction LR
@@ -11,17 +12,19 @@ flowchart TD
     end
 
     ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
-    n868c57ae23ef("Paula"):::lit
-    nd11c7159c2fd("Acme"):::lit
-    n1072f5a63ad5("+19165550172"):::lit
-    n59b881269bec{"RelativeMention"}
-    nc6885d60209c("Alice Walker"):::lit
+    n05a2af372ad6("Paula"):::lit
+    n06bae7e4438e("Acme"):::lit
+    n68ca094400ca("+19165550172"):::lit
+    n30431567bc4d["graph 57\nclaimed by :Paula_Arnold\nin Medical"]:::origin
+    n0bb1f2d348c7{"RelativeMention"}
+    nf774e255ad3e("Alice Walker"):::lit
     n61a8e87382f0[":Self\n(Person)"]:::person
 
-    ne59288a374b5 -->|"GivenName"| n868c57ae23ef
-    ne59288a374b5 -->|"OrganizationName"| nd11c7159c2fd
-    ne59288a374b5 -->|"TelephoneNumber"| n1072f5a63ad5
-    ne59288a374b5 -->|"hasRelative"| n59b881269bec
-    n59b881269bec -->|"nameAsWritten"| nc6885d60209c
-    n59b881269bec -->|"person"| n61a8e87382f0
+    ne59288a374b5 -->|"GivenName"| n05a2af372ad6
+    ne59288a374b5 -->|"OrganizationName"| n06bae7e4438e
+    ne59288a374b5 -->|"TelephoneNumber"| n68ca094400ca
+    n68ca094400ca -.->|"copied from"| n30431567bc4d
+    ne59288a374b5 -->|"hasRelative"| n0bb1f2d348c7
+    n0bb1f2d348c7 -->|"nameAsWritten"| nf774e255ad3e
+    n0bb1f2d348c7 -->|"person"| n61a8e87382f0
     ne59288a374b5 -->|"isMotherOf"| n61a8e87382f0

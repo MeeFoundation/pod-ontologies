@@ -483,7 +483,7 @@ pip install rdflib pyyaml
 npm install -g @mermaid-js/mermaid-cli
 ```
 
-Each diagram shows the `p:Person` individual (yellow), supporting named individuals (white boxes), class labels (plain text), blank-node designator chains, and literal values (green).
+Each diagram shows the `p:Person` individual (yellow), supporting named individuals (white boxes), class labels (plain text), blank-node designator chains, and literal values (green). A value copied from another party's claim has a dashed "copied from" edge to a dashed box naming the graph it came from, that graph's claimant and its pod (`prov:wasDerivedFrom`, see README's [Graphs](README.md#graphs)).
 
 ## Validation
 

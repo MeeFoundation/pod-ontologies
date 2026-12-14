@@ -18,6 +18,12 @@ Requires: pip install rdflib pyyaml
 Blank-node simplification: a blank node that has a type and a single text value
 is collapsed into a direct labeled edge (Subject --"TypeName"--> "value"),
 avoiding intermediate nodes for the common designator pattern.
+
+Copied values: a value carrying prov:wasDerivedFrom (README's Graphs, Copied
+values) gets a dashed "copied from" edge to an origin node naming the graph it
+was copied from, with that graph's claimant and pod where the example pods
+link it. The value may sit on a collapsed designator, on a complex blank node,
+on a named individual, or be a literal named by a reifying rdf:Statement.
 """
 
 import json
@@ -43,6 +49,8 @@ SERVICE = Namespace("http://mee.foundation/ontologies/service#")
 DESIGNATED_BY  = URIRef("https://w3id.org/cco-domains/cco/ont00001879")
 HAS_TEXT_VALUE = URIRef("https://w3id.org/cco-domains/cco/ont00001765")
 PERSON_CLASS   = URIRef("https://w3id.org/cco-domains/cco/ont00001262")
+PROV_DERIVED   = URIRef("http://www.w3.org/ns/prov#wasDerivedFrom")
+POD_SPACES     = Path(__file__).resolve().parent.parent / "example" / "pod-spaces"
 
 # ── Human-readable labels for well-known IRIs ──────────────────────────────────
 LABELS = {
@@ -202,6 +210,7 @@ SKIP_PROPS = {
     str(OWL.versionInfo),
     str(OWL.imports),
     str(HAS_TEXT_VALUE),  # shown inline via blank-node collapse
+    str(PROV_DERIVED),    # shown as a dashed "copied from" edge to an origin node
 }
 
 SKIP_TYPES = {OWL.NamedIndividual, OWL.Thing, OWL.Ontology}
@@ -322,6 +331,35 @@ def _meta_subgraph(tpod: dict, src_dir: Path | None = None) -> list[str]:
     ]
 
 
+_GRAPH_INDEX: dict[str, tuple[str, str]] | None = None
+
+
+def _origin_label(origin: URIRef) -> str:
+    """Display label for the graph a copied value came from: its number, and,
+    where some example pod links it, its claimant and the pod's title."""
+    global _GRAPH_INDEX
+    if _GRAPH_INDEX is None:
+        _GRAPH_INDEX = {}
+        for f in sorted(POD_SPACES.glob("*/*/*.databook.md")):
+            try:
+                fm_text, _, _ = split_frontmatter(f.read_text())
+                fm = yaml.safe_load(fm_text) or {}
+            except (ValueError, yaml.YAMLError):
+                continue
+            for e in graph_entries(fm.get("tpod") or {}):
+                if isinstance(e, dict) and e.get("id"):
+                    _GRAPH_INDEX[str(e["id"])] = (str(e.get("claimant", "")), str(fm.get("title", "")))
+    name = str(origin).rstrip("/").split("/")[-1]
+    lines = [name.replace("graph-", "graph ")]
+    if str(origin) in _GRAPH_INDEX:
+        claimant, title = _GRAPH_INDEX[str(origin)]
+        if claimant:
+            lines.append(f"claimed by {claimant}")
+        if title:
+            lines.append(f"in {title}")
+    return "\\n".join(esc(l) for l in lines)
+
+
 def build_mermaid(g: Graph, frontmatter: dict | None = None, src_dir: Path | None = None) -> str:
     tpod = (frontmatter or {}).get("tpod") or {}
     context_category_label = tpod.get("contextCategory")
@@ -335,6 +373,7 @@ def build_mermaid(g: Graph, frontmatter: dict | None = None, src_dir: Path | Non
     header.append("    classDef service fill:#e6e6e6,stroke:#aaa,color:#333")
     header.append("    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a")
     header.append("    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333")
+    header.append("    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555")
 
     individuals = {
         s for s in g.subjects(RDF.type, OWL.NamedIndividual)
@@ -363,6 +402,21 @@ def build_mermaid(g: Graph, frontmatter: dict | None = None, src_dir: Path | Non
             node_lines.append(f'    {k}[":{esc(local)}"]')
             declared.add(k)
         return k
+
+    def origin_edges(src_node: str, origins) -> None:
+        for origin in sorted(origins, key=str):
+            ok = nid("origin:" + str(origin))
+            if ok not in declared:
+                node_lines.append(f'    {ok}["{_origin_label(origin)}"]:::origin')
+                declared.add(ok)
+            edge_lines.append(f'    {src_node} -.->|"copied from"| {ok}')
+
+    # A literal held directly by its subject records its origin on an
+    # rdf:Statement reifying that triple.
+    reified: dict[tuple, list] = {}
+    for st in g.subjects(RDF.type, RDF.Statement):
+        key = (g.value(st, RDF.subject), g.value(st, RDF.predicate), g.value(st, RDF.object))
+        reified.setdefault(key, []).extend(g.objects(st, PROV_DERIVED))
 
     def ensure_lit(val: str, key: str) -> str:
         k = nid("lit:" + key)
@@ -393,6 +447,7 @@ def build_mermaid(g: Graph, frontmatter: dict | None = None, src_dir: Path | Non
                         edge_label = plabel if plabel else tl
                     tgt = ensure_lit(tv, str(ind) + str(obj))
                     edge_lines.append(f'    {src} -->|"{esc(edge_label)}"| {tgt}')
+                    origin_edges(tgt, g.objects(obj, PROV_DERIVED))
                 else:
                     # Complex blank node: show as a diamond with its type
                     bk = nid("bn:" + str(obj))
@@ -401,6 +456,7 @@ def build_mermaid(g: Graph, frontmatter: dict | None = None, src_dir: Path | Non
                         node_lines.append(f'    {bk}{{"{esc(blabel)}"}}')
                         declared.add(bk)
                     edge_lines.append(f'    {src} -->|"{esc(plabel)}"| {bk}')
+                    origin_edges(bk, g.objects(obj, PROV_DERIVED))
                     for bp, bo in g.predicate_objects(obj):
                         if str(bp) in SKIP_PROPS or bp == RDF.type:
                             continue
@@ -416,6 +472,7 @@ def build_mermaid(g: Graph, frontmatter: dict | None = None, src_dir: Path | Non
                                 edge_label = ntl if ntl else bpl
                                 tgt = ensure_lit(ntv, str(obj) + str(bo))
                                 edge_lines.append(f'    {bk} -->|"{esc(edge_label)}"| {tgt}')
+                                origin_edges(tgt, g.objects(bo, PROV_DERIVED))
                             else:
                                 nbk = nid("bn:" + str(bo))
                                 if nbk not in declared:
@@ -432,10 +489,14 @@ def build_mermaid(g: Graph, frontmatter: dict | None = None, src_dir: Path | Non
                     val = lbl(obj)
                     tgt = ensure_lit(val, str(ind) + str(pred) + str(obj))
                     edge_lines.append(f'    {src} -->|"{esc(plabel)}"| {tgt}')
+                    origin_edges(tgt, reified.get((ind, pred, obj), []))
 
             elif isinstance(obj, Literal):
                 tgt = ensure_lit(str(obj), str(ind) + str(pred) + str(obj))
                 edge_lines.append(f'    {src} -->|"{esc(plabel)}"| {tgt}')
+                origin_edges(tgt, reified.get((ind, pred, obj), []))
+
+        origin_edges(src, g.objects(ind, PROV_DERIVED))
 
     meta_lines = _meta_subgraph(tpod, src_dir)
 

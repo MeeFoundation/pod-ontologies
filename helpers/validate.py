@@ -227,7 +227,7 @@ BASE_ONTOLOGY_FILES = [
     "other/banking.ttl", "other/residences.ttl", "other/itineraries.ttl",
     "other/education.ttl", "other/marriages.ttl", "other/mentions.ttl",
     "other/sources.ttl",
-    "persona-ext/directory-profile.ttl",
+    "persona-ext/directory-profile.ttl", "persona-ext/acquaintance.ttl",
     "organization.ttl", "service.ttl",
 ] + sorted(glob.glob("pod-category-ext/*.ttl"))
 

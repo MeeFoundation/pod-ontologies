@@ -91,6 +91,7 @@ ALIAS = {
     "mention": "http://mee.foundation/ontologies/mention#",
     "sources": "http://mee.foundation/ontologies/sources#",
     "dp": "http://mee.foundation/ontologies/directory-profile#",
+    "acq": "http://mee.foundation/ontologies/acquaintance#",
     "bhscat": "http://mee.foundation/ontologies/pod-category-ext/boston-hub-society#",
     "obo": "http://purl.obolibrary.org/obo/",
     "cco": "https://w3id.org/cco-domains/cco/",

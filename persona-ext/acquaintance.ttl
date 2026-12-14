@@ -1,0 +1,47 @@
+@prefix acq: <http://mee.foundation/ontologies/acquaintance#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@base <http://mee.foundation/ontologies/acquaintance> .
+
+<http://mee.foundation/ontologies/acquaintance> rdf:type owl:Ontology ;
+    owl:versionIRI <http://mee.foundation/ontologies/acquaintance/1.0.0> ;
+    dc:date "2026-12-13"^^xsd:date ;
+    owl:versionInfo "Version 1.0.0 - acq:knownSince, when the claimant came to know a person"@en ;
+    rdfs:label "Acquaintance Ontology"@en ;
+    rdfs:comment """A persona-ext/ peer ontology (see persona-ext/directory-profile.ttl's own
+                    rdfs:comment for how persona-ext/ differs from other/) for the facts a person's
+                    contacts keep about how they know someone: facts whose subject is the
+                    persona:Person known, as the claimant of the graph saw them. No published
+                    vocabulary carries them. JSContact (RFC 9553) and vCard keep only recurring
+                    anniversaries, whose kinds are birth, death and wedding, and persona.ttl's
+                    persona:Anniversary follows them; schema.org, FOAF and the Relationship
+                    vocabulary relate people but date nothing.
+
+                    Like every Contact Info field, a value here is one claimant's claim about the
+                    person the graph describes, so it means something about the claimant too: a
+                    graph claimed by the user, about Bob, that says acq:knownSince 2019 says the
+                    user has known Bob since 2019. The property is recorded in one direction only,
+                    from the claimant's side; nothing is inferred about the person's knowing the
+                    claimant.
+
+                    Referenced by name with no owl:imports in either direction: persona:Person is
+                    named here without importing persona.ttl, and persona.ttl does not import this
+                    file. The field that offers it is on pshapes:ContactInfoShape
+                    (shacl/contactinfo-shacl.ttl)."""@en .
+
+
+#################################################################
+#    Properties
+#################################################################
+
+acq:knownSince rdf:type owl:DatatypeProperty ;
+    rdfs:label "known since"@en ;
+    rdfs:comment """When the claimant came to know this person: the date they met, or began to know
+                    them, as precisely as the claimant can say it, an xsd:date, xsd:gYearMonth or
+                    xsd:gYear. How they met is free text in the same form's Notes. Not a wedding
+                    date, which is a persona:Anniversary of kind 'wedding'."""@en ;
+    rdfs:domain persona:Person .

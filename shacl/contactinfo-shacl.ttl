@@ -9,12 +9,13 @@
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
+@prefix acq: <http://mee.foundation/ontologies/acquaintance#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/persona/shapes/contactinfo> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/persona> ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.9.0> ;
-    dc:date "2026-12-11"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.10.0> ;
+    dc:date "2026-12-13"^^xsd:date ;
     rdfs:label "ContactInfo Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape pshapes:ContactInfoShape.
                     Apply in addition to shacl/persona-shacl.ttl when validating a Contact Info graph file."""@en .
@@ -26,8 +27,8 @@
 #  Optional: OrganizationName, all other name components, OrganizationUnit,
 #             JobTitle, contact channels (Email/Phone/Web, each with its
 #             context and features), addresses, photo, the people this
-#             person knows and their close kin, anniversaries,
-#             personalInfo, notes
+#             person knows and their close kin, anniversaries, when
+#             the claimant came to know them, personalInfo, notes
 #################################################################
 
 :ContactInfoShape
@@ -197,6 +198,13 @@
         sh:class persona:Anniversary ;
         sh:node :AnniversaryFieldShape ;
         sh:name "Anniversary"@en
+    ] ;
+    sh:property [
+        sh:path acq:knownSince ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:gYearMonth ] [ sh:datatype xsd:gYear ] ) ;
+        sh:maxCount 1 ;
+        sh:name "Known since"@en ;
+        sh:message "A ContactInfo may say once when its claimant came to know the person: a date, a year and month, or a year."@en
     ] ;
     sh:property [
         sh:path persona:hasPersonalInfo ;

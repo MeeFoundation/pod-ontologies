@@ -72,6 +72,8 @@
          uri="file:/Users/paul/GitHub/pod-ontologies/persona-ext/directory-profile.ttl"/>
     <uri id="directory-profile-shacl"     name="http://mee.foundation/ontologies/directory-profile/shapes"
          uri="file:/Users/paul/GitHub/pod-ontologies/persona-ext/shacl/directory-profile-shacl.ttl"/>
+    <uri id="acquaintance"                name="http://mee.foundation/ontologies/acquaintance"
+         uri="file:/Users/paul/GitHub/pod-ontologies/persona-ext/acquaintance.ttl"/>
 
     <!-- Category extensions (pod-category-ext/): a publisher's own skos:ConceptScheme,
          its pod:TemplatePod individuals, and the member shape they name -->

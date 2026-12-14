@@ -4,7 +4,7 @@
 
 ## What this lists
 
-Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 224 properties and 143 classes in all.
+Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 225 properties and 143 classes in all.
 
 **Used as** says how a term gets into a pod. For a property:
 
@@ -250,6 +250,12 @@ Prefixes: `obo:` = `http://purl.obolibrary.org/obo/`, `cco:` = `https://w3id.org
 | `v:modelMake` | model make | reference data |
 | `v:modelYear` | model year | form field |
 | `v:vehicleIdentificationNumber` | vehicle identification number | form field |
+
+#### Acquaintance — `persona-ext/acquaintance.ttl`
+
+| Property | Label | Used as |
+|---|---|---|
+| `acq:knownSince` | known since | form field |
 
 #### Directory Profile — `persona-ext/directory-profile.ttl`
 

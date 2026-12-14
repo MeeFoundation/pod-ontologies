@@ -51,6 +51,7 @@ Throughout this document we use these shorthands:
 - `mention:` for the `other/mentions.ttl` namespace (`http://mee.foundation/ontologies/mention#`) — see [Mentions Ontology](other-ontologies.md#mentions-ontology)
 - `sources:` for the `other/sources.ttl` namespace (`http://mee.foundation/ontologies/sources#`) — see [Sources Ontology](other-ontologies.md#sources-ontology)
 - `dp:` for the `persona-ext/directory-profile.ttl` namespace (`http://mee.foundation/ontologies/directory-profile#`) — see [Directory Profile Ontology](#directory-profile-ontology)
+- `acq:` for the `persona-ext/acquaintance.ttl` namespace (`http://mee.foundation/ontologies/acquaintance#`) — see [Acquaintance Ontology](#acquaintance-ontology)
 - `bhscat:` for the `pod-category-ext/boston-hub-society.ttl` namespace (`http://mee.foundation/ontologies/pod-category-ext/boston-hub-society#`) — see [Category Extensions](#category-extensions)
 
 See [**other-ontologies.md**](other-ontologies.md) for the `other/` domain ontologies — pets, vehicles, identity documents, accounts, residences, sources and the rest — [**example.md**](example.md) for an illustration of the use of these ontologies by a hypothetical user, Alice, along with diagram-generation and validation instructions for the example dataset, [**storage.md**](storage.md) for where Elepod actually keeps this data and what in this repo is development scaffolding, [**app-behavior.md**](app-behavior.md) for how the app behaves on top of this data — pod naming/renaming/sharing, storage, permissions, and tagging heuristics — and [**assistant.md**](assistant.md) for the user's Assistant: its chat, what it may do, and how a turn with it runs.
@@ -199,6 +200,7 @@ What follows from this:
 
 - **Each party's relationship pod goes in the default space.** For a party the user deals with, there is typically one pod tagged with what that party is to the user — Immediate Family, Pets, Friends & Others, Colleagues, Work, a group, a company, and more than one of these when the party is more than one thing to the user (a colleague who is also a friend carries both tags, while a relative carries Family's alone) — with the party as its form topic or as one of its members. It holds whatever the user chooses to keep about them: name, contact details, birthday, preferences, notes and anything else. It is the one pod most parties ever need, and it stays in the default space even after the user creates a space for that party.
 - **Pods about a party's own life go in that party's space**, whatever kind of information they hold: their health and the providers who care for them, their possessions, their finances and accounts, their schooling, their travel, their identity documents. A child's passport is the child's Government record, not the parent's, and a parent's car is the parent's Things. The same holds in the other branches: a pet's medical care and feeding go in the pet's space, an organization's employees and customers in the organization's.
+- **What a party is stays on their relationship pod's form, wherever the user learned it.** A fact that a field of the relationship pod's own form records — a person's name or birthday on Contact Info, a pet's species, breed, birth date, weight, sex or spay/neuter status on the Pet form a Pets pod carries — is recorded there, even when it came from the party's own affairs: a vet's news that a pet has been neutered updates the Pet form. What happens in the party's own life — visits, procedures, medications, medical history, insurance — is recorded in pods in their space.
 - **Who a pod is about does not decide; whose life it is part of does.** A pod can be about another party and still be part of the user's life: a pod planning a friend's birthday party is the user's Occasions, and a pod about the user's own doctor is the user's Primary Care Physician. Both go in the default space. Conversely, the same party can be the topic of a pod in each space — once as the user's relation, once in their own life.
 - **A space is for a life the user helps run, not for everyone the user knows.** A space for a party is worth creating once the user keeps pods about that party's own life — typically a child, an aging parent, a pet or an employer — and not before. Everything else the user knows about a party goes in the relationship pod, so most parties never need a space.
 - **A company's people belong to its pod; a relationship with one of them is the user's own.** The lawyers at a law firm and the contacts at a supplier, customer or partner are members of that company's pod, or are named in its content. They are not pods of their own under an Employees tag, which names only the space subject's own employees, and they are no reason for a space for the company. A pod between the user and one of them is a separate pod about their relationship, tagged `podcat:Colleagues` and kept in the default space, unless its Note or Chat shows it is really the organization's business. A person the organization has on file who works for no firm it keeps a pod for, and whom the user has never met or had an exchange with, is tagged `podcat:Contacts` in the organization's space.
@@ -1032,6 +1034,22 @@ A pair of constraints on `dpshapes:DirectoryProfileShape` enforces this. The fir
 ### Directory Profile Ontology Validation
 
 `persona-ext/shacl/directory-profile-shacl.ttl` runs against individual graphs (the template pass). Because `:DirectoryProfileShape` targets `p:Person`, it is subject to the same substantive-person retargeting as `pshapes:ContactInfoShape`. See [Validation](example.md#validation).
+
+## Acquaintance Ontology
+
+The Acquaintance ontology (`persona-ext/acquaintance.ttl`) is the second persona extension: the facts a person's contacts keep about how they know them, which no published vocabulary carries. JSContact (RFC 9553) and vCard keep only recurring anniversaries (birth, death, wedding), which `p:Anniversary` already follows; schema.org, FOAF and the Relationship vocabulary relate people but date nothing.
+
+**Properties:**
+
+- **`acq:knownSince`** — optional, at most one value. When the claimant came to know the person: the date they met, or began to know them, as precisely as the claimant can say it — an `xsd:date`, `xsd:gYearMonth` or `xsd:gYear`. An `owl:DatatypeProperty`, domain `p:Person`.
+
+Like every Contact Info value, it is one claimant's claim about the person their graph describes, so it says something about the claimant too: the user's own graph about a person, carrying `acq:knownSince`, says when the user came to know them. It is recorded from the claimant's side only; nothing is inferred about the other person's knowing the claimant. How they met is free text in the same form's Notes, and a wedding date is not a `acq:knownSince` value but a `p:Anniversary` of kind `wedding`.
+
+### Acquaintance Ontology Files
+
+- **`persona-ext/acquaintance.ttl`** — Defines `acq:knownSince`. Carries no `owl:imports`; `p:Person` is referenced by name. It has no shapes file of its own: the field that offers it, Known since, is on `pshapes:ContactInfoShape` (`shacl/contactinfo-shacl.ttl`), which caps it at one value of one of the three date datatypes.
+
+For a worked value, see [example.md](example.md#bob-fred-and-pebbles).
 
 ## Organization Ontology
 

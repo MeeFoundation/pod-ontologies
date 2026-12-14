@@ -93,7 +93,7 @@ This graph captures Bob Johnson's self-claimed Bob-graph persona, transmitted fr
 
 #### Overview
 
-This graph captures Alice's record of Bob Johnson in their 1:1 relationship graph. Alice notes Bob's favorite drink and given name, the latter required by the `ContactInfoShape` the pod's category template names as `pod:memberShape`. Alice is the claimant.
+This graph captures Alice's record of Bob Johnson in their 1:1 relationship graph: her entry in Bob's member form. Alice notes Bob's favorite drink, that she has known him since 2019 (`acq:knownSince`, Contact Info's Known since field, a bare year), and his given name, the latter required by the `ContactInfoShape` the pod's category template names as `pod:memberShape`. Alice is the claimant.
 
 #### Graph
 
@@ -106,6 +106,8 @@ This graph captures Alice's record of Bob Johnson in their 1:1 relationship grap
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix acq: <http://mee.foundation/ontologies/acquaintance#> .
 
 :Bob_Johnson rdf:type owl:NamedIndividual ,
               persona:Person ;
@@ -115,6 +117,8 @@ This graph captures Alice's record of Bob Johnson in their 1:1 relationship grap
         rdf:type cco:ent00000002 ;
         <https://w3id.org/cco-domains/cco/ont00001765> "Bob"
     ] ;
+
+    acq:knownSince "2019"^^xsd:gYear ;  # Known since — Alice has known Bob since 2019
 
     <https://w3id.org/cco-domains/cco/ont00001917> [  # described by → Person Note
         rdf:type cco:ent00000048 ;

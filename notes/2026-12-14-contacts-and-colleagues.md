@@ -1,0 +1,8 @@
+# Contacts and Colleagues
+
+- **Contacts moves under Sales & Marketing.** `podcat:Contacts` now has `podcat:SalesMarketing` as its broader concept and holds the individual people the organization's sales and marketing reach: leads, people met at events and trade shows, inbound inquiries and mailing-list subscribers. A contact at a firm the organization keeps a pod for is still named in that firm's pod.
+- **People (org) is its own catch-all.** Someone associated with the organization who fits none of the narrower People (org) concepts is tagged People (org) itself. That role used to belong to Contacts.
+- **Each work person has one pod.** A person whom one of the user's organization spaces holds, either in a pod of their own (Employees, Consultants, Contacts, …) or as a name in a customer's, supplier's or partner's pod, has that as their only pod. Meeting them adds no Colleagues pod in the default space.
+- **Colleagues is the catch-all.** `podcat:Colleagues` holds the people the user knows through work whom no organization space holds. The threshold stays: a colleague is someone the user has met and had an exchange with. A work contact the user has never met is kept in the organization's space if the user keeps one, and otherwise under Friends & Others.
+- **Friendship and family are unchanged.** A friend gets a pod tagged `podcat:Others` in the default space even when an organization space holds them. A colleague whom no organization space holds and who is also a friend carries both tags. A relative is tagged from Family only.
+- **The Assistant counts colleagues across spaces.** When it counts colleagues, it includes the people the organization spaces hold, as well as the pods tagged Colleagues.

@@ -2,7 +2,7 @@
 id: http://www.example.org/tpod/pods/pod-04
 title: "Citibank"
 type: pod-databook
-version: 2.2.0
+version: 2.3.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Citibank" pod (category tag: podcat:BankingPayments). It is a two-member
@@ -124,7 +124,9 @@ This graph is one of the pod's two required `member` entries, claimed by and abo
 
 #### Overview
 
-This graph is Alice's own self-asserted claim about her Citibank online service account — just its username and password, as she herself knows them — distinct from Citibank's own claimed record of the same account (graph 76). Alice is the claimant.
+This graph is Alice's own self-asserted claim about her Citibank online service account — its username and password, as she herself knows them — distinct from Citibank's own claimed record of the same account (graph 76). Alice is the claimant.
+
+Its service URI is a copied value. Citibank gave it in its own record of the account (graph 76), and Alice copied it into hers. The copy is Alice's claim here. The URI is a literal the account holds directly, with no node of its own to carry an origin, so an `rdf:Statement` reifying the triple carries `prov:wasDerivedFrom` naming graph 76, where Citibank claimed it (README's Graphs section). The copy stays within the pod, whose members all received the URI in graph 76, so the app made it without a warning (app-behavior.md's Copying Content Between Pods).
 
 #### Graph
 
@@ -137,6 +139,8 @@ This graph is Alice's own self-asserted claim about her Citibank online service 
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix serviceaccounts: <http://mee.foundation/ontologies/service-accounts#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
@@ -145,7 +149,16 @@ This graph is Alice's own self-asserted claim about her Citibank online service 
                      serviceaccounts:ServiceAccount ,
                      cco:ent00000033 ;  # Online Service Account
     cco:ent00000035 "awalker@gmail.com" ;           # has user handle (username), self-known
-    serviceaccounts:hasPassword "C1t1b@nk#2024!" .          # has password, self-known
+    serviceaccounts:hasPassword "C1t1b@nk#2024!" ;          # has password, self-known
+    cco:ent00000036 "https://online.citi.com"^^xsd:anyURI .  # has service URI, copied from Citibank's record
+
+# The service URI's origin: a literal held directly by the account has no node of
+# its own, so a statement reifying the triple records where it was copied from.
+[] rdf:type rdf:Statement ;
+    rdf:subject :Alice_Citibank_Online ;
+    rdf:predicate cco:ent00000036 ;
+    rdf:object "https://online.citi.com"^^xsd:anyURI ;
+    prov:wasDerivedFrom <http://www.example.org/tpod/graphs/graph-76> .  # where Citibank claimed it
 
 :Self <https://w3id.org/cco-domains/cco/ent00000045> :Alice_Citibank_Online .  # holds user account
 ```

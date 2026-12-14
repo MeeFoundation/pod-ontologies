@@ -23,7 +23,7 @@
     owl:versionIRI <http://mee.foundation/ontologies/pod-templates/5.27.0> ;
     dc:date "2026-12-14"^^xsd:date ;
     owl:imports <http://mee.foundation/ontologies/pod> ;
-    owl:versionInfo "Version 5.27.0 - Client Employees template"@en ;
+    owl:versionInfo "Version 5.27.0 - Counterparts template"@en ;
     rdfs:label "Pod Templates"@en ;
     rdfs:comment """Class-level pod:Pod templates for category concepts (pod-categories.ttl's podcat:PodCategoryScheme). Each individual here is what the app applies to a pod when a member adds a category tag (pod:categoryTag) naming the template's own pod:category concept (Lazy Instantiation). A pod carries zero or more category tags per member; whenever one is added, that concept's template contributes the tools it declares that the pod does not already carry, and removing the tag later never removes them — finding the template for a given category is a reverse lookup (?tc pod:category podcat:X), since pod-categories.ttl carries no forward pointer of its own. Each is typed solely pod:TemplatePod, and carries pod:memberShape for the member baseline plus zero or more pod:declaresTool nodes naming the tools — a pod:Form and its governing pod:formShape — a pod tagged with that category gains. Most declare none: most categories have nothing structured to say beyond their member baseline, and a pod tagged with such a category can still gain tools later, chosen by the user."""@en .
 
@@ -150,12 +150,12 @@ ctpl:CandidatesTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
     pod:memberShape pshapes:ContactInfoShape .
 
 #################################################################
-#  podcat:ClientEmployees
+#  podcat:Counterparts
 #################################################################
 
-ctpl:ClientEmployeesTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
-    rdfs:label "Client Employees Template Pod"@en ;
-    pod:category podcat:ClientEmployees ;
+ctpl:CounterpartsTemplatePod rdf:type pod:Pod, pod:TemplatePod ;
+    rdfs:label "Counterparts Template Pod"@en ;
+    pod:category podcat:Counterparts ;
     pod:memberShape pshapes:ContactInfoShape .
 
 #################################################################

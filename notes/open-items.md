@@ -67,11 +67,6 @@ Raised 2026-12-10 in the started-working-with-bugs-2 session, where "Paula likes
 
 Raised 2026-12-10 in the ginger-sneezing-a-lot session. Alice said her vet had found Ginger allergic to chicken, and the Assistant recorded it in his medical history. But the Care & Feeding pod in Ginger's space, which Paula shares and feeds him from, names Purina Pro Plan and wet food, which may well contain chicken. The Assistant read that pod earlier in the session and said nothing. Every fact still has one home; the question is whether the Assistant should point out other content the fact may make wrong. To decide: whether it should flag such a conflict, and if so whether only in pods it has already read or after searching for them; whether to flag it in the reply that proposes the plan or only after it has run, given that the getting-to-know rule keeps anything else out of a reply that proposes a plan; and whether the flag is only a remark, or a plan step that edits the other pod, which reading one pod to change another would require.
 
-### 4. Copying another party's content to a wider audience
-
-Private content may go only to people who received it (README's Secret and private statement). Copying another party's claim into a pod only the user holds, or into one whose members all received it, keeps to that. Copying it into a pod with someone who did not receive it (a phone number a member gave in one pod, copied into a pod shared with a third person) passes it further. A plan's card already says who will see what it writes (assistant.md's Each Turn's Context). Undecided: whether the app blocks such a copy, warns about it, or leaves it to the user, whether the Assistant ever proposes one, and whether a copied value keeps its original claimant.
-
-
 ## Mentions
 
 Raised 2026-11-29 when `other/mentions.ttl` was added ([2026-11-29-person-mentions.md](2026-11-29-person-mentions.md)): a party a document names is a `mention:Mention` — a `mention:PersonMention` or a `mention:OrganizationMention` — the name as written plus an optional link confirmed by the user. The marriage, education and medical-appointment records and the directory profile use it.

@@ -8,9 +8,9 @@
 @base <http://mee.foundation/ontologies/prov-upper-subset> .
 
 <http://mee.foundation/ontologies/prov-upper-subset> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/prov-upper-subset/1.1.0> ;
-    dc:date "2026-09-10"^^xsd:date ;
-    owl:versionInfo "Version 1.2.0 - PROV-O alignment back-references name service.ttl's service:Service/service:AgentService/service:BackupService/service:actsFor."@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/prov-upper-subset/1.3.0> ;
+    dc:date "2026-12-13"^^xsd:date ;
+    owl:versionInfo "Version 1.3.0 - added prov:wasDerivedFrom, which a value copied from another party's claim carries."@en ;
     rdfs:label "PROV-O Upper Subset"@en ;
     rdfs:comment """A hand-curated subset of the W3C PROV Ontology (PROV-O,
                     https://www.w3.org/TR/prov-o/, namespace http://www.w3.org/ns/prov#),
@@ -26,7 +26,8 @@
                     (service:Service rdfs:subClassOf prov:Agent;
                     service:AgentService rdfs:subClassOf
                     prov:SoftwareAgent; service:actsFor rdfs:subPropertyOf
-                    prov:actedOnBehalfOf), each declared with its real
+                    prov:actedOnBehalfOf), plus prov:wasDerivedFrom, which a value copied
+                    from another party's claim carries (README.md's Graphs section), each declared with its real
                     upstream IRI, rdfs:label, and definition (adapted from the PROV-O
                     Recommendation, 2013-04-30), and cited back to its real PROV-O class IRI
                     rather than a locally-minted equivalent — this file adds no new
@@ -62,3 +63,7 @@ prov:actedOnBehalfOf rdf:type owl:ObjectProperty ;
     rdfs:range prov:Agent ;
     rdfs:label "acted on behalf of"@en ;
     rdfs:comment "PROV-O prov:actedOnBehalfOf. Delegation: one agent acting on behalf of another, which retains responsibility for the activity while the delegate carries it out. service:actsFor (service.ttl) is a narrower rdfs:subPropertyOf this relation."@en .
+
+prov:wasDerivedFrom rdf:type owl:ObjectProperty ;
+    rdfs:label "was derived from"@en ;
+    rdfs:comment "PROV-O prov:wasDerivedFrom. A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. Carried by a value the user copied from another party's claim, naming the graph in which that party claimed it. Upstream gives prov:Entity as its domain and range; neither is declared here, since this subset declares no prov:Entity."@en .

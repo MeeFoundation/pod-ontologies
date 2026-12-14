@@ -399,6 +399,14 @@ The worked example is the one a tag would otherwise have handled: "show me every
 
 The two searches complement each other rather than competing. A property search needs no one to have remembered to tag anything and cannot drift out of date, since it reads the same fact the pod already stores for its own sake — but it only reaches what the data actually models. A tag reaches anything at all, including a grouping that exists only in the user's head (a pet's name, say), at the cost of someone having to apply it. So a fact with a property of its own is found by that property, and a tag is for what the data does not already model — which is why the app ships no built-in tag vocabulary.
 
+### Copying Content Between Pods
+
+A member may copy a value, a field or a whole entry from one pod into another, by hand or through a plan of their [Assistant](assistant.md#plans-propose-confirm-execute). The copy becomes the member's own claim, written into their own graph in the destination pod, whoever claimed it in the pod it came from. A value that came from another party's claim carries `prov:wasDerivedFrom` naming the graph in which that party claimed it, and a copy of that copy names the same graph (README's [Graphs](README.md#graphs)).
+
+Private content goes only to people who received it (README's opening Secret and private statement), so before writing such a copy the app compares audiences. The value's **original audience** is the members of the pod holding the graph it was derived from. If every member of the destination pod is among them, as in a pod only the member holds, the copy is written without remark. If the destination has a member outside the original audience, the app warns first, naming who shared it and who will see it for the first time ("Bob shared this in ⟨pod⟩. Carol will see it."), and writes the copy only once the member confirms. If the original graph is no longer held, the app cannot know its audience and treats every other member of the destination as new to it.
+
+The app warns rather than blocks. A member who knows a value can always type it in again, and a block would only push them to do so, skipping the warning and leaving no record of where the value came from. A value the member claimed themselves carries no record and gets no warning: it is theirs to share.
+
 ### Editing a Claim Made in Several Pods
 
 The same claim by the user often appears in more than one pod: their email address in the member entry of every pod they belong to, or a doctor's name in the doctor's own pod and in an appointment pod. The model keeps no link between the copies, since each is made separately, in its own graph (see README's [Placing Pods in Spaces](README.md#placing-pods-in-spaces)). The app finds them when needed instead, the same way a property search does: other graphs the user claims that state the same property of the same subject with the same old value.

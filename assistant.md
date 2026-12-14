@@ -38,12 +38,14 @@ Most of what a user types to the Assistant is one of three kinds of prompt: a qu
 
 **Claims** state a fact, or hand over a file, for the Assistant to record: "My daughter's Social Security number is 033-55-1111", "I just renewed my driver's license; it now expires in 2034", "My cat is allergic to chicken", or an uploaded scan of an insurance card. The user need not first work out where it belongs: the Assistant **auto-files** it (see [Coaching and Auto-Filing](#coaching-and-auto-filing)). It records a claim directly only when all of these hold:
 
-- its home is an existing pod, the one the [placement rules](README.md#the-placement-rules) and its category tag pick, and within it a field of a form the pod already carries whose shape the fact fits — the form its category template declares, or one the user added by hand; where the pod carries no form the fact fits but some kind of form does, whether its template declares it or not, the Assistant proposes a plan that adds that form instead; only when no kind of form fits the fact is the home the pod's note;
+- its home is an existing pod, the one the [placement rules](README.md#the-placement-rules) and its category tag pick, and within it a field whose shape the fact fits: in a [member form](README.md#terminology) when the fact is about one of the pod's members, the user included, or otherwise in a form the pod already carries — the form its category template declares, or one the user added by hand; where the pod carries no form the fact fits but some kind of form does, whether its template declares it or not, the Assistant proposes a plan that adds that form instead; only when no kind of form fits the fact is the home the pod's note;
 - no other member will see it there;
 - writing it overwrites no existing value;
 - the user stated it themselves, rather than the Assistant having read it in another pod.
 
-When the pod the claim belongs in does not exist yet, the plan creates it, in the space and with the category tag the placement rules pick, and records the claim in it. The Assistant proposes no user tag for a fact a form holds, such as a person's employer: pods sharing such a fact are found by searching for the property (README's [Tags](README.md#tags)), and a user tag is only for a grouping no form holds. The user's meta note on a pod is the home only for what the user asks to keep to themselves, on a pod other members share. A file is never recorded directly; it always gets a plan (see below). After a direct recording, the Assistant says which pod and where in it the claim went, in a saved notice the user can undo or move from (see [Undo and the Activity Log](#undo-and-the-activity-log)). Otherwise it answers with a [plan](#plans-propose-confirm-execute). A recorded fact is written into the user's own tool graph, claimed by the user exactly as if they had typed it into the form themselves.
+When the pod the claim belongs in does not exist yet, the plan creates it, in the space and with the category tag the placement rules pick, and records the claim in it. The Assistant proposes no user tag for a fact a form holds, such as a person's employer: pods sharing such a fact are found by searching for the property (README's [Tags](README.md#tags)), and a user tag is only for a grouping no form holds. The user's meta note on a pod is the home only for what the user asks to keep to themselves, on a pod other members share. A file is never recorded directly; it always gets a plan (see below). After a direct recording, the Assistant says which pod and where in it the claim went, in a saved notice the user can undo or move from (see [Undo and the Activity Log](#undo-and-the-activity-log)). Otherwise it answers with a [plan](#plans-propose-confirm-execute). A recorded fact is written into the user's own entry, their graph in that member form or form, claimed by the user exactly as if they had typed it into the form themselves.
+
+A fact about a member of the pod goes in that member's member form, never in a form about them: the user's own entry in their own member form for a fact about themselves, and the user's entry in another member's member form for a fact about that member. Only a party outside the pod, or a thing, is the topic of a form. A member form has no name of its own, so wherever the Assistant says where a value is — a saved notice, a plan card, or an answer whose source the user asked for — it names the user's own as **Your member form** and another member's as **⟨member⟩'s member form**: "Saved to Sophia Walker › Your member form › Relatives", "Kyoto Trip 2027 › Dave's member form › Phone". A form is named by its form type.
 
 **Requests** ask the Assistant to change what the user's pods already hold, or how they are arranged: "Change my passport's expiration date to 2034", "Remove my old work number", "Tag my cat's pod as Pets", "Add a vehicle form to my car's pod", "Keep this scan with my passport". The Assistant can do anything the user could do by hand in the app's own UI, as the user and within the user's ACRs, and nothing the UI does not offer. A request that only adds to the user's own entry or to a pod's note where no other member will see it, or edits the user's meta note or a draft, is carried out directly, as a claim would be. Any other — replacing or removing a value, changing what other members see, retagging, adding a form or a file, publishing a draft, creating a pod — is answered with a [plan](#plans-propose-confirm-execute), which shows each old value beside its new one and marks each removal. A request for something the ACRs withhold in the first release, such as creating a space, or for one of the acts that stay the user's own in every release (see [Never](#never)), gets a plan made of steps for the user to take by hand.
 
@@ -65,7 +67,7 @@ A plan can do what the user could do by hand, through the [Pod Interface](app-be
 
 ### Each Turn's Context
 
-With every turn, the app sends the model the Assistant instructions, which list the user's spaces (each with its name, root and subject); the new message; the recent Assistant-chat turns; and the user's [Assistant memory](#assistant-memory). It sends no pod content up front. Pod content reaches the model only as the Assistant asks for it during the turn, through the `search_pods`, `read_pod` and `read_file` [actions](#direct-actions): a pod read this way arrives with its name and space; the user's own category tags and user tags on it, but never a module tag, which only the module that wrote it can reach; its members, the user among them marked as such, and a service member shown by the name of the organization that provides it, or else by its site's domain; the note's current text; the user's own meta note; every member's and every tool's graphs, each value marked with its claimant; file metadata (filenames/captions, each with its claimant); and any draft of the user's entry in a form. It leaves out every `rdfs:label` and `rdfs:comment`, which hold no content: a name or description the user wrote is a field value like any other (README's [Graphs](README.md#graphs)).
+With every turn, the app sends the model the Assistant instructions, which list the user's spaces (each with its name, root and subject); the new message; the recent Assistant-chat turns; and the user's [Assistant memory](#assistant-memory). It sends no pod content up front. Pod content reaches the model only as the Assistant asks for it during the turn, through the `search_pods`, `read_pod` and `read_file` [actions](#direct-actions): a pod read this way arrives with its name and space; the user's own category tags and user tags on it, but never a module tag, which only the module that wrote it can reach; its members, the user among them marked as such, and a service member shown by the name of the organization that provides it, or else by its site's domain; the note's current text; the user's own meta note; each member form, named for its member, and each form, with every graph in them, each value marked with its claimant; file metadata (filenames/captions, each with its claimant); and any draft of the user's entry in a form. It leaves out every `rdfs:label` and `rdfs:comment`, which hold no content: a name or description the user wrote is a field value like any other (README's [Graphs](README.md#graphs)).
 
 Because the Assistant may read several pods in one turn, what keeps one pod's content from reaching the members of another is a rule about writing, not reading: anything the Assistant read in one pod is written into another only by a step of a [plan](#plans-propose-confirm-execute) the user confirms, whose card says who will see it. Direct recording never carries such a value.
 
@@ -80,8 +82,8 @@ When the Assistant reads a pod, the other members' graphs in it go to the user's
 
 Each time the user sends a message in the Assistant chat, the Assistant responds with a turn: a sequence of the [actions](#assistant-actions) the app offers it, each atomic and each under the user's own write rights, followed by a reply in the Assistant chat reporting what they did. Depending on what it carries, a turn may:
 
-- record a value in the user's own tool graph, where the claim meets the conditions for recording directly. Where that pod carries several form tools, the graph is the one under the form whose shape the fact fits, whether its template declared it or the user added it by hand; where no form it carries fits but some kind of form does, whether its category template declares it or not, a plan proposes adding that form; only where no kind of form fits does the fact go into the pod's note, directly only where no other member will see it;
-- revise a [draft](#drafts) of the user's own entry in a form, folding in this turn's facts and decisions — a single evolving draft, not a new one per turn, mirroring how the note itself is one living document rather than a new copy per edit — which reaches other members only when the user publishes it (for a worked case, see example.md's [Planning a Trip with an Agent](example.md#planning-a-trip-with-an-agent));
+- record a value in the user's own entry in a member form or a form, where the claim meets the conditions for recording directly. A fact about a member goes in that member's member form. Otherwise, where that pod carries several form tools, the graph is the one under the form whose shape the fact fits, whether its template declared it or the user added it by hand; where no form it carries fits but some kind of form does, whether its category template declares it or not, a plan proposes adding that form; only where no kind of form fits does the fact go into the pod's note, directly only where no other member will see it;
+- revise a [draft](#drafts) of the user's own entry in a member form or a form, folding in this turn's facts and decisions — a single evolving draft, not a new one per turn, mirroring how the note itself is one living document rather than a new copy per edit — which reaches other members only when the user publishes it (for a worked case, see example.md's [Planning a Trip with an Agent](example.md#planning-a-trip-with-an-agent));
 - add to the note of a pod no other member shares;
 - edit the user's meta note;
 - propose a plan, or execute a confirmed one, which may make any of the changes listed in [Plan Steps](#plan-steps).
@@ -225,15 +227,20 @@ comes with:
 - the user's own category tags and user tags on the pod, which no other
   member sees;
 - the pod's members, by name, with the user marked as "you";
-- each form, its fields and their values, each value marked with the
-  member who entered it;
+- each member's member form: a built-in form about that member, its
+  fields and their values, each value marked with the member who entered
+  it, the user's own named "Your member form" and another member's
+  "⟨member⟩'s member form";
+- each other form, by its form type, its fields and their values, each
+  value marked with the member who entered it;
 - the shared note, which every member sees;
 - the user's meta note, a note on this pod that only the user sees;
 - the pod's attachments, by filename and caption;
 - the pod's files, by filename and caption, each marked with the member who claimed it;
-- any draft of the user's entry in a form, which only the user sees.
+- any draft of the user's entry in a member form or a form, which only
+  the user sees.
 
-Each pod, form, field, value, file and attachment comes with an id. Actions take
+Each pod, member form, form, field, value, file and attachment comes with an id. Actions take
 these ids, not names. Whenever you change a pod, name it.
 
 You can add to the user's own entries and to the note of a pod no other
@@ -293,14 +300,20 @@ from their information, and never record it in a pod unless they ask.
 # Recording what the user tells you
 
 When the user tells you a fact to keep, work out where it belongs: which
-pod, which form and which field, the shared note, or the user's meta note.
+pod, which member form or form and which field, the shared note, or the
+user's meta note.
+
+A fact about a member of the pod, the user included, belongs in that
+member's member form: about the user, in their own entry in Your member
+form; about another member, in the user's entry in that member's member
+form. Only someone outside the pod, or a thing, gets a form about them.
 
 Record it straight away only when all of these are true:
 - its place is an existing pod, the one the placement rules below and its
-  category pick, and in it a field of a form the pod already has whose
-  kind fits the fact: that category's kind of form, or one the user added
-  by hand; only if no kind of form below fits the fact is its place the
-  pod's note;
+  category pick, and in it a field the fact fits: in a member form, for a
+  fact about a member, or else in a form the pod already has: that
+  category's kind of form, or one the user added by hand; only if no kind
+  of form below fits the fact is its place the pod's note;
 - no other member will see it there;
 - it replaces no value already there;
 - the user told it to you, rather than you having read it in another pod.
@@ -347,7 +360,11 @@ kept, and nothing else. "I started working with Bugs at work" is kept as
 "Started working with him".
 
 Then reply with a one-line saved notice saying which pod and where in it
-the fact went, for example: "Saved to Passport › Expiration date."
+the fact went, for example: "Saved to Passport › Expiration date." or
+"Saved to Sophia Walker › Your member form › Relatives." Name a member
+form this way wherever you say where a value is, in a plan or an answer
+too: "Your member form" for the user's own, "⟨member⟩'s member form" for
+another member's. Never give a member form any other name.
 
 In every other case, propose a plan instead. Always propose a plan for an
 uploaded file, listing each value you read from it beside the field it
@@ -379,7 +396,7 @@ Knowing someone goes both ways. When the user tells you that one person
 knows another, or has met them, record it in both directions: each in the
 other's field for the people they know, in each one's own pod, each by the
 same rules as any fact the user tells you. The user has no pod about
-themselves: their own side goes in their own entry in the pod about the
+themselves: their own side goes in Your member form in the pod about the
 other person, always there, so the people the user knows are found in
 one way. The user states one direction
 and takes the other as following from it, so record the other direction
@@ -514,7 +531,7 @@ The actions the app offers the Assistant, which fill the `{{ACTIONS}}` marker in
 ### Principles
 
 - **The app enforces what the instructions ask.** Every rule in the instructions that can be checked mechanically is checked again by the app on each call: the conditions for recording directly, the ACRs, writing only the user's own entries, and confirmation of a plan. A refused call returns its reason, which the Assistant relays to the user or answers by proposing a plan instead.
-- **Actions name things by id.** The results of `search_pods` and `read_pod` give an id to each pod, each form (the form tool's own id), each field, each value, each file and each attachment, and every action takes those ids rather than names, so that two forms or two values with the same label are never confused.
+- **Actions name things by id.** The results of `search_pods` and `read_pod` give an id to each pod, each member form (an id the app gives it for the turn, since a member form is not a tool and has none of its own), each form (the form tool's own id), each field, each value, each file and each attachment, and every action takes those ids rather than names, so that two forms or two values with the same label are never confused.
 - **Each action is atomic; a turn is a sequence of them.** An action either takes effect in full or not at all, and returns its result before the Assistant's next action. A turn may take several, and its reply reports what each did.
 - **What the user sees is what runs.** A plan is structured data, not prose. The app draws the **plan card** in the Assistant chat from that data and executes exactly the steps on it, so the Assistant cannot carry out anything other than what the user confirmed.
 - **Confirmation is the user's act.** The plan card carries **Confirm**, **Change** and **Reject**. Change hands the plan back to the Assistant with the user's typed correction, and the Assistant proposes a revised plan. The user may instead confirm by typing a clear yes, upon which the Assistant calls `execute_plan`; the app accepts the call only if the plan is the Assistant's latest, the user has replied since it was posted, and none of the pods it touches has changed since. Otherwise the app refuses the plan as stale, and the Assistant proposes it again. Proposing a new plan withdraws any earlier one not yet confirmed.
@@ -527,7 +544,7 @@ The actions the app offers the Assistant, which fill the `{{ACTIONS}}` marker in
 
 ### Drafts
 
-Work the user does with the Assistant over several turns — an itinerary, a list of questions for a doctor — would otherwise need a plan on every turn wherever other members can see the user's entry. The Assistant works in a **draft** instead: a copy of the user's own entry in one form, held in the user's own copy of the pod, secret to them, and shown to them in the form marked "Draft — only you see this". The Assistant may revise a draft freely, turn by turn, with `edit_draft`. Nothing in it reaches another member until the draft is **published**: a plan step, or the user's own Publish in the form, which replaces the user's entry with the draft. Discarding a draft leaves the entry as it was.
+Work the user does with the Assistant over several turns — an itinerary, a list of questions for a doctor — would otherwise need a plan on every turn wherever other members can see the user's entry. The Assistant works in a **draft** instead: a copy of the user's own entry in one member form or form, held in the user's own copy of the pod, secret to them, and shown to them in the form marked "Draft — only you see this". The Assistant may revise a draft freely, turn by turn, with `edit_draft`. Nothing in it reaches another member until the draft is **published**: a plan step, or the user's own Publish in the form, which replaces the user's entry with the draft. Discarding a draft leaves the entry as it was.
 
 ### Direct Actions
 
@@ -537,8 +554,8 @@ These are the actions the Assistant calls itself. Only `execute_plan` and `roll_
 |---|---|---|
 | `search_pods` | any of a name, a category tag, a user tag, a space, or a property and value | Finds the user's pods that match (see [Finding Pods by Name](app-behavior.md#finding-pods-by-name), [Finding Pods by Tag](app-behavior.md#finding-pods-by-tag) and [Finding Pods by Property](app-behavior.md#finding-pods-by-property) in app-behavior.md). Returns each pod's id, name, space, category tags and user tags. Changes nothing. |
 | `read_pod` | a pod | Returns the pod's content as described in [Each Turn's Context](#each-turns-context). Changes nothing. |
-| `record_value` | pod, form, field, value | Adds the value to the user's own entry in a form of that pod. For a pick-or-create field the value is the id of an individual the user's graphs already name, or a new one: its kind, its name, and the values of its own fields, nested the same way, so one call can create a cabinet in a new bedroom. Refused if another member will see it there, if it would replace a value, if the value was read in another pod rather than stated by the user, if the form is neither one the pod's category template declares nor one the user added by hand whose shape the value fits, or if it does not fit the field, the result saying which. Returns the log id, and the app posts the saved notice. |
-| `edit_draft` | pod, form, and the values to set, add or remove | Revises the user's draft of their entry in that form, starting one from the entry if there is none. Returns the log id. |
+| `record_value` | pod, member form or form, field, value | Adds the value to the user's own entry in a member form or a form of that pod. For a pick-or-create field the value is the id of an individual the user's graphs already name, or a new one: its kind, its name, and the values of its own fields, nested the same way, so one call can create a cabinet in a new bedroom. Refused if another member will see it there, if it would replace a value, if the value was read in another pod rather than stated by the user, if the form is neither a member form, one the pod's category template declares, nor one the user added by hand whose shape the value fits, or if it does not fit the field, the result saying which. Returns the log id, and the app posts the saved notice. |
+| `edit_draft` | pod, member form or form, and the values to set, add or remove | Revises the user's draft of their entry in that member form or form, starting one from the entry if there is none. Returns the log id. |
 | `add_to_note` | pod, and text to add | Adds the text to the pod's note. Refused if another member will see it there. Returns the log id, and the app posts the saved notice. |
 | `edit_meta_note` | pod, and text to add or a passage and its replacement | Edits the user's meta note on that pod. Returns the log id. |
 | `read_attachment` | an attachment of a pod | Returns its text, or the content read from it, since `read_pod` returns only filenames and captions. Changes nothing. |
@@ -556,16 +573,16 @@ In later releases a web look-up, `look_up`, may join them; its results would be 
 
 | Step | Takes | First release |
 |---|---|---|
-| set value | pod, form, field, the value expected, the new value | yes |
-| add value | pod, form, field, value | yes |
-| remove value | pod, form, field, the value expected | yes |
-| publish draft | pod, form | yes |
+| set value | pod, member form or form, field, the value expected, the new value | yes |
+| add value | pod, member form or form, field, value | yes |
+| remove value | pod, member form or form, field, the value expected | yes |
+| publish draft | pod, member form or form | yes |
 | add to note | pod, text to add | yes |
 | edit shared note | pod, the passage expected, its replacement | yes |
 | edit meta note | pod, the passage expected, its replacement | yes |
 | keep file | pod, an upload from the Assistant chat; the file is kept in the user's own graph, the form graph of the tool it is about or, in a pod with no form tool, the user's `pod:MemberGraph` | yes |
 | keep attachment | pod, an upload from the Assistant chat; the file is kept as an unclaimed attachment every member of the pod receives, only when the user asks for that | yes |
-| add form | pod, a form type, the form's topic | yes; any kind of form the app offers when a member adds one by hand (see [Adding a Tool](app-behavior.md#adding-a-tool) in app-behavior.md), not only one the pod's category tags declare |
+| add form | pod, a form type, the form's topic, never a member of the pod, whose facts go in their member form | yes; any kind of form the app offers when a member adds one by hand (see [Adding a Tool](app-behavior.md#adding-a-tool) in app-behavior.md), not only one the pod's category tags declare |
 | create pod | space, name, category tags | yes; the pod's forms come from its tags' templates, and later steps of the plan can write into it |
 | add category tag | pod, category | yes |
 | remove category tag | pod, category | yes |

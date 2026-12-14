@@ -4,14 +4,14 @@ README.md describes a number of concepts that the Alice Walker example (example.
 
 ## High priority: the Friends & Others, Colleagues and Contacts rules
 
-1. **A Colleagues pod.** Every coworker pod in the example is about Paula, who is family, so Family wins and no pod is tagged `podcat:Colleagues`. Add a relationship pod for a coworker at Acme, tagged `podcat:Colleagues` and kept in the default space.
-2. **One pod with category tags from two branches.** Every pod carries exactly one category tag. Boston carries two, but its second, `podcat:Former`, is a qualifier. Make the new coworker also a friend, so the pod carries both `podcat:Colleagues` and `podcat:Others`. A follow-up could show the work ending: the Colleagues tag is removed rather than `podcat:Former` being added, and the pod keeps Friends & Others.
-3. **A Contacts pod in an organization's space, and a company's people kept in its pod.** Nothing illustrates `podcat:Contacts` or the rule that a firm's people are named in that firm's pod. In Alice's space for Acme, add:
-   - a Contacts pod for someone Acme has on file whom Alice has never met;
+1. **A Colleagues pod.** Every coworker pod in the example is about Paula, who is family, so Family wins and no pod is tagged `podcat:Colleagues`. Colleagues holds only the work people whom none of Alice's organization spaces holds, and Alice keeps a space for Acme, so a coworker at Acme would belong there, tagged Employees, rather than in Colleagues. Instead, add a relationship pod in the default space for someone Alice met and had an exchange with through work at another organization, such as a peer met at a conference, tagged `podcat:Colleagues`.
+2. **One pod with category tags from two branches.** Every pod carries exactly one category tag. Boston carries two, but its second, `podcat:Former`, is a qualifier. Make the new colleague also a friend, so the pod carries both `podcat:Colleagues` and `podcat:Others`. A follow-up could show the work ending: the Colleagues tag is removed rather than `podcat:Former` being added, and the pod keeps Friends & Others.
+3. **One pod per work person in an organization's space.** Nothing illustrates `podcat:Contacts`, the bare People (org) tag, or the rule that a firm's people are named in that firm's pod. In Alice's space for Acme, add:
+   - a coworker's pod tagged `podcat:Employees`. Alice works with them but they get no Colleagues pod, because the Acme space already holds them. If they are also a friend, a pod in the default space tagged `podcat:Others` alone holds the friendship;
+   - a Contacts pod, under Sales & Marketing, for a lead Acme met at a trade show. It stays the lead's one pod after Alice meets them;
+   - a pod tagged with People (org) itself, for someone associated with Acme who fits none of its narrower concepts;
    - a supplier, customer or law-firm pod that names a contact there in its content.
-
-   Once Alice meets that contact and has an exchange with them, the relationship becomes a Colleagues pod in her default space.
-4. **More of the Organization branch.** Only `podcat:Employees` is used. The pods from suggestion 3 would add Customers, Suppliers, Partners or Law Firms.
+4. **More of the Organization branch.** Only `podcat:Employees` is used. The pods from suggestion 3 would add People (org), Sales & Marketing (Contacts), and Customers, Suppliers, Partners or Law Firms.
 
 ## Pod mechanics
 

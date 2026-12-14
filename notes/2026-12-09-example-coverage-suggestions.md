@@ -6,16 +6,16 @@ README.md describes a number of concepts that the Alice Walker example (example.
 
 1. **A Colleagues pod.** Every coworker pod in the example is about Paula, who is family, so Family wins and no pod is tagged `podcat:Colleagues`. Colleagues holds only the work people whom none of Alice's organization spaces holds, and Alice keeps a space for Acme, so a coworker at Acme would belong there, tagged Employees, rather than in Colleagues. Instead, add a relationship pod in the default space for someone Alice met and had an exchange with through work at another organization, such as a peer met at a conference, tagged `podcat:Colleagues`.
 2. **One pod with category tags from two branches.** Every pod carries exactly one category tag. Boston carries two, but its second, `podcat:Former`, is a qualifier. Make the new colleague also a friend, so the pod carries both `podcat:Colleagues` and `podcat:Others`. A follow-up could show the work ending: the Colleagues tag is removed rather than `podcat:Former` being added, and the pod keeps Friends & Others.
-3. **The rest of an organization's people.** Alice's Acme space now holds a coworker tagged Employees (Raj Patel) and a lead tagged Contacts (Lena Ortiz), neither with a Colleagues pod. Still unillustrated in that space:
+3. **The rest of an organization's people.** Alice's Acme space now holds a coworker tagged Employees (Raj Patel), a lead tagged Contacts (Lena Ortiz) and a customer's employee tagged Counterparts (Sam Rivera), none with a Colleagues pod. Still unillustrated in that space:
    - a pod tagged with People (org) itself, for someone associated with Acme who fits none of its narrower concepts;
    - a supplier, customer or law-firm pod that names a contact there in its content;
    - a coworker who is also a friend, whose friendship is a pod in the default space tagged `podcat:Others` alone.
-4. **More of the Organization branch.** Only `podcat:Employees` and `podcat:Contacts` are used. The pods from suggestion 3 would add People (org), and Customers, Suppliers, Partners or Law Firms.
+4. **More of the Organization branch.** Only `podcat:Employees`, `podcat:Contacts` and `podcat:Counterparts` are used. The pods from suggestion 3 would add People (org), and Customers, Suppliers, Partners or Law Firms.
 
 ## Pod mechanics
 
 5. **The pod chat (`pod:Chat`).** No pod carries one, and the only chat in example.md is the Assistant chat. Give one shared pod a chat, for example *Kyoto Trip 2027* or *Appointment*. That shows a tool added by a member, the Chat area, and the at-most-one cap.
-6. **More than one owner.** All 37 pods are created and owned by `:Self` alone. Have Alice promote Dave to owner of *Kyoto Trip 2027* or *Appointment*. The example could also mention that the last remaining owner can't be demoted.
+6. **More than one owner.** All 38 pods are created and owned by `:Self` alone. Have Alice promote Dave to owner of *Kyoto Trip 2027* or *Appointment*. The example could also mention that the last remaining owner can't be demoted.
 7. **A pod Alice joined but didn't create.** The opening says she has been "invited into others", yet every pod's `creator` is `:Self`. Add a pod Dave created and shared with Alice, such as a household pod. That shows joining from Alice's side: choosing a space, adopting or declining suggested tags, and a `pod:creator` that isn't `:Self`.
 8. **Links in the note.** The only link in the example is in Bob's meta note. Give one shared note:
    - a link to another pod;

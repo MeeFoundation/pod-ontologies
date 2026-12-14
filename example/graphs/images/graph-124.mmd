@@ -1,0 +1,25 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Sam_Rivera\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n8526bddfc711[":Sam_Rivera\n(Person)"]:::person
+    n766a9b93f899("Sam"):::lit
+    nad3e65a6a110("Rivera"):::lit
+    nde7bee9b41af("sam.rivera@scooters.example"):::lit
+    n8c799b07b24f("Scooters, Inc."):::lit
+    n9105275297f0("Procurement Manager"):::lit
+
+    n8526bddfc711 -->|"GivenName"| n766a9b93f899
+    n8526bddfc711 -->|"FamilyName"| nad3e65a6a110
+    n8526bddfc711 -->|"EmailAddress"| nde7bee9b41af
+    n8526bddfc711 -->|"OrganizationName"| n8c799b07b24f
+    n8526bddfc711 -->|"JobTitle"| n9105275297f0

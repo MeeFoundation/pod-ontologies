@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.31.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.31.1> ;
     dc:date "2026-12-14"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -844,7 +844,7 @@ podcat:Contacts rdf:type skos:Concept ;
     skos:prefLabel "Contacts"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:Prospects, podcat:Customers, podcat:Suppliers and podcat:Partners). This pod remains the person's one pod once you have met them and had an exchange with them: a person an organization space holds is never also tagged podcat:Colleagues. Someone associated with the organization in another capacity who fits none of the narrower People (org) concepts is tagged People (org) itself."@en .
+    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:Prospects, podcat:Customers, podcat:Suppliers and podcat:Partners), and one who works for the organization itself is tagged podcat:Employees. This pod remains the person's one pod once you have met them and had an exchange with them: a person an organization space holds is never also tagged podcat:Colleagues. Someone associated with the organization in another capacity who fits none of the narrower People (org) concepts is tagged People (org) itself."@en .
 
 podcat:ProductsServices rdf:type skos:Concept ;
     skos:prefLabel "Products & Services"@en ;

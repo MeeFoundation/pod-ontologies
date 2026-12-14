@@ -1,0 +1,93 @@
+---
+id: http://www.example.org/tpod/pods/pod-63
+title: "Scooters"
+type: pod-databook
+version: 1.0.0
+created: 2026-12-14
+description: >
+  Pod DataBook for the "Scooters" pod (category tag: podcat:Customers; user tag: "Acme"). Scooters, Inc. is one of Acme's customers, so the pod sits in Alice's pod space for Acme, where "Acme's Customers" reads true, and it is the pod a Customers search in that space finds. Since Alice keeps a pod about one of Scooters' people, Sam Rivera, she also keeps a pod space for Scooters, whose subject is :Scooters; Sam's pod sits there, tagged podcat:Employees, and this pod stays in the Acme space, where the app shows a link to the Scooters space beside it. It is a one-member pod with one member entry about :Self, plus one form tool about :Scooters itself, the customer's own o:Organization profile, which Alice added with the Organization form (oshapes:OrganizationShape).
+tpod:
+  categoryTag:
+    - "podcat:Customers"
+  space:
+    id: "http://www.example.org/tpod/spaces/space-3"
+    name: "Acme"
+    root: "podcat:Organization"
+    subject: ":Acme"
+  creator: ":Self"
+  owner: ":Self"
+  userTag:
+    - "Acme"
+  member:
+    id: "http://www.example.org/tpod/graphs/graph-125"
+    claimant: ":Self"
+    subject: ":Self"
+    shape: "pshapes:ContactInfoShape"
+  tool:
+    - id: "http://www.example.org/tpod/tools/tool-47"
+      type: "form"
+      formTopic: ":Scooters"
+      graph:
+        - id: "http://www.example.org/tpod/graphs/graph-126"
+          claimant: ":Self"
+          shape: "oshapes:OrganizationShape"
+---
+
+## Graphs
+
+<a id="graph-125"></a>
+### Graph 125
+
+#### Overview
+
+This graph is the pod's one required `member` entry, claimed by and about Alice. It carries her given name, satisfying the `ContactInfoShape` that `ctpl:CustomersTemplatePod` sets as `pod:memberShape`. The pod's own subject, Acme's customer Scooters, Inc., is carried by its tool graph (graph 126) rather than by this member stub.
+
+#### Graph
+
+```turtle
+<!-- databook:id: alice-scooters-member-graph -->
+<!-- databook:graph: http://www.example.org/tpod/graphs/graph-125#graph -->
+@prefix : <http://www.example.org/tpod#> .
+@prefix cco: <https://w3id.org/cco-domains/cco/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+
+:Self rdf:type owl:NamedIndividual ,
+               persona:Person .
+
+:Self <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
+        rdf:type cco:ent00000002 ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Alice"
+    ] .
+```
+
+<a id="graph-126"></a>
+### Graph 126
+
+#### Overview
+
+This graph captures Scooters, Inc., one of Acme's customers, as an `o:Organization` in its own right: the pod's tool graph, and what its derived subject resolves to (see integrity.md's YAML-4). Because that subject, `:Scooters`, is also the subject of Alice's pod space for Scooters, the app shows an "Open space: Scooters" link beside this pod. Alice self-enters the record, since Scooters is not a PDN-interoperable node, so she is the claimant even though the graph is about Scooters.
+
+#### Graph
+
+```turtle
+<!-- databook:id: alice-scooters-org-profile-graph -->
+<!-- databook:graph: http://www.example.org/tpod/graphs/graph-126#graph -->
+@prefix : <http://www.example.org/tpod#> .
+@prefix o: <http://mee.foundation/ontologies/organization#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Scooters rdf:type owl:NamedIndividual ,
+                   o:Organization ;
+    <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → OrganizationName
+        rdf:type <https://w3id.org/cco-domains/cco/ent00000047> ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "Scooters, Inc."
+    ] ;
+
+    o:numMembers 350 ;
+    o:hasWebsite "https://scooters.example"^^xsd:anyURI .
+```

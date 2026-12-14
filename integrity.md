@@ -408,7 +408,7 @@ DIAGRAM = {
     'vehicles':    ['Honda', 'RAV4'],
     'medical':     ['Jane Starostina', 'Marcus Bell', 'Ruth Alvarez'],
     'travel':      ['Hilton', 'Kyoto Trip 2027'],
-    'work':        ['Acme', 'Alice Walker', 'Paula Arnold', 'Raj Patel', 'Sam Rivera', 'Lena Ortiz'],
+    'work':        ['Acme', 'Alice Walker', 'Paula Arnold', 'Raj Patel', 'Lena Ortiz', 'Scooters', 'Sam Rivera'],
     'friends-others': ['Bob Johnson', 'Fred Flintstone', 'Pebbles Flintstone'],
     'sophia':      ['Jane Starostina', 'Appointment', "Sophia's Health", 'Sophia Walker'],
 }

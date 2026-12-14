@@ -1,0 +1,21 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Scooters\nshape: oshapes:OrganizationShape"]:::meta
+    end
+
+    n478e57a5d29c[":Scooters\n(Organization)"]:::org
+    n65801b688df2("Scooters, Inc."):::lit
+    n6b7d2cbb47f4("350"):::lit
+    nffd9db028912("https://scooters.example"):::lit
+
+    n478e57a5d29c -->|"OrganizationName"| n65801b688df2
+    n478e57a5d29c -->|"numMembers"| n6b7d2cbb47f4
+    n478e57a5d29c -->|"hasWebsite"| nffd9db028912

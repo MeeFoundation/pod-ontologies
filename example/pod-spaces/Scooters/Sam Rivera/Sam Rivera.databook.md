@@ -5,15 +5,15 @@ type: pod-databook
 version: 1.0.0
 created: 2026-12-14
 description: >
-  Pod DataBook for the "Sam Rivera" pod (category tag: podcat:Counterparts; user tag: "Acme"). Sam works for Scooters, Inc., one of Acme's customers, and Alice works with Sam on Acme's business. Sam does not work for Acme, so the pod is tagged podcat:Counterparts rather than podcat:Employees, and it sits in Alice's pod space for Acme. Alice has met Sam and had an exchange with them, which is why Sam has a pod of their own rather than only being named in a pod for Scooters; it is Sam's one pod, and Sam has no Colleagues pod in Alice's default space. Sam has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Sam is held by a form tool she added by hand, whose topic is :Sam_Rivera.
+  Pod DataBook for the "Sam Rivera" pod (category tag: podcat:Employees; user tag: "Acme"). Sam works for Scooters, Inc., one of Acme's customers, and Alice works with Sam on Acme's business. Having met Sam and had an exchange with them, Alice keeps a pod about Sam, so Scooters has a pod space of its own, whose subject is :Scooters, and Sam's pod sits there, tagged podcat:Employees: Sam is one of Scooters' employees, not Acme's. The Scooters pod, tagged podcat:Customers, stays in Alice's Acme space and links to this space. This is Sam's one pod, and Sam has no Colleagues pod in Alice's default space. Sam has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Sam is held by a form tool she added by hand, whose topic is :Sam_Rivera.
 tpod:
   categoryTag:
-    - "podcat:Counterparts"
+    - "podcat:Employees"
   space:
-    id: "http://www.example.org/tpod/spaces/space-3"
-    name: "Acme"
+    id: "http://www.example.org/tpod/spaces/space-5"
+    name: "Scooters"
     root: "podcat:Organization"
-    subject: ":Acme"
+    subject: ":Scooters"
   creator: ":Self"
   owner: ":Self"
   userTag:
@@ -40,7 +40,7 @@ tpod:
 
 #### Overview
 
-This graph is the pod's required `member` entry, claimed by and about Alice: her given name, which `ContactInfoShape`, the `podcat:Counterparts` template's member shape, requires, and her social network link to Sam, the record of her working relationship with someone at one of Acme's customers. Because this pod in her Acme space holds that relationship, she keeps no Colleagues pod for Sam in her default space. Sam has no instance of the app and is not a member of the pod, so this is the only member entry.
+This graph is the pod's required `member` entry, claimed by and about Alice: her given name, which `ContactInfoShape`, the `podcat:Employees` template's member shape, requires, and her social network link to Sam, the record of her working relationship with someone at one of Acme's customers. Because this pod in her Scooters space holds that relationship, she keeps no Colleagues pod for Sam in her default space. Sam has no instance of the app and is not a member of the pod, so this is the only member entry.
 
 #### Graph
 
@@ -85,7 +85,7 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 #### Overview
 
-This graph captures Alice's record of Sam Rivera, who works for Scooters, Inc., one of Acme's customers: Sam's given and family names, work email, employer and job title. Sam's employer is recorded here, in the pod's content, rather than by the pod's tag or placement. Sam is not a member of the pod: Alice added this graph in a form tool she added herself, choosing the Contact Info template (`pshapes:ContactInfoShape`), since the `podcat:Counterparts` template declares no tool. Sam is therefore the pod's derived subject. Alice is the claimant.
+This graph captures Alice's record of Sam Rivera, who works for Scooters, Inc., one of Acme's customers: Sam's given and family names, work email, employer and job title. Sam's employer is recorded here as a name, and the pod's placement in Alice's pod space for Scooters says the same: its `podcat:Employees` tag reads as Scooters' employees. Sam is not a member of the pod: Alice added this graph in a form tool she added herself, choosing the Contact Info template (`pshapes:ContactInfoShape`), since the `podcat:Employees` template declares no tool. Sam is therefore the pod's derived subject. Alice is the claimant.
 
 #### Graph
 

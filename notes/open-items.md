@@ -2,25 +2,11 @@
 
 *Elepod pod ontology — design questions raised but not yet decided. Remove an item once it is settled; the dated concept notes record the decisions.*
 
-## Apple Contacts connector
-
-Raised 2026-11-20 while reviewing [apple-contacts-connector.md](apple-contacts-connector.md). Item 1 affects `app-behavior.md`'s Apple Contacts section as well as the note.
-
-### 1. Where an exported value's vCard label comes from
-
-On export, the note and app-behavior.md both say that each vCard field value "carries the label of the graph it came from" (`work`, `home`, …). But no graph carries such a label: a graph has a `pod:shape`, a `pod:claimant` and (for a member graph) a `pod:subject`, and nothing else. The label has to come from something the model actually holds. Candidates:
-
-- a category tag of the pod the graph sits in (`podcat:Work` → `work`), keeping in mind that category tags are per-member and a pod may carry several or none;
-- the pod's own name, written as a custom `X-` label;
-- a mix: the predefined vCard type where a tag maps to one, the pod name otherwise.
-
-The same section should also say how "all of a person's graphs" are found. Those are the `pod:MemberGraph`s whose `pod:subject` is the person, plus the `pod:FormGraph`s under any tool whose `pod:formTopic` is the person, across every pod the user holds. It should also say whether graphs claimed by someone other than the user are merged in or left out.
-
 ## Connectors
 
 Raised 2026-11-20 with the connector split ([2026-11-20-connectors.md](2026-11-20-connectors.md)).
 
-### 2. How a member adds a connector by hand
+### 1. How a member adds a connector by hand
 
 A member gains a connector by Lazy Instantiation when a category tag they add declares one (`podcat:IdVerification` declares a `pod:Browser`), and the app adds a `pod:Browser` itself during the credential flows. Nothing settles how a member adds one deliberately, say to start syncing a pod with their address book. The Add Tool dialog offers tools only, and connectors are explicitly excluded from it. `app-behavior.md`'s Connectors section currently says a member adds one "from the pod's own menu", which was written without a decision. Options:
 
@@ -30,7 +16,7 @@ A member gains a connector by Lazy Instantiation when a category tag they add de
 
 Once decided, fix the wording in `app-behavior.md`.
 
-### 3. What `pod:toolData` holds
+### 2. What `pod:toolData` holds
 
 `pod.png` draws a `toolData → TBD 0..1` arrow off `SecretPod`, documented for now as a documentation-only placeholder, like `pod:metaNote`. To decide:
 

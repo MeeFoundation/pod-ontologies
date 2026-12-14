@@ -14,7 +14,7 @@ There are two levels to address:
 
 Apple Contacts' core design assumption is **one card per person**, with everything known about the person flattened into it. vCard accommodates the different parts of a person's life — work, home, and so on — by allowing optional labels on repeatable fields — a person can have two email addresses, one labeled `work` and one labeled `home`. This is vCard's mechanism for saying which part of a person's life a value belongs to.
 
-The app follows the same design assumption. When exporting a person to Apple Contacts, **all N of that person's graphs are merged into a single vCard**. Each field value carries the label from the graph it came from (e.g. a phone number from a work graph gets the `work` label). If two different work graphs both contribute a phone number, the vCard will have two `work` phone numbers — this is correct and consistent with how vCard works.
+The app follows the same design assumption. When exporting a person to Apple Contacts, **all of that person's graphs are merged into a single vCard**. A value's label does not come from the graph or the pod it sits in: Contact Info labels each value itself, with `p:contactContext` on an email, phone or address and `p:phoneFeature` on a phone. These are JSContact (RFC 9553) fields, and JSContact was designed to map onto vCard, so each label passes straight across in both directions (see Labels below). If two graphs each contribute a `work` phone number, the vCard has two `work` phone numbers, which is how vCard works.
 
 **Import (Apple Contacts → the app):** each contact record becomes the user's own claim about the person, in the Contact Info form (`pshapes:ContactInfoShape`) about them. Where it goes depends on whom the card is matched to, and a card is matched to a person the user already keeps only once the user confirms it, never by name alone, as with any [mention](../other-ontologies.md#mentions-ontology):
 
@@ -24,15 +24,33 @@ The app follows the same design assumption. When exporting a person to Apple Con
 
 Most standard vCard fields have direct counterparts in the persona ontology: names, phone numbers, email addresses, postal addresses, organization, job title, birthday, anniversary, photo and notes (Contact Info's Notes field). A few map less cleanly and need checking against `persona.ttl` before an implementation relies on them, such as social profiles and URLs. Related names are free-text names in vCard, so each becomes a relative (`p:RelativeMention`), with its kinship where the vCard `RELATED` type gives one, linked to a person only once the user confirms it.
 
-**Export (the app → Apple Contacts):** merge all graphs for the person into a single vCard. Map the part of life each value belongs to (work, personal, family, etc.) to the corresponding vCard label. Multiple values under the same label are permitted and expected.
+**Export (the app → Apple Contacts):** merge all of the person's graphs into a single vCard. A person's graphs are the `pod:MemberGraph`s whose `pod:subject` is the person, plus the `pod:FormGraph`s under any tool whose `pod:formTopic` is the person, across every pod the user holds. Graphs claimed by someone other than the user are included: what a person says about themselves in their own member entry is often the most current thing the user knows about them. Only values with a vCard counterpart are exported, those listed under Import above. A value held in several graphs appears on the card once, carrying every label the graphs give it.
 
-### vCard label constraints
+**Re-import of an exported card:** the card now holds values from other people's claims, and those are never copied into the user's own graph.
+
+- A value already held in any of the person's graphs writes nothing.
+- A new or edited value is written to the user's own claim about the person, as on any import.
+- A value the user deleted on the card is removed from the user's own claim if it was theirs. If it was another party's, their claim is not the user's to change: it stays, and returns to the card on the next export. Editing another party's value therefore leaves the card with both the old value and the new one.
+
+### Labels
+
+| Contact Info | vCard `TYPE` |
+|---|---|
+| `p:contactContext` `work` | `work` |
+| `p:contactContext` `home` | `home` |
+| `p:contactContext` `other`, or none | no `TYPE` |
+| `p:contactContext` `billing`, `delivery` (addresses) | custom label of the same name |
+| `p:phoneFeature` `mobile` | `cell` |
+| `p:phoneFeature` `voice`, `fax`, `pager` | `voice`, `fax`, `pager` |
+| `p:phoneFeature` `text`, `video`, `textphone` | `text`, `video`, `textphone` (vCard 4.0 only) |
+
+On import the table is read right to left. A custom label the table does not list, such as a user's own "Mom's house" in Apple Contacts, is imported as `other`, and its text is lost. Apple Contacts writes vCard 3.0, which has no `text`, `video` or `textphone` type, so those three features are left off an exported card. Nothing is lost by it: when the card comes back, the value is already held in a graph, and the graph keeps its feature.
+
+### vCard limits
 
 **Number of values:** the vCard spec (RFC 6350) imposes no maximum on repeatable properties — `TEL`, `EMAIL`, `ADR` etc. can appear as many times as needed. Apple Contacts also imposes no hard cap in its data model. A person with phone numbers across many graphs will export cleanly regardless of count.
 
-**Label string length:** vCard's `TYPE` parameter supports predefined types (`work`, `home`, `cell`, etc.) and custom types, stored with an `X-` prefix in vCard 3.0 (e.g. `TYPE=X-Acme-Corp`) or as free strings in vCard 4.0. The vCard spec sets no maximum length for `TYPE` values. However, Apple Contacts has an undocumented practical limit on how much of a custom label it displays in the UI — long labels (e.g. `"Boston Hub Society"`, `"California DMV"`) may be truncated visually even though the full string is preserved in the underlying vCard data. Round-trip fidelity of the data is unaffected; this is purely a display concern.
-
-This display truncation limit is not publicly documented by Apple and likely varies by OS version. It should be verified empirically once an early implementation exists.
+**Custom label length:** the vCard spec sets no maximum length for a `TYPE` value. Apple Contacts truncates long custom labels in its display, an undocumented limit that likely varies by OS version. The only custom labels the connector writes are `billing` and `delivery`, so this affects display at most and never the data.
 
 ---
 
@@ -76,6 +94,6 @@ Groups need no anchor field of their own: the hidden module tag already holds th
 | Dimension | Import | Export | Lossless? |
 |-----------|--------|--------|-----------|
 | Contact fields | Direct field mapping | Merge all graphs into one vCard | Yes, in the user's own copy of the app, with the `X-ELEPOD-PERSON-IRI` anchor |
-| Multiple graphs per person | Each card → the user's graph about the person: their member form, or a Contact Info form about them | Flatten to single vCard; multiple values per label are correct | Yes |
+| Multiple graphs per person | Each card → the user's graph about the person: their member form, or a Contact Info form about them | Flatten to single vCard, others' claims included; labels from each value's `p:contactContext` and `p:phoneFeature` | Yes; a value another party claims returns on the next export even if deleted on the card |
 | Group membership | Each group → one hidden module tag on the pod | Tags in this module's namespace with key `group` → group membership | Yes — the group name round-trips verbatim |
 | App-specific metadata | Stored in a graph | Store IRI and instance id in `X-ELEPOD-*` vCard fields | Yes, with anchor fields |

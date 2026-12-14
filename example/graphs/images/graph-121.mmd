@@ -1,0 +1,26 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n8804e66b0af7[":Alice_Lena_Network\n(SocialNetwork)"]
+    neaa2abe558a6{"PersonMention"}
+    n44c8b22126f5("Lena Ortiz"):::lit
+    n34456b46c8d7[":Lena_Ortiz\n(Person)"]:::person
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    na44e90324998("Alice"):::lit
+
+    n8804e66b0af7 -->|"namedMember"| neaa2abe558a6
+    neaa2abe558a6 -->|"nameAsWritten"| n44c8b22126f5
+    neaa2abe558a6 -->|"person"| n34456b46c8d7
+    n8804e66b0af7 -->|"hasMemberPart"| n34456b46c8d7
+    n61a8e87382f0 -->|"GivenName"| na44e90324998
+    n61a8e87382f0 -->|"hasSocialNetwork"| n8804e66b0af7

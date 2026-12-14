@@ -1,0 +1,27 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Raj_Patel\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    ne5aece77a311[":Raj_Patel\n(Person)"]:::person
+    na546ef7bad32("Raj"):::lit
+    nc224b8044820("Patel"):::lit
+    naa78109ad192("raj@acme.com"):::lit
+    nd214acb17124("Acme"):::lit
+    n2d9fb81f5b2c("Engineering"):::lit
+    nbeccf5493768("Engineering Manager"):::lit
+
+    ne5aece77a311 -->|"GivenName"| na546ef7bad32
+    ne5aece77a311 -->|"FamilyName"| nc224b8044820
+    ne5aece77a311 -->|"EmailAddress"| naa78109ad192
+    ne5aece77a311 -->|"OrganizationName"| nd214acb17124
+    ne5aece77a311 -->|"OrganizationUnit"| n2d9fb81f5b2c
+    ne5aece77a311 -->|"JobTitle"| nbeccf5493768

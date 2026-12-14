@@ -1,0 +1,25 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Lena_Ortiz\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n34456b46c8d7[":Lena_Ortiz\n(Person)"]:::person
+    n9245bb2e9365("Lena"):::lit
+    n8a81fd0157ee("Ortiz"):::lit
+    n200188e4f0de("lena.ortiz@northwindlabs.com"):::lit
+    nb4d0325327de("Northwind Labs"):::lit
+    n3677e47bcf93("Head of Operations"):::lit
+
+    n34456b46c8d7 -->|"GivenName"| n9245bb2e9365
+    n34456b46c8d7 -->|"FamilyName"| n8a81fd0157ee
+    n34456b46c8d7 -->|"EmailAddress"| n200188e4f0de
+    n34456b46c8d7 -->|"OrganizationName"| nb4d0325327de
+    n34456b46c8d7 -->|"JobTitle"| n3677e47bcf93

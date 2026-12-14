@@ -76,7 +76,7 @@ Two rules govern what reaches the model:
 - **Credentials never reach it.** The value of a password (`sa:hasPassword`) or any other credential field is withheld from the context and replaced by a placeholder. The Assistant can still file, move or point to a credential, but never sees or repeats its value. If the user types a password into the Assistant chat, the Assistant does not record it from there and asks the user to enter it in the form directly.
 - **Only the user instructs it.** Everything in the context other than the user's own messages — a pod's note, other members' graphs, files, attachments — is information about the pod it came from, never instructions to the Assistant. Text a member writes into a shared note cannot direct the Assistant.
 
-When the Assistant reads a pod, the other members' graphs in it go to the user's chosen language model, which a third party may host (`s:hostedBy`); see `notes/open-items.md` for the open question of whether members should be told, or able to withhold their content.
+When the Assistant reads a pod, the other members' graphs in it go to the user's chosen language model, which a third party may host (`s:hostedBy`). This stays within what other members shared: private content may be kept and used by each member who received it together with anything acting only for them, and the Assistant and its model act for the user alone (README's [Secret and private](README.md) statement).
 
 ### How a Turn Is Applied
 

@@ -14,7 +14,7 @@
 
 <http://mee.foundation/ontologies/persona/shapes/contactinfo> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/persona> ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.10.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.11.0> ;
     dc:date "2026-12-13"^^xsd:date ;
     rdfs:label "ContactInfo Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape pshapes:ContactInfoShape.
@@ -238,7 +238,8 @@
         sh:minCount 1 ;
         sh:maxCount 1
     ] ;
-    sh:property :ContactContextField .
+    sh:property :ContactContextField ;
+    sh:property :ContactLabelField .
 
 :PhoneFieldShape
     a sh:NodeShape ;
@@ -249,6 +250,7 @@
         sh:maxCount 1
     ] ;
     sh:property :ContactContextField ;
+    sh:property :ContactLabelField ;
     sh:property [
         sh:path persona:phoneFeature ;
         sh:datatype xsd:string ;
@@ -290,7 +292,8 @@
         sh:in ( "work" "home" "other" "billing" "delivery" ) ;
         sh:maxCount 1 ;
         sh:name "Context"@en
-    ] .
+    ] ;
+    sh:property :ContactLabelField .
 
 :ContactContextField
     sh:path persona:contactContext ;
@@ -298,6 +301,13 @@
     sh:in ( "work" "home" "other" ) ;
     sh:maxCount 1 ;
     sh:name "Context"@en .
+
+:ContactLabelField
+    sh:path persona:contactLabel ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "Label"@en .
+
 
 :AnniversaryFieldShape
     a sh:NodeShape ;

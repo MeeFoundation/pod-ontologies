@@ -18,12 +18,12 @@
 @base <http://mee.foundation/ontologies/persona> .
 
 <http://mee.foundation/ontologies/persona> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/4.38.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/4.39.0> ;
     owl:imports <https://w3id.org/cco-domains/domains/PersonOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/AddressOntology> ;
     owl:imports <https://w3id.org/cco-domains/domains/StagingOntology> ;
     dc:date "2026-12-13"^^xsd:date ;
-    owl:versionInfo "Version 4.38.0 - CCO Designative Name profiled for the names of medications, places and itineraries, which rdfs:label no longer holds"@en ;
+    owl:versionInfo "Version 4.39.0 - added p:contactLabel, the JSContact label on an email, phone or address"@en ;
     rdfs:label "Persona Ontology"@en ;
     rdfs:comment """Persona Ontology for the Elepod App.
 
@@ -433,13 +433,19 @@ p:ContactInfo rdf:type owl:Class ;
 
 #  1. Contact Channel Annotation Properties
 #     Used on designated-by blank nodes to record JSContact context
-#     labels (work/home/other) and phone feature flags.
+#     labels (work/home/other), custom labels and phone feature flags.
 
 p:contactContext rdf:type owl:AnnotationProperty ;
     rdfs:label "contact context"@en ;
     rdfs:comment """JSContact 'contexts' key on an email, phone, or address entry.
                     Controlled vocabulary: 'work', 'home', 'other', 'billing' (address),
                     'delivery' (address)."""@en ;
+    rdfs:range xsd:string .
+
+p:contactLabel rdf:type owl:AnnotationProperty ;
+    rdfs:label "contact label"@en ;
+    rdfs:comment """JSContact 'label' key on an email, phone, or address entry: a free-text
+                    custom label for the value, beside or instead of its contact context."""@en ;
     rdfs:range xsd:string .
 
 p:phoneFeature rdf:type owl:AnnotationProperty ;

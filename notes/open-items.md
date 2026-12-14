@@ -53,23 +53,24 @@ The example DataBooks carry no note or chat triples. To decide whether, once ite
 
 Raised 2026-11-28 in a design review of [assistant.md](../assistant.md).
 
-### 1. Other members' content and the user's language model
-
-Every pod the Assistant reads sends its members' graphs and its shared note to the user's chosen language model (assistant.md's [Each Turn's Context](../assistant.md#each-turns-context)), which a third party may host. A member who shared content within a pod did not thereby agree to that party seeing it. Candidates: a notice to every member that a member's agent may read the pod; a per-pod setting, set by an owner, that keeps agents out or limits them to the user's own content; a per-member choice to withhold one's own graphs from other members' agents. Undecided.
-
-### 2. Which values besides credentials are withheld from the model
+### 1. Which values besides credentials are withheld from the model
 
 Passwords and other credentials never reach the model. Undecided: whether government identity numbers (a Social Security number, a passport number) should be withheld the same way, at the cost of the Assistant being unable to answer a query for one.
 
-### 3. A person's likes and dislikes
+### 2. A person's likes and dislikes
 
 **Deferred to a later release** (2026-12-13). Not to be worked on, or suggested, before then.
 
 Raised 2026-12-10 in the started-working-with-bugs-2 session, where "Paula likes Bugs" fit no field and went to Paula's Contact Info › Notes. No published property fits a one-way "person A likes person B": the Relationship vocabulary (`rel:`) has only `rel:enemyOf`, `rel:antagonistOf`, `rel:ambivalentOf` and `rel:wouldLikeToKnow`; schema.org has `knows` and `follows` but no likes, its `LikeAction` being an act rather than a relation; Activity Streams' `as:Like` and `as:Dislike` are activities; FOAF's `foaf:topic_interest` is interest in a topic; CCO has nothing, and the emotion classes in other OBO ontologies (NCIT and SIO "affection", NBO "liking") carry no relation to what the feeling is directed at. MFOEM was not checked. The likely answer is a property minted in a `persona-ext/` file (rule 3 of Where a New Term Goes), and, unlike Knows, the Assistant would never record its reverse. To decide: whether its range is a person or anything (the Bob Johnson pod's favorite drink suggests anything), whether `dislikes` comes with it, and whether Contact Info's free-text Notes field should count as a field the fact fits, which leaves a person pod's shared note almost unreachable under the recording rule.
 
-### 4. A fact that bears on another pod's content
+### 3. A fact that bears on another pod's content
 
 Raised 2026-12-10 in the ginger-sneezing-a-lot session. Alice said her vet had found Ginger allergic to chicken, and the Assistant recorded it in his medical history. But the Care & Feeding pod in Ginger's space, which Paula shares and feeds him from, names Purina Pro Plan and wet food, which may well contain chicken. The Assistant read that pod earlier in the session and said nothing. Every fact still has one home; the question is whether the Assistant should point out other content the fact may make wrong. To decide: whether it should flag such a conflict, and if so whether only in pods it has already read or after searching for them; whether to flag it in the reply that proposes the plan or only after it has run, given that the getting-to-know rule keeps anything else out of a reply that proposes a plan; and whether the flag is only a remark, or a plan step that edits the other pod, which reading one pod to change another would require.
+
+### 4. Copying another party's content to a wider audience
+
+Private content may go only to people who received it (README's Secret and private statement). Copying another party's claim into a pod only the user holds, or into one whose members all received it, keeps to that. Copying it into a pod with someone who did not receive it (a phone number a member gave in one pod, copied into a pod shared with a third person) passes it further. A plan's card already says who will see what it writes (assistant.md's Each Turn's Context). Undecided: whether the app blocks such a copy, warns about it, or leaves it to the user, whether the Assistant ever proposes one, and whether a copied value keeps its original claimant.
+
 
 ## Mentions
 

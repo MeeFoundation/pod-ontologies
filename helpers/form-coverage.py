@@ -110,6 +110,9 @@ EXEMPT_NAMESPACES = {
 }
 EXEMPT = {
     RDF.type, RDFS.label,
+    # Origin of a copied value: written by the app when the user copies a
+    # value from another party's claim (README's Graphs, Copied values).
+    rdflib.URIRef("http://www.w3.org/ns/prov#wasDerivedFrom"),
     # Topic links: written with a form whose topic is the user's own thing,
     # tying that topic to :Self.
     P.hasVehicle, P.hasPet, P.hasIdentityDocument, P.hasBankAccount,

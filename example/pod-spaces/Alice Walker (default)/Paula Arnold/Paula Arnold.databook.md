@@ -2,10 +2,10 @@
 id: http://www.example.org/tpod/pods/pod-19
 title: "Paula Arnold"
 type: pod-databook
-version: 1.9.0
+version: 1.10.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Paula Arnold" pod (category tag: podcat:ImmediateFamily; user tag: "Acme"). Paula is Alice's mother and also her Acme colleague. The pod sits in Alice's default pod space, so its tags must fall under podcat:Person, and the Acme connection is carried by the user tag and by graph 06 rather than by a podcat:Employees tag. Alice also keeps a separate pod space for Paula, which holds pods about Paula's own life. Alice has not shared the pod with Paula, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Paula is held by a form tool she added by hand, whose topic is :Paula_Arnold.
+  Pod DataBook for the "Paula Arnold" pod (category tag: podcat:ImmediateFamily; user tag: "Acme"). Paula is Alice's mother and also her Acme colleague. The pod sits in Alice's default pod space, so its tags must fall under podcat:Person, and the Acme connection is carried by the user tag and by graph 06 rather than by a podcat:Employees tag. Alice also keeps a separate pod space for Paula, which holds pods about Paula's own life. Alice has not shared the pod with Paula, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Paula is held by a form tool she added by hand, whose topic is :Paula_Arnold. Paula's phone number in that record was copied from her own claim in the Ginger Medical pod, and records where it came from.
 tpod:
   categoryTag:
     - "podcat:ImmediateFamily"
@@ -37,6 +37,8 @@ tpod:
 
 This graph captures Alice's record of Paula Arnold, her Acme colleague and her mother. Alice has not shared the pod with Paula, so Paula is not one of its members: Alice added this graph in a form tool she added herself, choosing the Contact Info template (`pshapes:ContactInfoShape`), since neither of this pod's category tags has a template that declares a tool. Paula is therefore the pod's derived subject rather than a member. The graph satisfies `ContactInfoShape`'s required GivenName alongside her existing `rdfs:label`, and its OrganizationName "Acme" is what a search for the people Alice works with at Acme finds. Alice is the claimant.
 
+Paula's phone number is a copied value. Paula gave it in her own member entry in the *Medical* pod about Ginger (graph 57), which Alice and Paula share, and Alice copied it into this record. The copy is Alice's claim here, like everything else in the graph, and its node carries `prov:wasDerivedFrom` naming graph 57, where Paula claimed it (README's Graphs section). The app copied it without a warning: this pod's only member is Alice, who received the number in the *Medical* pod, so no one new sees it (app-behavior.md's Copying Content Between Pods).
+
 #### Graph
 
 ```turtle
@@ -49,6 +51,7 @@ This graph captures Alice's record of Paula Arnold, her Acme colleague and her m
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 
 :Self rdf:type owl:NamedIndividual ,
                persona:Person .
@@ -64,6 +67,11 @@ This graph captures Alice's record of Paula Arnold, her Acme colleague and her m
     [  # designated by → OrganizationName (ContactInfoShape)
         rdf:type cco:ent00000047 ;
         <https://w3id.org/cco-domains/cco/ont00001765> "Acme"
+    ] ,
+    [  # designated by → Phone, copied from Paula's own claim in the Medical pod about Ginger
+        rdf:type cco:ent00000023 ;
+        <https://w3id.org/cco-domains/cco/ont00001765> "+19165550172" ;
+        prov:wasDerivedFrom <http://www.example.org/tpod/graphs/graph-57>  # where Paula claimed it
     ] ;
 
     persona:hasRelative [  # relative, confirmed → :Self

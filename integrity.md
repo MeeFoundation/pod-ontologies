@@ -1232,7 +1232,7 @@ If a violation is found: for **9a**–**9c**, fix the `tpod.space` mapping of th
 
 A shape's fields are found by walking `sh:property`, `sh:node`, `sh:qualifiedValueShape`, `sh:and`/`sh:or`/`sh:xone`, and, for an `sh:class` value, the shapes whose `sh:targetClass` is that class (a time span's start and end dates, say), but never into a shape targeting a whole party (`p:Person`, CCO's Person, `o:Organization`): `shacl/persona-shacl.ttl`'s general Person shape validates every graph but is not a form. These are not fields, and the check passes over them:
 
-- **Values written for the user, never typed:** `rdf:type`; `rdfs:label`, which holds no content and is never a field (TTL-12); every `sources:` term, the file metadata the app writes when a file is kept, and *represents* (`cco:ont00001938`), linking a file to the paper or card it pictures; every `s:` term, written by a joining service or by the app when the user sets up their Assistant; the CCO kinship links the app writes from a confirmed relative mention (the 21 `persona.ttl` profiles, from *has mother* to *is wife of*); the topic links a form writes when its topic is the user's own (`p:hasVehicle`, `p:hasPet`, `p:hasIdentityDocument`, `p:hasBankAccount`, `p:hasMarriage`, CCO's *holds user account* and *has payment card*); and `v:modelMake`, reference data.
+- **Values written for the user, never typed:** `rdf:type`; `rdfs:label`, which holds no content and is never a field (TTL-12); every `sources:` term, the file metadata the app writes when a file is kept, and *represents* (`cco:ont00001938`), linking a file to the paper or card it pictures; every `s:` term, written by a joining service or by the app when the user sets up their Assistant; `prov:wasDerivedFrom`, the origin the app records on a value copied from another party's claim; the CCO kinship links the app writes from a confirmed relative mention (the 21 `persona.ttl` profiles, from *has mother* to *is wife of*); the topic links a form writes when its topic is the user's own (`p:hasVehicle`, `p:hasPet`, `p:hasIdentityDocument`, `p:hasBankAccount`, `p:hasMarriage`, CCO's *holds user account* and *has payment card*); and `v:modelMake`, reference data.
 - **Value slots:** *has text value*, *has decimal value* and *uses measurement unit* hold the value of the field whose node carries them.
 - **The form's own anchor:** the link from the form's topic to the node its shape targets (`:Self` *designated by* the number an SSN form holds).
 - **A linked person's card:** a person a field links to (a care summary's patient) is shown as that person's card, with the Contact Info fields, so a copy of their name or a note about them is a field of the card.
@@ -1884,6 +1884,57 @@ print(f'YAML-12: {pods} pods checked.', 'OK' if problems == 0 else f'{problems} 
 ```
 
 If an issue is found, assert a source item naming the file in the graph that claims it, or remove the file or the stale source item; a file two graphs both want is two files, one apiece.
+
+**YAML-13 — a copied value names the graph its origin claim sits in**: A value copied from another party's claim carries `prov:wasDerivedFrom`, naming the graph in which that party claimed it (README's [Graphs](README.md#graphs)). For every `prov:wasDerivedFrom` in the Turtle of a pod-databook under `example/pod-spaces/` (excluding `under-development/`): (a) the graph holding it is linked by its DataBook's `tpod` block; (b) the value names a graph some pod links, and not the holding graph itself; and (c) that graph's claimant differs from the holding graph's, since a copy of one's own claim records nothing. For each copy the check also prints who in the holding pod was outside the origin pod's members, which is who the app's warning would have named (app-behavior.md's [Copying Content Between Pods](app-behavior.md#copying-content-between-pods)), for review by eye: that no one did means the copy was made without a warning. It reads each DataBook's frontmatter and Turtle as written, since a claimant and a pod's members are written in the frontmatter. Run:
+
+```python
+import glob, os, re, yaml
+
+def as_list(v):
+    return [] if v is None else (v if isinstance(v, list) else [v])
+
+MARK = re.compile(r'<!-- databook:graph: (\S+)#graph -->')
+DERIVED = re.compile(r'prov:wasDerivedFrom\s+<([^>]+)>')
+graphs = {}   # graph id -> (claimant, pod file)
+members = {}  # pod file -> set of member subjects
+copies = []   # (holding graph id, origin graph id, pod file)
+for f in sorted(glob.glob('example/pod-spaces/*/*/*.databook.md')):
+    if 'under-development' in f.split(os.sep):
+        continue
+    _, fm_text, body = open(f, encoding='utf-8').read().split('---', 2)
+    tpod = (yaml.safe_load(fm_text) or {}).get('tpod') or {}
+    mem = [e for e in as_list(tpod.get('member')) if isinstance(e, dict)]
+    members[f] = {e.get('subject') for e in mem}
+    entries = list(mem)
+    for t in as_list(tpod.get('tool')):
+        if isinstance(t, dict):
+            entries += [g for g in as_list(t.get('graph')) if isinstance(g, dict)]
+    for e in entries:
+        graphs[e.get('id')] = (e.get('claimant'), f)
+    parts = MARK.split(body)
+    for gid, text in zip(parts[1::2], parts[2::2]):
+        text = text.split('`' * 3, 1)[0]
+        for origin in DERIVED.findall(text):
+            copies.append((gid, origin, f))
+
+problems = 0
+for gid, origin, f in copies:
+    name, oname = gid.rsplit('/', 1)[-1], origin.rsplit('/', 1)[-1]
+    if gid not in graphs:
+        problems += 1; print(f'UNLINKED {name} in {f}: holds a copy but no tpod entry links it'); continue
+    if origin not in graphs:
+        problems += 1; print(f'NO ORIGIN {name} → {oname}: names no graph of any pod'); continue
+    holder, origin_claimant = graphs[gid][0], graphs[origin][0]
+    if origin == gid:
+        problems += 1; print(f'SELF {name}: names its own graph as the origin')
+    elif origin_claimant == holder:
+        problems += 1; print(f'OWN CLAIM {name} → {oname}: both claimed by {holder}; a copy of one\'s own claim records nothing')
+    new = sorted(m for m in members[f] - members[graphs[origin][1]] if m)
+    print(f'copy  {name} ({holder}) ← {oname} ({origin_claimant}); new to it: {", ".join(new) if new else "no one (no warning)"}')
+print(f'YAML-13: {len(copies)} copied value(s) checked.', 'OK' if problems == 0 else f'{problems} issue(s) found')
+```
+
+If an issue is found, point `prov:wasDerivedFrom` at the graph where the other party claimed the value, or remove it where the value was the holding graph's own claimant's to begin with.
 
 ## FS — filesystem and documentation checks
 

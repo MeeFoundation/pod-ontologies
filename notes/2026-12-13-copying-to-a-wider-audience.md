@@ -13,6 +13,10 @@ Private content may go only to people who received it. Copying another party's c
 - **The app warns, then allows.** The original audience is the members of the pod holding the origin graph. A copy into a pod whose members all fall within it is written without remark. Otherwise the app names who shared the value and who will see it for the first time, and writes it once the member confirms. If the origin graph is gone, every other member of the destination counts as new. Blocking was rejected: the member could retype the value, which would skip the warning and drop the origin record.
 - **The Assistant proposes such a copy only when asked.** Its plan step carries the same warning, and it never makes the copy as its own recommendation.
 
+## The example
+
+Alice copied her mother Paula's phone number from Paula's own member entry in the *Medical* pod about Ginger (graph 57) into her record of Paula in the *Paula Arnold* pod (graph 06). The copy carries `prov:wasDerivedFrom` naming graph 57. No warning was due, since that pod's only member, Alice, received the number in *Medical*. integrity.md's YAML-13 checks every copied value, and TTL-10 passes over `prov:wasDerivedFrom` as a value the app writes, not a field.
+
 ## Files changed
 
 - `project_files/prov-upper.ttl` (1.3.0): `prov:wasDerivedFrom`
@@ -20,3 +24,4 @@ Private content may go only to people who received it. Copying another party's c
 - `app-behavior.md`: a new Copying Content Between Pods section
 - `assistant.md`: the plan step's warning, and proposing only when asked
 - `notes/open-items.md`: Assistant #4 removed
+- the example: graph 06 and its diagram, `example.md`, `CLAUDE.md`'s Example Files table, `integrity.md` (YAML-13, TTL-10's exemptions), `helpers/form-coverage.py`

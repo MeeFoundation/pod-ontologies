@@ -71,7 +71,7 @@ Every graph below is an embedded section (a `tpod.member`/`tpod.tool[].graph` en
 
 | Graph — File | Purpose |
 |------|---------|
-| Graph 06 — `example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md` | Paula Arnold as Alice's Acme colleague and her mother — claimed by Alice; the pod's manually-added tool graph, since Alice has not shared the pod with Paula (Paula is the pod's subject, not its member). Alice keeps a separate pod space for Paula |
+| Graph 06 — `example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md` | Paula Arnold as Alice's Acme colleague and her mother — claimed by Alice; the pod's manually-added tool graph, since Alice has not shared the pod with Paula (Paula is the pod's subject, not its member). Her phone number is the example's one copied value: copied from Paula's own claim in graph 57, its node carrying `prov:wasDerivedFrom` naming graph 57, and copied without a warning since this pod's only member, Alice, received it there. Alice keeps a separate pod space for Paula |
 | Graph 07 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Sophia Walker as Alice's daughter — claimed by Alice; the pod's manually-added tool graph |
 | Graph 05 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Dave's own self-claimed family persona — the pod's second `member` entry |
 | Graph 08 — `example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md` | Alice Walker as seen by Bob Johnson — claimed by Bob |

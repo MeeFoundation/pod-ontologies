@@ -405,7 +405,7 @@ A member may copy a value, a field or a whole entry from one pod into another, b
 
 Private content goes only to people who received it (README's opening Secret and private statement), so before writing such a copy the app compares audiences. The value's **original audience** is the members of the pod holding the graph it was derived from. If every member of the destination pod is among them, as in a pod only the member holds, the copy is written without remark. If the destination has a member outside the original audience, the app warns first, naming who shared it and who will see it for the first time ("Bob shared this in ⟨pod⟩. Carol will see it."), and writes the copy only once the member confirms. If the original graph is no longer held, the app cannot know its audience and treats every other member of the destination as new to it.
 
-The app warns rather than blocks. A member who knows a value can always type it in again, and a block would only push them to do so, skipping the warning and leaving no record of where the value came from. A value the member claimed themselves carries no record and gets no warning: it is theirs to share.
+The app warns rather than blocks. A member who knows a value can always type it in again, and a block would only push them to do so, skipping the warning and leaving no record of where the value came from. A value the member claimed themselves carries no record and gets no warning: it is theirs to share. For a worked case, see example.md's [Working for Acme](example.md#working-for-acme).
 
 ### Editing a Claim Made in Several Pods
 

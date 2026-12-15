@@ -195,7 +195,7 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
               f'green={green:26s} grey={grey:10s} {{{num.group(1) if num else "?"}}}')
 ```
 
-The 14 diagrams are: `example/images/friends-others.png`, `example/images/sophia.png`, `example/images/work.png`, `example/images/scooterzone.png`, `example/images/companies.png`, `example/images/finances.png`, `example/images/gov-state.png`, `example/images/gov-federal.png`, `example/images/home.png`, `example/images/vehicles.png`, `example/images/medical.png`, `example/images/groups.png`, `example/images/pets.png`, `example/images/travel.png`. There is no `health.png`: Sophia's health pods (Sophia's Health, Jane Starostina, Appointment) are drawn in `sophia.png`, under the view `#Sophia`. Six diagrams are all-spaces views: `sophia.png` (`#Sophia`), `work.png` (`#Acme`) and `pets.png` (`#Ginger`), each gathering a user tag whose pods sit in more than one space; `scooterzone.png` (`#ScooterZone`), a user-tag view left at all spaces whose two pods both sit in Alice's ScooterZone space; and two chosen because each shows what a category tag alone cannot: `vehicles.png` (`#Vehicles`) draws Alice's *RAV4* in her default space and *Honda*, her mother's car, in her space for Paula — two pods with the same tag, `podcat:Vehicles`, and the same Vehicle form, told apart only by the space panels they are drawn in; and `medical.png` (`#PrimaryCarePhysicians`) draws the three pods tagged Primary Care Physicians, *Marcus Bell* (Alice's own doctor, default space), *Ruth Alvarez* (Paula's, her space for Paula) and *Jane Starostina* (Sophia's, her space for Sophia). A pod may therefore be drawn in more than one diagram. Which pods each diagram draws is recorded in PNG-10's `DIAGRAM` table. A few boxes are worth noting for what they show:
+The 14 diagrams are: `example/images/friends-others.png`, `example/images/sophia.png`, `example/images/work.png`, `example/images/scooterzone.png`, `example/images/companies.png`, `example/images/money.png`, `example/images/gov-state.png`, `example/images/gov-federal.png`, `example/images/home.png`, `example/images/vehicles.png`, `example/images/medical.png`, `example/images/groups.png`, `example/images/pets.png`, `example/images/travel.png`. There is no `health.png`: Sophia's health pods (Sophia's Health, Jane Starostina, Appointment) are drawn in `sophia.png`, under the view `#Sophia`. Six diagrams are all-spaces views: `sophia.png` (`#Sophia`), `work.png` (`#Acme`) and `pets.png` (`#Ginger`), each gathering a user tag whose pods sit in more than one space; `scooterzone.png` (`#ScooterZone`), a user-tag view left at all spaces whose two pods both sit in Alice's ScooterZone space; and two chosen because each shows what a category tag alone cannot: `vehicles.png` (`#Vehicles`) draws Alice's *RAV4* in her default space and *Honda*, her mother's car, in her space for Paula — two pods with the same tag, `podcat:Vehicles`, and the same Vehicle form, told apart only by the space panels they are drawn in; and `medical.png` (`#PrimaryCarePhysicians`) draws the three pods tagged Primary Care Physicians, *Marcus Bell* (Alice's own doctor, default space), *Ruth Alvarez* (Paula's, her space for Paula) and *Jane Starostina* (Sophia's, her space for Sophia). A pod may therefore be drawn in more than one diagram. Which pods each diagram draws is recorded in PNG-10's `DIAGRAM` table. A few boxes are worth noting for what they show:
 
 - `companies.png`'s "Arca" (pod-50, `{50}`, graphs `[95]`/`[96]`/`[97]`) is Alice's pod backup provider and the first worked example of a `service:ArcaBackup` pod member. Its two circles are Alice (`[95]`) and the backup service itself (`[96]`, green/Other, claimed by `:Arca_Backup`, an agent service carrying `s:actsFor :Self` alongside its `s:providedBy :Arca`).
 - `pets.png`'s "Medical" box (pod-40, graphs `[32]`/`[33]`/`[57]`) holds Ginger's medication content, and its "Untitled-1" box (pod-42, a pod Alice never named, graphs `[58]`/`[59]`/`[60]`) holds his day-to-day care instructions (`podcat:PetCareAndFeeding`).
@@ -400,7 +400,7 @@ def filled_shapes(path):
 DIAGRAM = {
     'groups':      ['Boston Hub Society', 'Chestnut Hill Village Association'],
     'companies':   ['ATT', 'Arca', 'Facenook', 'Google', 'PRIVO'],
-    'finances':    ['Citibank'],
+    'money':       ['Citibank'],
     'gov-federal': ['Passport', 'SSN'],
     'gov-state':   ['Birth Certificate', 'Drivers License', 'Marriage License'],
     'home':        ['Boston', 'Paradise'],
@@ -515,7 +515,7 @@ MIN_AREA = 200              # far above antialiasing, far below a real swatch (~
 LEGEND_X = 1420             # the legend column; a grey space panel left of it is not the swatch
 
 KEYED = ['example/images/' + n + '.png' for n in
-         ('friends-others', 'sophia', 'work', 'companies', 'finances', 'gov-state', 'gov-federal',
+         ('friends-others', 'sophia', 'work', 'companies', 'money', 'gov-state', 'gov-federal',
           'home', 'vehicles', 'groups', 'pets', 'travel')] + \
         ['images/representative-pods.png', 'images/folder-mapping.png']
 

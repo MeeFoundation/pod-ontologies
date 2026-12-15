@@ -1,0 +1,26 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n26ca70b0534e[":Alice_Fleet_Rollout_Network\n(SocialNetwork)"]
+    n3828288fee5a{"PersonMention"}
+    n48000fc7f724("Sam Rivera"):::lit
+    n8526bddfc711[":Sam_Rivera\n(Person)"]:::person
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    n32ae90703d0d("Alice"):::lit
+
+    n26ca70b0534e -->|"namedMember"| n3828288fee5a
+    n3828288fee5a -->|"nameAsWritten"| n48000fc7f724
+    n3828288fee5a -->|"person"| n8526bddfc711
+    n26ca70b0534e -->|"hasMemberPart"| n8526bddfc711
+    n61a8e87382f0 -->|"GivenName"| n32ae90703d0d
+    n61a8e87382f0 -->|"hasSocialNetwork"| n26ca70b0534e

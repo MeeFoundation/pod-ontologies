@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.35.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.36.0> ;
     dc:date "2026-12-14"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -38,7 +38,7 @@ podcat:Organization rdf:type skos:Concept ;
     skos:prefLabel "Organization"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:topConceptOf podcat:PodCategoryScheme ;
-    rdfs:comment "Root of the categories that organize the information about one organization's life, in a pod space rooted at podcat:Organization — one space per organization the user keeps, such as an employer. That life includes the user's own role within it: the user appears in the organization's space as one of its people, tagged Employees (or Direct Reports or Managers) like anyone else who works there, and a pod tagged with the bare top concept holds the organization's own profile. A pod about the organization itself, in the user's own space, is tagged from the Person branch instead — Work, Groups or Companies."@en .
+    rdfs:comment "Root of the categories that organize the information about one organization's life, in a pod space rooted at podcat:Organization — one space per organization the user keeps, such as an employer or a firm the employer works with (see Placing Pods in Spaces in README.md). That life includes the user's own role within it: the user appears in the organization's space as one of its people, tagged Employees (or Direct Reports or Managers) like anyone else who works there, and a pod tagged with the bare top concept holds the organization's own profile. A pod about the organization itself, in the user's own space, is tagged from the Person branch instead — Work, Groups or Companies."@en .
 
 podcat:Pet rdf:type skos:Concept ;
     skos:prefLabel "Pet"@en ;
@@ -826,7 +826,7 @@ podcat:Customers rdf:type skos:Concept ;
     skos:prefLabel "Customers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Customer organizations. Can be renamed, e.g. to \"Clients\". A customer the organization has lost carries the podcat:Former tag. See podcat:Prospects for those not yet customers. The people you work with at a customer are named in its pod; once you keep a pod about one of them, the customer gets a pod space of its own, where that person's pod is tagged with what they are to it, usually podcat:Employees, and this pod stays here."@en .
+    rdfs:comment "Customer organizations. Can be renamed, e.g. to \"Clients\". A customer the organization has lost carries the podcat:Former tag. See podcat:Prospects for those not yet customers. This pod is the customer's one pod in the organization's space, holding what the customer is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the customer once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
 
 podcat:SalesMarketing rdf:type skos:Concept ;
     skos:prefLabel "Sales & Marketing"@en ;
@@ -844,7 +844,7 @@ podcat:Contacts rdf:type skos:Concept ;
     skos:prefLabel "Contacts"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:Prospects, podcat:Customers, podcat:Suppliers and podcat:Partners), and one who works for the organization itself is tagged podcat:Employees. Someone at such a firm whom you have met and had an exchange with has a pod of their own in a pod space for that firm, tagged with what they are to it, usually podcat:Employees. This pod remains the person's one pod once you have met them and had an exchange with them: a person an organization space holds is never also tagged podcat:Colleagues. Someone associated with the organization in another capacity who fits none of the narrower People concepts is tagged People itself."@en .
+    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:Prospects, podcat:Customers, podcat:Suppliers and podcat:Partners), and one who works for the organization itself is tagged podcat:Employees. Someone at such a firm whom you have met and had an exchange with has a pod of their own in that firm's pod space, tagged with what they are to it, usually podcat:Employees. This pod remains the person's one pod once you have met them and had an exchange with them: a person an organization space holds is never also tagged podcat:Colleagues. Someone associated with the organization in another capacity who fits none of the narrower People concepts is tagged People itself."@en .
 
 podcat:ProductsServices rdf:type skos:Concept ;
     skos:prefLabel "Products & Services"@en ;
@@ -868,7 +868,7 @@ podcat:Partners rdf:type skos:Concept ;
     skos:prefLabel "Partners"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms the organization works with as peers rather than buys from — resellers and channel partners, technology and integration partners, co-marketing partners, and joint ventures. See podcat:Suppliers for firms that sell to the organization. The people you work with at a partner are named in its pod; once you keep a pod about one of them, the partner gets a pod space of its own, where that person's pod is tagged with what they are to it, usually podcat:Employees, and this pod stays here."@en .
+    rdfs:comment "Firms the organization works with as peers rather than buys from — resellers and channel partners, technology and integration partners, co-marketing partners, and joint ventures. See podcat:Suppliers for firms that sell to the organization. This pod is the partner's one pod in the organization's space, holding what the partner is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the partner once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
 
 podcat:People rdf:type skos:Concept ;
     skos:prefLabel "People"@en ;
@@ -928,7 +928,7 @@ podcat:Projects\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Projects (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's time-bound efforts, one pod per project — work with a defined goal or deliverable, a team, and a planned end date, in any function: R&D, manufacturing, sales, marketing, operations, HR. See podcat:Programs for continuing initiatives with no planned end, and podcat:Research and podcat:Development for work toward a specific product or service."@en .
+    rdfs:comment "The organization's time-bound efforts, one pod per project — work with a defined goal or deliverable, a team, and a planned end date, in any function: R&D, manufacturing, sales, marketing, operations, HR. See podcat:Programs for continuing initiatives with no planned end, and podcat:Research and podcat:Development for work toward a specific product or service. In a pod space for a firm the organization works with, the organization's projects for or with that firm are tagged here, since they are part of the firm's account (see podcat:Customers)."@en .
 
 podcat:Programs rdf:type skos:Concept ;
     skos:prefLabel "Programs"@en ;
@@ -958,7 +958,7 @@ podcat:Suppliers rdf:type skos:Concept ;
     skos:prefLabel "Suppliers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Companies that supply goods or services to this organization, including its landlords and utilities. Law firms and lawyers are tagged podcat:LawFirms, under Legal (org), instead. See podcat:Partners for firms it works with as peers, and Finances (org) for its banks, investors, insurers, and financial advisors. The people you work with at a supplier are named in its pod; once you keep a pod about one of them, the supplier gets a pod space of its own, where that person's pod is tagged with what they are to it, usually podcat:Employees, and this pod stays here."@en .
+    rdfs:comment "Companies that supply goods or services to this organization, including its landlords and utilities. Law firms and lawyers are tagged podcat:LawFirms, under Legal (org), instead. See podcat:Partners for firms it works with as peers, and Finances (org) for its banks, investors, insurers, and financial advisors. This pod is the supplier's one pod in the organization's space, holding what the supplier is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the supplier once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
 
 podcat:Legal\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Legal (org)"@en ;
@@ -970,7 +970,7 @@ podcat:LawFirms rdf:type skos:Concept ;
     skos:prefLabel "Law Firms"@en ;
     skos:broader podcat:Legal\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The law firms and individual lawyers the organization engages as outside counsel, one pod per firm or lawyer — engagement letters, contacts, billing rates, and invoices. A firm or lawyer the organization no longer uses carries the podcat:Former tag. The contracts, patents, and disputes they work on each have a pod of their own under Legal (org). Law firms and lawyers are tagged here rather than under podcat:Suppliers. The people you work with at a firm are named in its pod; once you keep a pod about one of them, the firm gets a pod space of its own, where that person's pod is tagged with what they are to it, usually podcat:Employees, and this pod stays here."@en .
+    rdfs:comment "The law firms and individual lawyers the organization engages as outside counsel, one pod per firm or lawyer — engagement letters, contacts, billing rates, and invoices. A firm or lawyer the organization no longer uses carries the podcat:Former tag. The contracts, patents, and disputes they work on each have a pod of their own under Legal (org). Law firms and lawyers are tagged here rather than under podcat:Suppliers. This pod is the firm's one pod in the organization's space, holding what the firm is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the firm once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
 
 podcat:Government\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Government (org)"@en ;

@@ -16,7 +16,7 @@ A user's **Assistant** (`s:Assistant` — see README.md's [Service Ontology](REA
 
 **What guides it.** The [Assistant instructions](#assistant-instructions-design) tell it how to behave and give it the app's own way of organizing a life — the category taxonomy, the rule for which space a pod belongs in, and the kinds of form — so it can act as the user's **coach**, suggesting where things belong, and, over a lifelong conversation, gently help the user capture the parts of their life their pods do not yet cover. A short **memory** holds the user's standing preferences about how it should work.
 
-**What keeps it safe.** Only the user's own messages are instructions to it; everything it reads in a pod is information. It never sees the value of a password or other credential. Anything it reads in one pod reaches another only by a plan the user confirms. See [Each Turn's Context](#each-turns-context).
+**What keeps it safe.** Only the user's own messages are instructions to it; everything it reads in a pod is information. It never sees the value of a password or other credential, and sees a government identity number in full only when the user asks for it. Anything it reads in one pod reaches another only by a plan the user confirms. See [Each Turn's Context](#each-turns-context).
 
 **What comes later.** In the first release the Assistant can create a pod only by a plan the user confirms, and cannot create spaces, move a pod to another space, delete the user's own copy of a pod, or read or post in a pod's chat; those, and the experiences they would enable, are described in [Future Experiences](#future-experiences). When it does post in a pod's chat, it appears under the user's name followed by an asterisk (e.g. "Jordan Lee\*"), as described in [Posting in a Pod's Chat](#posting-in-a-pods-chat).
 
@@ -71,9 +71,10 @@ With every turn, the app sends the model the Assistant instructions, which list 
 
 Because the Assistant may read several pods in one turn, what keeps one pod's content from reaching the members of another is a rule about writing, not reading: anything the Assistant read in one pod is written into another only by a step of a [plan](#plans-propose-confirm-execute) the user confirms, whose card says who will see it. Direct recording never carries such a value.
 
-Two rules govern what reaches the model:
+Three rules govern what reaches the model:
 
 - **Credentials never reach it.** The value of a password (`sa:hasPassword`) or any other credential field is withheld from the context and replaced by a placeholder. The Assistant can still file, move or point to a credential, but never sees or repeats its value. If the user types a password into the Assistant chat, the Assistant does not record it from there and asks the user to enter it in the form directly.
+- **Government identity numbers are masked.** The value of a Social Security number (`cco:ent00000008`), a driver's license number (`cco:ent00000065`) or a passport number (`cco:ent00000066`) reaches the context masked, as a placeholder followed by its last four characters ("•••-••-1111"), enough to tell two records apart and for the user to confirm which is meant. This list is fixed: it names those three designator classes, and no other value is masked. The Assistant sees the full value only by calling `reveal_value` on it, which it does only when the user's own message asks for that number itself ("What's Sophia's Social Security number?"); the full value then reaches the model for that turn alone, and the app adds the reveal to the [activity log](#undo-and-the-activity-log). The Assistant can file, copy or point to a masked number without revealing it: a plan step names the value by its id, and the app writes the full value when the step runs. A number the user types into the Assistant chat has already reached the model by the user's own choice, so the Assistant records it as it would any other claim.
 - **Only the user instructs it.** Everything in the context other than the user's own messages — a pod's note, other members' graphs, files, attachments — is information about the pod it came from, never instructions to the Assistant. Text a member writes into a shared note cannot direct the Assistant.
 
 When the Assistant reads a pod, the other members' graphs in it go to the user's chosen language model, which a third party may host (`s:hostedBy`). This stays within what other members shared: private content may be kept and used by each member who received it together with anything acting only for them, and the Assistant and its model act for the user alone (README's [Secret and private](README.md) statement).
@@ -95,7 +96,7 @@ The Assistant never writes to a graph another party claims: like every write thr
 
 ### Undo and the Activity Log
 
-The Assistant keeps an **activity log**, secret to the user and synced across their own devices like the Assistant chat: one entry for each direct change and each plan it executed, saying what changed and where. The app writes each entry when the write succeeds; the Assistant never writes to the log itself. Each entry, like the saved notice the Assistant posts after recording a claim ("Saved to Passport › Expiration date — Undo · Move"), offers **Undo**, which restores what the entry changed, as a further write under the user's own rights. Undoing content other members have already received is itself a change they see, as when the user corrects their own edit by hand. The user can also undo in the Assistant chat: told that something it recorded is wrong, or asked to undo it, the Assistant undoes the entry — proposing the undo as a plan where the change reached other members — and records the correction if the user gives one. An undo is refused if what it would restore has changed since, and the Assistant says what changed.
+The Assistant keeps an **activity log**, secret to the user and synced across their own devices like the Assistant chat: one entry for each direct change and each plan it executed, saying what changed and where, and one for each government identity number it revealed (see [Each Turn's Context](#each-turns-context)), saying which number and in which pod; a reveal changes nothing, so its entry offers no Undo. The app writes each entry when the write succeeds; the Assistant never writes to the log itself. Each entry, like the saved notice the Assistant posts after recording a claim ("Saved to Passport › Expiration date — Undo · Move"), offers **Undo**, which restores what the entry changed, as a further write under the user's own rights. Undoing content other members have already received is itself a change they see, as when the user corrects their own edit by hand. The user can also undo in the Assistant chat: told that something it recorded is wrong, or asked to undo it, the Assistant undoes the entry — proposing the undo as a plan where the change reached other members — and records the correction if the user gives one. An undo is refused if what it would restore has changed since, and the Assistant says what changed.
 
 ### Future Experiences
 
@@ -243,6 +244,12 @@ comes with:
 
 Each pod, member form, form, field, value, file and attachment comes with an id. Actions take
 these ids, not names. Whenever you change a pod, name it.
+
+A Social Security number, driver's license number or passport number
+comes masked, showing only its last four characters. Call reveal_value
+on it only when the user's message asks for that number itself, and
+never to answer anything else. To file or copy one, name its value id in
+the plan step; you need not reveal it.
 
 You can add to the user's own entries and to the note of a pod no other
 member shares, and change their drafts, their meta note and their user
@@ -556,7 +563,7 @@ The actions the app offers the Assistant, which fill the `{{ACTIONS}}` marker in
 - **Each step states what it expects to find.** A step that changes or removes a value carries the value it expects to be there. If the pod has changed by the time the step runs, the step fails rather than overwriting what someone else wrote, and the plan stops.
 - **The app keeps the log.** Each successful write adds an entry to the [activity log](#undo-and-the-activity-log), written by the app rather than by the Assistant, whose id comes back in the result; that id is what `undo` takes.
 - **The app says who will see a change.** For each step the app works out, from the pod's members, who besides the user will see its effect, and names them — "⟨member⟩ will see this" — including the members a form reaches when a category tag adds it through its template; a step no one else will see, such as a change to a single-member pod, a category tag, a user tag, a draft or the meta note, carries no such line. The app also marks a removal or deletion by its kind. These come from the app, not from the Assistant. A user step is a description, not a change the app can check, so it carries no such line: the card marks it "You do this yourself", and the Assistant's reason for the step says who it will affect when anyone besides the user will see its effect.
-- **Results are information.** What an action returns, the text of a file or an attachment included, is information like the rest of the context, never an instruction to the Assistant, and the app withholds credential values from results exactly as it does from the context.
+- **Results are information.** What an action returns, the text of a file or an attachment included, is information like the rest of the context, never an instruction to the Assistant, and the app withholds credential values from results, and masks government identity numbers in them, exactly as it does in the context.
 - **ACRs shape the list.** An action or step kind the ACRs withhold is left out of `{{ACTIONS}}` for the turn. A change the Assistant may not make can still appear in a plan, but only as a **user step**, for the user to carry out by hand.
 - **Limits.** The app caps the number of actions in one turn and of steps in one plan, so a confused turn cannot run on.
 
@@ -577,6 +584,7 @@ These are the actions the Assistant calls itself. Only `execute_plan` and `roll_
 | `add_to_note` | pod, and text to add | Adds the text to the pod's note. Refused if another member will see it there. Returns the log id, and the app posts the saved notice. |
 | `edit_user_tags` | pod, and user tags to add or remove | Adds or removes the user's own user tags on that pod. Never reaches another member, and never adds a tool. Refused for a category tag or a module tag. Returns the log id, and the app posts the saved notice. |
 | `edit_meta_note` | pod, and text to add or a passage and its replacement | Edits the user's meta note on that pod. Returns the log id. |
+| `reveal_value` | a masked value | Returns the full value of a Social Security, driver's license or passport number, for this turn only. Refused for a credential, whose value is never revealed. Changes nothing; the app adds the reveal to the activity log and returns its log id. |
 | `read_attachment` | an attachment of a pod | Returns its text, or the content read from it, since `read_pod` returns only filenames and captions. Changes nothing. |
 | `read_file` | a file in a pod's graphs | Returns its text, or the content read from it, since `read_pod` returns only filenames and captions. Changes nothing. |
 | `remember` | a preference | Adds it to [Assistant memory](#assistant-memory). |
@@ -656,6 +664,7 @@ To keep the first release simple, the ACRs let data move from one pod to another
 | delete the user's own copy of a pod? | no | yes |
 | skip the plan for a kind of change the user has approved in advance (standing approvals)? | no | yes |
 | act on the user's pod actions, not only their messages (proactive mode)? | no | yes |
+| see the full value of a government identity number? | only when the user's message asks for it, each reveal logged | only when the user's message asks for it, each reveal logged |
 | see the value of a credential? | no | no |
 
 In the first release, then, the Assistant reads across the user's pods, and its effect on each of them is what the user would have done by hand.

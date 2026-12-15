@@ -43,19 +43,19 @@ The example DataBooks carry no note or chat triples. To decide whether, once ite
 
 Raised 2026-11-28 in a design review of [assistant.md](../assistant.md).
 
-### 1. Which values besides credentials are withheld from the model
-
-Passwords and other credentials never reach the model. Undecided: whether government identity numbers (a Social Security number, a passport number) should be withheld the same way, at the cost of the Assistant being unable to answer a query for one.
-
-### 2. A person's likes and dislikes
+### 1. A person's likes and dislikes
 
 **Deferred to a later release** (2026-12-13). Not to be worked on, or suggested, before then.
 
 Raised 2026-12-10 in the started-working-with-bugs-2 session, where "Paula likes Bugs" fit no field and went to Paula's Contact Info › Notes. No published property fits a one-way "person A likes person B": the Relationship vocabulary (`rel:`) has only `rel:enemyOf`, `rel:antagonistOf`, `rel:ambivalentOf` and `rel:wouldLikeToKnow`; schema.org has `knows` and `follows` but no likes, its `LikeAction` being an act rather than a relation; Activity Streams' `as:Like` and `as:Dislike` are activities; FOAF's `foaf:topic_interest` is interest in a topic; CCO has nothing, and the emotion classes in other OBO ontologies (NCIT and SIO "affection", NBO "liking") carry no relation to what the feeling is directed at. MFOEM was not checked. The likely answer is a property minted in a `persona-ext/` file (rule 3 of Where a New Term Goes), and, unlike Knows, the Assistant would never record its reverse. To decide: whether its range is a person or anything (the Bob Johnson pod's favorite drink suggests anything), whether `dislikes` comes with it, and whether Contact Info's free-text Notes field should count as a field the fact fits, which leaves a person pod's shared note almost unreachable under the recording rule.
 
-### 3. A fact that bears on another pod's content
+### 2. A fact that bears on another pod's content
 
 Raised 2026-12-10 in the ginger-sneezing-a-lot session. Alice said her vet had found Ginger allergic to chicken, and the Assistant recorded it in his medical history. But the Care & Feeding pod in Ginger's space, which Paula shares and feeds him from, names Purina Pro Plan and wet food, which may well contain chicken. The Assistant read that pod earlier in the session and said nothing. Every fact still has one home; the question is whether the Assistant should point out other content the fact may make wrong. To decide: whether it should flag such a conflict, and if so whether only in pods it has already read or after searching for them; whether to flag it in the reply that proposes the plan or only after it has run, given that the getting-to-know rule keeps anything else out of a reply that proposes a plan; and whether the flag is only a remark, or a plan step that edits the other pod, which reading one pod to change another would require.
+
+### 3. Card and account numbers
+
+Raised 2026-12-15 when government identity numbers were masked ([2026-12-15-masked-identity-numbers.md](2026-12-15-masked-identity-numbers.md)). The fixed list names only a Social Security number, a driver's license number and a passport number. A debit card's number and CVV and a checking account's account and routing numbers still reach the model in full. To decide: whether the CVV counts as a credential and is withheld outright; whether the card and account numbers join the masked list; and whether other numbers that identify a person to an institution (a vehicle's VIN, a marriage license or certificate number, a loyalty program ID) stay unmasked.
 
 ## Mentions
 

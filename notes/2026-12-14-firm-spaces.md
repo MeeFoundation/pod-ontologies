@@ -5,4 +5,4 @@
 - **When a space.** As soon as the user keeps any pod about the firm beyond its relationship pod. Until then, its people are members of the relationship pod or are named in its content.
 - **The link.** The relationship pod stays in the organization's space. Its form topic is the firm's space subject, so the app's existing space link ("Open space: ⟨firm⟩") connects the two. Nothing new is stored.
 - **Unchanged.** A person at a firm the organization keeps no pod for stays in the organization's space (for example under Contacts). `podcat:Colleagues` stays the catch-all for work people no organization space holds.
-- **Example.** Alice's Acme space holds the *Scooters* pod, tagged Customers. Her Scooters space holds *Sam Rivera*, tagged Employees, and *Fleet Rollout*, Acme's project for Scooters, tagged Projects (org). work.png shows both in a Scooters panel.
+- **Example.** Alice's Acme space holds the *ScooterZone* pod, tagged Customers. Her ScooterZone space holds *Sam Rivera*, tagged Employees, and *RocketScooter*, Acme's project for ScooterZone, tagged Projects (org). work.png shows both in a ScooterZone panel.

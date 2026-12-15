@@ -11,16 +11,16 @@ flowchart TD
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n26ca70b0534e[":Alice_Fleet_Rollout_Network\n(SocialNetwork)"]
-    n3828288fee5a{"PersonMention"}
-    n48000fc7f724("Sam Rivera"):::lit
+    ndf2a41117900[":Alice_RocketScooter_Network\n(SocialNetwork)"]
+    nffcc1df02a9a{"PersonMention"}
+    n703965f8bce3("Sam Rivera"):::lit
     n8526bddfc711[":Sam_Rivera\n(Person)"]:::person
     n61a8e87382f0[":Self\n(Person)"]:::person
-    n32ae90703d0d("Alice"):::lit
+    n6c38a53f4002("Alice"):::lit
 
-    n26ca70b0534e -->|"namedMember"| n3828288fee5a
-    n3828288fee5a -->|"nameAsWritten"| n48000fc7f724
-    n3828288fee5a -->|"person"| n8526bddfc711
-    n26ca70b0534e -->|"hasMemberPart"| n8526bddfc711
-    n61a8e87382f0 -->|"GivenName"| n32ae90703d0d
-    n61a8e87382f0 -->|"hasSocialNetwork"| n26ca70b0534e
+    ndf2a41117900 -->|"namedMember"| nffcc1df02a9a
+    nffcc1df02a9a -->|"nameAsWritten"| n703965f8bce3
+    nffcc1df02a9a -->|"person"| n8526bddfc711
+    ndf2a41117900 -->|"hasMemberPart"| n8526bddfc711
+    n61a8e87382f0 -->|"GivenName"| n6c38a53f4002
+    n61a8e87382f0 -->|"hasSocialNetwork"| ndf2a41117900

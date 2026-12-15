@@ -8,14 +8,14 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\nformTopic: :Scooters\nshape: oshapes:OrganizationShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :ScooterZone\nshape: oshapes:OrganizationShape"]:::meta
     end
 
-    n478e57a5d29c[":Scooters\n(Organization)"]:::org
-    na3f44ca71ba1("Scooters, Inc."):::lit
-    n6b7d2cbb47f4("350"):::lit
-    nffd9db028912("https://scooters.example"):::lit
+    n7b98648c3339[":ScooterZone\n(Organization)"]:::org
+    n81dcbd8bdfe3("ScooterZone, Inc."):::lit
+    n08c714fd1040("350"):::lit
+    ncd8395d0ce65("https://scooterzone.example"):::lit
 
-    n478e57a5d29c -->|"OrganizationName"| na3f44ca71ba1
-    n478e57a5d29c -->|"numMembers"| n6b7d2cbb47f4
-    n478e57a5d29c -->|"hasWebsite"| nffd9db028912
+    n7b98648c3339 -->|"OrganizationName"| n81dcbd8bdfe3
+    n7b98648c3339 -->|"numMembers"| n08c714fd1040
+    n7b98648c3339 -->|"hasWebsite"| ncd8395d0ce65

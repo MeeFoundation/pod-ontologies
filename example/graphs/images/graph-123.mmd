@@ -12,15 +12,15 @@ flowchart TD
     end
 
     n26189c384335[":Alice_Sam_Network\n(SocialNetwork)"]
-    nf94280f36bd2{"PersonMention"}
-    n7f82b0a0401f("Sam Rivera"):::lit
+    na82dc5d19c2b{"PersonMention"}
+    n963953f9c76b("Sam Rivera"):::lit
     n8526bddfc711[":Sam_Rivera\n(Person)"]:::person
     n61a8e87382f0[":Self\n(Person)"]:::person
-    naa8fce17f4ef("Alice"):::lit
+    n5356cf0074b9("Alice"):::lit
 
-    n26189c384335 -->|"namedMember"| nf94280f36bd2
-    nf94280f36bd2 -->|"nameAsWritten"| n7f82b0a0401f
-    nf94280f36bd2 -->|"person"| n8526bddfc711
+    n26189c384335 -->|"namedMember"| na82dc5d19c2b
+    na82dc5d19c2b -->|"nameAsWritten"| n963953f9c76b
+    na82dc5d19c2b -->|"person"| n8526bddfc711
     n26189c384335 -->|"hasMemberPart"| n8526bddfc711
-    n61a8e87382f0 -->|"GivenName"| naa8fce17f4ef
+    n61a8e87382f0 -->|"GivenName"| n5356cf0074b9
     n61a8e87382f0 -->|"hasSocialNetwork"| n26189c384335

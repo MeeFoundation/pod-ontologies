@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.37.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.38.0> ;
     dc:date "2026-12-14"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -141,7 +141,7 @@ podcat:Colleagues rdf:type skos:Concept ;
     skos:prefLabel "Colleagues"@en ;
     skos:broader podcat:Work ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A catch-all for the people you know through your work whom none of your organization spaces already holds, one pod per person — coworkers at your employer and your professional contacts at other organizations, such as clients, suppliers, partners, and the firms your organization engages. A person who has a pod in a pod space you keep for an organization (tagged podcat:Employees, podcat:Consultants, podcat:Contacts, podcat:Analysts or another People concept), or who is named in a customer's, supplier's or partner's pod there, has that pod as their one pod and no Colleagues pod. A colleague is someone you have met at least once, online or in person, and had an exchange with; a work contact you have never met is kept in the organization's space if you keep one, and otherwise under Friends & Others. A pod between you and a colleague is about your relationship and stays in your default space; an organization's own business with them belongs in that organization's pod. Work, its broader concept, holds your employer itself. A colleague who is also a friend carries podcat:Others as well; a friend whom an organization space holds has a pod in your default space tagged podcat:Others alone. When you no longer work together, the Colleagues tag is removed rather than the pod being marked podcat:Former, since Former would mark the whole pod, friendship included; a friend keeps Friends & Others. A relative you work with is tagged from podcat:Family only, since family takes precedence over work."@en .
+    rdfs:comment "A catch-all for the people you know through your work whom none of your organization spaces already holds, one pod per person — coworkers at your employer and your professional contacts at other organizations, such as clients, suppliers, partners, and the firms your organization engages. A person who has a pod in a pod space you keep for an organization (tagged podcat:Employees, podcat:Consultants, podcat:Candidates, podcat:Advisors, podcat:BoardOfDirectors, podcat:Contacts or podcat:Analysts), or who is named in a customer's, supplier's or partner's pod there, has that pod as their one pod and no Colleagues pod. A colleague is someone you have met at least once, online or in person, and had an exchange with; a work contact you have never met is kept in the organization's space if you keep one, and otherwise under Friends & Others. A pod between you and a colleague is about your relationship and stays in your default space; an organization's own business with them belongs in that organization's pod. Work, its broader concept, holds your employer itself. A colleague who is also a friend carries podcat:Others as well; a friend whom an organization space holds has a pod in your default space tagged podcat:Others alone. When you no longer work together, the Colleagues tag is removed rather than the pod being marked podcat:Former, since Former would mark the whole pod, friendship included; a friend keeps Friends & Others. A relative you work with is tagged from podcat:Family only, since family takes precedence over work."@en .
 
 
 #################################################################
@@ -844,7 +844,7 @@ podcat:Contacts rdf:type skos:Concept ;
     skos:prefLabel "Contacts"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:ProspectsOpportunities, podcat:Customers, podcat:Suppliers, podcat:Partners and podcat:Analysts), and one who works for the organization itself is tagged podcat:Employees. Someone at such a firm whom you have met and had an exchange with has a pod of their own in that firm's pod space, tagged with what they are to it, usually podcat:Employees. This pod remains the person's one pod once you have met them and had an exchange with them: a person an organization space holds is never also tagged podcat:Colleagues. Industry analysts are tagged podcat:Analysts. Someone associated with the organization in another capacity who fits none of the narrower People concepts is tagged People itself."@en .
+    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:ProspectsOpportunities, podcat:Customers, podcat:Suppliers, podcat:Partners and podcat:Analysts), and one who works for the organization itself is tagged podcat:Employees. Someone at such a firm whom you have met and had an exchange with has a pod of their own in that firm's pod space, tagged with what they are to it, usually podcat:Employees. This pod remains the person's one pod once you have met them and had an exchange with them: a person an organization space holds is never also tagged podcat:Colleagues. Industry analysts are tagged podcat:Analysts."@en .
 
 podcat:Analysts rdf:type skos:Concept ;
     skos:prefLabel "Analysts"@en ;
@@ -876,39 +876,33 @@ podcat:Partners rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Firms the organization works with as peers rather than buys from — resellers and channel partners, technology and integration partners, co-marketing partners, and joint ventures. See podcat:Suppliers for firms that sell to the organization. This pod is the partner's one pod in the organization's space, holding what the partner is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the partner once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
 
-podcat:People rdf:type skos:Concept ;
-    skos:prefLabel "People"@en ;
-    skos:broader podcat:Organization ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People the organization interacts with in a working capacity, one pod per person. A person who fits none of its narrower concepts carries this tag itself. See podcat:Contacts, under Sales & Marketing, for the leads and other people the organization's sales and marketing reach. A person an organization space holds has that pod as their one pod, and is never also tagged podcat:Colleagues in your default space."@en .
-
 podcat:Employees rdf:type skos:Concept ;
     skos:prefLabel "Employees"@en ;
-    skos:broader podcat:People ;
+    skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's employees, one pod per person — role, start date, contact information, and employment records; a former employee's pod carries the podcat:Former tag. See podcat:DirectReports and podcat:Managers for the employees you report to or who report to you."@en .
+    rdfs:comment "The organization's employees, one pod per person — role, start date, contact information, and employment records; a former employee's pod carries the podcat:Former tag. See podcat:DirectReports and podcat:Managers for the employees you report to or who report to you, and podcat:Candidates for the people the organization may hire."@en .
 
 podcat:Consultants rdf:type skos:Concept ;
     skos:prefLabel "Consultants"@en ;
-    skos:broader podcat:People ;
+    skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Engaged consultants, one pod per person or firm; a past engagement's pod carries the podcat:Former tag. See Advisory (org) for outsourced financial and accounting help."@en .
 
 podcat:Candidates rdf:type skos:Concept ;
     skos:prefLabel "Candidates"@en ;
-    skos:broader podcat:People ;
+    skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees; one who is not hired or withdraws carries the podcat:Former tag."@en .
 
 podcat:Advisors rdf:type skos:Concept ;
     skos:prefLabel "Advisors"@en ;
-    skos:broader podcat:People ;
+    skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Individuals who advise the organization in a non-employee capacity. See Advisory (org) for financial advisory firms."@en .
 
 podcat:BoardOfDirectors rdf:type skos:Concept ;
     skos:prefLabel "Board of Directors"@en ;
-    skos:broader podcat:People ;
+    skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "The organization's board members."@en .
 
@@ -924,8 +918,8 @@ podcat:Managers rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "The manager or managers a specific employee or role reports to within the organization. When the reporting line changes, the tag is removed; the podcat:Former tag is added only when the person leaves the organization, since it marks the whole pod."@en .
 
-podcat:KnowledgeBases rdf:type skos:Concept ;
-    skos:prefLabel "Knowledge Bases"@en ;
+podcat:KB rdf:type skos:Concept ;
+    skos:prefLabel "KB"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "The organization's knowledge bases — internal documentation, how-tos, policies, and reference material."@en .

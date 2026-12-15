@@ -30,4 +30,4 @@ In [open-items.md](open-items.md), under Pod categories: flattening Health & Wel
 - `pod-category-templates.ttl`: template labels follow the concepts; `ctpl:FriendsOthersTemplatePod` and `ctpl:VehicleProvidersTemplatePod`.
 - `README.md`: Personal and Pet category labels and descriptions to match.
 - `example.md`, `app-behavior.md`, `integrity.md`, `core-files.md`, `pod-databook.md`, `CLAUDE.md` and the Bob Johnson, Fred Flintstone and Pebbles Flintstone DataBooks: the renamed IRIs and labels.
-- **Diagrams to redraw**: `pod-categories.png` (every renamed label); `finances.png` (`#Banking&Payments`); `gov-federal.png` (`#SocialSecurityNumbers`); `gov-state.png` (`#Driver'sLicenses`); `companies.png` (`#IDVerification`); `travel.png` (`#TravelProviders`); `medical.png` and `sophia.png` (the `#MedicalProviders` group header).
+- **Diagrams to redraw**: `finances.png` (`#Banking&Payments`); `gov-federal.png` (`#SocialSecurityNumbers`); `gov-state.png` (`#Driver'sLicenses`); `companies.png` (`#IDVerification`); `travel.png` (`#TravelProviders`); `medical.png` and `sophia.png` (the `#MedicalProviders` group header).

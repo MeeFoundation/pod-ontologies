@@ -97,23 +97,15 @@ Raised 2026-12-08 during the review of the Personal categories ([2026-12-08-pers
 
 A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProviders` today, which brings no form. A `podcat:MedicalSpecialist` beside `podcat:PrimaryCarePhysicians` could declare the same specialty form. Worth adding only if specialists are common enough to want that form from the tag.
 
-### 2. Flattening Health & Wellness
+### 2. Emergency information
 
-Raised 2026-12-15 by an outside review of the Personal categories ([2026-12-15-personal-categories-labels.md](2026-12-15-personal-categories-labels.md)). Health & Wellness holds 32 of the 86 `podcat:Person` concepts, and only five of them (Health & Wellness itself, Medical History, Medical Insurance, Medical Appointments and Primary Care Physicians) have a template that declares a tool. Most of the rest repeat History, Insurance and Providers under each kind of care, and a user rarely holds more than one pod of each, so they fail rule 2. The branch is also uneven: Dental and Vision have Appointments and Mental Health does not, appointments sit beneath Providers, and Mental Health Insurance stands apart although in the US it is usually part of a medical plan. To decide: whether to keep the kinds of care (Medical, Dental, Vision, Mental Health, Physical Therapy, Nutrition, Fitness) and collapse everything beneath them except the Medical concepts that carry a template, or to tag by two facets, kind of care and kind of record; and what happens to the templates and diagrams of the concepts removed.
+Items 2 to 4 were raised 2026-12-15 by an outside review of the Personal categories ([2026-12-15-personal-categories-labels.md](2026-12-15-personal-categories-labels.md)). Emergency contacts, plans and "who to call" have no obvious category. Health care proxies are under `podcat:Legal`, and the contacts themselves are people with pods of their own. To decide: whether this is a category, a form, or an app feature that gathers what other pods already hold.
 
-### 3. A first-level tag menu
-
-The same review found the placement rules too subtle for a person picking a tag by hand, and proposed a menu of about ten plain-language items (Family, Friends & Community, Health, Money, Home & Belongings, Vehicles, Work & Learning, IDs & Legal, Occasions & Travel, Interests), each choice applying an existing concept, a concept allowed under more than one item, and Former and Deceased offered as a switch on any pod. This is app behavior, a view over the taxonomy that changes nothing in it, and would be written in app-behavior.md. To decide: whether to adopt it, the items and their wording, where the `podcat:Companies` catch-all sits, and how it relates to the Assistant's coaching and auto-filing.
-
-### 4. Emergency information
-
-Emergency contacts, plans and "who to call" have no obvious category. Health care proxies are under `podcat:Legal`, and the contacts themselves are people with pods of their own. To decide: whether this is a category, a form, or an app feature that gathers what other pods already hold.
-
-### 5. Childcare and babysitters
+### 3. Childcare and babysitters
 
 A child's schools and activities go in the child's pod space, under Education, Groups and Sports & Entertainment, but a babysitter, nanny or daycare has no clear tag: Friends & Others is for people known socially, and Companies for firms. To decide whether a concept is needed, and where.
 
-### 6. Remaining duplicate labels in the Pet branch
+### 4. Remaining duplicate labels in the Pet branch
 
 The Pet branch's Medical, Things and Travel share their labels with Person concepts, and its Health is as generic. Pet pods sit only in pet spaces, so the duplicates never meet within one space, but they do in an all-spaces view. To decide whether to prefix them as Pet Insurance now is.
 

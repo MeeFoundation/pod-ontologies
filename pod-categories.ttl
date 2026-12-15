@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.39.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.40.0> ;
     dc:date "2026-12-15"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -20,7 +20,7 @@
 
 podcat:PodCategoryScheme rdf:type skos:ConceptScheme ;
     rdfs:label "Category Scheme"@en ;
-    rdfs:comment """The SKOS concept scheme holding every category of information a user tracks about a person, an organization or a pet. Every podcat: concept in this file carries skos:inScheme podcat:PodCategoryScheme — this is what identifies a concept as one of this app's own category concepts, skos:Concept being the sole rdf:type every concept carries. Rooted at three top concepts, podcat:Person, podcat:Organization and podcat:Pet (skos:hasTopConcept), with every other concept reachable from one of the three by following skos:broader (asserted child → parent, at most one step at a time) — except a qualifier, a member of the podcat:Qualifiers collection, which sits under no concept and qualifies whatever other category tags a pod carries. skos:broader is a topical/thesaurus relation, not OWL subsumption: podcat:Things skos:broader podcat:Person does not mean a thing is a kind of person, only that Things is a narrower topic within the Person-rooted branch of information about one person's life — the same is true of every other skos:broader edge in this scheme. This scheme is the only hierarchy in the model, and it is what makes a tag search broaden. A pod carries zero or more of these concepts as its pod:categoryTag values (pod.ttl), each member's own, all beneath the one top concept its pod:PodSpace is rooted at (pod:spaceRoot) — podcat:Person for a space holding a person's life, podcat:Organization for an organization's, podcat:Pet for a pet's; searching for a concept matches every pod tagged with it or with any concept beneath it by skos:broader, transitively — and, for a category extension's concept, by its skos:broadMatch into this scheme. A pod tagged podcat:ImmediateFamily is therefore found by a search for podcat:Family and for podcat:Person, those broader tags being implied and never stored. pod:category (pod.ttl) is used only by a pod:TemplatePod, naming the one concept it is a template for."""@en ;
+    rdfs:comment """The SKOS concept scheme holding every category of information a user tracks about a person, an organization or a pet. Every podcat: concept in this file carries skos:inScheme podcat:PodCategoryScheme — this is what identifies a concept as one of this app's own category concepts, skos:Concept being the sole rdf:type every concept carries. Rooted at three top concepts, podcat:Person, podcat:Organization and podcat:Pet (skos:hasTopConcept), with every other concept reachable from one of the three by following skos:broader (asserted child → parent, at most one step at a time) — except a qualifier, a member of the podcat:Qualifiers collection, which sits under no concept and qualifies whatever other category tags a pod carries. skos:broader is a topical/thesaurus relation, not OWL subsumption: podcat:Vehicles skos:broader podcat:Person does not mean a vehicle is a kind of person, only that Vehicles is a narrower topic within the Person-rooted branch of information about one person's life — the same is true of every other skos:broader edge in this scheme. This scheme is the only hierarchy in the model, and it is what makes a tag search broaden. A pod carries zero or more of these concepts as its pod:categoryTag values (pod.ttl), each member's own, all beneath the one top concept its pod:PodSpace is rooted at (pod:spaceRoot) — podcat:Person for a space holding a person's life, podcat:Organization for an organization's, podcat:Pet for a pet's; searching for a concept matches every pod tagged with it or with any concept beneath it by skos:broader, transitively — and, for a category extension's concept, by its skos:broadMatch into this scheme. A pod tagged podcat:ImmediateFamily is therefore found by a search for podcat:Family and for podcat:Person, those broader tags being implied and never stored. pod:category (pod.ttl) is used only by a pod:TemplatePod, naming the one concept it is a template for."""@en ;
     skos:hasTopConcept podcat:Person, podcat:Organization, podcat:Pet .
 
 
@@ -71,13 +71,57 @@ podcat:Deceased rdf:type skos:Concept ;
 #################################################################
 
 #################################################################
+#    podcat:FriendsCommunity (area)
+#################################################################
+
+podcat:FriendsCommunity rdf:type skos:Concept ;
+    skos:prefLabel "Friends & Community"@en ;
+    skos:broader podcat:Person ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "The people and groups in your life outside your family — friends, neighbors and acquaintances, and the clubs, charities, faith groups and other groups you belong to. See podcat:Family for relatives and podcat:Work for the people you know through work."@en .
+
+
+#################################################################
+#    podcat:HomeBelongings (area)
+#################################################################
+
+podcat:HomeBelongings rdf:type skos:Concept ;
+    skos:prefLabel "Home & Belongings"@en ;
+    skos:broader podcat:Person ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Where you live and what you own — your homes and the firms that serve them, and your personal possessions. See podcat:Vehicles for cars and other vehicles, and podcat:Mortgages and podcat:HomeInsurance for a home's loan and insurance."@en .
+
+
+#################################################################
+#    podcat:IDsLegal (area)
+#################################################################
+
+podcat:IDsLegal rdf:type skos:Concept ;
+    skos:prefLabel "IDs & Legal"@en ;
+    skos:broader podcat:Person ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Your official identity and legal affairs — government-issued documents and identifiers, benefits and civic matters, and your wills, contracts and lawyers. See podcat:IdVerification for the companies that verify who you are and issue you a credential."@en .
+
+
+#################################################################
+#    podcat:Interests (area)
+#################################################################
+
+podcat:Interests rdf:type skos:Concept ;
+    skos:prefLabel "Interests"@en ;
+    skos:broader podcat:Person ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "What you enjoy and what you are like — food, sports and entertainment, the topics that interest and inspire you, and your personality."@en .
+
+
+#################################################################
 #    podcat:Groups and narrower concepts
 #################################################################
 
 
 podcat:Groups rdf:type skos:Concept ;
     skos:prefLabel "Groups"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:FriendsCommunity ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A catch-all for clubs, charities, faith groups, and other groups that are not covered by a more specific category (e.g. podcat:SportsEntertainment, podcat:Food, etc.)."@en .
 
@@ -123,9 +167,9 @@ podcat:Pets rdf:type skos:Concept ;
 
 podcat:FriendsOthers rdf:type skos:Concept ;
     skos:prefLabel "Friends & Others"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:FriendsCommunity ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People you know socially or professionally who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory (within Finances), one about your primary care physician Primary Care Physicians (within Health & Wellness), and one about a colleague Colleagues (within Work), rather than this one. A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. A relative is tagged from Family alone, never here, even when they are also a friend. A friend's relative you know through them is tagged here rather than from Family, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content. It also holds a work contact you have never met when you keep no space for the organization they came through."@en .
+    rdfs:comment "People you know socially or professionally who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory (within Money), one about your primary care physician Primary Care Physicians (within Health & Wellness), and one about a colleague Colleagues (within Work), rather than this one. A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. A relative is tagged from Family alone, never here, even when they are also a friend. A friend's relative you know through them is tagged here rather than from Family, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content. It also holds a work contact you have never met when you keep no space for the organization they came through."@en .
 
 #################################################################
 #    podcat:Work and narrower concepts
@@ -152,7 +196,7 @@ podcat:Companies rdf:type skos:Concept ;
     skos:prefLabel "Companies"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A catch-all for your relationships with companies and organizations that provide services and/or products to you that are not included in more specific categories such as podcat:Finances, podcat:HealthWellness, podcat:Food, etc., one pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription. The firms that serve a home (landlords, utilities, contractors) belong in podcat:HomeProviders, travel firms in podcat:TravelProviders, the shops that service a vehicle in podcat:VehicleProviders, streaming services in podcat:SportsEntertainment, and grocery and meal-delivery services in podcat:Food."@en .
+    rdfs:comment "A catch-all for your relationships with companies and organizations that provide services and/or products to you that are not included in more specific categories such as podcat:Money, podcat:HealthWellness, podcat:Food, etc., one pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription. The firms that serve a home (landlords, utilities, contractors) belong in podcat:HomeProviders, travel firms in podcat:TravelProviders, the shops that service a vehicle in podcat:VehicleProviders, streaming services in podcat:SportsEntertainment, and grocery and meal-delivery services in podcat:Food."@en .
 
 podcat:IdVerification rdf:type skos:Concept ;
     skos:prefLabel "ID Verification"@en ;
@@ -162,36 +206,36 @@ podcat:IdVerification rdf:type skos:Concept ;
 
 
 #################################################################
-#    podcat:Finances
+#    podcat:Money
 #################################################################
 
-podcat:Finances rdf:type skos:Concept ;
-    skos:prefLabel "Finances"@en ;
+podcat:Money rdf:type skos:Concept ;
+    skos:prefLabel "Money"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Information about personal finances, bookkeeping, budgets, payment cards, bank accounts, brokerage accounts, insurance policies, financial advisors, etc."@en .
 
 podcat:Bookkeeping rdf:type skos:Concept ;
     skos:prefLabel "Bookkeeping"@en ;
-    skos:broader podcat:Finances ;
+    skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Budgeting, expense tracking, income, debts, IOUs, and savings goals."@en .
 
 podcat:BankingPayments rdf:type skos:Concept ;
     skos:prefLabel "Banking & Payments"@en ;
-    skos:broader podcat:Finances ;
+    skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A bank, credit union, or payment service that holds your everyday money or moves it for you, one pod per firm, however many accounts and cards you hold with it — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends. See podcat:LendingCredit for a credit card."@en .
 
 podcat:Investing rdf:type skos:Concept ;
     skos:prefLabel "Investing"@en ;
-    skos:broader podcat:Finances ;
+    skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A firm that holds your investments so your money can grow toward goals like buying a home or retiring, one pod per firm, however many accounts you hold with it — brokerage and retirement accounts and the stocks, bonds and funds in them, including an account that an app manages for you. See podcat:Advisory for a person who advises you on what to invest in."@en .
 
 podcat:LendingCredit rdf:type skos:Concept ;
     skos:prefLabel "Lending & Credit"@en ;
-    skos:broader podcat:Finances ;
+    skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A lender you borrow from, one pod per lender, however many cards or loans you hold with it — credit cards, personal loans, and student loans. A home loan is a podcat:Mortgages pod and a vehicle loan a podcat:AutoLoans pod, one pod per loan. See podcat:BankingPayments for a debit card."@en .
 
@@ -209,9 +253,9 @@ podcat:Mortgages rdf:type skos:Concept ;
 
 podcat:Insurance rdf:type skos:Concept ;
     skos:prefLabel "Insurance"@en ;
-    skos:broader podcat:Finances ;
+    skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "An insurance policy that protects you and your family against financial loss, such as life, disability, or umbrella insurance, one pod per policy however many people it covers — its insurer, coverage, and claims. A vehicle policy is tagged podcat:AutoInsurance and a homeowners or renters policy podcat:HomeInsurance. Health coverage goes under Health & Wellness instead: podcat:MedicalInsurance, podcat:DentalInsurance, podcat:VisionInsurance, and podcat:MentalHealthInsurance; a pet's goes under podcat:PetInsurance, in that pet's own space."@en .
+    rdfs:comment "An insurance policy that protects you and your family against financial loss, such as life, disability, or umbrella insurance, one pod per policy however many people it covers — its insurer, coverage, and claims. A vehicle policy is tagged podcat:AutoInsurance and a homeowners or renters policy podcat:HomeInsurance. Health coverage goes under Health & Wellness instead: podcat:MedicalInsurance, podcat:Dental, and podcat:Vision; a pet's goes under podcat:PetInsurance, in that pet's own space."@en .
 
 podcat:AutoInsurance rdf:type skos:Concept ;
     skos:prefLabel "Auto Insurance"@en ;
@@ -227,13 +271,13 @@ podcat:HomeInsurance rdf:type skos:Concept ;
 
 podcat:Advisory rdf:type skos:Concept ;
     skos:prefLabel "Advisory"@en ;
-    skos:broader podcat:Finances ;
+    skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A person or firm who advises you on your money, one pod per advisor — a financial planner who helps you plan for retirement, budgeting and taxes; an estate planner who helps you write a will and decide what passes to your children; and an accountant or bookkeeper who tracks your income and expenses or prepares your taxes. See podcat:Legal for the will or trust itself, and podcat:Taxes for your returns."@en .
 
 podcat:Taxes rdf:type skos:Concept ;
     skos:prefLabel "Taxes"@en ;
-    skos:broader podcat:Finances ;
+    skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Tax returns and records, one pod per tax year — income tax returns, W-2s and 1099s, estimated payments, property tax, and correspondence with tax authorities. See podcat:Advisory for the accountant or tax preparer who prepares them."@en .
 
@@ -245,7 +289,7 @@ podcat:HealthWellness rdf:type skos:Concept ;
     skos:prefLabel "Health & Wellness"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your health and wellness across every kind of care. A pod tagged with it directly holds your physical characteristics — height, eye color, hair color. See the narrower categories for care, history, insurance, and providers."@en .
+    rdfs:comment "Your health and wellness across every kind of care. A pod tagged with it directly holds your physical characteristics — height, eye color, hair color. See the narrower categories for each kind of care."@en .
 
 podcat:Medical rdf:type skos:Concept ;
     skos:prefLabel "Medical"@en ;
@@ -263,13 +307,13 @@ podcat:MedicalInsurance rdf:type skos:Concept ;
     skos:prefLabel "Medical Insurance"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A medical insurance policy, one pod per policy however many people it covers — its insurer, coverage, and claims."@en .
+    rdfs:comment "A medical insurance policy, one pod per policy however many people it covers — its insurer, coverage, and claims, including the mental health care the plan covers."@en .
 
 podcat:MedicalProviders rdf:type skos:Concept ;
     skos:prefLabel "Medical Providers"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medical providers and practices you see for care, and the appointments made with them."@en .
+    rdfs:comment "Medical providers and practices you see for care, one pod per provider, such as a specialist, a clinic, or a hospital. See podcat:MedicalAppointments for an appointment with one."@en .
 
 podcat:PrimaryCarePhysicians rdf:type skos:Concept ;
     skos:prefLabel "Primary Care Physicians"@en ;
@@ -279,165 +323,45 @@ podcat:PrimaryCarePhysicians rdf:type skos:Concept ;
 
 podcat:MedicalAppointments rdf:type skos:Concept ;
     skos:prefLabel "Medical Appointments"@en ;
-    skos:broader podcat:MedicalProviders ;
+    skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A medical appointment and associated information required by the provider to arrange this appointment."@en .
+    rdfs:comment "A medical appointment and associated information required by the provider to arrange this appointment. See podcat:MedicalProviders for the provider."@en .
 
 podcat:Dental rdf:type skos:Concept ;
     skos:prefLabel "Dental"@en ;
     skos:broader podcat:HealthWellness ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Dental care — diagnoses, treatments, providers, and insurance."@en .
-
-podcat:DentalHistory rdf:type skos:Concept ;
-    skos:prefLabel "Dental History"@en ;
-    skos:broader podcat:Dental ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Past dental treatments, procedures, and conditions."@en .
-
-podcat:DentalInsurance rdf:type skos:Concept ;
-    skos:prefLabel "Dental Insurance"@en ;
-    skos:broader podcat:Dental ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A dental insurance policy, one pod per policy however many people it covers — its insurer, coverage, and claims."@en .
-
-podcat:DentalProviders rdf:type skos:Concept ;
-    skos:prefLabel "Dental Providers"@en ;
-    skos:broader podcat:Dental ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Dental providers and practices you see for care, and the appointments made with them."@en .
-
-podcat:Dentists rdf:type skos:Concept ;
-    skos:prefLabel "Dentists"@en ;
-    skos:broader podcat:DentalProviders ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A dentist you see for care, including name, contact information, and the name of the provider they are associated with."@en .
-
-podcat:DentalAppointments rdf:type skos:Concept ;
-    skos:prefLabel "Dental Appointments"@en ;
-    skos:broader podcat:DentalProviders ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A dental appointment and associated information required by the provider to arrange this appointment."@en .
+    rdfs:comment "Dental care, one pod per dentist or practice, or per dental insurance policy — the dentist's contact information, your dental history and treatments, your appointments, and the policy's coverage and claims."@en .
 
 podcat:Vision rdf:type skos:Concept ;
     skos:prefLabel "Vision"@en ;
     skos:broader podcat:HealthWellness ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Vision and eye care — diagnoses, treatments, providers, and insurance."@en .
-
-podcat:VisionHistory rdf:type skos:Concept ;
-    skos:prefLabel "Vision History"@en ;
-    skos:broader podcat:Vision ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Past eye-care prescriptions, treatments, and conditions."@en .
-
-podcat:VisionInsurance rdf:type skos:Concept ;
-    skos:prefLabel "Vision Insurance"@en ;
-    skos:broader podcat:Vision ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A vision insurance policy, one pod per policy however many people it covers — its insurer, coverage, and claims."@en .
-
-podcat:VisionProviders rdf:type skos:Concept ;
-    skos:prefLabel "Vision Providers"@en ;
-    skos:broader podcat:Vision ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Vision care providers and practices you see for care, and the appointments made with them."@en .
-
-podcat:EyeDoctors rdf:type skos:Concept ;
-    skos:prefLabel "Eye Doctors"@en ;
-    skos:broader podcat:VisionProviders ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "An eye doctor you see for care, including name, contact information, and the name of the provider they are associated with."@en .
-
-podcat:VisionAppointments rdf:type skos:Concept ;
-    skos:prefLabel "Vision Appointments"@en ;
-    skos:broader podcat:VisionProviders ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A vision appointment and associated information required by the provider to arrange this appointment."@en .
+    rdfs:comment "Vision and eye care, one pod per eye doctor or practice, or per vision insurance policy — the doctor's contact information, your prescriptions and eye-care history, your appointments, and the policy's coverage and claims."@en .
 
 podcat:Fitness rdf:type skos:Concept ;
     skos:prefLabel "Fitness"@en ;
     skos:broader podcat:HealthWellness ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "General fitness and preventive physical health — exercise, gyms, trainers, and other non-clinical well-being information."@en .
-
-podcat:FitnessProviders rdf:type skos:Concept ;
-    skos:prefLabel "Fitness Providers"@en ;
-    skos:broader podcat:Fitness ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Fitness providers and practices you see for care, e.g. gyms, trainers, and coaches."@en .
-
-podcat:PersonalTrainers rdf:type skos:Concept ;
-    skos:prefLabel "Personal Trainers"@en ;
-    skos:broader podcat:FitnessProviders ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A personal trainer you see for care, including name, contact information, and the name of the provider they are associated with."@en .
+    rdfs:comment "General fitness and preventive physical health, one pod per gym, trainer, coach or class — memberships, training plans, and other non-clinical well-being information."@en .
 
 podcat:Nutrition rdf:type skos:Concept ;
     skos:prefLabel "Nutrition"@en ;
     skos:broader podcat:HealthWellness ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Nutritionists and dietitians."@en .
-
-podcat:NutritionHistory rdf:type skos:Concept ;
-    skos:prefLabel "Nutrition History"@en ;
-    skos:broader podcat:Nutrition ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Past nutritional consultations, diet plans, and dietary conditions."@en .
-
-podcat:NutritionProviders rdf:type skos:Concept ;
-    skos:prefLabel "Nutrition Providers"@en ;
-    skos:broader podcat:Nutrition ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Nutritionists and dietitians you see for care."@en .
+    rdfs:comment "Nutrition care, one pod per nutritionist or dietitian — their contact information, your consultations, diet plans, and dietary conditions. See podcat:Food for your food preferences and recipes."@en .
 
 podcat:MentalHealth rdf:type skos:Concept ;
     skos:prefLabel "Mental Health"@en ;
     skos:broader podcat:HealthWellness ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Mental and behavioral health care."@en .
-
-podcat:MentalHealthHistory rdf:type skos:Concept ;
-    skos:prefLabel "Mental Health History"@en ;
-    skos:broader podcat:MentalHealth ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Past diagnoses, treatments, and mental health conditions."@en .
-
-podcat:MentalHealthInsurance rdf:type skos:Concept ;
-    skos:prefLabel "Mental Health Insurance"@en ;
-    skos:broader podcat:MentalHealth ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A mental health insurance policy, one pod per policy however many people it covers — its insurer, coverage, and claims."@en .
-
-podcat:MentalHealthProviders rdf:type skos:Concept ;
-    skos:prefLabel "Mental Health Providers"@en ;
-    skos:broader podcat:MentalHealth ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Mental health providers and practices you see for care, e.g. therapists, counselors, and psychiatrists."@en .
-
-podcat:Therapists rdf:type skos:Concept ;
-    skos:prefLabel "Therapists"@en ;
-    skos:broader podcat:MentalHealthProviders ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A therapist you see for care, including name, contact information, and the name of the provider they are associated with."@en .
+    rdfs:comment "Mental and behavioral health care, one pod per therapist, counselor, psychiatrist or practice — their contact information, your history and treatment, and your appointments. Mental health coverage that is part of a medical plan goes under podcat:MedicalInsurance."@en .
 
 podcat:PhysicalTherapy rdf:type skos:Concept ;
     skos:prefLabel "Physical Therapy"@en ;
     skos:broader podcat:HealthWellness ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Physical therapy and rehabilitative care."@en .
-
-podcat:PhysicalTherapyHistory rdf:type skos:Concept ;
-    skos:prefLabel "Physical Therapy History"@en ;
-    skos:broader podcat:PhysicalTherapy ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Past physical therapy treatments, injuries, and rehabilitation plans."@en .
-
-podcat:PhysicalTherapyProviders rdf:type skos:Concept ;
-    skos:prefLabel "Physical Therapy Providers"@en ;
-    skos:broader podcat:PhysicalTherapy ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Physical therapy providers and practices you see for care."@en .
+    rdfs:comment "Physical therapy and rehabilitative care, one pod per therapist or practice — their contact information, your injuries, treatments and rehabilitation plans, and your appointments."@en .
 
 #################################################################
 #    podcat:Personality
@@ -445,7 +369,7 @@ podcat:PhysicalTherapyProviders rdf:type skos:Concept ;
 
 podcat:Personality rdf:type skos:Concept ;
     skos:prefLabel "Personality"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Self-assessments of personality, temperament, or social style — e.g. Myers-Briggs (MBTI) type, Big Five, DISC, Enneagram, or similar self-assessment instruments."@en .
 
@@ -496,7 +420,7 @@ podcat:Funerals rdf:type skos:Concept ;
 
 podcat:Government rdf:type skos:Concept ;
     skos:prefLabel "Government"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Government-issued credentials and identifiers, benefits, and civic relationships — voter registration, jury duty, Social Security, and Medicare. See podcat:Taxes for tax returns. A document surrendered or replaced before it expires carries the podcat:Former tag; one that has simply expired needs nothing, since its own expiry date says so."@en .
 
@@ -554,7 +478,7 @@ podcat:Local rdf:type skos:Concept ;
 
 podcat:Information rdf:type skos:Concept ;
     skos:prefLabel "Information"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Information about anything; articles, web links, documents, images. Includes topics that interest and inspire you (e.g. drawing, painting, dancing, religion, gaming, music). See podcat:SportsEntertainment for sports and entertainment, and podcat:Groups for formal memberships tied to a hobby or interest."@en .
 
@@ -564,7 +488,7 @@ podcat:Information rdf:type skos:Concept ;
 
 podcat:Things rdf:type skos:Concept ;
     skos:prefLabel "Things"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:HomeBelongings ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Personal possessions — valuables, electronics, furniture, collections, and the cards and documents you carry. See podcat:Homes for the home itself and podcat:Vehicles for cars and other vehicles."@en .
 
@@ -586,7 +510,7 @@ podcat:VehicleProviders rdf:type skos:Concept ;
 
 podcat:Homes rdf:type skos:Concept ;
     skos:prefLabel "Homes"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:HomeBelongings ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Owning or renting a home, apartment, or other dwelling — the residence itself, its address and dates, leases and deeds; a home you have left carries the podcat:Former tag. See podcat:HomeProviders for the landlords, utilities and other firms that serve it."@en .
 
@@ -602,7 +526,7 @@ podcat:HomeProviders rdf:type skos:Concept ;
 
 podcat:Projects rdf:type skos:Concept ;
     skos:prefLabel "Projects"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:Work ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Involvement in a specific project or initiative."@en .
 
@@ -612,7 +536,7 @@ podcat:Projects rdf:type skos:Concept ;
 
 podcat:Legal rdf:type skos:Concept ;
     skos:prefLabel "Legal"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Legal matters, contracts, agreements, trusts, wills, and the lawyers and law firms you work with. Includes durable power of attorney and healthcare proxy agreements."@en .
 
@@ -652,9 +576,9 @@ podcat:TravelProviders rdf:type skos:Concept ;
 
 podcat:Food rdf:type skos:Concept ;
     skos:prefLabel "Food"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Food preferences, dietary restrictions, favorite restaurants, recipes, shopping lists, and other food-related interests, plus the grocery and meal-delivery services you use."@en .
+    rdfs:comment "Food preferences, dietary restrictions, favorite restaurants, recipes, shopping lists, and other food-related interests, plus the grocery and meal-delivery services you use. See podcat:Nutrition for a nutritionist or dietitian."@en .
 
 #################################################################
 #    podcat:Education
@@ -672,7 +596,7 @@ podcat:Education rdf:type skos:Concept ;
 
 podcat:SportsEntertainment rdf:type skos:Concept ;
     skos:prefLabel "Sports & Entertainment"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Sports events (watching or participating) and entertainment (movies, plays, jazz clubs). Favorite teams/groups, venues, streaming services, ticketing. See podcat:Information for other interests."@en .
 

@@ -437,7 +437,7 @@ A form type *is* a SHACL node shape. Picking one in the **Add Tool** dialog stam
 
 What each form type records, which shape backs it, and which categories declare one up front are properties of the ontologies rather than of the app, so the list itself lives in README.md's [Form Shapes](README.md#form-shapes) section. *Form shape* is that section's name for what this dialog calls a *form type*; they are one thing named from two sides.
 
-The other optional tool kinds — `pod:Chat`, `pod:Calendar`, `pod:Canvas` and `pod:Map` — have no type list of their own: the dialog asks which template to follow only for a **Form**. A connector (`pod:Contacts`, `pod:Browser`) is added from the pod's own menu instead; see [Connectors](#connectors).
+The other optional tool kinds — `pod:Chat`, `pod:Calendar`, `pod:Canvas` and `pod:Map` — have no type list of their own: the dialog asks which template to follow only for a **Form**. It never offers a connector (`pod:Contacts`, `pod:Browser`), which is the member's own rather than shared content and has an action of its own; see [Adding a Connector](#adding-a-connector).
 
 ### Note Area
 
@@ -556,7 +556,15 @@ Two practical consequences for a module. First, results are scoped to its own me
 
 ## Connectors
 
-Where a service acts inside the pod as a member in its own right, a connector is never a member: it links one member's own copy of a pod to a capability on that member's own device. It reaches the pod through the same [Pod Interface](#pod-interface), under the same rules. Unlike a tool, which is shared content every member holds alike (see [Adding a Tool](#adding-a-tool) above), a connector belongs to one member alone and is never sent when the pod is shared, since it means nothing on any other device: a member on an Android phone gains nothing from another member's Apple Contacts link, and a member without the browser extension gains nothing from another's browser connection. Each member connects what their own device offers, through whichever module serves their platform, so two members of one pod may hold different connectors, or none. A member adds one from the pod's own menu, or gains one by [Lazy Instantiation](#lazy-instantiation) when a category tag they add declares one. A block link to a connector in the member's own note resolves only in their copy. Two connectors are documented here.
+Where a service acts inside the pod as a member in its own right, a connector is never a member: it links one member's own copy of a pod to a capability on that member's own device. It reaches the pod through the same [Pod Interface](#pod-interface), under the same rules. Unlike a tool, which is shared content every member holds alike (see [Adding a Tool](#adding-a-tool) above), a connector belongs to one member alone and is never sent when the pod is shared, since it means nothing on any other device: a member on an Android phone gains nothing from another member's Apple Contacts link, and a member without the browser extension gains nothing from another's browser connection. Each member connects what their own device offers, through whichever module serves their platform, so two members of one pod may hold different connectors, or none. A member adds one with the pod's **Add Connector** action (see [Adding a Connector](#adding-a-connector) below), or gains one by [Lazy Instantiation](#lazy-instantiation) when a category tag they add declares one. A block link to a connector in the member's own note resolves only in their copy. Two connectors are documented here.
+
+### Adding a Connector
+
+Every pod offers an **Add Connector** action beside **Add Tool**. The two are kept apart because what they add is held differently: a tool reaches every member of the pod, while a connector stays in the adding member's own copy and no other member ever sees it. A single dialog offering both would invite a member to believe that a connector they add, an address-book sync say, is shared with the pod's other members.
+
+What the action offers depends on the device, not on the pod. A connector kind is offered only once the member has turned on the matching capability on this device: **Contacts** once the platform's address-book module is enabled and has the platform's permission to read the address book, **Browser** once the Elepod browser extension is installed and paired with the app. With neither turned on, the action says so and points to where each is turned on, rather than offering a connector that could not work.
+
+Turning a capability on attaches it to no pod by itself; the member picks the pod. That matters most for **Browser**, whose connection belongs to the pod of one particular site, and is why a per-device switch alone could not replace the per-pod action. Adding a connector changes nothing any other member holds and sends nothing when the pod is shared.
 
 ### Apple Contacts
 

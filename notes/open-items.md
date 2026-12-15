@@ -6,17 +6,7 @@
 
 Raised 2026-11-20 with the connector split ([2026-11-20-connectors.md](2026-11-20-connectors.md)).
 
-### 1. How a member adds a connector by hand
-
-A member gains a connector by Lazy Instantiation when a category tag they add declares one (`podcat:IdVerification` declares a `pod:Browser`), and the app adds a `pod:Browser` itself during the credential flows. Nothing settles how a member adds one deliberately, say to start syncing a pod with their address book. The Add Tool dialog offers tools only, and connectors are explicitly excluded from it. `app-behavior.md`'s Connectors section currently says a member adds one "from the pod's own menu", which was written without a decision. Options:
-
-- a separate **Add Connector** action beside Add Tool;
-- connectors offered in the Add Tool dialog, marked as the member's own;
-- no per-pod action at all: a connector is switched on once per device (in settings, say), and the app attaches it to whichever pods it applies to.
-
-Once decided, fix the wording in `app-behavior.md`.
-
-### 2. What `pod:toolData` holds
+### 1. What `pod:toolData` holds
 
 `pod.png` draws a `toolData → TBD 0..1` arrow off `SecretPod`, documented for now as a documentation-only placeholder, like `pod:metaNote`. To decide:
 

@@ -5,10 +5,10 @@ type: pod-databook
 version: 1.0.0
 created: 2026-12-09
 description: >
-  Pod DataBook for the "Pebbles Flintstone" pod (category tag: podcat:Others). Pebbles is the daughter of Alice's friend Fred Flintstone, and Alice has a relationship of her own with her. Pebbles is Fred's family, not Alice's, so the pod is tagged Friends & Others rather than from Family, and it sits in Alice's default pod space beside the Fred Flintstone pod. That Pebbles is Fred's daughter is recorded in the pod's content (graph 117), not by its tag or placement. Pebbles has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Pebbles is held by a form tool she added by hand, whose topic is :Pebbles_Flintstone.
+  Pod DataBook for the "Pebbles Flintstone" pod (category tag: podcat:FriendsOthers). Pebbles is the daughter of Alice's friend Fred Flintstone, and Alice has a relationship of her own with her. Pebbles is Fred's family, not Alice's, so the pod is tagged Friends & Others rather than from Family, and it sits in Alice's default pod space beside the Fred Flintstone pod. That Pebbles is Fred's daughter is recorded in the pod's content (graph 117), not by its tag or placement. Pebbles has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Pebbles is held by a form tool she added by hand, whose topic is :Pebbles_Flintstone.
 tpod:
   categoryTag:
-    - "podcat:Others"
+    - "podcat:FriendsOthers"
   creator: ":Self"
   owner: ":Self"
   member:
@@ -33,7 +33,7 @@ tpod:
 
 #### Overview
 
-This graph is the pod's required `member` entry, claimed by and about Alice: her given name, which `ContactInfoShape`, the `podcat:Others` template's member shape, requires, and her social network link to Pebbles, the record of Alice's own relationship with her. Pebbles has no instance of the app and is not a member of the pod, so this is the only member entry.
+This graph is the pod's required `member` entry, claimed by and about Alice: her given name, which `ContactInfoShape`, the `podcat:FriendsOthers` template's member shape, requires, and her social network link to Pebbles, the record of Alice's own relationship with her. Pebbles has no instance of the app and is not a member of the pod, so this is the only member entry.
 
 #### Graph
 
@@ -78,7 +78,7 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 #### Overview
 
-This graph captures Alice's record of Pebbles Flintstone, the daughter of her friend Fred. Pebbles is not a member of the pod: Alice added this graph in a form tool she added herself, choosing the Contact Info template (`pshapes:ContactInfoShape`), since the `podcat:Others` template declares no tool. Pebbles is therefore the pod's derived subject. Beside her given and family names, the graph records that she is Fred's daughter (CCO *is daughter of*, `cco:ont00001858`), naming `:Fred_Flintstone`, the subject of the Fred Flintstone pod's member graph 31. That one triple is the whole of how Alice knows Pebbles through Fred: the pod's tag says only that Pebbles is one of Alice's Friends & Others, and the pod sits beside Fred's rather than beneath it. Alice is the claimant.
+This graph captures Alice's record of Pebbles Flintstone, the daughter of her friend Fred. Pebbles is not a member of the pod: Alice added this graph in a form tool she added herself, choosing the Contact Info template (`pshapes:ContactInfoShape`), since the `podcat:FriendsOthers` template declares no tool. Pebbles is therefore the pod's derived subject. Beside her given and family names, the graph records that she is Fred's daughter (CCO *is daughter of*, `cco:ont00001858`), naming `:Fred_Flintstone`, the subject of the Fred Flintstone pod's member graph 31. That one triple is the whole of how Alice knows Pebbles through Fred: the pod's tag says only that Pebbles is one of Alice's Friends & Others, and the pod sits beside Fred's rather than beneath it. Alice is the claimant.
 
 #### Graph
 

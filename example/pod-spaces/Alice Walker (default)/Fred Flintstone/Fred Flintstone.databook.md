@@ -5,10 +5,10 @@ type: pod-databook
 version: 1.4.0
 created: 2026-08-03
 description: >
-  Pod DataBook for the "Fred Flintstone" pod (category tag: podcat:Others). It is a two-member pod with two members about :Fred_Flintstone and :Self, and a pod:Contacts connector that syncs Fred with Alice's Apple Contacts. Alice's own graph (graph-29) holds two files, file 1.md and file 2.md, claims she makes; the pod also carries two attachments, attachment 1.md and attachment 2.md, which no party claims and every member receives.
+  Pod DataBook for the "Fred Flintstone" pod (category tag: podcat:FriendsOthers). It is a two-member pod with two members about :Fred_Flintstone and :Self, and a pod:Contacts connector that syncs Fred with Alice's Apple Contacts. Alice's own graph (graph-29) holds two files, file 1.md and file 2.md, claims she makes; the pod also carries two attachments, attachment 1.md and attachment 2.md, which no party claims and every member receives.
 tpod:
   categoryTag:
-    - "podcat:Others"
+    - "podcat:FriendsOthers"
   creator: ":Self"
   owner: ":Self"
   moduleTag:

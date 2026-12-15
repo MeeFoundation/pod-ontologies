@@ -5,10 +5,10 @@ type: pod-databook
 version: 1.4.0
 created: 2026-07-10
 description: >
-  Pod DataBook for the "Bob Johnson" pod (category tag: podcat:Others). It is a two-member pod with four member entries (two about :Bob_Johnson and two about :Self), and a pod:Contacts connector that syncs Bob with Alice's Apple Contacts.
+  Pod DataBook for the "Bob Johnson" pod (category tag: podcat:FriendsOthers). It is a two-member pod with four member entries (two about :Bob_Johnson and two about :Self), and a pod:Contacts connector that syncs Bob with Alice's Apple Contacts.
 tpod:
   categoryTag:
-    - "podcat:Others"
+    - "podcat:FriendsOthers"
   creator: ":Self"
   owner: ":Self"
   moduleTag:

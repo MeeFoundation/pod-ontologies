@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.50.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.51.0> ;
     dc:date "2026-12-16"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -134,7 +134,7 @@ podcat:Family rdf:type skos:Concept ;
     skos:prefLabel "Family"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your family: your relatives — immediate, extended, and by marriage or guardianship — the pets you count among them, and the people who care for your family. A search for Family finds every relative's pod, every pet's pod and every caregiver's pod; skos:broader is topical, so placing podcat:Pets here says a pet is part of the user's family, not that it is a person. A relative's pod carries only Family tags, even when the relative is also a friend or a colleague, since family takes precedence over Friends & Others and Work. A relative's pod never carries the podcat:Former tag: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Friends & Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries the podcat:Deceased tag. A pet given away or rehomed is the exception: that relationship has ended, and its pod carries the podcat:Former tag. Your ancestry and family history — family trees, genealogy research, and ancestors whose connection to you is unconfirmed — is one pod tagged Family itself; an ancestor whose connection is confirmed may have a pod of their own under Extended Family, with the podcat:Deceased tag. See podcat:HobbiesTopics for genealogy pursued as a hobby, and podcat:LifeStory for your own life story."@en .
+    rdfs:comment "Your family: your relatives — immediate, extended, and by marriage or guardianship — the pets you count among them, and the people who care for your family. A search for Family finds every relative's pod, every pet's pod and every caregiver's pod; skos:broader is topical, so placing Pets here says a pet is part of the user's family, not that it is a person. A relative's pod carries only Family tags, even when the relative is also a friend or a colleague, since family takes precedence over Friends & Others and Work. A relative's pod never carries the podcat:Former tag: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Friends & Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries the podcat:Deceased tag. A pet given away or rehomed is the exception: that relationship has ended, and its pod carries the podcat:Former tag. Your ancestry and family history — family trees, genealogy research, and ancestors whose connection to you is unconfirmed — is one pod tagged Family itself; an ancestor whose connection is confirmed may have a pod of their own under Extended Family, with the podcat:Deceased tag. See podcat:HobbiesTopics for genealogy pursued as a hobby, and podcat:LifeStory for your own life story."@en .
 
 podcat:ImmediateFamily rdf:type skos:Concept ;
     skos:prefLabel "Immediate Family"@en ;

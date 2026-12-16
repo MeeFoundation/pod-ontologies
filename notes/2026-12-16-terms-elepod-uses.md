@@ -4,7 +4,7 @@
 
 ## What this lists
 
-Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 239 properties and 147 classes in all.
+Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 247 properties and 150 classes in all.
 
 **Used as** says how a term gets into a pod. For a property:
 
@@ -102,10 +102,14 @@ Prefixes: `obo:` = `http://purl.obolibrary.org/obo/`, `cco:` = `https://w3id.org
 | `pod:formGraph` | formGraph | pod structure |
 | `pod:formShape` | formShape | pod structure |
 | `pod:formTopic` | formTopic | pod structure |
+| `pod:livePosition` | livePosition | pod structure |
+| `pod:mapGraph` | mapGraph | pod structure |
 | `pod:member` | member | pod structure |
 | `pod:memberShape` | memberShape | pod structure |
 | `pod:moduleTag` | moduleTag | pod structure |
+| `pod:observedAt` | observedAt | pod structure |
 | `pod:owner` | owner | pod structure |
+| `pod:positionAccuracy` | positionAccuracy | pod structure |
 | `pod:shape` | template | pod structure |
 | `pod:space` | space | pod structure |
 | `pod:spaceName` | spaceName | pod structure |
@@ -118,6 +122,9 @@ Prefixes: `obo:` = `http://purl.obolibrary.org/obo/`, `cco:` = `https://w3id.org
 | `pod:tool` | tool | pod structure |
 | `pod:topicProperty` | topicProperty | pod structure |
 | `pod:userTag` | userTag | pod structure |
+| `pod:windowCalendar` | windowCalendar | pod structure |
+| `pod:windowLag` | windowLag | pod structure |
+| `pod:windowLead` | windowLead | pod structure |
 
 #### Banking — `other/banking.ttl`
 
@@ -382,6 +389,12 @@ No file in the repo declares these: `project_files/` holds no module that define
 |---|---|---|
 | `prov:wasDerivedFrom` | was derived from | example graph; written by app |
 
+#### GeoSPARQL
+
+| Property | Label | Used as |
+|---|---|---|
+| `geo:asWKT` | — | example graph; shape constraint |
+
 #### RDF
 
 | Property | Label | Used as |
@@ -467,12 +480,15 @@ No file in the repo declares these: `project_files/` holds no module that define
 | `pod:Form` | Form | pod structure |
 | `pod:FormGraph` | FormGraph | pod structure |
 | `pod:Graph` | Graph | pod structure |
+| `pod:Location` | Location | pod structure |
 | `pod:Map` | Map | pod structure |
+| `pod:MapGraph` | MapGraph | pod structure |
 | `pod:MemberGraph` | MemberGraph | pod structure |
 | `pod:ModuleTag` | Module Tag | pod structure |
 | `pod:Note` | Note | pod structure |
 | `pod:Pod` | Pod | pod structure |
 | `pod:PodSpace` | PodSpace | pod structure |
+| `pod:Position` | Position | pod structure |
 | `pod:SecretPod` | Secret Pod | pod structure |
 | `pod:SharedPod` | Shared Pod | pod structure |
 | `pod:TemplatePod` | Template Pod | pod structure |
@@ -719,6 +735,6 @@ No file in the repo declares these: `project_files/` holds no module that define
 ## Gaps this list shows
 
 - **Unprofiled upper classes.** 24 classes from upper ontologies that a form or an example graph uses are in none of `persona.ttl`'s class profile lists: `cco:ent00000011`, `cco:ent00000012`, `cco:ent00000013`, `cco:ent00000014`, `cco:ent00000015`, `cco:ent00000040`, `cco:ent00000048`, `cco:ent00000065`, `cco:ent00000066`, `cco:ent00000067`, `cco:ent00000068`, `cco:ent00000071`, `cco:ent00000072`, `cco:ont00000026`, `cco:ont00000058`, `cco:ont00000189`, `cco:ont00000253`, `cco:ont00000967`, `cco:ont00000984`, `cco:ont00001022`, `cco:ont00001069`, `cco:ont00001183`, `cco:ont00001340`, `obo:BFO_0000038`.
-- **Unlabeled properties.** 3 have no `rdfs:label` anywhere in the repo: `rdf:object`, `rdf:predicate`, `rdf:subject`.
+- **Unlabeled properties.** 4 have no `rdfs:label` anywhere in the repo: `geo:asWKT`, `rdf:object`, `rdf:predicate`, `rdf:subject`.
 - **Unlabeled classes.** 24 have no `rdfs:label` anywhere in the repo: `cco:ent00000010`, `cco:ent00000011`, `cco:ent00000012`, `cco:ent00000013`, `cco:ent00000014`, `cco:ent00000015`, `cco:ent00000016`, `cco:ent00000023`, `cco:ent00000024`, `cco:ent00000033`, `cco:ent00000040`, `cco:ent00000047`, `cco:ent00000048`, `cco:ent00000051`, `cco:ent00000052`, `cco:ent00000053`, `cco:ent00000054`, `cco:ent00000065`, `cco:ent00000066`, `cco:ent00000067`, `cco:ent00000068`, `cco:ent00000071`, `cco:ent00000072`, `rdf:Statement`.
 - **Namespace mismatch.** The vendored CCO modules use `https://purl.org/cco/`; Elepod writes `https://w3id.org/cco-domains/cco/`.

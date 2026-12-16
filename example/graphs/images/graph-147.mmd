@@ -1,0 +1,23 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Pebbles_Flintstone"]:::meta
+    end
+
+    nb87c7c8b94b3[":Pebbles_Flintstone\n(Person)"]:::person
+    nd9fdee19ae6a{"Position"}
+    n273a5164bdd8("POINT(-121.6011 39.7719)"):::lit
+    n47e0658a1b35("2027-09-15T15:41:57-07:00"):::lit
+    nb71958a440ba("9.0"):::lit
+
+    nb87c7c8b94b3 -->|"livePosition"| nd9fdee19ae6a
+    nd9fdee19ae6a -->|"asWKT"| n273a5164bdd8
+    nd9fdee19ae6a -->|"observedAt"| n47e0658a1b35
+    nd9fdee19ae6a -->|"positionAccuracy"| nb71958a440ba

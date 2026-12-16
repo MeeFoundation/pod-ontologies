@@ -1,0 +1,23 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Fred_Flintstone"]:::meta
+    end
+
+    n734dba42c2ed[":Fred_Flintstone\n(Person)"]:::person
+    na3b989a4449c{"Position"}
+    n433bf52a27d2("POINT(-121.6015 39.7714)"):::lit
+    n77ea2246398d("2027-09-15T15:42:10-07:00"):::lit
+    n45bfce53a101("5.0"):::lit
+
+    n734dba42c2ed -->|"livePosition"| na3b989a4449c
+    na3b989a4449c -->|"asWKT"| n433bf52a27d2
+    na3b989a4449c -->|"observedAt"| n77ea2246398d
+    na3b989a4449c -->|"positionAccuracy"| n45bfce53a101

@@ -9,14 +9,15 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @base <http://mee.foundation/ontologies/pod> .
 
 <http://mee.foundation/ontologies/pod> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod/10.16.0> ;
-    dc:date "2026-12-15"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod/10.17.0> ;
+    dc:date "2026-12-16"^^xsd:date ;
     rdfs:label "Pod Ontology"@en ;
-    rdfs:comment """Pod Ontology for the Elepod App. A pod is the atomic unit the app manages and holds entirely in its own store — Elepod persists nothing in the user's filesystem (see storage.md). A user's pods form a flat set: pods do not nest, and no pod has a parent. They are gathered instead by tags and by persistent views (stored tag queries), the SKOS hierarchy of pod-categories.ttl supplying the one hierarchy there is. Each pod also sits in exactly one pod:PodSpace (pod:space), the life it belongs to — the user's own, or that of a person, organization or pet the user keeps pods about — rooted at podcat:Person, podcat:Organization or podcat:Pet (pod:spaceRoot), carrying a name (pod:spaceName) and optionally the party it is for (pod:spaceSubject); spaces form a flat set and never nest. Defines pod:Pod — the self-contained content facet of a pod. pod:Pod splits into two disjoint kinds: pod:TemplatePod (a reusable, class-level template) and pod:SharedPod (an actual pod, carrying what every one of its members holds alike) — a pod is always exactly one of the two, never both. pod:SharedPod has one subclass, pod:SecretPod, adding what one member holds of the pod that no other member ever sees; every pod a user holds is typed pod:SecretPod. There are no further kinds of pod: shared content an actual pod carries beyond its pod:member baseline is a pod:Tool — its note, a chat, a form, a calendar, a drawing canvas or a map, each with its own data format and its own contribution to the app's UI (pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas, pod:Map), one or more per pod on pod:SharedPod, rather than in a subclass of its own. The note is the one tool every pod carries, exactly once; every other tool, the chat included, is optional. A link from one member's copy of a pod to a capability on that member's own device — an address-book sync or a connection to a standalone web browser — is not a tool but a pod:Connector (pod:Contacts, pod:Browser), zero or more on pod:SecretPod. pod:SecretPod carries pod:space, pod:connector and the three tag properties — pod:categoryTag, whose values are category concepts (skos:Concept), pod:userTag, a plain xsd:string, and pod:moduleTag, whose values are pod:ModuleTag nodes (also defined here) carrying a namespace, a key and a label — each zero or more values, and each per-member state that is never shared as pod content. Also defines the graph-DataBook classes pod:member/pod:formGraph link to — pod:Graph, its abstract pod:CGraph subclass, and that class's two disjoint leaves pod:MemberGraph (pod:member's range) and pod:FormGraph (pod:formGraph's range) — along with their pod:shape/pod:claimant/pod:subject annotation properties, since a graph DataBook only ever exists to be linked from a pod. pod:MemberGraph and pod:FormGraph are split apart because a pod:subject value always maps to a PDN node subject identity while a pod:formTopic value — the tool-level statement of what the tool's content is about — need not."""@en .
+    rdfs:comment """Pod Ontology for the Elepod App. A pod is the atomic unit the app manages and holds entirely in its own store — Elepod persists nothing in the user's filesystem (see storage.md). A user's pods form a flat set: pods do not nest, and no pod has a parent. They are gathered instead by tags and by persistent views (stored tag queries), the SKOS hierarchy of pod-categories.ttl supplying the one hierarchy there is. Each pod also sits in exactly one pod:PodSpace (pod:space), the life it belongs to — the user's own, or that of a person, organization or pet the user keeps pods about — rooted at podcat:Person, podcat:Organization or podcat:Pet (pod:spaceRoot), carrying a name (pod:spaceName) and optionally the party it is for (pod:spaceSubject); spaces form a flat set and never nest. Defines pod:Pod — the self-contained content facet of a pod. pod:Pod splits into two disjoint kinds: pod:TemplatePod (a reusable, class-level template) and pod:SharedPod (an actual pod, carrying what every one of its members holds alike) — a pod is always exactly one of the two, never both. pod:SharedPod has one subclass, pod:SecretPod, adding what one member holds of the pod that no other member ever sees; every pod a user holds is typed pod:SecretPod. There are no further kinds of pod: shared content an actual pod carries beyond its pod:member baseline is a pod:Tool — its note, a chat, a form, a calendar, a drawing canvas or a map, each with its own data format and its own contribution to the app's UI (pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas, pod:Map), one or more per pod on pod:SharedPod, rather than in a subclass of its own. The note is the one tool every pod carries, exactly once; every other tool, the chat included, is optional. A link from one member's copy of a pod to a capability on that member's own device — an address-book sync or a connection to a standalone web browser — is not a tool but a pod:Connector (pod:Contacts, pod:Browser), zero or more on pod:SecretPod. pod:SecretPod carries pod:space, pod:connector and the three tag properties — pod:categoryTag, whose values are category concepts (skos:Concept), pod:userTag, a plain xsd:string, and pod:moduleTag, whose values are pod:ModuleTag nodes (also defined here) carrying a namespace, a key and a label — each zero or more values, and each per-member state that is never shared as pod content. Also defines the graph-DataBook classes pod:member/pod:formGraph link to — pod:Graph, its abstract pod:CGraph subclass, and that class's three disjoint leaves pod:MemberGraph (pod:member's range), pod:FormGraph (pod:formGraph's range) and pod:MapGraph (pod:mapGraph's range) — along with their pod:shape/pod:claimant/pod:subject annotation properties, since a graph DataBook only ever exists to be linked from a pod. pod:MemberGraph and pod:FormGraph are split apart because a pod:subject value always maps to a PDN node subject identity while a pod:formTopic value — the tool-level statement of what the tool's content is about — need not."""@en .
 
 
 #################################################################
@@ -474,10 +475,13 @@ pod:tagValue rdf:type owl:DatatypeProperty ;
 #    settled, and its graphs are its format: it holds one or more pod:FormGraph DataBooks via
 #    pod:formGraph, whose fields the app renders from the
 #    pod:formShape that governs it. pod:Calendar, pod:Canvas and
-#    pod:Map are defined with no properties of their own yet —
-#    named here so that the extension point is visibly plural, and so
-#    that adding a tool later is a new subclass rather than a new
-#    property on pod:SharedPod.
+#    pod:Map's content is graphs too, one pod:MapGraph per member via
+#    pod:mapGraph, holding each member's own live position; it also
+#    carries its sharing windows (pod:windowCalendar, pod:windowLead,
+#    pod:windowLag). pod:Calendar and pod:Canvas are defined with no
+#    properties of their own yet — named here so that the extension
+#    point is visibly plural, and so that adding a tool later is a new
+#    subclass rather than a new property on pod:SharedPod.
 #
 #    Every live form tool carries pod:formTopic: what its content is about,
 #    stated once on the tool itself rather than repeated on each graph
@@ -493,8 +497,9 @@ pod:tagValue rdf:type owl:DatatypeProperty ;
 #    property points at it rather than by its class:
 #      - reached by pod:tool, from a pod:SharedPod: a live tool.
 #        A live pod:Form carries pod:formTopic and
-#        pod:formGraph, never pod:formShape; a live tool of any
-#        other kind carries nothing at all.
+#        pod:formGraph, never pod:formShape; a live pod:Map may
+#        carry pod:mapGraph and its window properties; a live tool
+#        of any other kind carries nothing at all.
 #    A pod:Connector node appears in the same two roles, reached by
 #    pod:connector or pod:declaresTool respectively.
 #      - reached by pod:declaresTool, from a pod:TemplatePod: a
@@ -531,7 +536,7 @@ pod:tagValue rdf:type owl:DatatypeProperty ;
 pod:Tool rdf:type owl:Class ;
     pod:abstract true ;
     rdfs:label "Tool"@en ;
-    rdfs:comment """An object a pod carries for every one of its members that adds a capability to it — its note, a chat, a form, a calendar, a drawing canvas, a map. Each kind brings two things at once: its own data format inside the pod, and its own contribution to the app's UI (the note's is the Note area, the chat's the Chat area). Tools are shared content: a pod carries one or more, via pod:tool on pod:SharedPod, and every member holds the same ones. The note (pod:Note) is the one tool every pod carries, exactly once; every other tool, the chat (pod:Chat) included, is optional, and a pod with nothing but its note is the ordinary case, not a lesser kind of pod. A link from one member's copy to a capability on their own device — an address book, a web browser — is not a tool but a pod:Connector, disjoint from this class. A tool is not a member of the pod, and the pod's Files and Attachments areas and its Member Forms area are not tools: every pod has all three, and none is a tool's contribution. Six kinds are defined — pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas and pod:Map. Every tool projects its content into the pod graph, which is the single interface through which the app reads a pod's content into its UI and through which the user's Assistant understands it; each tool decides how to represent its content as triples, weighing an efficient layout against the ontology suggested for it, and projected content keeps its own propagation rule. pod:Form's suggested vocabulary is settled here, its graphs being its format; the vocabulary suggested for the note's and the chat's content is not yet defined; the other three are deliberate extension points, awaiting a data format. A pod gains whatever tools the templates of its category tags declare, and the person may add more at any time. Only the data format is modelled here; the UI contribution is app-level (app-behavior.md). Abstract: no tool is ever typed pod:Tool directly, only one of its concrete subclasses (pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas, pod:Map). Carries no property of its own, and that follows from the definition rather than being a gap in it: each kind has its own data format, so there is nothing common to hoist here. Everything a tool records today — what its content is about (pod:formTopic), the graphs carrying it (pod:formGraph) and the shape governing them (pod:formShape) — is scoped to pod:Form, the one subclass whose format is settled. A property that proves common once pod:Calendar, pod:Canvas and pod:Map have formats of their own can be hoisted up then, which is cheap; retracting one asserted too early is not. A live pod:Tool is named by its own IRI, its id — minted when the tool is created, opaque, globally unique and fixed for the tool's lifetime — which is what a block link in the pod's note resolves by. It is never shared between pods and never reused: removing the tool removes the node with it, and its id is retired rather than given to another tool. A declared tool (reached by pod:declaresTool) is anonymous, since it is never a block-link target."""@en .
+    rdfs:comment """An object a pod carries for every one of its members that adds a capability to it — its note, a chat, a form, a calendar, a drawing canvas, a map. Each kind brings two things at once: its own data format inside the pod, and its own contribution to the app's UI (the note's is the Note area, the chat's the Chat area). Tools are shared content: a pod carries one or more, via pod:tool on pod:SharedPod, and every member holds the same ones. The note (pod:Note) is the one tool every pod carries, exactly once; every other tool, the chat (pod:Chat) included, is optional, and a pod with nothing but its note is the ordinary case, not a lesser kind of pod. A link from one member's copy to a capability on their own device — an address book, a web browser — is not a tool but a pod:Connector, disjoint from this class. A tool is not a member of the pod, and the pod's Files and Attachments areas and its Member Forms area are not tools: every pod has all three, and none is a tool's contribution. Six kinds are defined — pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas and pod:Map. Every tool projects its content into the pod graph, which is the single interface through which the app reads a pod's content into its UI and through which the user's Assistant understands it; each tool decides how to represent its content as triples, weighing an efficient layout against the ontology suggested for it, and projected content keeps its own propagation rule. pod:Form's suggested vocabulary is settled here, its graphs being its format, and so is pod:Map's for members' live positions and the windows they are shared in; the vocabulary suggested for the note's and the chat's content is not yet defined; pod:Calendar and pod:Canvas are deliberate extension points, awaiting a data format. A pod gains whatever tools the templates of its category tags declare, and the person may add more at any time. Only the data format is modelled here; the UI contribution is app-level (app-behavior.md). Abstract: no tool is ever typed pod:Tool directly, only one of its concrete subclasses (pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas, pod:Map). Carries no property of its own, and that follows from the definition rather than being a gap in it: each kind has its own data format, so there is nothing common to hoist here. Everything a tool records today is scoped to the subclass it belongs to: what a form's content is about (pod:formTopic), the graphs carrying it (pod:formGraph) and the shape governing them (pod:formShape) to pod:Form, and a map's graphs (pod:mapGraph) and sharing windows to pod:Map. pod:formGraph and pod:mapGraph are kept apart rather than hoisted into one property, since their ranges are disjoint graph classes. A property that proves common once pod:Calendar and pod:Canvas have formats of their own can be hoisted up then, which is cheap; retracting one asserted too early is not. A live pod:Tool is named by its own IRI, its id — minted when the tool is created, opaque, globally unique and fixed for the tool's lifetime — which is what a block link in the pod's note resolves by. It is never shared between pods and never reused: removing the tool removes the node with it, and its id is retired rather than given to another tool. A declared tool (reached by pod:declaresTool) is anonymous, since it is never a block-link target."""@en .
 
 pod:Note rdf:type owl:Class ;
     rdfs:subClassOf pod:Tool ;
@@ -561,7 +566,53 @@ pod:Canvas rdf:type owl:Class ;
 pod:Map rdf:type owl:Class ;
     rdfs:subClassOf pod:Tool ;
     rdfs:label "Map"@en ;
-    rdfs:comment """A tool whose data format is placed features — whatever a location has to carry to be drawn and found again — contributing a map to the app's UI. Defined with no properties at all yet, inheriting none either, for the same reason pod:Calendar and pod:Canvas have none: what a placed feature is has not been worked out, and a pod:Map's format is no more graph-shaped than a calendar's or a canvas's. Its presence alongside them is the point — four concrete tools make it plain that a pod:Tool is a kind of object rather than a synonym for pod:Form."""@en .
+    rdfs:comment """A tool whose data format is located content, contributing a map to the app's UI (app-behavior.md's Map Area). Its content is graph DataBooks, as a form's is: one pod:MapGraph per member who puts something on the map, via pod:mapGraph, each claimed by that member. What it settles today is the members' live positions: each pod:MapGraph holds its claimant's own pod:livePosition, written by that member's own pod:Location connector and nobody else's. The map also carries its sharing windows, the only times any position is sent: pod:windowCalendar names a pod:Calendar in the same pod, and pod:windowLead and pod:windowLag say how long before each of that calendar's entries a window opens and how long after it closes. A map with no pod:windowCalendar opens no window, so it shows no one. Shared and the same for every member, like everything on a tool; any member may change them. A place a member puts on the map (the field a match is played at) is not yet settled, and a window over a fixed span of time rather than calendar entries neither. Carries no pod:formTopic: a map is not about one thing, and the pod's derived subject ignores it, as it ignores a calendar or a chat."""@en .
+
+pod:mapGraph rdf:type owl:ObjectProperty ;
+    rdfs:domain pod:Map ;
+    rdfs:range pod:MapGraph ;
+    rdfs:label "mapGraph"@en ;
+    rdfs:comment """Links a live pod:Map to the graph DataBook(s) (pod:MapGraph) holding its content, one per member who has put something on the map, each claimed by that member. Zero or more values: a map no member has yet shared a position on holds none. As with pod:formGraph, the real upper bound is the pod's own member count, each value's pod:claimant being a distinct one of the pod's members (integrity.md's YAML-8). Range pod:MapGraph, never pod:MemberGraph or pod:FormGraph, the three being disjoint. Carried only by a live map, never by a declared one."""@en .
+
+pod:windowCalendar rdf:type owl:ObjectProperty ;
+    rdfs:domain pod:Map ;
+    rdfs:range pod:Calendar ;
+    rdfs:label "windowCalendar"@en ;
+    rdfs:comment """Names the pod:Calendar, a tool of the same pod, whose entries open the map's sharing windows: each entry opens one, from pod:windowLead before it starts until pod:windowLag after it ends, and a recurring entry a recurring window. At most one value. Positions are sent only inside a window, so a map with none never shows anyone's position. Names the calendar by its tool id, so renaming or reordering the pod's tools never retargets it; if the calendar is removed, the map opens no window until a member names another. Shared, like the map it is on."""@en .
+
+pod:windowLead rdf:type owl:DatatypeProperty ;
+    rdfs:domain pod:Map ;
+    rdfs:range xsd:duration ;
+    rdfs:label "windowLead"@en ;
+    rdfs:comment """How long before each entry of the map's pod:windowCalendar a sharing window opens, e.g. "PT1H" for one hour. Exactly one value when the map names a calendar, none otherwise (shacl/pod-shacl.ttl's :LiveToolShape). "PT0S" opens the window when the entry starts."""@en .
+
+pod:windowLag rdf:type owl:DatatypeProperty ;
+    rdfs:domain pod:Map ;
+    rdfs:range xsd:duration ;
+    rdfs:label "windowLag"@en ;
+    rdfs:comment """How long after each entry of the map's pod:windowCalendar ends its sharing window closes, e.g. "PT1H" for one hour. Exactly one value when the map names a calendar, none otherwise. When the window closes, every live position on the map is deleted, each by the instance of the member whose claim it is."""@en .
+
+pod:Position rdf:type owl:Class ;
+    rdfs:subClassOf geo:Geometry ;
+    rdfs:label "Position"@en ;
+    rdfs:comment """Where a member's device was at one moment: a point, as a GeoSPARQL geometry (geo:asWKT, a geo:wktLiteral such as "POINT(-121.6 39.76)", longitude first), with the time it was observed (pod:observedAt) and optionally its accuracy (pod:positionAccuracy). Reached by pod:livePosition, and found only in a pod:MapGraph. Written by the member's own pod:Location connector and never typed by anyone; replaced at each new fix rather than added to, and deleted when the sharing window closes, so no history of positions ever accumulates in a pod. GeoSPARQL (http://www.opengis.net/ont/geosparql#) is referenced by name, with no owl:imports."""@en .
+
+pod:livePosition rdf:type owl:ObjectProperty ;
+    rdfs:range pod:Position ;
+    rdfs:label "livePosition"@en ;
+    rdfs:comment """Links a member — a p:Person, or a service:Service that shares a position — to their latest pod:Position, inside a sharing window of a pod:Map. At most one value. Asserted only in a pod:MapGraph, and only about that graph's own pod:claimant: a member shares no one's position but their own, which is what makes a parent's turning it on for a child impossible rather than merely discouraged (integrity.md's TTL-13). Written by the member's pod:Location connector, which replaces it at each fix and deletes it, as the member's own claim, when the window closes. Like the rest of a tool's content it is private: every member of the pod receives it, and none may pass it on."""@en .
+
+pod:observedAt rdf:type owl:DatatypeProperty ;
+    rdfs:domain pod:Position ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "observedAt"@en ;
+    rdfs:comment """When the device took the fix a pod:Position records, with its time zone offset. Exactly one value. The map shows it beside the member, so the others can see how fresh the position is."""@en .
+
+pod:positionAccuracy rdf:type owl:DatatypeProperty ;
+    rdfs:domain pod:Position ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "positionAccuracy"@en ;
+    rdfs:comment """The radius, in meters, within which the device reports the true position lies. At most one value, never negative; the map may draw it as a circle around the member."""@en .
 
 pod:tool rdf:type owl:ObjectProperty ;
     rdfs:domain pod:SharedPod ;
@@ -624,15 +675,15 @@ pod:topicProperty rdf:type owl:AnnotationProperty ;
 #    resolves only in its owner's copy and fails closed on every
 #    other member's side. A declared connector is a blank node.
 #
-#    Two concrete connectors are defined, pod:Contacts and
-#    pod:Browser, neither with any property of its own.
+#    Three concrete connectors are defined, pod:Contacts,
+#    pod:Browser and pod:Location, none with any property of its own.
 #################################################################
 
 pod:Connector rdf:type owl:Class ;
     pod:abstract true ;
     owl:disjointWith pod:Tool ;
     rdfs:label "Connector"@en ;
-    rdfs:comment """A link from one member's own copy of a pod to a capability on that member's own device — an address book, a web browser with the Elepod extension — contributing that capability to the app's UI for that member alone. Carried via pod:connector on pod:SecretPod, zero or more per member, and never sent when the pod is shared: each member connects what their own device offers, through whichever module serves their platform, so two members of one pod may hold different connectors, or none. Holds no pod content of its own — what it brings in becomes ordinary pod content, and what it must remember for itself it writes as pod:moduleTag values under its own module's namespace. Disjoint with pod:Tool, which is shared content. A connector is not a member either: no claim in a pod is the connected application's, which is what separates it from a service:Service such as service:ArcaBackup. Abstract: no connector is typed pod:Connector directly, only pod:Contacts or pod:Browser. Carries no property of its own. A live connector is named by its own IRI, minted when it is created and fixed for its lifetime, so that the owner's note can link to it; a declared one (reached by pod:declaresTool) is anonymous."""@en .
+    rdfs:comment """A link from one member's own copy of a pod to a capability on that member's own device — an address book, a web browser with the Elepod extension — contributing that capability to the app's UI for that member alone. Carried via pod:connector on pod:SecretPod, zero or more per member, and never sent when the pod is shared: each member connects what their own device offers, through whichever module serves their platform, so two members of one pod may hold different connectors, or none. Holds no pod content of its own — what it brings in becomes ordinary pod content, and what it must remember for itself it writes as pod:moduleTag values under its own module's namespace. Disjoint with pod:Tool, which is shared content. A connector is not a member either: no claim in a pod is the connected application's, which is what separates it from a service:Service such as service:ArcaBackup. Abstract: no connector is typed pod:Connector directly, only pod:Contacts, pod:Browser or pod:Location. Carries no property of its own. A live connector is named by its own IRI, minted when it is created and fixed for its lifetime, so that the owner's note can link to it; a declared one (reached by pod:declaresTool) is anonymous."""@en .
 
 pod:Contacts rdf:type owl:Class ;
     rdfs:subClassOf pod:Connector ;
@@ -644,11 +695,16 @@ pod:Browser rdf:type owl:Class ;
     rdfs:label "Browser"@en ;
     rdfs:comment """A connector to a standalone web browser on the member's own device, through an Elepod browser extension that must be installed in that browser, letting the app act as the person's digital wallet for credentials of any format (e.g. a W3C verifiable credential or a KERI ACDC). When the person visits a site that issues a credential by that format's own issuance protocol, the extension offers to store it in the app, which files it in the pod that has a service:WebsiteService member whose service:siteDomain matches the issuing site — offering to add it there, or, when no pod has one, creating a pod holding the person and a newly minted website service for that domain. When a site later asks for a credential from issuers it trusts, the app finds or creates the pod for the requesting site the same way, copies the credential bit for bit into it from whichever pod holds it if it is not already there, and hands it through the extension to the site. The connector holds no content of its own: each credential is a file — a sources:Document asserted in a graph its issuer claims, or in the holding member's own graph for a copy — or an attachment, kept exactly as received, so that its signature still verifies; what the connector contributes is the link to the extension and that member's view of the pod's credentials (app-behavior.md's Browser Extension). The app puts a pod:Browser connector on the person's own copy of each pod the two flows find or create. Defined with no properties at all. It is a connector rather than a service because the extension never joins the pod as a member: the party in such a pod is the site, as its service:WebsiteService member, not the extension that carries credentials to and from it."""@en .
 
+pod:Location rdf:type owl:Class ;
+    rdfs:subClassOf pod:Connector ;
+    rdfs:label "Location"@en ;
+    rdfs:comment """A connector to the location service of the member's own device — its GPS, through Core Location on an iPhone or the fused location provider on Android — letting that member share their live position on a pod's pod:Map. Adding it to their own copy of a pod is how a member turns sharing on there, and removing it turns sharing off at once: it is the member's own switch, per pod, which no other member sees and no one but the member can set, an owner or a parent included. Inside each sharing window of a map in the pod (pod:windowCalendar, pod:windowLead, pod:windowLag on the pod:Map), it writes the member's latest pod:Position, as pod:livePosition, into the pod:MapGraph the member claims on that map, creating the graph the first time; outside every window it sends nothing. When a window closes it deletes the position. A pod with no map gives it nothing to do. Like every connector it holds no pod content: the positions it writes are the member's own claims, in a graph of the pod. Defined with no properties at all. See app-behavior.md's Map Area and Location."""@en .
+
 pod:connector rdf:type owl:ObjectProperty ;
     rdfs:domain pod:SecretPod ;
     rdfs:range pod:Connector ;
     rdfs:label "connector"@en ;
-    rdfs:comment """Links one member's own copy of a pod to the pod:Connector node(s) linking it to capabilities on that member's own device — an address-book sync, a web-browser connection. Zero or more values, no fixed upper bound (shacl/pod-shacl.ttl's :SecretPodShape; each value's own form is :LiveConnectorShape's). Per-member state, never shared pod content: another member's device may offer a different capability, or none, so each member adds their own, and none is sent when the pod is shared. A member gains one by Lazy Instantiation when a category tag they add names a concept whose template declares a connector (pod:declaresTool), and may add more themselves at any time; removing the tag never removes it. A live connector carries none of pod:formTopic, pod:formGraph and pod:formShape."""@en .
+    rdfs:comment """Links one member's own copy of a pod to the pod:Connector node(s) linking it to capabilities on that member's own device — an address-book sync, a web-browser connection, the device's location service. Zero or more values, no fixed upper bound (shacl/pod-shacl.ttl's :SecretPodShape; each value's own form is :LiveConnectorShape's). Per-member state, never shared pod content: another member's device may offer a different capability, or none, so each member adds their own, and none is sent when the pod is shared. A member gains one by Lazy Instantiation when a category tag they add names a concept whose template declares a connector (pod:declaresTool), and may add more themselves at any time; removing the tag never removes it. A live connector carries none of pod:formTopic, pod:formGraph, pod:formShape and pod:mapGraph."""@en .
 
 
 #################################################################
@@ -662,10 +718,11 @@ pod:connector rdf:type owl:ObjectProperty ;
 #    Three properties across three levels of the graph hierarchy:
 #    pod:shape on pod:Graph (every graph DataBook), pod:claimant
 #    on pod:CGraph (every graph a pod actually links to), and then
-#    on the two disjoint leaves below it —
+#    on the three disjoint leaves below it —
 #    pod:subject on pod:MemberGraph, and nothing of its own on
 #    pod:FormGraph, whose about-ness lives one level up on the tool
-#    holding it (pod:formTopic). That split is the whole point of the
+#    holding it (pod:formTopic), or on pod:MapGraph, whose live
+#    position is always its own claimant's. That split is the whole point of the
 #    hierarchy: a pod:claimant or pod:subject value is always a
 #    party in the relationship and so always maps to a PDN node
 #    subject identity, while a pod:formTopic value need not map to
@@ -751,11 +808,11 @@ pod:shape rdf:type owl:AnnotationProperty ;
 
 
 #################################################################
-#    Graph (DataBook), CGraph, MemberGraph and FormGraph
+#    Graph (DataBook), CGraph, MemberGraph, FormGraph and MapGraph
 #
-#    Four classes on three levels. pod:Graph is any graph DataBook at
+#    Five classes on three levels. pod:Graph is any graph DataBook at
 #    all; pod:CGraph adds the claimant every graph a pod actually
-#    links to must carry; and the two disjoint leaves below it split
+#    links to must carry; and the three disjoint leaves below it split
 #    on what the graph is about and, with it, on whether that value is
 #    a PDN node subject identity:
 #
@@ -774,13 +831,18 @@ pod:shape rdf:type owl:AnnotationProperty ;
 #      ranges, and because the PDN distinction that justified the
 #      split is intact — it simply lives one level up now.
 #
+#      pod:MapGraph — pod:mapGraph's range. Carries no about-ness
+#      property either: a map graph's live position is always its own
+#      claimant's, so who it is about is already recorded.
+#
 #    Collapsing those two into one property on one class would erase
 #    exactly that distinction, which is why they are separate
 #    properties on separate owl:disjointWith leaves rather than one
 #    property with a wider range. A graph is always exactly one of the
-#    two, never both and never neither: pod:CGraph is abstract, and
-#    which leaf a graph is typed as follows from which of its pod's
-#    two lists it was linked from.
+#    three, never two and never none: pod:CGraph is abstract, and
+#    which leaf a graph is typed as follows from which list it was
+#    linked from — the pod's pod:member, a form's pod:formGraph or a
+#    map's pod:mapGraph.
 #################################################################
 
 pod:Graph rdf:type owl:Class ;
@@ -792,19 +854,26 @@ pod:CGraph rdf:type owl:Class ;
     pod:abstract true ;
     rdfs:subClassOf pod:Graph ;
     rdfs:label "CGraph"@en ;
-    rdfs:comment """Claimant graph: a graph DataBook that carries a pod:claimant — i.e. every graph reachable from a pod, since a pod links a graph only via pod:member or via a tool's own pod:formGraph and both kinds record who is making the claim. Abstract: no graph is ever typed pod:CGraph directly, because every real one is either a pod:MemberGraph or a pod:FormGraph, and those two are owl:disjointWith one another. This class exists so that pod:claimant is declared once, at the level where it is genuinely common, instead of twice on the two leaves — leaving pod:MemberGraph to carry the one property that distinguishes it (pod:subject) and pod:FormGraph to carry none, its about-ness having moved up onto the tool. It is also the class whose graphs hold files. A graph's files are the sources:SourceItem individuals (other/sources.ttl) asserted in its own content — in practice one of the concrete kinds, sources:Image, sources:Document, sources:TextBlob or sources:Video — each described by its media type, file name, size, content hash and any text read off it; no property on the graph lists them, since asserting the item in the graph is what puts the file there. A file is a claim like any other value in the graph, so its claimant is the graph's pod:claimant and no attribution property of its own exists; a file no party stands behind is a pod:attachment instead. A file about a form's topic is asserted in that tool's pod:FormGraph, a file in a pod with no form tool in the claimant's pod:MemberGraph, and it travels with the graph that holds it, to whoever holds that graph. A file is immutable, exactly as a sources:SourceItem is: a correction is a new item, never an update in place (app-behavior.md's File Permissions). The pod's note and its chat stream are not files."""@en .
+    rdfs:comment """Claimant graph: a graph DataBook that carries a pod:claimant — i.e. every graph reachable from a pod, since a pod links a graph only via pod:member or via a tool's own pod:formGraph or pod:mapGraph, and every kind records who is making the claim. Abstract: no graph is ever typed pod:CGraph directly, because every real one is a pod:MemberGraph, a pod:FormGraph or a pod:MapGraph, and those three are pairwise owl:disjointWith. This class exists so that pod:claimant is declared once, at the level where it is genuinely common, instead of on each leaf — leaving pod:MemberGraph to carry the one property that distinguishes it (pod:subject), and pod:FormGraph and pod:MapGraph to carry none: a form graph's about-ness is on the tool, and a map graph's position is its claimant's own. It is also the class whose graphs hold files. A graph's files are the sources:SourceItem individuals (other/sources.ttl) asserted in its own content — in practice one of the concrete kinds, sources:Image, sources:Document, sources:TextBlob or sources:Video — each described by its media type, file name, size, content hash and any text read off it; no property on the graph lists them, since asserting the item in the graph is what puts the file there. A file is a claim like any other value in the graph, so its claimant is the graph's pod:claimant and no attribution property of its own exists; a file no party stands behind is a pod:attachment instead. A file about a form's topic is asserted in that tool's pod:FormGraph, a file in a pod with no form tool in the claimant's pod:MemberGraph, and it travels with the graph that holds it, to whoever holds that graph. A file is immutable, exactly as a sources:SourceItem is: a correction is a new item, never an update in place (app-behavior.md's File Permissions). The pod's note and its chat stream are not files."""@en .
 
 pod:MemberGraph rdf:type owl:Class ;
     rdfs:subClassOf pod:CGraph ;
-    owl:disjointWith pod:FormGraph ;
+    owl:disjointWith pod:FormGraph , pod:MapGraph ;
     rdfs:label "MemberGraph"@en ;
     rdfs:comment """A member graph: the class every graph in a pod's pod:member list is typed as — pod:member's own range. Carries pod:subject (the party whose member entry it is) alongside the pod:claimant it inherits from pod:CGraph; the four self-vs-other cases (self-by-self, other-by-self, other-by-other, self-by-other) are determined directly from the combination of those two, not from a further subclass — this class has none. Both of its values always map to a PDN node subject identity, which is precisely what separates it from its disjoint sibling pod:FormGraph, whose holding tool's pod:formTopic value need not. A pod:MemberGraph is never held by a tool. Each is one claimant's graph in a member form: the built-in form a pod has for each of its members, about that member (this graph's pod:subject), gathering every claimant's member graph about them. The app shows a pod's member forms in its Member Forms area. A member form is not a pod:Form: the pod carries no pod:tool node for it, and its topic is always one of the pod's members."""@en .
 
 pod:FormGraph rdf:type owl:Class ;
     rdfs:subClassOf pod:CGraph ;
-    owl:disjointWith pod:MemberGraph ;
+    owl:disjointWith pod:MemberGraph , pod:MapGraph ;
     rdfs:label "FormGraph"@en ;
     rdfs:comment """A form graph: the class every graph held by a pod:Form is typed as — pod:formGraph's own range. Carries only the pod:claimant it inherits from pod:CGraph, and has no subclasses of its own. Unlike its disjoint sibling pod:MemberGraph it carries no about-ness property: what its content is about is pod:formTopic, stated once by the tool holding it rather than repeated on each graph beneath, so that several members' claims about one thing cannot disagree about what that thing is. It remains a separate class from pod:MemberGraph, rather than the same class linked by a different property, for the reason that split was made in the first place: a pod:claimant or a pod:subject always names a party holding a PDN node subject identity, whereas the pod:formTopic above a pod:FormGraph routinely names something that has none and could never be given one — a pets:Pet, a vehicles:Vehicle, an identitydocuments:Passport, a recipe, a poem. A consumer resolving a graph's IRIs over the PDN can therefore tell from the graph's own type which of its values are resolvable identities, with nothing to look up and no per-value guesswork. A pod:FormGraph never carries a pod:subject: its claimant already records who is speaking, and the pod's members are derivable from its pod:member graphs."""@en .
+
+
+pod:MapGraph rdf:type owl:Class ;
+    rdfs:subClassOf pod:CGraph ;
+    owl:disjointWith pod:MemberGraph , pod:FormGraph ;
+    rdfs:label "MapGraph"@en ;
+    rdfs:comment """A map graph: the class every graph held by a pod:Map is typed as — pod:mapGraph's own range. One per member who puts something on the map, carrying only the pod:claimant it inherits from pod:CGraph, and no subclasses of its own. It holds its claimant's own pod:livePosition while a sharing window is open, written by that member's pod:Location connector; between windows it holds no position. Its content is never about anyone but its claimant — a member shares only their own position — so, unlike a pod:MemberGraph, it needs no pod:subject to say whom it is about, and unlike a pod:FormGraph it has no topic above it. integrity.md's TTL-13 checks that every pod:livePosition in it is its claimant's. It is a separate class rather than a pod:FormGraph because it hangs off a different tool by a different property, and its content is written by a connector rather than entered in a form, so it carries no pod:shape."""@en .
 
 
 #################################################################
@@ -824,7 +893,8 @@ pod:FormGraph rdf:type owl:Class ;
 #    pod:formTopic somewhere to live. Which leaf a graph is typed as
 #    still follows from the list it is linked from, and nothing else
 #    has to mark it: pod:member's graphs are pod:MemberGraph,
-#    pod:formGraph's are pod:FormGraph, and the two are disjoint.
+#    pod:formGraph's are pod:FormGraph, pod:mapGraph's are
+#    pod:MapGraph, and the three are disjoint.
 #
 #    pod:member is the required baseline — at least one
 #    pod:MemberGraph per member in the relationship, no fixed upper bound

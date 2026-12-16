@@ -2,7 +2,7 @@
 id: http://www.example.org/elepod/pods/pod-67
 title: "Soccer Carpool"
 type: pod-databook
-version: 1.0.0
+version: 1.1.0
 created: 2026-12-16
 description: >
   Pod DataBook for the "Soccer Carpool" pod (category tag: podcat:SportsEntertainment; user tag:
@@ -13,8 +13,11 @@ description: >
   with member entries about :Self, :Dave, :Fred_Flintstone, :Sophia_Walker and
   :Pebbles_Flintstone, each a given-name stub claimed by its own member. Besides its note, it
   carries a calendar holding the weekly match and a map showing each member's live position from
-  one hour before each match until one hour after it. Neither the calendar's entries nor the map's
-  content are carried in this scaffolding.
+  one hour before each match until one hour after it. Each member turned sharing on with a Location
+  connector on their own copy; only Alice's is recorded here. The map holds one map graph per member
+  (graphs 143-147), each claimed by that member and holding their own live position, as of
+  Wednesday, September 15, 2027, at 3:42 pm, inside that day's window. The calendar's entries are
+  not carried in this scaffolding.
 pod:
   categoryTag:
     - "podcat:SportsEntertainment"
@@ -29,6 +32,9 @@ pod:
     - ":Fred_Flintstone"
   userTag:
     - "Sophia"
+  connector:
+    - id: "http://www.example.org/elepod/connectors/connector-05"
+      type: "location"
   member:
     - id: "http://www.example.org/elepod/graphs/graph-138"
       claimant: ":Self"
@@ -55,6 +61,21 @@ pod:
       type: "calendar"
     - id: "http://www.example.org/elepod/tools/tool-50"
       type: "map"
+      window:
+        calendar: "http://www.example.org/elepod/tools/tool-49"
+        lead: "PT1H"
+        lag: "PT1H"
+      graph:
+        - id: "http://www.example.org/elepod/graphs/graph-143"
+          claimant: ":Self"
+        - id: "http://www.example.org/elepod/graphs/graph-144"
+          claimant: ":Dave"
+        - id: "http://www.example.org/elepod/graphs/graph-145"
+          claimant: ":Fred_Flintstone"
+        - id: "http://www.example.org/elepod/graphs/graph-146"
+          claimant: ":Sophia_Walker"
+        - id: "http://www.example.org/elepod/graphs/graph-147"
+          claimant: ":Pebbles_Flintstone"
 ---
 
 ## Graphs
@@ -191,5 +212,160 @@ This graph captures Pebbles's own bare identity claim (just her given name) — 
 :Pebbles_Flintstone <https://w3id.org/cco-domains/cco/ont00001879> [  # designated by → GivenName
     rdf:type cco:ent00000002 ;  # GivenName
     <https://w3id.org/cco-domains/cco/ont00001765> "Pebbles"  # has text value
+] .
+```
+
+<a id="graph-143"></a>
+### Graph 143
+
+#### Overview
+
+This graph is Alice's map graph on the pod's map, claimed by Alice: her own live position, written by the Location connector on her own copy of the pod, as of 3:42 pm on Wednesday, September 15, 2027, inside the window that opened at 3:00, an hour before that day's match. Alice is still at work at Acme's office in Chico: it is the third Wednesday of the month, so she drives the girls home, but not until 5:00. The position is Alice's own claim about herself, the only kind a map graph holds, so the graph carries no `subject`. The connector replaces it at each fix and deletes it when the window closes at 6:00.
+
+#### Graph
+
+```turtle
+<!-- databook:id: carpool-alice-map-graph -->
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-143#graph -->
+@prefix : <http://www.example.org/elepod#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix pod: <http://mee.foundation/ontologies/pod#> .
+
+:Self rdf:type owl:NamedIndividual ,
+               persona:Person .
+
+:Self pod:livePosition [
+    rdf:type pod:Position ;
+    geo:asWKT "POINT(-121.8372 39.7290)"^^geo:wktLiteral ;
+    pod:observedAt "2027-09-15T15:42:05-07:00"^^xsd:dateTime ;
+    pod:positionAccuracy 12.0
+] .
+```
+
+<a id="graph-144"></a>
+### Graph 144
+
+#### Overview
+
+This graph is Dave's map graph on the pod's map, claimed by Dave: his own live position, written by the Location connector on his own copy of the pod, as of 3:42 pm on Wednesday, September 15, 2027, inside the window that opened at 3:00, an hour before that day's match. Dave is at home in Paradise; it is not his week to drive. The position is Dave's own claim about himself, the only kind a map graph holds, so the graph carries no `subject`. The connector replaces it at each fix and deletes it when the window closes at 6:00.
+
+#### Graph
+
+```turtle
+<!-- databook:id: carpool-dave-map-graph -->
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-144#graph -->
+@prefix : <http://www.example.org/elepod#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix pod: <http://mee.foundation/ontologies/pod#> .
+
+:Dave rdf:type owl:NamedIndividual ,
+               persona:Person .
+
+:Dave pod:livePosition [
+    rdf:type pod:Position ;
+    geo:asWKT "POINT(-121.6302 39.7505)"^^geo:wktLiteral ;
+    pod:observedAt "2027-09-15T15:41:48-07:00"^^xsd:dateTime ;
+    pod:positionAccuracy 8.0
+] .
+```
+
+<a id="graph-145"></a>
+### Graph 145
+
+#### Overview
+
+This graph is Fred's map graph on the pod's map, claimed by Fred: his own live position, written by the Location connector on his own copy of the pod, as of 3:42 pm on Wednesday, September 15, 2027, inside the window that opened at 3:00, an hour before that day's match. Fred has parked at Lakeridge Park after collecting both girls from school. The position is Fred's own claim about himself, the only kind a map graph holds, so the graph carries no `subject`. The connector replaces it at each fix and deletes it when the window closes at 6:00.
+
+#### Graph
+
+```turtle
+<!-- databook:id: carpool-fred-map-graph -->
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-145#graph -->
+@prefix : <http://www.example.org/elepod#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix pod: <http://mee.foundation/ontologies/pod#> .
+
+:Fred_Flintstone rdf:type owl:NamedIndividual ,
+                          persona:Person .
+
+:Fred_Flintstone pod:livePosition [
+    rdf:type pod:Position ;
+    geo:asWKT "POINT(-121.6015 39.7714)"^^geo:wktLiteral ;
+    pod:observedAt "2027-09-15T15:42:10-07:00"^^xsd:dateTime ;
+    pod:positionAccuracy 5.0
+] .
+```
+
+<a id="graph-146"></a>
+### Graph 146
+
+#### Overview
+
+This graph is Sophia's map graph on the pod's map, claimed by Sophia: her own live position, written by the Location connector on her own copy of the pod, as of 3:42 pm on Wednesday, September 15, 2027, inside the window that opened at 3:00, an hour before that day's match. Sophia is on the field, warming up. The position is Sophia's own claim about herself, the only kind a map graph holds, so the graph carries no `subject`. The connector replaces it at each fix and deletes it when the window closes at 6:00.
+
+#### Graph
+
+```turtle
+<!-- databook:id: carpool-sophia-map-graph -->
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-146#graph -->
+@prefix : <http://www.example.org/elepod#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix pod: <http://mee.foundation/ontologies/pod#> .
+
+:Sophia_Walker rdf:type owl:NamedIndividual ,
+                        persona:Person .
+
+:Sophia_Walker pod:livePosition [
+    rdf:type pod:Position ;
+    geo:asWKT "POINT(-121.6010 39.7720)"^^geo:wktLiteral ;
+    pod:observedAt "2027-09-15T15:42:02-07:00"^^xsd:dateTime ;
+    pod:positionAccuracy 6.0
+] .
+```
+
+<a id="graph-147"></a>
+### Graph 147
+
+#### Overview
+
+This graph is Pebbles's map graph on the pod's map, claimed by Pebbles: her own live position, written by the Location connector on her own copy of the pod, as of 3:42 pm on Wednesday, September 15, 2027, inside the window that opened at 3:00, an hour before that day's match. Pebbles is on the field beside Sophia. The position is Pebbles's own claim about herself, the only kind a map graph holds, so the graph carries no `subject`. The connector replaces it at each fix and deletes it when the window closes at 6:00.
+
+#### Graph
+
+```turtle
+<!-- databook:id: carpool-pebbles-map-graph -->
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-147#graph -->
+@prefix : <http://www.example.org/elepod#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix pod: <http://mee.foundation/ontologies/pod#> .
+
+:Pebbles_Flintstone rdf:type owl:NamedIndividual ,
+                             persona:Person .
+
+:Pebbles_Flintstone pod:livePosition [
+    rdf:type pod:Position ;
+    geo:asWKT "POINT(-121.6011 39.7719)"^^geo:wktLiteral ;
+    pod:observedAt "2027-09-15T15:41:57-07:00"^^xsd:dateTime ;
+    pod:positionAccuracy 9.0
 ] .
 ```

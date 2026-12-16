@@ -97,6 +97,7 @@ TOOL_TYPES = {
 CONNECTOR_TYPES = {
     "contacts": "Contacts",
     "browser": "Browser",
+    "location": "Location",
 }
 
 
@@ -268,6 +269,16 @@ def emit_lit(triples, subj, prop, lit):
     )
 
 
+XSD = "http://www.w3.org/2001/XMLSchema#"
+
+
+def emit_typed(triples, subj, prop, lit, datatype):
+    """Emit a literal with an explicit datatype, e.g. a map's window lead
+    and lag, which are xsd:duration values such as "PT1H"."""
+    escaped = str(lit).replace("\\", "\\\\").replace('"', '\\"')
+    triples.append(f'{term(subj)} <{prop}> "{escaped}"^^<{datatype}> .')
+
+
 def process_pod_databook(fm, triples):
     subj = fm["id"]
     pod_block = fm.get("pod", {}) or {}
@@ -380,9 +391,22 @@ def process_pod_databook(fm, triples):
         emit_type(triples, node, POD + TOOL_TYPES[entry.get("type", "form")])
         if entry.get("formTopic"):
             emit_obj(triples, node, POD + "formTopic", resolve(entry["formTopic"]))
+        # A map's graphs hang off pod:mapGraph and are pod:MapGraph; a form's
+        # off pod:formGraph and are pod:FormGraph (pod.ttl's three disjoint
+        # pod:CGraph leaves).
+        is_map = entry.get("type") == "map"
         for graph in as_list(entry.get("graph")):
-            emit_obj(triples, node, POD + "formGraph", graph["id"])
-            process_embedded_graph(graph, triples, "tool")
+            emit_obj(triples, node, POD + ("mapGraph" if is_map else "formGraph"), graph["id"])
+            process_embedded_graph(graph, triples, "map" if is_map else "tool")
+        # A map's sharing window: the calendar tool whose entries open it,
+        # and how long before and after each entry it stays open.
+        window = entry.get("window")
+        if isinstance(window, dict):
+            if window.get("calendar"):
+                emit_obj(triples, node, POD + "windowCalendar", window["calendar"])
+            for key, prop in (("lead", "windowLead"), ("lag", "windowLag")):
+                if window.get(key) is not None:
+                    emit_typed(triples, node, POD + prop, window[key], XSD + "duration")
 
     # pod:connector — zero or more per pod, each linking this member's own
     # copy to a capability on their own device (pod.ttl's Pod Connectors
@@ -408,9 +432,10 @@ def process_pod_databook(fm, triples):
 
 def process_embedded_graph(graph, triples, kind):
     """Emit the graph typing plus claimant/shape for one pod.member[] or
-    pod.tool[].graph[] entry. `kind` is "member" or "tool", and is what decides
-    the type: pod:MemberGraph for a member entry, pod:FormGraph for a tool's own
-    graph (pod.ttl's two disjoint pod:CGraph leaves). Nothing in the entry
+    pod.tool[].graph[] entry. `kind` is "member", "tool" or "map", and is what
+    decides the type: pod:MemberGraph for a member entry, pod:FormGraph for a
+    form's own graph, pod:MapGraph for a map's (pod.ttl's three disjoint
+    pod:CGraph leaves). Nothing in the entry
     itself marks which kind it is; the list it was read from settles it,
     matching pod:member's and pod:formGraph's own ranges. Only a member
     entry carries an about-ness property of its own (pod:subject); a
@@ -421,7 +446,8 @@ def process_embedded_graph(graph, triples, kind):
     if not claimant or (is_member and not about):
         return  # missing claimant or subject — not a well-formed graph, skip
     subj = graph["id"]
-    emit_type(triples, subj, POD + ("MemberGraph" if is_member else "FormGraph"))
+    emit_type(triples, subj, POD + {"member": "MemberGraph", "tool": "FormGraph",
+                                    "map": "MapGraph"}[kind])
     emit_obj(triples, subj, POD + "claimant", resolve(claimant))
     if is_member:
         emit_obj(triples, subj, POD + "subject", resolve(about))

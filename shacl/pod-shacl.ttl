@@ -12,12 +12,13 @@
 @prefix podcat: <http://mee.foundation/ontologies/pod-categories#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 
 <http://mee.foundation/ontologies/pod/shapes> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod/shapes/10.13.0> ;
-    dc:date "2026-12-09"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod/shapes/10.14.0> ;
+    dc:date "2026-12-16"^^xsd:date ;
     rdfs:label "Pod Ontology SHACL Validation Shapes"@en ;
-    rdfs:comment "SHACL validation shapes for pod:Pod DataBook instances (the content facet of a pod) the pod:Tool nodes a pod carries, and the graph DataBook instances a pod links to — pod:MemberGraph via pod:member, pod:FormGraph via a tool's own pod:formGraph — and the pod:PodSpace each pod sits in, in the Pod Ontology."@en .
+    rdfs:comment "SHACL validation shapes for pod:Pod DataBook instances (the content facet of a pod) the pod:Tool nodes a pod carries, and the graph DataBook instances a pod links to — pod:MemberGraph via pod:member, pod:FormGraph via a form's own pod:formGraph, pod:MapGraph via a map's own pod:mapGraph, and the pod:Position a map graph holds — and the pod:PodSpace each pod sits in, in the Pod Ontology."@en .
 
 
 #################################################################
@@ -401,7 +402,7 @@
 #  points at it rather than by its class, since both roles use the same
 #  tool classes (pod:Note, pod:Chat, pod:Form, pod:Calendar,
 #  pod:Canvas, pod:Map). A
-#  pod:Connector (pod:Contacts, pod:Browser) appears in the same two
+#  pod:Connector (pod:Contacts, pod:Browser, pod:Location) appears in the same two
 #  roles, live via pod:connector on a member's own pod:SecretPod and
 #  declared via the same pod:declaresTool.
 #  So these shapes target sh:targetObjectsOf, never sh:targetClass:
@@ -413,15 +414,20 @@
 #                         a live tool of any other kind
 #                         carries none of the three, so each
 #                         requirement is conditioned on pod:Form
-#                         rather than asserted outright.
+#                         rather than asserted outright. A live
+#                         pod:Map may carry pod:mapGraph and its
+#                         sharing window — pod:windowCalendar at most
+#                         once, with pod:windowLead and pod:windowLag
+#                         exactly once each when it is present — and
+#                         no other tool carries any of the four.
 #                         Every live tool, of any kind, is named by
 #                         its own IRI — its id, which a note's block
 #                         links resolve by.
 #    :LiveConnectorShape — a live connector, reached by
 #                         pod:connector from a pod:SecretPod. A
-#                         pod:Contacts or pod:Browser, named by its
-#                         own IRI, carrying none of the three
-#                         form properties.
+#                         pod:Contacts, pod:Browser or pod:Location,
+#                         named by its own IRI, carrying none of the
+#                         form or map properties.
 #    :DeclaredToolShape — a declaration of a tool or a connector,
 #                         reached by pod:declaresTool from a
 #                         pod:TemplatePod. Carries pod:formShape
@@ -432,9 +438,9 @@
 #                         Left anonymous: a declaration is never a
 #                         block-link target, so it needs no id.
 #
-#  pod:formGraph's real upper bound — one value per pod member, each
-#  with a distinct claimant — is a cross-property invariant SHACL can't
-#  check here; see integrity.md's YAML-8.
+#  pod:formGraph's and pod:mapGraph's real upper bound — one value per
+#  pod member, each with a distinct claimant — is a cross-property
+#  invariant SHACL can't check here; see integrity.md's YAML-8.
 #################################################################
 
 :LiveToolShape
@@ -493,6 +499,39 @@
         sh:message "A pod:Tool's pod:formGraph values must each be a pod:FormGraph."@en
     ] ;
 
+    # Whatever the tool kind, each pod:mapGraph value is a pod:MapGraph.
+    sh:property [
+        sh:path pod:mapGraph ;
+        sh:class pod:MapGraph ;
+        sh:message "A pod:Tool's pod:mapGraph values must each be a pod:MapGraph."@en
+    ] ;
+
+    # The map's own content and sharing window belong to a pod:Map alone.
+    # On a map, the window names at most one calendar, and the lead and
+    # lag are present exactly when it does.
+    sh:or (
+        [ sh:not [ sh:class pod:Map ] ;
+          sh:property [ sh:path pod:mapGraph ; sh:maxCount 0 ] ;
+          sh:property [ sh:path pod:windowCalendar ; sh:maxCount 0 ] ;
+          sh:property [ sh:path pod:windowLead ; sh:maxCount 0 ] ;
+          sh:property [ sh:path pod:windowLag ; sh:maxCount 0 ] ]
+        [ sh:class pod:Map ;
+          sh:property [
+              sh:path pod:windowCalendar ;
+              sh:maxCount 1 ;
+              sh:class pod:Calendar ;
+              sh:message "A pod:Map names at most one pod:windowCalendar, a pod:Calendar."@en
+          ] ;
+          sh:or (
+              [ sh:property [ sh:path pod:windowCalendar ; sh:maxCount 0 ] ;
+                sh:property [ sh:path pod:windowLead ; sh:maxCount 0 ] ;
+                sh:property [ sh:path pod:windowLag ; sh:maxCount 0 ] ]
+              [ sh:property [ sh:path pod:windowCalendar ; sh:minCount 1 ] ;
+                sh:property [ sh:path pod:windowLead ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:duration ] ;
+                sh:property [ sh:path pod:windowLag ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:duration ] ]
+          ) ]
+    ) ;
+
     # A live tool never carries a shape — that belongs to the declared
     # role, on a pod:TemplatePod's own pod:declaresTool node.
     sh:property [
@@ -509,13 +548,15 @@
     # link to it; the link resolves only in the owner's own copy.
     sh:nodeKind sh:IRI ;
 
-    sh:or ( [ sh:class pod:Contacts ] [ sh:class pod:Browser ] ) ;
-    sh:message "A pod:connector value must be a pod:Contacts or pod:Browser, named by its own IRI and carrying no form property."@en ;
+    sh:or ( [ sh:class pod:Contacts ] [ sh:class pod:Browser ] [ sh:class pod:Location ] ) ;
+    sh:message "A pod:connector value must be a pod:Contacts, pod:Browser or pod:Location, named by its own IRI and carrying no form or map property."@en ;
 
     # A connector holds no pod content, so none of the form properties.
     sh:property [ sh:path pod:formTopic ; sh:maxCount 0 ] ;
     sh:property [ sh:path pod:formGraph ; sh:maxCount 0 ] ;
-    sh:property [ sh:path pod:formShape ; sh:maxCount 0 ] .
+    sh:property [ sh:path pod:formShape ; sh:maxCount 0 ] ;
+    sh:property [ sh:path pod:mapGraph ; sh:maxCount 0 ] ;
+    sh:property [ sh:path pod:windowCalendar ; sh:maxCount 0 ] .
 
 :DeclaredToolShape
     a sh:NodeShape ;
@@ -526,7 +567,7 @@
     # Never a pod:Note: every pod already carries its one note.
     sh:or (
         [ sh:class pod:Chat ] [ sh:class pod:Form ] [ sh:class pod:Calendar ] [ sh:class pod:Canvas ] [ sh:class pod:Map ]
-        [ sh:class pod:Contacts ] [ sh:class pod:Browser ]
+        [ sh:class pod:Contacts ] [ sh:class pod:Browser ] [ sh:class pod:Location ]
     ) ;
     sh:message "A pod:declaresTool value must be one of the five optional tool kinds (never a pod:Note) or the two connector kinds, and only a declared pod:Form may carry pod:formShape."@en ;
 
@@ -557,11 +598,17 @@
         sh:path pod:formGraph ;
         sh:maxCount 0 ;
         sh:message "A declared pod:Tool must not carry pod:formGraph — it declares a shape, not live content."@en
+    ] ;
+
+    sh:property [
+        sh:path pod:mapGraph ;
+        sh:maxCount 0 ;
+        sh:message "A declared pod:Map must not carry pod:mapGraph — it declares a tool, not live content."@en
     ] .
 
 
 #################################################################
-#  Graph DataBooks (pod:CGraph and its two leaves)
+#  Graph DataBooks (pod:CGraph and its three leaves)
 #  Validates the classification fields on every graph DataBook a pod
 #  links to — a graph DataBook only ever exists to be linked from a
 #  pod (via pod:member, or via a tool's own pod:formGraph, above),
@@ -600,7 +647,7 @@
 
 :CGraphShape
     a sh:NodeShape ;
-    sh:targetClass pod:MemberGraph, pod:FormGraph ;
+    sh:targetClass pod:MemberGraph, pod:FormGraph, pod:MapGraph ;
     sh:message "CGraph validation: claimant must be exactly one Person, Organization, or Service."@en ;
     sh:property [
         sh:path pod:claimant ;
@@ -635,6 +682,67 @@
         sh:path pod:subject ;
         sh:maxCount 0 ;
         sh:message "A pod:FormGraph must not carry pod:subject — that property belongs to pod:MemberGraph, its disjoint sibling."@en
+    ] .
+
+
+:MapGraphShape
+    a sh:NodeShape ;
+    sh:targetClass pod:MapGraph ;
+    sh:message "MapGraph validation: no subject may be present."@en ;
+    # A map graph's position is always its claimant's own, so it needs no
+    # pod:subject; that the position's subject really is the claimant is
+    # read across the graph's annotation and its content, and is
+    # integrity.md's TTL-13.
+    sh:property [
+        sh:path pod:subject ;
+        sh:maxCount 0 ;
+        sh:message "A pod:MapGraph must not carry pod:subject — its live position is always its own claimant's."@en
+    ] .
+
+
+#################################################################
+#  Live positions
+#  A pod:Position is one fix from a member's device: a point as a
+#  GeoSPARQL WKT literal, the time it was taken, and optionally its
+#  accuracy in meters. A member holds at most one at a time, since the
+#  pod:Location connector replaces it at each fix.
+#################################################################
+
+:PositionShape
+    a sh:NodeShape ;
+    sh:targetClass pod:Position ;
+    sh:message "Position validation."@en ;
+    sh:property [
+        sh:path geo:asWKT ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype geo:wktLiteral ;
+        sh:pattern "^POINT ?\\(-?[0-9]+(\\.[0-9]+)? -?[0-9]+(\\.[0-9]+)?\\)$" ;
+        sh:message "A pod:Position has exactly one geo:asWKT, a WKT point, longitude first."@en
+    ] ;
+    sh:property [
+        sh:path pod:observedAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "A pod:Position has exactly one pod:observedAt, an xsd:dateTime."@en
+    ] ;
+    sh:property [
+        sh:path pod:positionAccuracy ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "A pod:Position has at most one pod:positionAccuracy, a non-negative decimal (meters)."@en
+    ] .
+
+:LivePositionHolderShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf pod:livePosition ;
+    sh:property [
+        sh:path pod:livePosition ;
+        sh:maxCount 1 ;
+        sh:class pod:Position ;
+        sh:message "A member has at most one pod:livePosition, a pod:Position: the latest fix replaces the one before."@en
     ] .
 
 

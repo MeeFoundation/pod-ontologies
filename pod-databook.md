@@ -301,7 +301,7 @@ member's own tags on it. Its non-graph keys map one-for-one onto properties defi
 | `pod.categoryTag` | `pod:categoryTag` | 0..N | A category concept the member has tagged this pod with — a `skos:Concept` individual in `podcat:PodCategoryScheme` (e.g. `"podcat:FriendsOthers"`) or in a [category extension](README.md#category-extensions)'s own scheme (e.g. `"bhscat:BostonHubSociety"`). Any number of values, every one falling under the root of the pod's space (`pod.space.root`, or `podcat:Person` in the default space), and a pod with none is of the UserDefined (Custom) category. Only the concepts the member chose are written — implied broader concepts never are. The member's own, never shared; each offered as a suggestion when the pod is shared (see [Joining a Pod](app-behavior.md#joining-a-pod)) |
 | `pod.space` | `pod:space` | 0..1 (absent = default space) | The pod space this pod sits in — whose life it belongs to (see [Pod Spaces](README.md#pod-spaces)). Absent for a pod in the default space, whose IRI `http://www.example.org/elepod/spaces/space-0` is synthesized and never written. Otherwise a mapping of three required keys and one optional one: `id`, the space's own IRI (`http://www.example.org/elepod/spaces/space-<N>`); `name`, the space's name (`pod:spaceName`); `root`, `"podcat:Person"` or `"podcat:Organization"` (`pod:spaceRoot`); and optionally `subject`, the person or organization whose life the space holds, e.g. `":Paula_Arnold"` (`pod:spaceSubject`). The default space's name (the user's own) and subject (`:Self`) are synthesized too, never written. Every pod in one space restates the same mapping, so each pod's synthesis is self-contained (integrity.md's YAML-11). The member's own, never shared; its name offered as a suggestion when the pod is shared |
 | `pod.userTag` | `pod:userTag` | 0..N | A free-text tag the member minted (e.g. a pet's name, to gather every pod about that pet). The member's own secret tag: never shared, never propagated, and never sent as a suggestion |
-| `pod.connector` | `pod:connector` | 0..N | A connector linking the member's own copy of the pod to a capability on their own device — an address book, a web browser (see [Connectors](README.md#connectors)). Always written as a list; see [`pod.connector` Entries](#podconnector-entries) below. The member's own, never shared |
+| `pod.connector` | `pod:connector` | 0..N | A connector linking the member's own copy of the pod to a capability on their own device — an address book, a web browser, the device's location service (see [Connectors](README.md#connectors)). Always written as a list; see [`pod.connector` Entries](#podconnector-entries) below. The member's own, never shared |
 | `pod.moduleTag` | `pod:moduleTag` | 0..N | A tag written by this member's own service module for its own bookkeeping. Each entry is a mapping of three sub-keys — `namespace`, `key`, `value` (`pod:tagNamespace`/`pod:tagKey`/`pod:tagValue`), e.g. `namespace: "foundation.mee.applecontacts"`, `key: "group"`, `value: "Christmas List"` — not a single string. Never displayed and never findable by the user — reachable only by the writing module, within its own namespace — and **local to this member's copy** — the one piece of pod content that does not propagate on a share |
 
 Values are written as quoted CURIEs (`"podcat:Pets"`) or bare local names (`":Self"`); both are
@@ -324,10 +324,12 @@ embedded in this same file's body. In ontology terms:
 | `pod:member` | `pod:MemberGraph` | 1+ (required, no upper bound) | The required baseline of self-vs-other classified graphs backing this pod's content — one or more per member in the relationship — distinguished by each linked graph's own `pod:subject`/`pod:claimant` combination rather than by separate properties or classes |
 | `pod:tool` | `pod:Tool` | 0..N — a pod with none is the ordinary case, and nothing caps how many it may carry (see [Tools](README.md#tools)) | Each tool brings its own data format and its own UI contribution; a form tool states, once, what its content is about (`pod:formTopic`) |
 | `pod:formGraph` | `pod:FormGraph` | 1+ (required) on a live `pod:Form`, capped in practice at the pod's own member count, per tool (see integrity.md's YAML-8) | The graphs beneath one tool, one per claiming member; a different range from `pod:member`, since a tool's `pod:formTopic` need not be a PDN-mappable identity |
+| `pod:mapGraph` | `pod:MapGraph` | 0..N on a live `pod:Map`, capped the same way (YAML-8) | The graphs beneath one map, one per member who shares a position, each holding that member's own live position |
 
 Nothing in an entry marks its own kind. The list it sits in settles it: a `pod.member` entry is a
-`pod:MemberGraph`, a graph under a `pod.tool` entry is a `pod:FormGraph`. The two are `owl:disjointWith`,
-so neither ever carries the other's fields.
+`pod:MemberGraph`, a graph under a `form` tool entry is a `pod:FormGraph`, and a graph under a `map`
+tool entry is a `pod:MapGraph`. The three are `owl:disjointWith`, so none ever carries another's
+fields.
 
 ### `pod.member` Entries
 
@@ -348,13 +350,16 @@ One entry per tool the pod carries; zero is the ordinary case. Always written as
 | Sub-key | Required | Value |
 |---------|----------|-------|
 | `id` | yes | The tool's full IRI — see [Tool Ids](#tool-ids) |
-| `type` | yes | Which tool class this is: `form`, `calendar`, `canvas` or `map`, mapping to `pod:Form`/`pod:Calendar`/`pod:Canvas`/`pod:Map`. Only `form` has a content model today. A `calendar` or `map` entry, which the example pods also carry, has no content model yet and so carries `id` and `type` alone. A connector (`contacts`, `browser`) is never a `pod.tool` entry — see [`pod.connector` Entries](#podconnector-entries) |
+| `type` | yes | Which tool class this is: `form`, `calendar`, `canvas` or `map`, mapping to `pod:Form`/`pod:Calendar`/`pod:Canvas`/`pod:Map`. A `form` and a `map` have a content model; a `calendar` or `canvas` has none yet and carries `id` and `type` alone. All but `canvas` appear in the example pods. A connector (`contacts`, `browser`, `location`) is never a `pod.tool` entry — see [`pod.connector` Entries](#podconnector-entries) |
 | `formTopic` | yes on a form | What the tool's content is about (`pod:formTopic`) — any resource IRI, stated once by the tool rather than repeated on each graph beneath it |
-| `graph` | yes on a form | A list of that tool's own graph entries, at least one |
+| `graph` | yes on a form; optional on a map | A list of that tool's own graph entries: at least one on a form (`pod:formGraph`), zero or more on a map (`pod:mapGraph`) |
+| `window` | no; a map only | The map's sharing window, a mapping of exactly three keys: `calendar`, the `id` of a `calendar` tool of the same pod (`pod:windowCalendar`), and `lead` and `lag`, each an `xsd:duration` such as `"PT1H"` (`pod:windowLead`, `pod:windowLag`). Absent on a map that opens no window |
 
 Each entry in `graph:` carries `id`, `claimant`, and optionally `shape`, exactly as a
-`pod.member` entry does — but **never `subject`**: a tool graph's about-ness lives one level up, on the tool's
-single `formTopic`.
+`pod.member` entry does — but **never `subject`**: a form graph's about-ness lives one level up, on the tool's
+single `formTopic`, and a map graph's live position is always its own claimant's, which integrity.md's
+TTL-13 checks against the graph's content. A map graph carries no `shape`: its content is written by
+a connector, not entered in a form.
 
 ### `pod.connector` Entries
 
@@ -364,7 +369,7 @@ Always written as a list. Sub-keys, and no others — a connector holds no pod c
 | Sub-key | Required | Value |
 |---------|----------|-------|
 | `id` | yes | The connector's full IRI, minted and fixed exactly as a tool's is — see [Tool Ids](#tool-ids) |
-| `type` | yes | Which connector class this is: `contacts` or `browser`, mapping to `pod:Contacts`/`pod:Browser`. Both appear in the example pods — `browser` in the PRIVO and Facenook pods, `contacts` in the Bob Johnson and Fred Flintstone pods |
+| `type` | yes | Which connector class this is: `contacts`, `browser` or `location`, mapping to `pod:Contacts`/`pod:Browser`/`pod:Location`. All three appear in the example pods — `browser` in the PRIVO and Facenook pods, `contacts` in the Bob Johnson and Fred Flintstone pods, `location` in the Soccer Carpool pod |
 
 <a id="graph-ids"></a>
 
@@ -533,9 +538,10 @@ data-modeling convention, not something any property formally enforces.)
 
 Which of the two about-ness fields applies is settled entirely by the list the entry sits in — a
 `pod.member` entry is a `pod:MemberGraph` and carries `subject:` (the party whose member entry it is,
-always a PDN-mappable identity), a graph under a `pod.tool` entry is a `pod:FormGraph` and carries no
+always a PDN-mappable identity), a graph under a form's `pod.tool` entry is a `pod:FormGraph` and carries no
 about-ness field of its own — its topic is the holding tool's single `formTopic:` (what the content
-is about, which need not be a PDN identity at all). Neither kind ever carries the other's field. See
+is about, which need not be a PDN identity at all) — and a graph under a map's is a `pod:MapGraph`,
+which carries none either, being always about its own claimant. No kind ever carries another's field. See
 `pod.ttl`, and [Graphs](README.md#graphs) in README.md, for why the two are separate properties on
 separate disjoint classes.
 
@@ -748,19 +754,25 @@ block-link syntax of its own, so that an example note can exercise one; nothing 
 
 ### Where a non-form tool's content goes
 
-Every tool projects its content into the pod graph, but only `pod:Form` has a settled suggested
-vocabulary today. Its content is graphs, and a graph is Turtle, which is why
-every fence across this repo's example pods is a ```` ```turtle ```` one.
-`pod:Calendar`, `pod:Canvas` and `pod:Map` are declared with no suggested vocabulary yet, so this document has
-nothing to say about what a calendar's entries or a canvas's drawing surface look like on disk.
-A connector (`pod:Contacts`, `pod:Browser`) has none by design: what it brings in becomes ordinary
-pod content, a graph or a file in one.
+Every tool projects its content into the pod graph, but only `pod:Form` and `pod:Map` have a settled
+suggested vocabulary today. The content of both is graphs, and a graph is Turtle, which is why
+every fence across this repo's example pods is a ```` ```turtle ```` one. A map's graphs are written
+exactly as a form's are, under its `pod.tool` entry's `graph:` list, and its sharing window is that
+entry's `window:` mapping. What the map graphs hold is a snapshot: a live position exists only
+inside a sharing window, so a map graph in this scaffolding records the moment its pod's
+description names.
+`pod:Calendar` and `pod:Canvas` are declared with no suggested vocabulary yet, so this document has
+nothing to say about what a calendar's entries or a canvas's drawing surface look like on disk, and a
+place a member puts on a map has none either.
+A connector (`pod:Contacts`, `pod:Browser`, `pod:Location`) has none by design: what it brings in
+becomes ordinary pod content, a graph or a file in one — for `pod:Location`, the member's map graph.
 
-Settling any of them lands in two places: a `pod.tool` entry needs whatever keys that kind's data
+Settling the rest lands in two places: a `pod.tool` entry needs whatever keys that kind's data
 calls for alongside `type`, and the body needs somewhere to put the content.
-`formTopic`/`formGraph` are scoped to `pod:Form` precisely so a kind with a different shape is not
-forced through them. A calendar's entries are plausibly still graphs, and so still Turtle; a canvas's
-drawing surface is plausibly not, which runs into the next question.
+`formTopic`/`formGraph` are scoped to `pod:Form`, and `graph`/`window` on a map to `pod:Map`,
+precisely so a kind with a different shape is not forced through them. A calendar's entries are
+plausibly still graphs, and so still Turtle; a canvas's drawing surface is plausibly not, which runs
+into the next question.
 
 ### Where a tool's binary content goes
 

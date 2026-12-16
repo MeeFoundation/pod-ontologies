@@ -1,0 +1,23 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Dave"]:::meta
+    end
+
+    n09f1bbfc1b91[":Dave\n(Person)"]:::person
+    nd225203ffc77{"Position"}
+    n9155bc3064bb("POINT(-121.6302 39.7505)"):::lit
+    n072335f10396("2027-09-15T15:41:48-07:00"):::lit
+    nf16e71a6423d("8.0"):::lit
+
+    n09f1bbfc1b91 -->|"livePosition"| nd225203ffc77
+    nd225203ffc77 -->|"asWKT"| n9155bc3064bb
+    nd225203ffc77 -->|"observedAt"| n072335f10396
+    nd225203ffc77 -->|"positionAccuracy"| nf16e71a6423d

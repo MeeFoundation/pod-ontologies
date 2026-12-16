@@ -1,0 +1,23 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Sophia_Walker"]:::meta
+    end
+
+    n35823acebad7[":Sophia_Walker\n(Person)"]:::person
+    nc98ad83f2a69{"Position"}
+    n3dea716ebd7c("POINT(-121.6010 39.7720)"):::lit
+    n2138d21f5342("2027-09-15T15:42:02-07:00"):::lit
+    ne50538911ab7("6.0"):::lit
+
+    n35823acebad7 -->|"livePosition"| nc98ad83f2a69
+    nc98ad83f2a69 -->|"asWKT"| n3dea716ebd7c
+    nc98ad83f2a69 -->|"observedAt"| n2138d21f5342
+    nc98ad83f2a69 -->|"positionAccuracy"| ne50538911ab7

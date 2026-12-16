@@ -1,0 +1,23 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self"]:::meta
+    end
+
+    n8ca8daf09588[":Self\n(Person)"]:::person
+    ne892a6f99f13{"Position"}
+    nd008800136c0("POINT(-121.8372 39.7290)"):::lit
+    n16f81559b6fe("2027-09-15T15:42:05-07:00"):::lit
+    n824393431ac6("12.0"):::lit
+
+    n8ca8daf09588 -->|"livePosition"| ne892a6f99f13
+    ne892a6f99f13 -->|"asWKT"| nd008800136c0
+    ne892a6f99f13 -->|"observedAt"| n16f81559b6fe
+    ne892a6f99f13 -->|"positionAccuracy"| n824393431ac6

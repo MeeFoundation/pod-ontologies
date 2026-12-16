@@ -12,10 +12,8 @@ instance data. This script closes that gap by mapping each `pod.` field to
 its corresponding ontology property, matching the mapping tables
 documented in pod-databook.md's "The `pod` Block" section.
 
-There is no category-side synthesis here at all — pod-categories.ttl 1.31.0
-deleted podcat:Folder and its subclasses podcat:CategoryDefined/podcat:UserDefined
-outright, along with podcat:child/podcat:pod/podcat:category/podcat:catType/podcat:label.
-Pods do not nest, so there is no tree position to model. A pod's
+There is no category-side synthesis here at all: pod-categories.ttl defines
+only SKOS concepts, with no class or property for a pod's position. Pods do not nest, so there is no tree position to model. A pod's
 classification is its pod:categoryTag values (pod.ttl), zero or more, read
 directly from the explicit `pod.categoryTag` YAML list below — never derived from the filename
 or the folder.

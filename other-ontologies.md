@@ -310,7 +310,7 @@ Every person the record names — each spouse, the officiant, each witness, each
 
 ### Marriages Ontology Validation
 
-`other/shacl/marriages-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked marriage record, see [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
+`other/shacl/marriages-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked marriage record, see [example.md](example.md#ids--legal).
 
 ## Emergency Ontology
 
@@ -391,7 +391,7 @@ A name on a record is made a mention only where the party is one the user could 
 
 ### Mentions Ontology Validation
 
-`other/shacl/mentions-shacl.ttl` runs only alongside the shapes file of a record that uses it (`helpers/validate.py` lists the pairing in `SHAPE_DEPENDENCIES`). See [Validation](example.md#validation). For worked examples, see the witnesses and officiant on the marriage record in [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
+`other/shacl/mentions-shacl.ttl` runs only alongside the shapes file of a record that uses it (`helpers/validate.py` lists the pairing in `SHAPE_DEPENDENCIES`). See [Validation](example.md#validation). For worked examples, see the witnesses and officiant on the marriage record in [example.md](example.md#ids--legal).
 
 ## Sources Ontology
 
@@ -454,7 +454,7 @@ The record is generically dependent: BFO lets the same content be carried by man
 - **Paper is authoritative** when the person has only the paper. They scan or photograph it, and the app reads the record's values off the scan by OCR, or they type them in: a `sources:Extraction` with method `"ocr"` or `"manual"`, `sources:extractedFrom` the scan. The record's `sources:authoritativeSource` is the paper.
 - **The credential is authoritative** when an authority issues a signed verifiable credential and a paper copy. The credential file is kept bit for bit, so its signature still verifies, and the app parses the record's values from it: an extraction with method `"parser"`, `sources:extractedFrom` the credential. The record's `sources:authoritativeSource` is the credential; the paper copy and any scan of it corroborate it but decide nothing.
 
-The scan and the credential are both files of the graph holding the record, and so claims by that graph's claimant. For worked examples of both cases, see [example.md](example.md#birth-certificate-drivers-license-and-marriage-license).
+The scan and the credential are both files of the graph holding the record, and so claims by that graph's claimant. For worked examples of both cases, see [example.md](example.md#ids--legal).
 
 ### Sources Ontology Files
 

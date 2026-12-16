@@ -1,0 +1,35 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Walker_Emergency_Plan\nshape: emergencyshapes:EmergencyPlanShape"]:::meta
+    end
+
+    ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    n2056e5fab387[":Walker_Emergency_Contact_Paula\n(EmergencyContact)"]
+    n3d17b64a7418("Paula Arnold"):::lit
+    n1df807e18636("Grandmother"):::lit
+    n91165c5bd7e5("+19165550172"):::lit
+    n30431567bc4d["graph 57\nclaimed by :Paula_Arnold\nin Medical"]:::origin
+    n258d1152fa29("1"):::lit
+    ncefed6eb14b0[":Walker_Emergency_Covered_Alice\n(CoveredPerson)"]
+    n648fa0fde5d5("Shellfish"):::lit
+    n8df3c4ccfcf7[":Walker_Emergency_Plan\n(EmergencyPlan)"]
+
+    n2056e5fab387 -->|"nameAsWritten"| n3d17b64a7418
+    n2056e5fab387 -->|"person"| ne59288a374b5
+    n2056e5fab387 -->|"relationship"| n1df807e18636
+    n2056e5fab387 -->|"contactPhone"| n91165c5bd7e5
+    n91165c5bd7e5 -.->|"copied from"| n30431567bc4d
+    n2056e5fab387 -->|"priority"| n258d1152fa29
+    ncefed6eb14b0 -->|"person"| n61a8e87382f0
+    ncefed6eb14b0 -->|"allergy"| n648fa0fde5d5
+    n8df3c4ccfcf7 -->|"covers"| ncefed6eb14b0
+    n8df3c4ccfcf7 -->|"contact"| n2056e5fab387

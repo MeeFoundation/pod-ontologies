@@ -1,0 +1,23 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Sophia_Walker\nformTopic: :Walker_Emergency_Plan\nshape: emergencyshapes:EmergencyPlanShape"]:::meta
+    end
+
+    n5c342cd9b178[":Sophia_Walker\n(Person)"]:::person
+    nd3338178c6b3[":Walker_Emergency_Covered_Sophia\n(CoveredPerson)"]
+    n440517ec5163("Penicillin"):::lit
+    n199ab1ab7448("Mild persistent asthma; carries an albuterol inhaler."):::lit
+    n8df3c4ccfcf7[":Walker_Emergency_Plan\n(EmergencyPlan)"]
+
+    nd3338178c6b3 -->|"person"| n5c342cd9b178
+    nd3338178c6b3 -->|"allergy"| n440517ec5163
+    nd3338178c6b3 -->|"medicalHistoryNote"| n199ab1ab7448
+    n8df3c4ccfcf7 -->|"covers"| nd3338178c6b3

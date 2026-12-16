@@ -6,6 +6,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix emergency: <http://mee.foundation/ontologies/emergency#> .
+@prefix med: <http://mee.foundation/ontologies/medical#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix pod: <http://mee.foundation/ontologies/pod#> .
@@ -13,38 +14,38 @@
 
 <http://mee.foundation/ontologies/emergency/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/emergency> ;
-    owl:versionIRI <http://mee.foundation/ontologies/emergency/shapes/1.0.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/emergency/shapes/2.0.0> ;
     dc:date "2026-12-15"^^xsd:date ;
     rdfs:label "Emergency Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graphs carrying pod:shape
                     emergencyshapes:EmergencyPlanShape. Targets emergency:EmergencyPlan individuals
-                    directly, and validates each contact through :EmergencyContactShape, which
-                    validates the contact as a person mention through
-                    mentionshapes:PersonMentionShape. Paired with other/emergency.ttl, the ontology
-                    it validates."""@en .
+                    directly; validates each person the plan covers through :CoveredPersonShape,
+                    and each contact through :EmergencyContactShape, which validates the contact as
+                    a person mention through mentionshapes:PersonMentionShape. The plan is its form's
+                    topic, so :EmergencyPlanShape names no pod:topicProperty. Paired with
+                    other/emergency.ttl, the ontology it validates."""@en .
 
 
 #################################################################
 #  Emergency Plan Shape
-#  Targets emergency:EmergencyPlan individuals.
-#  Required: forPerson (emergency:forPerson, 1..1, persona:Person) — the
-#            form's topic (pod:topicProperty): written by the app, never a field
-#  Optional: contact (0..n), meetingPlace (0..n), evacuationPlan (0..1),
-#            utilityShutoffs (0..1)
+#  Targets emergency:EmergencyPlan individuals, the form's topic. Each member's
+#  graph about the plan is validated on its own, so nothing is required.
+#  Optional: covers (0..n), contact (0..n), meetingPlace (0..n),
+#            evacuationPlan (0..1), utilityShutoffs (0..1)
 #################################################################
 
 :EmergencyPlanShape
     a sh:NodeShape ;
-    pod:topicProperty emergency:forPerson ;
     sh:targetClass emergency:EmergencyPlan ;
-    sh:message "An Emergency Plan must name the one person it is for; everything else is optional."@en ;
+    sh:message "Emergency Plan validation."@en ;
 
     sh:property [
-        sh:path emergency:forPerson ;
-        sh:class persona:Person ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "An Emergency Plan must name exactly one person, via emergency:forPerson."@en
+        sh:path emergency:covers ;
+        sh:class emergency:CoveredPerson ;
+        dash:editor dash:DetailsEditor ;
+        sh:node :CoveredPersonShape ;
+        sh:name "People covered"@en ;
+        sh:message "Each person covered must be an emergency:CoveredPerson."@en
     ] ;
 
     sh:property [
@@ -77,6 +78,44 @@
         sh:maxCount 1 ;
         sh:name "Utility shutoffs"@en ;
         sh:message "An Emergency Plan may have at most one utility shutoffs description, a string."@en
+    ] .
+
+
+#################################################################
+#  Covered Person Shape
+#  Reached from :EmergencyPlanShape.
+#  Required: person (emergency:person, 1..1, persona:Person)
+#  Optional: allergy (0..n), medicalHistoryNote (0..1)
+#################################################################
+
+:CoveredPersonShape
+    a sh:NodeShape ;
+    sh:targetClass emergency:CoveredPerson ;
+    sh:message "A Covered Person must name the one person it is about."@en ;
+
+    sh:property [
+        sh:path emergency:person ;
+        sh:class persona:Person ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Person"@en ;
+        sh:message "A Covered Person must name exactly one persona:Person, via emergency:person."@en
+    ] ;
+
+    sh:property [
+        sh:path med:allergy ;
+        sh:datatype xsd:string ;
+        sh:name "Allergies"@en ;
+        sh:message "Each allergy is a string."@en
+    ] ;
+
+    sh:property [
+        sh:path med:medicalHistoryNote ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Medical history"@en ;
+        sh:message "A Covered Person may have at most one medical history note, a string."@en
     ] .
 
 

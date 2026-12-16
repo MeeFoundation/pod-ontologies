@@ -8,54 +8,32 @@ flowchart TD
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\nformTopic: :Self\nshape: ['emergencyshapes:EmergencyPlanShape', 'medshapes:MedicalHistoryShape']"]:::meta
+        ctx_meta["claimant: :Dave\nformTopic: :Walker_Emergency_Plan\nshape: emergencyshapes:EmergencyPlanShape"]:::meta
     end
 
-    nf663ed622a3a[":Alice_Emergency_Contact_Dave\n(EmergencyContact)"]
-    n649c520d7289("Dave Walker"):::lit
     n5385e460d2e9[":Dave\n(Person)"]:::person
-    ne5c602a8fe3c("Husband"):::lit
-    nbfe78c3c0e51("+19165550198"):::lit
-    n2caeb9b5523a["graph 28\nclaimed by :Dave\nin Appointment"]:::origin
-    n0d6d5583883a("1"):::lit
-    nc1a78717b98a[":Alice_Emergency_Contact_Paula\n(EmergencyContact)"]
-    ndddcadc03bfd("Paula Arnold"):::lit
-    ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
-    n5fa433647267("Mother"):::lit
-    nc9dfa98c35eb("+19165550172"):::lit
-    n30431567bc4d["graph 57\nclaimed by :Paula_Arnold\nin Medical"]:::origin
-    nb5e4b704e2db("2"):::lit
-    n8e6a1a6085ab[":Alice_Emergency_Plan\n(EmergencyPlan)"]
-    n61a8e87382f0[":Self\n(Person)"]:::person
-    ne85938d5f171("The mailbox at the end of our driveway"):::lit
-    n6aca8b648fc0("The Chico Mall parking lot, by the north entrance"):::lit
-    n58a04281d959("Leave by the Skyway toward Chico; if it is closed, take Clark Road south. Alice collects Sophia from school; Dave takes Ginger in her carrier. The go-bag is on the hall closet shelf."):::lit
-    naad2f7118e7a("Gas: the meter on the north side of the house, a quarter turn with the wrench hanging beside it. Water: the main valve in the box by the street. Electric: the main breaker in the garage panel."):::lit
-    n5d09509bd817[":Alice_Medical_History\n(MedicalHistory)"]
-    n721de25b12ea("Penicillin"):::lit
-    ne530197bda49("Mild asthma"):::lit
-    nd07ee09aafb2("Carries an albuterol inhaler in her purse."):::lit
+    n365a5f5c3c3a[":Walker_Emergency_Contact_Karen\n(EmergencyContact)"]
+    n216b17316e12("Karen Lee"):::lit
+    n47f90cd8dcde("Neighbor"):::lit
+    n53b4ec0d90c6("+15305550143"):::lit
+    na4a6475e3c7c("2"):::lit
+    n888f7038867f[":Walker_Emergency_Covered_Dave\n(CoveredPerson)"]
+    n5a17d3cbbcc5("High blood pressure; takes lisinopril daily."):::lit
+    n8df3c4ccfcf7[":Walker_Emergency_Plan\n(EmergencyPlan)"]
+    nf61602e7f6bc("The mailbox at the end of our driveway"):::lit
+    n6e901f3789da("The Chico Mall parking lot, by the north entrance"):::lit
+    n2aee137daa7b("Leave by the Skyway toward Chico; if it is closed, take Clark Road south. Alice collects Sophia from school; Dave takes Ginger in his carrier. The go-bag is on the hall closet shelf."):::lit
+    nd49e1e5dac53("Gas: the meter on the north side of the house, a quarter turn with the wrench hanging beside it. Water: the main valve in the box by the street. Electric: the main breaker in the garage panel."):::lit
 
-    nf663ed622a3a -->|"nameAsWritten"| n649c520d7289
-    nf663ed622a3a -->|"person"| n5385e460d2e9
-    nf663ed622a3a -->|"relationship"| ne5c602a8fe3c
-    nf663ed622a3a -->|"contactPhone"| nbfe78c3c0e51
-    nbfe78c3c0e51 -.->|"copied from"| n2caeb9b5523a
-    nf663ed622a3a -->|"priority"| n0d6d5583883a
-    nc1a78717b98a -->|"nameAsWritten"| ndddcadc03bfd
-    nc1a78717b98a -->|"person"| ne59288a374b5
-    nc1a78717b98a -->|"relationship"| n5fa433647267
-    nc1a78717b98a -->|"contactPhone"| nc9dfa98c35eb
-    nc9dfa98c35eb -.->|"copied from"| n30431567bc4d
-    nc1a78717b98a -->|"priority"| nb5e4b704e2db
-    n8e6a1a6085ab -->|"forPerson"| n61a8e87382f0
-    n8e6a1a6085ab -->|"contact"| nf663ed622a3a
-    n8e6a1a6085ab -->|"contact"| nc1a78717b98a
-    n8e6a1a6085ab -->|"meetingPlace"| ne85938d5f171
-    n8e6a1a6085ab -->|"meetingPlace"| n6aca8b648fc0
-    n8e6a1a6085ab -->|"evacuationPlan"| n58a04281d959
-    n8e6a1a6085ab -->|"utilityShutoffs"| naad2f7118e7a
-    n5d09509bd817 -->|"forPatient"| n61a8e87382f0
-    n5d09509bd817 -->|"allergy"| n721de25b12ea
-    n5d09509bd817 -->|"condition"| ne530197bda49
-    n5d09509bd817 -->|"medicalHistoryNote"| nd07ee09aafb2
+    n365a5f5c3c3a -->|"nameAsWritten"| n216b17316e12
+    n365a5f5c3c3a -->|"relationship"| n47f90cd8dcde
+    n365a5f5c3c3a -->|"contactPhone"| n53b4ec0d90c6
+    n365a5f5c3c3a -->|"priority"| na4a6475e3c7c
+    n888f7038867f -->|"person"| n5385e460d2e9
+    n888f7038867f -->|"medicalHistoryNote"| n5a17d3cbbcc5
+    n8df3c4ccfcf7 -->|"covers"| n888f7038867f
+    n8df3c4ccfcf7 -->|"contact"| n365a5f5c3c3a
+    n8df3c4ccfcf7 -->|"meetingPlace"| nf61602e7f6bc
+    n8df3c4ccfcf7 -->|"meetingPlace"| n6e901f3789da
+    n8df3c4ccfcf7 -->|"evacuationPlan"| n2aee137daa7b
+    n8df3c4ccfcf7 -->|"utilityShutoffs"| nd49e1e5dac53

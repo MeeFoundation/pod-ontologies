@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.46.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.47.0> ;
     dc:date "2026-12-15"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -219,7 +219,7 @@ podcat:Emergency rdf:type skos:Concept ;
     skos:prefLabel "Emergency"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "What you and the people who help you need in an emergency, one pod per person, in that person's pod space — whom to call and in what order; the household's plan: where to meet, how to leave, and where the water, gas and electric shutoffs are; and what responders need to know: allergies, conditions and medical history. Much of it also lives in other pods, a doctor in podcat:PrimaryCarePhysicians or a health care proxy in podcat:Legal, and the app offers to update every copy when the user changes one. See podcat:Medical for the medical records themselves, and podcat:Legal for the health care proxy agreement."@en .
+    rdfs:comment "What a household and the people who help it need in an emergency: one pod per household, shared with the people in it, or one per person living alone, in that person's pod space. It holds whom to call and in what order; the household's plan: where to meet, how to leave, and where the water, gas and electric shutoffs are; and, for each person the plan covers, what responders need to know: allergies and medical history, which each member states for themselves. Much of it also lives in other pods, a doctor in podcat:PrimaryCarePhysicians or a health care proxy in podcat:Legal, and the app offers to update every copy when the user changes one. See podcat:Medical for the medical records themselves, and podcat:Legal for the health care proxy agreement."@en .
 
 
 #################################################################
@@ -543,7 +543,7 @@ podcat:Legal rdf:type skos:Concept ;
     skos:prefLabel "Legal"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Legal matters, contracts, agreements, trusts, wills, and the lawyers and law firms you work with. Includes durable power of attorney and healthcare proxy agreements. See podcat:Emergency for the emergency plan that names your proxy."@en .
+    rdfs:comment "Legal matters, contracts, agreements, trusts, wills, and the lawyers and law firms you work with. Includes durable power of attorney and healthcare proxy agreements. See podcat:Emergency for the household's emergency plan."@en .
 
 #################################################################
 #    podcat:Travel

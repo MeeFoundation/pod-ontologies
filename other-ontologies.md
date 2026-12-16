@@ -314,9 +314,11 @@ Every person the record names — each spouse, the officiant, each witness, each
 
 ## Emergency Ontology
 
-The Emergency ontology (`other/emergency.ttl`) is a small `other/` peer ontology for a record a person merely *has* — their emergency plan — rather than *is*. Like `med:MedicationList` and `marriages:MarriageRecord`, its class is a reified record individual that names the person it is for, not a property of that person, so `persona.ttl` carries no link into it: a plan is the record on its own `podcat:Emergency` pod, whose template declares one form tool carrying two shapes, `emergencyshapes:EmergencyPlanShape` and `medshapes:MedicalHistoryShape`. The plan says whom to call and what the household does; the medical history beside it says what responders need to know about the person's health.
+The Emergency ontology (`other/emergency.ttl`) is a small `other/` peer ontology for a record people merely *have* rather than *are*: a household's emergency plan, or that of one person living alone. The plan is the topic of its own form, the one `podcat:Emergency`'s template declares, the same way a trip is the topic of its itinerary form. So `emergencyshapes:EmergencyPlanShape` names no `pod:topicProperty`, and `persona.ttl` carries no link into the plan.
 
-An emergency plan mostly gathers what other pods already hold — a contact's phone number from their own pod, a doctor from Primary Care Physicians, allergies and conditions from the person's medical records. It holds its own copies so that everything is in one place when it is needed, and the app offers to update every copy when the user changes one (see app-behavior.md's [Copying Content Between Pods](app-behavior.md#copying-content-between-pods)).
+A household's plan is one pod shared with the people in it, and each member contributes their own graph about the one plan to its form tool. Usually that graph is the member's own `emergency:CoveredPerson` entry, so each person claims the facts about their own health, while whoever writes the household's part — contacts, meeting places, evacuation, shutoffs — claims that. The app shows the pod's graphs merged as one plan.
+
+An emergency plan mostly gathers what other pods already hold — a contact's phone number from their own pod, a doctor from Primary Care Physicians, allergies from a person's medical records. It holds its own copies so that everything is in one place when it is needed, and the app offers to update every copy when the user changes one (see app-behavior.md's [Copying Content Between Pods](app-behavior.md#copying-content-between-pods)). A copy into a pod whose other members never received the value is made only after the app's warning.
 
 Throughout this section, `emergency:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/emergency#`).
 
@@ -324,31 +326,37 @@ Throughout this section, `emergency:` is both the file's real Turtle prefix and 
 
 **Classes:**
 
-- `emergency:EmergencyPlan` — one person's emergency plan: the people to call, in order, and what the household does in an emergency. A CCO Descriptive Information Content Entity (`cco:ont00000853`), and an independent template type label class, asserted via `rdf:type` directly on the record individual and targeted directly by its own SHACL shape.
+- `emergency:EmergencyPlan` — a household's emergency plan: the people it covers, the people to call, in order, and what the household does in an emergency. A CCO Descriptive Information Content Entity (`cco:ont00000853`), and an independent template type label class, asserted via `rdf:type` directly on the record individual and targeted directly by its own SHACL shape.
+- `emergency:CoveredPerson` — one person the plan covers, and what responders need to know about them. A part of the plan, not the person.
 - `emergency:EmergencyContact` — someone to call, as the plan names them. A `mention:PersonMention`: its `mention:nameAsWritten` is the name the user entered, and its `mention:person`, stated only once the user has confirmed the match, is the `p:Person` it refers to. A contact need not have a pod of their own, so the plan can carry their phone number itself.
 
 **Properties of `emergency:EmergencyPlan`:**
 
-- `emergency:forPerson` — the `p:Person` the plan is for. Required, exactly one. The form's topic: the shape names it as its `pod:topicProperty`, so the app writes it from the tool's `pod:formTopic` and shows no field for it.
+- `emergency:covers` — an `emergency:CoveredPerson`. Repeat for each person the plan covers.
 - `emergency:contact` — an `emergency:EmergencyContact`. Repeat for each.
 - `emergency:meetingPlace` — a place the household meets if it is separated, as free text. Repeat for a place near home and one farther away.
 - `emergency:evacuationPlan` — how to leave the home and the area, as free text: routes, who collects whom, and where the go-bag is. At most one.
 - `emergency:utilityShutoffs` — where the water, gas and electric shutoffs are and how to turn them off, as free text. At most one.
 
+**Properties of `emergency:CoveredPerson`:**
+
+- `emergency:person` — the `p:Person` the entry is about. Required, exactly one.
+- `med:allergy` and `med:medicalHistoryNote` — the person's allergies, repeated for each, and a summary of their medical history, at most one. Both come from the [Medical Ontology](#medical-ontology), which gives them no `rdfs:domain`.
+
 **Properties of `emergency:EmergencyContact`:**
 
-- `emergency:relationship` — how the contact is related to the person the plan is for, in the user's own words (e.g. `"Mother"`, `"Neighbor"`). Free text, since a contact is often not a relative and `p:kinship`'s fixed list does not fit. At most one.
+- `emergency:relationship` — how the contact is related to the household, in the user's own words (e.g. `"Grandmother"`, `"Neighbor"`). Free text, since a contact is often not a relative and `p:kinship`'s fixed list does not fit. At most one.
 - `emergency:contactPhone` — a phone number to reach the contact on. Repeat for each.
 - `emergency:priority` — the order in which to call the contacts, 1 first, an `xsd:positiveInteger`. At most one.
 
 ### Emergency Ontology Files
 
 - **`other/emergency.ttl`** — Defines the classes and properties above. Carries no `owl:imports`.
-- **`other/shacl/emergency-shacl.ttl`** — `:EmergencyPlanShape` requires exactly one `emergency:forPerson`, a `p:Person`, and caps the evacuation plan and the utility shutoffs at one value each; it validates each contact through `:EmergencyContactShape`, which validates the contact itself through `mentionshapes:PersonMentionShape` (exactly one name as written, at most one confirmed person) and caps the relationship and the priority at one value each.
+- **`other/shacl/emergency-shacl.ttl`** — `:EmergencyPlanShape` requires nothing, since each member's graph about the plan is validated on its own, and caps the evacuation plan and the utility shutoffs at one value each. It validates each person covered through `:CoveredPersonShape`, which requires exactly one `emergency:person`, a `p:Person`, and each contact through `:EmergencyContactShape`, which validates the contact itself through `mentionshapes:PersonMentionShape` (exactly one name as written, at most one confirmed person) and caps the relationship and the priority at one value each.
 
 ### Emergency Ontology Validation
 
-`other/shacl/emergency-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked emergency plan, see [example.md](example.md#emergency-plan).
+`other/shacl/emergency-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked household plan, see [example.md](example.md#emergency-plan).
 
 ## Mentions Ontology
 

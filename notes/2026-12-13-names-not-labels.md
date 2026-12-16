@@ -45,5 +45,5 @@ Against the data as it stood before this change, the check reports 23 violations
 - `shacl/organization-shacl.ttl`, `shacl/persona-shacl.ttl`, `other/shacl/medical-shacl.ttl`, `other/shacl/itineraries-shacl.ttl`, `other/shacl/pets-shacl.ttl`
 - Graphs 01, 22, 26, 27, 32, 60, 69, 76, 77, 91, 92, 94, 96, 101, 103, 105, 115, and every other graph that carried an `rdfs:comment` (now `#` comments only)
 - `helpers/label-content.py` (new), `helpers/form-coverage.py` (`rdfs:comment` no longer exempt)
-- `notes/2026-12-13-terms-elepod-uses.md` regenerated
+- `notes/2026-12-16-terms-elepod-uses.md` regenerated
 - `README.md` (Names, not labels; Organization; Service Ontology; PlaceShape; Form Shapes table), `other-ontologies.md`, `assistant.md` (Each Turn's Context), `app-behavior.md` (pick-or-create picker), `example.md` (graph 22 snippet), `integrity.md` (TTL-12), `core-files.md`, `notes/open-items.md`

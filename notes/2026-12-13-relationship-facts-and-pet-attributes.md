@@ -30,4 +30,4 @@
 - `assistant.md`: the recording rule for relationship facts
 - `example.md`, `CLAUDE.md`, `core-files.md`
 - `notes/open-items.md`: Assistant #3 and #4 removed
-- `notes/2026-12-13-terms-elepod-uses.md`: regenerated
+- `notes/2026-12-16-terms-elepod-uses.md`: regenerated

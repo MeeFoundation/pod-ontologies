@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.43.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.44.0> ;
     dc:date "2026-12-15"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -100,7 +100,7 @@ podcat:IDsLegal rdf:type skos:Concept ;
     skos:prefLabel "IDs & Legal"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your official identity and legal affairs — government-issued documents and identifiers, benefits and civic matters, and your wills, contracts and lawyers. See podcat:IdVerification for the companies that verify who you are and issue you a credential."@en .
+    rdfs:comment "Your official identity and legal affairs — government-issued documents and identifiers, benefits and civic matters, and your wills, contracts and lawyers. A document surrendered or replaced before it expires carries the podcat:Former tag; one that has simply expired needs nothing, since its own expiry date says so. See podcat:IdVerification for the companies that verify who you are and issue you a credential."@en .
 
 
 #################################################################
@@ -285,7 +285,7 @@ podcat:Taxes rdf:type skos:Concept ;
     skos:prefLabel "Taxes"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Tax returns and records, one pod per tax year — income tax returns, W-2s and 1099s, estimated payments, property tax, and correspondence with tax authorities. See podcat:Advisory for the accountant or tax preparer who prepares them."@en .
+    rdfs:comment "Tax returns and records, one pod per tax year — income tax returns, W-2s and 1099s, estimated payments, property tax, and correspondence with tax authorities. See podcat:Advisory for the accountant or tax preparer who prepares them. See podcat:Government for your other dealings with government agencies."@en .
 
 #################################################################
 #    podcat:HealthWellness
@@ -427,62 +427,44 @@ podcat:Funerals rdf:type skos:Concept ;
 
 
 #################################################################
-#    podcat:Government topics and narrower concepts
+#    Identity documents and podcat:Government
 #################################################################
 
 podcat:Government rdf:type skos:Concept ;
     skos:prefLabel "Government"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Government-issued credentials and identifiers, benefits, and civic relationships — voter registration, jury duty, Social Security, and Medicare. See podcat:Taxes for tax returns. A document surrendered or replaced before it expires carries the podcat:Former tag; one that has simply expired needs nothing, since its own expiry date says so."@en .
-
-podcat:Federal rdf:type skos:Concept ;
-    skos:prefLabel "Federal"@en ;
-    skos:broader podcat:Government ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Federal government topic (e.g. passport, Social Security, Medicare)."@en .
+    rdfs:comment "Your dealings with government agencies that no more specific category covers, one pod per program or matter — benefits such as Social Security and Medicare, voter registration, jury duty, resident, parking and building permits, local courts, and town services. See podcat:SSNs, podcat:Passports, podcat:BirthCertificates, podcat:DriversLicenses and podcat:MarriageLicenses for the documents themselves, and podcat:Taxes for tax returns and property tax."@en .
 
 podcat:SSNs rdf:type skos:Concept ;
     skos:prefLabel "Social Security Numbers"@en ;
-    skos:broader podcat:Federal ;
+    skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Social Security number issued by the federal Social Security Administration."@en .
 
 podcat:Passports rdf:type skos:Concept ;
     skos:prefLabel "Passports"@en ;
-    skos:broader podcat:Federal ;
+    skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Passport issued by the Department of State."@en .
 
-podcat:State rdf:type skos:Concept ;
-    skos:prefLabel "State"@en ;
-    skos:broader podcat:Government ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "State government topic (e.g. driver's license, birth certificate, marriage license, voter registration)."@en .
-
 podcat:BirthCertificates rdf:type skos:Concept ;
     skos:prefLabel "Birth Certificates"@en ;
-    skos:broader podcat:State ;
+    skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A birth certificate issued by a state agency that issues and holds these records."@en .
 
 podcat:DriversLicenses rdf:type skos:Concept ;
     skos:prefLabel "Driver's Licenses"@en ;
-    skos:broader podcat:State ;
+    skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A driver's license issued by a state agency that issues and holds these records."@en .
 
 podcat:MarriageLicenses rdf:type skos:Concept ;
     skos:prefLabel "Marriage Licenses"@en ;
-    skos:broader podcat:State ;
+    skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "A marriage license, and the certificate it becomes once the marriage is solemnized and recorded, issued under state law."@en .
-
-podcat:Local rdf:type skos:Concept ;
-    skos:prefLabel "Local"@en ;
-    skos:broader podcat:Government ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "City, county, and town government topic (e.g. resident and parking permits, building permits, local courts and jury duty, town services). See podcat:Taxes for property tax."@en .
 
 #################################################################
 #    podcat:Information and narrower concepts

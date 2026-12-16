@@ -268,7 +268,7 @@ The record models the document as it is issued in the United States. A marriage 
 
 The marriage itself is a CCO Married stasis (`cco:ont00000895`) and the ceremony a CCO Wedding act (`cco:ont00000725`). Neither is instantiated: the record carries what the document says as flat values, the same choice `med:Appointment` makes for an appointment. The record is itself a CCO Descriptive Information Content Entity (`cco:ont00000853`), carried by the certified paper copy and pictured by any scan of it, exactly as an identity document is (see [Records, Paper Originals, Scans and Credentials](#records-paper-originals-scans-and-credentials)). A scan sits in a graph as one of its files, or in the pod's attachments (`pod:attachment`) when no party claims it.
 
-It backs `podcat:MarriageLicenses`, narrower than `podcat:State`, whose template declares a form tool governed by `marriageshapes:MarriageRecordShape`.
+It backs `podcat:MarriageLicenses`, narrower than `podcat:IDsLegal`, whose template declares a form tool governed by `marriageshapes:MarriageRecordShape`.
 
 Throughout this section, `marriages:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/marriages#`).
 

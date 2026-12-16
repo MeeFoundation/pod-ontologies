@@ -71,7 +71,7 @@ Every core file — the ontologies, their SHACL shapes, the helper scripts, the 
 
 ## Example Files
 
-Every graph below is an embedded section (a `tpod.member`/`tpod.tool[].graph` entry + `### Graph NN` body) inside its owning pod-databook file under `example/pod-spaces/` — there are no standalone graph files (see [pod-databook.md](pod-databook.md#body-structure)). **This table is exhaustive**: every embedded graph in the example pods has a row. A graph that the 14 example diagrams do not draw (integrity.md's PNG-1g) is documented here and in example.md's Graphs section exactly like any other.
+Every graph below is an embedded section (a `tpod.member`/`tpod.tool[].graph` entry + `### Graph NN` body) inside its owning pod-databook file under `example/pod-spaces/` — there are no standalone graph files (see [pod-databook.md](pod-databook.md#body-structure)). **This table is exhaustive**: every embedded graph in the example pods has a row. A graph that the 13 example diagrams do not draw (integrity.md's PNG-1g) is documented here and in example.md's Graphs section exactly like any other.
 
 | Graph — File | Purpose |
 |------|---------|

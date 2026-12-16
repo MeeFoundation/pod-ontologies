@@ -793,7 +793,7 @@ and `other/shacl/education-shacl.ttl` beside the Boston Hub Society shape, which
 schooling row through `:EducationRecordShape`.
 
 The two passes use **different base merges**. `pod-category-templates.ttl` is in the template pass's base but
-deliberately out of the pod pass's, so `pod-shacl`'s `:PodShape` can't fire on the 133
+deliberately out of the pod pass's, so `pod-shacl`'s `:PodShape` can't fire on the 134
 `ctpl:*TemplatePod` individuals — generic class-level content bound to no real person, and not what
 a pod-databook's own validation is about. Both bases are built once per run, not once per pod.
 

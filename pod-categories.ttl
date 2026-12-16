@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.48.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.49.0> ;
     dc:date "2026-12-16"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -111,7 +111,7 @@ podcat:Interests rdf:type skos:Concept ;
     skos:prefLabel "Interests"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "What you enjoy and what you are like — food, sports and entertainment, the topics that interest and inspire you, and your personality."@en .
+    rdfs:comment "What you enjoy and what you are like — food, sports and entertainment, the topics that interest and inspire you, your personality, and your life story."@en .
 
 
 #################################################################
@@ -185,7 +185,7 @@ podcat:Work rdf:type skos:Concept ;
     skos:prefLabel "Work"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Professional roles. Employment history, resume/CV and bios, job level, job function, industry. Your employer itself is a pod tagged Work in your default space; an organization's own life, as you keep it, goes in a pod space rooted at podcat:Organization. The people you know through work whom none of your organization spaces holds are tagged the narrower podcat:Colleagues."@en .
+    rdfs:comment "Professional roles. Employment history, resume/CV and professional bios, job level, job function, industry. Your employer itself is a pod tagged Work in your default space; an organization's own life, as you keep it, goes in a pod space rooted at podcat:Organization. The people you know through work whom none of your organization spaces holds are tagged the narrower podcat:Colleagues. See podcat:LifeStory for personal biographies."@en .
 
 podcat:Colleagues rdf:type skos:Concept ;
     skos:prefLabel "Colleagues"@en ;
@@ -394,7 +394,13 @@ podcat:Personality rdf:type skos:Concept ;
     skos:prefLabel "Personality"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Self-assessments of personality, temperament, or social style — e.g. Myers-Briggs (MBTI) type, Big Five, DISC, Enneagram, or similar self-assessment instruments."@en .
+    rdfs:comment "Self-assessments of personality, temperament, or social style — e.g. Myers-Briggs (MBTI) type, Big Five, DISC, Enneagram, or similar self-assessment instruments. See podcat:LifeStory for journals and reflections."@en .
+
+podcat:LifeStory rdf:type skos:Concept ;
+    skos:prefLabel "Life Story"@en ;
+    skos:broader podcat:Interests ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "Your own story and inner life — journals and diaries, an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use. See podcat:Work for your resume/CV and professional bios, podcat:Personality for personality self-assessments, and podcat:SportsEntertainment and podcat:HobbiesTopics for the favorites and interests themselves, including those from your childhood."@en .
 
 #################################################################
 #    podcat:Occasions and narrower concepts

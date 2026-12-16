@@ -99,15 +99,11 @@ A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProvider
 
 ### 2. Emergency information
 
-Items 2 to 4 were raised 2026-12-15 by an outside review of the Personal categories ([2026-12-15-personal-categories-labels.md](2026-12-15-personal-categories-labels.md)). Emergency contacts, plans and "who to call" have no obvious category. Health care proxies are under `podcat:Legal`, and the contacts themselves are people with pods of their own. To decide: whether this is a category, a form, or an app feature that gathers what other pods already hold.
+Items 2 and 3 were raised 2026-12-15 by an outside review of the Personal categories ([2026-12-15-personal-categories-labels.md](2026-12-15-personal-categories-labels.md)). Emergency contacts, plans and "who to call" have no obvious category. Health care proxies are under `podcat:Legal`, and the contacts themselves are people with pods of their own. To decide: whether this is a category, a form, or an app feature that gathers what other pods already hold.
 
 ### 3. Childcare and babysitters
 
 A child's schools and activities go in the child's pod space, under Education, Groups and Sports & Entertainment, but a babysitter, nanny or daycare has no clear tag: Friends & Others is for people known socially, and Companies for firms. To decide whether a concept is needed, and where.
-
-### 4. Remaining duplicate labels in the Pet branch
-
-The Pet branch's Medical, Things and Travel share their labels with Person concepts, and its Health is as generic. Pet pods sit only in pet spaces, so the duplicates never meet within one space, but they do in an all-spaces view. To decide whether to prefix them as Pet Insurance now is.
 
 ## Medical records
 

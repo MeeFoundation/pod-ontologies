@@ -8,7 +8,7 @@ An outside review of the Personal categories, made from README.md alone, found l
 
 ## What was decided
 
-- **Every label is unique.** The ten Providers concepts are now Medical, Dental, Vision, Fitness, Nutrition, Mental Health, Physical Therapy, Home, Travel and Vehicle Providers; the six History concepts and the four health Insurance concepts carry their kind of care in the same way; and the pet's is Pet Insurance. A tag is drawn as `#<prefLabel>`, so a bare `#Providers` said nothing about which one it was. The Pet branch's Medical, Things and Travel still repeat Person labels, which is left open.
+- **Every label is unique.** The ten Providers concepts are now Medical, Dental, Vision, Fitness, Nutrition, Mental Health, Physical Therapy, Home, Travel and Vehicle Providers; the six History concepts and the four health Insurance concepts carry their kind of care in the same way; and the pet's is Pet Insurance. A tag is drawn as `#<prefLabel>`, so a bare `#Providers` said nothing about which one it was. The Pet branch's Health, Medical, Things and Travel became Pet Health, Pet Medical, Pet Things and Pet Travel in the same way, matching their IRIs, so no two concepts in the scheme share a label.
 - **Finances drops "Firms".** Banking & Payments, Investing, Lending & Credit, Insurance and Advisory now match their IRIs. Insurance holds one pod per policy (life, disability, umbrella), like Auto and Home Insurance beneath it and the health insurance concepts; the others still hold one pod per firm, lender or advisor. Their descriptions are written in household terms, without industry terms or brand names.
 - **Label fixes.** ID Verification, Driver's Licenses, and Social Security Numbers. The `podcat:SSNs` IRI is kept, as an abbreviation of a plural label.
 - **IRIs match labels.** `podcat:Others` is now `podcat:FriendsOthers`, matching "Friends & Others" as `podcat:InLawsStepFamily` matches "In-Laws / Step-Family". `podcat:VehiclesProviders` is now `podcat:VehicleProviders`, matching `podcat:HomeProviders`. Their template pods were renamed with them.
@@ -22,7 +22,7 @@ An outside review of the Personal categories, made from README.md alone, found l
 
 ## Left open
 
-In [open-items.md](open-items.md), under Pod categories: flattening Health & Wellness, a first-level tag menu, emergency information, childcare and babysitters, and the Pet branch's remaining duplicate labels.
+In [open-items.md](open-items.md), under Pod categories: flattening Health & Wellness, a first-level tag menu, emergency information, childcare and babysitters.
 
 ## Changes
 

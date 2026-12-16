@@ -637,8 +637,8 @@ The user is free to create pods that fit none of the pre-defined categories. The
 
 `podcat:Pet` categories organize the information about one pet's life, in a pod space rooted at `podcat:Pet` — one space per pet. That life is the pet's alone: its health, care, providers, records, belongings and travel, and a pod tagged with the bare top concept holds the pet's own profile. A pod about the pet itself, in the user's own space, is tagged `podcat:Pets` from the Person branch instead.
 
-1. **Health** (`podcat:PetHealth`) — a pet's health: its medical care and the insurance that pays for it.
-    - **Medical** (`podcat:PetMedical`) — a pet's medical care — veterinarians, prescriptions, medications and dosing instructions, devices, diagnoses, and treatments. A pod tagged with it gains a medical history form, for the pet's allergies and conditions.
+1. **Pet Health** (`podcat:PetHealth`) — a pet's health: its medical care and the insurance that pays for it.
+    - **Pet Medical** (`podcat:PetMedical`) — a pet's medical care — veterinarians, prescriptions, medications and dosing instructions, devices, diagnoses, and treatments. A pod tagged with it gains a medical history form, for the pet's allergies and conditions.
         - **Veterinarians** (`podcat:PetVeterinarians`) — veterinary practices and providers a pet sees for care; the visits made with them are `podcat:PetVetVisits`. See `podcat:PetCareProviders` for those who look after a pet other than for medical care.
         - **Vet Visits** (`podcat:PetVetVisits`) — appointments with a veterinarian, and the record of each visit — reason, findings, and follow-up. See `podcat:PetVeterinarians` for the practices themselves.
         - **Medications** (`podcat:PetMedications`) — medicines a pet takes, with dosage, schedule, and refill details. A pod tagged with it gains a medication record form. A medicine the pet has stopped taking carries the `podcat:Former` tag; a course that ran to its planned end needs nothing, since its own dates say so.
@@ -658,8 +658,8 @@ The user is free to create pods that fit none of the pre-defined categories. The
     - **Registrations** (`podcat:PetRegistrations`) — a pet's license or registration with a city or county, and its license tag. A license surrendered or transferred before it expires carries the `podcat:Former` tag; one that has simply expired needs nothing, since its own expiry date says so.
     - **Microchips** (`podcat:PetMicrochips`) — a pet's microchip number and the registry it is enrolled with.
     - **Adoption & Pedigree** (`podcat:PetOrigin`) — where a pet came from — adoption papers, breeder, purchase records, and pedigree.
-1. **Things** (`podcat:PetThings`) — a pet's belongings and supplies — crate, carrier, bed, collar, and toys. See `podcat:PetDevices` for medical devices and supplies.
-1. **Travel** (`podcat:PetTravel`) — traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules. See `podcat:PetVaccinations` for the vaccination certificates travel requires, and `podcat:PetBoarding` for where a pet stays when it does not travel.
+1. **Pet Things** (`podcat:PetThings`) — a pet's belongings and supplies — crate, carrier, bed, collar, and toys. See `podcat:PetDevices` for medical devices and supplies.
+1. **Pet Travel** (`podcat:PetTravel`) — traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules. See `podcat:PetVaccinations` for the vaccination certificates travel requires, and `podcat:PetBoarding` for where a pet stays when it does not travel.
 
 ### Qualifier Categories
 

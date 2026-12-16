@@ -64,6 +64,7 @@ PREFIXES = {
     "oshapes": "http://mee.foundation/ontologies/organization/shapes#",
     "educationshapes": "http://mee.foundation/ontologies/education/shapes#",
     "marriageshapes": "http://mee.foundation/ontologies/marriages/shapes#",
+    "emergencyshapes": "http://mee.foundation/ontologies/emergency/shapes#",
     "dpshapes": "http://mee.foundation/ontologies/directory-profile/shapes#",
     "bhsshapes": "http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes#",
 }

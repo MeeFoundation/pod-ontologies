@@ -89,14 +89,6 @@ A tool's own binary content (a canvas's image, say) is neither a file nor an att
 
 Every file in the example pods is now a typed `sources:SourceItem` in its graph, but attachments are still named only by the `_attachment-files` folder, and no example file carries a `sources:contentHash` (computing BLAKE3 needs a tool the repo does not yet use). To decide whether the examples should carry `pod:attachment` triples with typed source records, and content hashes for both.
 
-## Pod categories
-
-Raised 2026-12-08 during the review of the Personal categories ([2026-12-08-personal-categories-review.md](2026-12-08-personal-categories-review.md)).
-
-### 1. Emergency information
-
-This item was raised 2026-12-15 by an outside review of the Personal categories ([2026-12-15-personal-categories-labels.md](2026-12-15-personal-categories-labels.md)). Emergency contacts, plans and "who to call" have no obvious category. Health care proxies are under `podcat:Legal`, and the contacts themselves are people with pods of their own. Emergency information is three kinds of thing: who to call, what to do (a household plan: meeting place, evacuation route, shutoffs), and what responders need to know (allergies, medications, conditions, proxy, insurance cards), the last already held by other pods. Duplicating it into one Emergency pod is not the objection it seems: when the user edits a value they copied, the app shows every other copy and offers to update them all (app-behavior.md's [Copying Content Between Pods](../app-behavior.md#copying-content-between-pods)). To decide: whether this is one Emergency category whose pod holds contacts, plan and medical summary together, separate pieces (a contacts field, a plans category, an app view), or an app feature alone; and, for a category, which area it sits under.
-
 ## Medical records
 
 Raised 2026-12-10 while gathering what the repo says about medical data ([2026-12-10-medical-records.md](2026-12-10-medical-records.md)).

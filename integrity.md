@@ -717,6 +717,7 @@ SHAPES_FILES = {
     'oshapes': ['shacl/organization-shacl.ttl'],
     'educationshapes': ['other/shacl/education-shacl.ttl'],
     'marriageshapes': ['other/shacl/marriages-shacl.ttl'],
+    'emergencyshapes': ['other/shacl/emergency-shacl.ttl'],
     'dpshapes': ['persona-ext/shacl/directory-profile-shacl.ttl'],
     'bhsshapes': ['pod-category-ext/shacl/boston-hub-society-shacl.ttl'],
 }

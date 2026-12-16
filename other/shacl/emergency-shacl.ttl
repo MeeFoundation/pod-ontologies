@@ -1,0 +1,114 @@
+@prefix : <http://mee.foundation/ontologies/emergency/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix emergency: <http://mee.foundation/ontologies/emergency#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
+@prefix pod: <http://mee.foundation/ontologies/pod#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<http://mee.foundation/ontologies/emergency/shapes> rdf:type owl:Ontology ;
+    owl:imports <http://mee.foundation/ontologies/emergency> ;
+    owl:versionIRI <http://mee.foundation/ontologies/emergency/shapes/1.0.0> ;
+    dc:date "2026-12-15"^^xsd:date ;
+    rdfs:label "Emergency Template SHACL Shapes"@en ;
+    rdfs:comment """SHACL shapes for validating graphs carrying pod:shape
+                    emergencyshapes:EmergencyPlanShape. Targets emergency:EmergencyPlan individuals
+                    directly, and validates each contact through :EmergencyContactShape, which
+                    validates the contact as a person mention through
+                    mentionshapes:PersonMentionShape. Paired with other/emergency.ttl, the ontology
+                    it validates."""@en .
+
+
+#################################################################
+#  Emergency Plan Shape
+#  Targets emergency:EmergencyPlan individuals.
+#  Required: forPerson (emergency:forPerson, 1..1, persona:Person) — the
+#            form's topic (pod:topicProperty): written by the app, never a field
+#  Optional: contact (0..n), meetingPlace (0..n), evacuationPlan (0..1),
+#            utilityShutoffs (0..1)
+#################################################################
+
+:EmergencyPlanShape
+    a sh:NodeShape ;
+    pod:topicProperty emergency:forPerson ;
+    sh:targetClass emergency:EmergencyPlan ;
+    sh:message "An Emergency Plan must name the one person it is for; everything else is optional."@en ;
+
+    sh:property [
+        sh:path emergency:forPerson ;
+        sh:class persona:Person ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An Emergency Plan must name exactly one person, via emergency:forPerson."@en
+    ] ;
+
+    sh:property [
+        sh:path emergency:contact ;
+        sh:class emergency:EmergencyContact ;
+        dash:editor dash:DetailsEditor ;
+        sh:node :EmergencyContactShape ;
+        sh:name "Emergency contacts"@en ;
+        sh:message "Each emergency contact must be an emergency:EmergencyContact."@en
+    ] ;
+
+    sh:property [
+        sh:path emergency:meetingPlace ;
+        sh:datatype xsd:string ;
+        sh:name "Meeting places"@en ;
+        sh:message "Each meeting place is a string."@en
+    ] ;
+
+    sh:property [
+        sh:path emergency:evacuationPlan ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Evacuation plan"@en ;
+        sh:message "An Emergency Plan may have at most one evacuation plan, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path emergency:utilityShutoffs ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Utility shutoffs"@en ;
+        sh:message "An Emergency Plan may have at most one utility shutoffs description, a string."@en
+    ] .
+
+
+#################################################################
+#  Emergency Contact Shape
+#  Reached from :EmergencyPlanShape. A person mention (exactly one name as
+#  written, at most one confirmed person).
+#  Optional: relationship (0..1), contactPhone (0..n), priority (0..1)
+#################################################################
+
+:EmergencyContactShape
+    a sh:NodeShape ;
+    sh:targetClass emergency:EmergencyContact ;
+    sh:node mentionshapes:PersonMentionShape ;
+    sh:message "An Emergency Contact is a person mention: the name as entered, and the person once confirmed."@en ;
+
+    sh:property [
+        sh:path emergency:relationship ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "An Emergency Contact may have at most one relationship, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path emergency:contactPhone ;
+        sh:datatype xsd:string ;
+        sh:message "Each contact phone is a string."@en
+    ] ;
+
+    sh:property [
+        sh:path emergency:priority ;
+        sh:datatype xsd:positiveInteger ;
+        sh:maxCount 1 ;
+        sh:message "An Emergency Contact may have at most one priority, a positive integer."@en
+    ] .

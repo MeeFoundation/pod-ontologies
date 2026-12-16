@@ -1,0 +1,119 @@
+@prefix emergency: <http://mee.foundation/ontologies/emergency#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@base <http://mee.foundation/ontologies/emergency> .
+
+<http://mee.foundation/ontologies/emergency> rdf:type owl:Ontology ;
+    owl:versionIRI <http://mee.foundation/ontologies/emergency/1.0.0> ;
+    dc:date "2026-12-15"^^xsd:date ;
+    owl:versionInfo "Version 1.0.0 - emergency:EmergencyPlan and emergency:EmergencyContact"@en ;
+    rdfs:label "Emergency Ontology"@en ;
+    rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
+                    general pattern) for a record a person merely *has* rather than *is*: their
+                    emergency plan — whom to call, where to meet, how to get out, and where the
+                    shutoffs are. Like other/medical.ttl's med:MedicationList, its class is a
+                    reified record individual naming the person it is for, not a property of that
+                    person, so persona.ttl carries no link into it: a plan is the pod:formTopic's
+                    record on its own podcat:Emergency pod (see podcat:Emergency's template pod,
+                    pod-category-templates.ttl), and the form shape names emergency:forPerson as its
+                    pod:topicProperty. What responders need to know about the person's health is
+                    not here: the same template's form also carries a med:MedicalHistory.
+
+                    emergency:EmergencyPlan is an independent template type label class, asserted
+                    via rdf:type directly on the graph's own content individual and targeted
+                    directly by its own SHACL shape (other/shacl/emergency-shacl.ttl). Carries no
+                    owl:imports: persona:Person and mention:PersonMention are referenced by name."""@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+emergency:EmergencyPlan rdf:type owl:Class ;
+    rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00000853> ;  # Descriptive Information Content Entity
+    rdfs:label "Emergency Plan"@en ;
+    rdfs:comment """One person's emergency plan: the people to call, in order, and what the
+                    household does in an emergency — where to meet, how to leave, and where the
+                    water, gas and electric shutoffs are. Names the person it is for with
+                    emergency:forPerson. Validated by :EmergencyPlanShape in
+                    other/shacl/emergency-shacl.ttl, a pod:formShape of the tool podcat:Emergency's
+                    template declares."""@en .
+
+emergency:EmergencyContact rdf:type owl:Class ;
+    rdfs:subClassOf mention:PersonMention ;
+    rdfs:label "Emergency Contact"@en ;
+    rdfs:comment """Someone to call in an emergency, as the plan names them: a mention:PersonMention
+                    whose mention:nameAsWritten is the name the user entered and whose
+                    mention:person, stated only once the user has confirmed the match, is the
+                    persona:Person it refers to. A contact need not be someone with a pod of their
+                    own, so the plan can carry their phone number itself."""@en .
+
+
+#################################################################
+#    Properties of emergency:EmergencyPlan
+#################################################################
+
+emergency:forPerson rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain emergency:EmergencyPlan ;
+    rdfs:range persona:Person ;
+    rdfs:label "for person"@en ;
+    rdfs:comment """The person the plan is for: the form's topic, written by the app from
+                    pod:formTopic and never shown as a field."""@en .
+
+emergency:contact rdf:type owl:ObjectProperty ;
+    rdfs:domain emergency:EmergencyPlan ;
+    rdfs:range emergency:EmergencyContact ;
+    rdfs:label "emergency contact"@en ;
+    rdfs:comment """Someone to call in an emergency. Repeat for each; emergency:priority orders them."""@en .
+
+emergency:meetingPlace rdf:type owl:DatatypeProperty ;
+    rdfs:domain emergency:EmergencyPlan ;
+    rdfs:range xsd:string ;
+    rdfs:label "meeting place"@en ;
+    rdfs:comment """A place the household meets if it is separated, as free text (e.g. "the
+                    mailbox at the end of the street", "Grandma's house in Chico"). Repeat for a
+                    place near home and one farther away."""@en .
+
+emergency:evacuationPlan rdf:type owl:DatatypeProperty ;
+    rdfs:domain emergency:EmergencyPlan ;
+    rdfs:range xsd:string ;
+    rdfs:label "evacuation plan"@en ;
+    rdfs:comment """How to leave the home and the area, as free text: routes, who collects whom,
+                    and where the go-bag is."""@en .
+
+emergency:utilityShutoffs rdf:type owl:DatatypeProperty ;
+    rdfs:domain emergency:EmergencyPlan ;
+    rdfs:range xsd:string ;
+    rdfs:label "utility shutoffs"@en ;
+    rdfs:comment """Where the water, gas and electric shutoffs are and how to turn them off, as
+                    free text."""@en .
+
+
+#################################################################
+#    Properties of emergency:EmergencyContact
+#################################################################
+
+emergency:relationship rdf:type owl:DatatypeProperty ;
+    rdfs:domain emergency:EmergencyContact ;
+    rdfs:range xsd:string ;
+    rdfs:label "relationship"@en ;
+    rdfs:comment """How the contact is related to the person the plan is for, in the user's own
+                    words (e.g. "Mother", "Neighbor"). Free text: a contact is often not a
+                    relative, so persona:kinship's fixed list does not fit."""@en .
+
+emergency:contactPhone rdf:type owl:DatatypeProperty ;
+    rdfs:domain emergency:EmergencyContact ;
+    rdfs:range xsd:string ;
+    rdfs:label "contact phone"@en ;
+    rdfs:comment """A phone number to reach the contact on. Repeat for each."""@en .
+
+emergency:priority rdf:type owl:DatatypeProperty ;
+    rdfs:domain emergency:EmergencyContact ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "priority"@en ;
+    rdfs:comment """The order in which to call the contacts, 1 first."""@en .

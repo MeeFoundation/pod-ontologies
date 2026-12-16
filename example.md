@@ -365,6 +365,8 @@ Each of the five turned sharing on by adding a **Location** connector (`pod:Loca
 
 The note, [`Soccer Carpool.md`](<example/pod-spaces/Sophia Walker/Soccer Carpool/Soccer Carpool.md>), holds the plan: the field and the match times, Fred's school pickup at 3:15, which Wednesdays Alice drives and which Dave does, and what to do if something changes.
 
+<p align="center"><img src="example/images/soccer-carpool.png" alt="The Soccer Carpool pod — five members from two families, each with their own map graph holding their live position during a match's sharing window"></p>
+
 Its matter is the carpool, an arrangement, since the note, calendar and map make that plain (step 2 of README's [Placement Rules](README.md#the-placement-rules)). Its principals are the two riders, Sophia and Pebbles, whose lives it is part of. Alice and Dave are stewards running the arrangement for their daughter, so the pod sits in Alice's space for Sophia, as [*Appointment*](<example/pod-spaces/Sophia Walker/Appointment/Appointment.databook.md>) does. Alice keeps no space for Pebbles, so Sophia's is the only candidate. Fred, placing his own copy, puts it in a space of his own for Pebbles or in his default space, which is his business; nothing about Alice's space reached him with the invitation.
 
 #### Companies

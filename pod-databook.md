@@ -348,7 +348,7 @@ One entry per tool the pod carries; zero is the ordinary case. Always written as
 | Sub-key | Required | Value |
 |---------|----------|-------|
 | `id` | yes | The tool's full IRI — see [Tool Ids](#tool-ids) |
-| `type` | yes | Which tool class this is: `form`, `calendar`, `canvas` or `map`, mapping to `pod:Form`/`pod:Calendar`/`pod:Canvas`/`pod:Map`. Only `form` has a content model today, and it is the only one that appears in the example pods. A connector (`contacts`, `browser`) is never a `pod.tool` entry — see [`pod.connector` Entries](#podconnector-entries) |
+| `type` | yes | Which tool class this is: `form`, `calendar`, `canvas` or `map`, mapping to `pod:Form`/`pod:Calendar`/`pod:Canvas`/`pod:Map`. Only `form` has a content model today. A `calendar` or `map` entry, which the example pods also carry, has no content model yet and so carries `id` and `type` alone. A connector (`contacts`, `browser`) is never a `pod.tool` entry — see [`pod.connector` Entries](#podconnector-entries) |
 | `formTopic` | yes on a form | What the tool's content is about (`pod:formTopic`) — any resource IRI, stated once by the tool rather than repeated on each graph beneath it |
 | `graph` | yes on a form | A list of that tool's own graph entries, at least one |
 

@@ -149,7 +149,7 @@ This graph captures Dave's own bare identity claim (just his given name) — his
 
 #### Overview
 
-This graph captures Sophia's own bare identity claim (just her given name) — her `member` entry, claimed from her own instance of the app when she joined the pod her father shared with her. It is the example's one graph Sophia claims about herself; everywhere else she is the subject of her parents' claims. Sophia is both the claimant and the subject.
+This graph captures Sophia's own bare identity claim (just her given name) — her `member` entry, claimed from her own instance of the app when she joined the pod her father shared with her. Like her member entry in the Soccer Carpool pod, it is a claim she makes about herself; elsewhere she is mostly the subject of her parents' claims. Sophia is both the claimant and the subject.
 
 #### Graph
 

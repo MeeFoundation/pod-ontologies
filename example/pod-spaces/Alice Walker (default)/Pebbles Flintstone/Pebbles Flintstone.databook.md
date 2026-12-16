@@ -5,7 +5,7 @@ type: pod-databook
 version: 1.0.0
 created: 2026-12-09
 description: >
-  Pod DataBook for the "Pebbles Flintstone" pod (category tag: podcat:FriendsOthers). Pebbles is the daughter of Alice's friend Fred Flintstone, and Alice has a relationship of her own with her. Pebbles is Fred's family, not Alice's, so the pod is tagged Friends & Others rather than from Family, and it sits in Alice's default pod space beside the Fred Flintstone pod. That Pebbles is Fred's daughter is recorded in the pod's content (graph 117), not by its tag or placement. Pebbles has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Pebbles is held by a form tool she added by hand, whose topic is :Pebbles_Flintstone.
+  Pod DataBook for the "Pebbles Flintstone" pod (category tag: podcat:FriendsOthers). Pebbles is the daughter of Alice's friend Fred Flintstone, and Alice has a relationship of her own with her. Pebbles is Fred's family, not Alice's, so the pod is tagged Friends & Others rather than from Family, and it sits in Alice's default pod space beside the Fred Flintstone pod. That Pebbles is Fred's daughter is recorded in the pod's content (graph 117), not by its tag or placement. Alice has not shared the pod with Pebbles, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Pebbles is held by a form tool she added by hand, whose topic is :Pebbles_Flintstone.
 pod:
   categoryTag:
     - "podcat:FriendsOthers"
@@ -33,7 +33,7 @@ pod:
 
 #### Overview
 
-This graph is the pod's required `member` entry, claimed by and about Alice: her given name, which `ContactInfoShape`, the `podcat:FriendsOthers` template's member shape, requires, and her social network link to Pebbles, the record of Alice's own relationship with her. Pebbles has no instance of the app and is not a member of the pod, so this is the only member entry.
+This graph is the pod's required `member` entry, claimed by and about Alice: her given name, which `ContactInfoShape`, the `podcat:FriendsOthers` template's member shape, requires, and her social network link to Pebbles, the record of Alice's own relationship with her. Alice has not shared the pod with Pebbles, who is not a member of it, so this is the only member entry.
 
 #### Graph
 

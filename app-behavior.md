@@ -465,6 +465,16 @@ The chat projects its messages into the pod graph, like every tool, and the Chat
 
 The user does not talk with their own Assistant in a pod's chat area; how it can appear in a pod's group stream is described in [assistant.md](assistant.md#posting-in-a-pods-chat).
 
+### Map Area
+
+A pod that carries a map tool (`pod:Map`) shows a Map area, the tool's contribution to the UI; a pod without one has no Map area until a member adds the tool (see [Adding a Tool](#adding-a-tool)). Besides whatever places its members put on it, a map can show where the pod's members are right now: their **live positions**.
+
+- **Each member shares only their own position.** A position comes from the member's own device, through their own instance of the app, and every member decides for themselves, pod by pod, whether to share it. Sharing is off until the member turns it on in that pod, and they can turn it off again at any time, which stops it at once. No member can turn sharing on for anyone else, an owner included. A parent who wants a child's position on the map needs the child to have an instance of their own and to share from it.
+- **Positions are shared only inside sharing windows.** A map's sharing windows are part of the map, shared and the same for every member, and any member may edit them. A window is either a fixed span of time or a lead and a lag around each entry of a calendar tool (`pod:Calendar`) in the same pod, for example from one hour before each entry starts until one hour after it ends. A recurring entry gives a recurring window. Outside every window a member's instance sends no position, whatever their own setting, and the map shows no one. Inside one, the map shows each member who has turned sharing on, with the time of their last fix, and those who have not are simply absent.
+- **Positions are not kept.** Like every tool, the map projects its content into the pod graph (see [The Pod Graph](README.md#the-pod-graph) in README.md), and a live position reaches every member, private like the rest of the pod's shared content. But only the latest position of each member is held, and when the window closes it is deleted from every member's copy rather than stored as pod content, so no member ever accumulates a history of where another has been. The places members put on the map are ordinary shared content and stay.
+
+What a position or a sharing window is as data is not yet settled (see [Where a non-form tool's content goes](pod-databook.md#where-a-non-form-tools-content-goes) in pod-databook.md).
+
 ### Inviting Services
 
 A member may invite a service — a backup service or an organization's own service provider — into a pod, where it becomes a real member alongside the human ones. What the user is doing in each case, and what access the invitation grants, is below; what an invited service can then actually do inside the pod, and how it is run, belongs to the module rather than the UI and is covered under [Services](#services).

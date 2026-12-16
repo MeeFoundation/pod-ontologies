@@ -34,6 +34,7 @@ To decide, for each of these, which classes and properties are suggested and whe
 - the chat: its group-stream messages;
 - a member's meta note, which projects into that member's own copy alone;
 - `pod:Calendar`, `pod:Canvas` and `pod:Map`, once their data formats exist.
+  For the map, this includes what a placed feature and a member's live position are as triples, where a sharing window is stored (a fixed span, or a lead and lag around a calendar tool's entries), how a window names the calendar entries it follows, and how a live position is projected into the pod graph and deleted from every copy when its window closes (app-behavior.md's [Map Area](../app-behavior.md#map-area)). For the calendar, what an entry is, recurring entries included.
 
 ### 2. Example triples in the scaffolding
 

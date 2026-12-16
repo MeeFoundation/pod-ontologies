@@ -8,8 +8,8 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.47.0> ;
-    dc:date "2026-12-15"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.48.0> ;
+    dc:date "2026-12-16"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
 
@@ -603,7 +603,7 @@ podcat:SportsEntertainment rdf:type skos:Concept ;
     skos:prefLabel "Sports & Entertainment"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Sports events (watching or participating) and entertainment (movies, plays, jazz clubs). Favorite teams/groups, venues, streaming services, ticketing. A team, league or club you or your child play in is tagged here, in the player's pod space. See podcat:Education for lessons and coaching, and podcat:HobbiesTopics for other interests."@en .
+    rdfs:comment "Sports events (watching or participating) and entertainment (movies, plays, jazz clubs). Favorite teams/groups, venues, streaming services, ticketing. A team, league or club you or your child play in is tagged here, in the player's pod space, and so is a carpool to a child's games or practices. See podcat:Education for lessons and coaching, and podcat:HobbiesTopics for other interests."@en .
 
 #################################################################
 #    Pet concepts

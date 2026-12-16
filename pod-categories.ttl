@@ -185,7 +185,7 @@ podcat:Work rdf:type skos:Concept ;
     skos:prefLabel "Work"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Professional roles. Employment history, resume/CV, job level, job function, industry. Your employer itself is a pod tagged Work in your default space; an organization's own life, as you keep it, goes in a pod space rooted at podcat:Organization. The people you know through work whom none of your organization spaces holds are tagged the narrower podcat:Colleagues."@en .
+    rdfs:comment "Professional roles. Employment history, resume/CV and bios, job level, job function, industry. Your employer itself is a pod tagged Work in your default space; an organization's own life, as you keep it, goes in a pod space rooted at podcat:Organization. The people you know through work whom none of your organization spaces holds are tagged the narrower podcat:Colleagues."@en .
 
 podcat:Colleagues rdf:type skos:Concept ;
     skos:prefLabel "Colleagues"@en ;

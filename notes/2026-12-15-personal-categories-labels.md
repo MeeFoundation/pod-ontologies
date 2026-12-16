@@ -22,7 +22,7 @@ An outside review of the Personal categories, made from README.md alone, found l
 
 ## Left open
 
-In [open-items.md](open-items.md), under Pod categories: flattening Health & Wellness, a first-level tag menu, emergency information, childcare and babysitters.
+In [open-items.md](open-items.md), under Pod categories: flattening Health & Wellness, a first-level tag menu, emergency information, and childcare and babysitters.
 
 ## Changes
 

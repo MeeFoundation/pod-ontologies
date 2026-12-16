@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.44.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.45.0> ;
     dc:date "2026-12-15"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -140,7 +140,7 @@ podcat:ImmediateFamily rdf:type skos:Concept ;
     skos:prefLabel "Immediate Family"@en ;
     skos:broader podcat:Family ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your closest living relatives, which generally include parents, siblings, spouses/partners, and children."@en .
+    rdfs:comment "Your closest living relatives, which generally include parents, siblings, spouses/partners, and children. A child on the way is tagged here before birth, in a pod space of their own like any child of yours; prenatal care is tagged podcat:Medical in the expecting parent's space."@en .
 
 podcat:ExtendedFamily rdf:type skos:Concept ;
     skos:prefLabel "Extended Family"@en ;
@@ -175,7 +175,7 @@ podcat:FriendsOthers rdf:type skos:Concept ;
     skos:prefLabel "Friends & Others"@en ;
     skos:broader podcat:FriendsCommunity ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People you know socially or professionally who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory (within Money), one about your primary care physician Primary Care Physicians (within Health & Wellness), one about your children's babysitter Caregivers (within Family), and one about a colleague Colleagues (within Work), rather than this one. A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. A relative is tagged from Family alone, never here, even when they are also a friend. A friend's relative you know through them is tagged here rather than from Family, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content. It also holds a work contact you have never met when you keep no space for the organization they came through."@en .
+    rdfs:comment "People you know socially or professionally who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory (within Money), one about your primary care physician Primary Care Physicians (within Health), one about your children's babysitter Caregivers (within Family), and one about a colleague Colleagues (within Work), rather than this one. A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. A relative is tagged from Family alone, never here, even when they are also a friend. A friend's relative you know through them is tagged here rather than from Family, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content. It also holds a work contact you have never met when you keep no space for the organization they came through."@en .
 
 #################################################################
 #    podcat:Work and narrower concepts
@@ -202,7 +202,7 @@ podcat:Companies rdf:type skos:Concept ;
     skos:prefLabel "Companies"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A catch-all for your relationships with companies and organizations that provide services and/or products to you that are not included in more specific categories such as podcat:Money, podcat:HealthWellness, podcat:Food, etc., one pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription. The firms that serve a home (landlords, utilities, contractors) belong in podcat:HomeProviders, travel firms in podcat:TravelProviders, the shops that service a vehicle in podcat:VehicleProviders, streaming services in podcat:SportsEntertainment, and grocery and meal-delivery services in podcat:Food."@en .
+    rdfs:comment "A catch-all for your relationships with companies and organizations that provide services and/or products to you that are not included in more specific categories such as podcat:Money, podcat:Health, podcat:Food, etc., one pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription. The firms that serve a home (landlords, utilities, contractors) belong in podcat:HomeProviders, travel firms in podcat:TravelProviders, the shops that service a vehicle in podcat:VehicleProviders, streaming services in podcat:SportsEntertainment, and grocery and meal-delivery services in podcat:Food."@en .
 
 podcat:IdVerification rdf:type skos:Concept ;
     skos:prefLabel "ID Verification"@en ;
@@ -261,7 +261,7 @@ podcat:Insurance rdf:type skos:Concept ;
     skos:prefLabel "Insurance"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "An insurance policy that protects you and your family against financial loss, such as life, disability, or umbrella insurance, one pod per policy however many people it covers — its insurer, coverage, and claims. A vehicle policy is tagged podcat:AutoInsurance and a homeowners or renters policy podcat:HomeInsurance. Health coverage goes under Health & Wellness instead: podcat:MedicalInsurance, podcat:Dental, and podcat:Vision; a pet's goes under podcat:PetInsurance, in that pet's own space."@en .
+    rdfs:comment "An insurance policy that protects you and your family against financial loss, such as life, disability, or umbrella insurance, one pod per policy however many people it covers — its insurer, coverage, and claims. A vehicle policy is tagged podcat:AutoInsurance and a homeowners or renters policy podcat:HomeInsurance. Health coverage goes under Health instead: podcat:MedicalInsurance, podcat:Dental, and podcat:Vision; a pet's goes under podcat:PetInsurance, in that pet's own space."@en .
 
 podcat:AutoInsurance rdf:type skos:Concept ;
     skos:prefLabel "Auto Insurance"@en ;
@@ -288,18 +288,18 @@ podcat:Taxes rdf:type skos:Concept ;
     rdfs:comment "Tax returns and records, one pod per tax year — income tax returns, W-2s and 1099s, estimated payments, property tax, and correspondence with tax authorities. See podcat:Advisory for the accountant or tax preparer who prepares them. See podcat:Government for your other dealings with government agencies."@en .
 
 #################################################################
-#    podcat:HealthWellness
+#    podcat:Health
 #################################################################
 
-podcat:HealthWellness rdf:type skos:Concept ;
-    skos:prefLabel "Health & Wellness"@en ;
+podcat:Health rdf:type skos:Concept ;
+    skos:prefLabel "Health"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your health and wellness across every kind of care. A pod tagged with it directly holds your physical characteristics — height, eye color, hair color. See the narrower categories for each kind of care."@en .
+    rdfs:comment "Your health across every kind of care, fitness, nutrition and mental health included. A pod tagged with it directly holds your physical characteristics — height, eye color, hair color. See the narrower categories for each kind of care."@en .
 
 podcat:Medical rdf:type skos:Concept ;
     skos:prefLabel "Medical"@en ;
-    skos:broader podcat:HealthWellness ;
+    skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Medical (as opposed to dental or vision) care — diagnoses, treatments, providers, insurance, and the pharmacies that fill your prescriptions."@en .
 
@@ -341,37 +341,37 @@ podcat:MedicalAppointments rdf:type skos:Concept ;
 
 podcat:Dental rdf:type skos:Concept ;
     skos:prefLabel "Dental"@en ;
-    skos:broader podcat:HealthWellness ;
+    skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Dental care, one pod per dentist or practice, or per dental insurance policy — the dentist's contact information, your dental history and treatments, your appointments, and the policy's coverage and claims."@en .
 
 podcat:Vision rdf:type skos:Concept ;
     skos:prefLabel "Vision"@en ;
-    skos:broader podcat:HealthWellness ;
+    skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Vision and eye care, one pod per eye doctor or practice, or per vision insurance policy — the doctor's contact information, your prescriptions and eye-care history, your appointments, and the policy's coverage and claims."@en .
 
 podcat:Fitness rdf:type skos:Concept ;
     skos:prefLabel "Fitness"@en ;
-    skos:broader podcat:HealthWellness ;
+    skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "General fitness and preventive physical health, one pod per gym, trainer, coach or class — memberships, training plans, and other non-clinical well-being information."@en .
 
 podcat:Nutrition rdf:type skos:Concept ;
     skos:prefLabel "Nutrition"@en ;
-    skos:broader podcat:HealthWellness ;
+    skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Nutrition care, one pod per nutritionist or dietitian — their contact information, your consultations, diet plans, and dietary conditions. See podcat:Food for your food preferences and recipes."@en .
 
 podcat:MentalHealth rdf:type skos:Concept ;
     skos:prefLabel "Mental Health"@en ;
-    skos:broader podcat:HealthWellness ;
+    skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Mental and behavioral health care, one pod per therapist, counselor, psychiatrist or practice — their contact information, your history and treatment, and your appointments. Mental health coverage that is part of a medical plan goes under podcat:MedicalInsurance."@en .
 
 podcat:PhysicalTherapy rdf:type skos:Concept ;
     skos:prefLabel "Physical Therapy"@en ;
-    skos:broader podcat:HealthWellness ;
+    skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Physical therapy and rehabilitative care, one pod per therapist or practice — their contact information, your injuries, treatments and rehabilitation plans, and your appointments."@en .
 
@@ -467,14 +467,14 @@ podcat:MarriageLicenses rdf:type skos:Concept ;
     rdfs:comment "A marriage license, and the certificate it becomes once the marriage is solemnized and recorded, issued under state law."@en .
 
 #################################################################
-#    podcat:Information and narrower concepts
+#    podcat:HobbiesTopics and narrower concepts
 #################################################################
 
-podcat:Information rdf:type skos:Concept ;
-    skos:prefLabel "Information"@en ;
+podcat:HobbiesTopics rdf:type skos:Concept ;
+    skos:prefLabel "Hobbies & Topics"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Information about anything; articles, web links, documents, images. Includes topics that interest and inspire you (e.g. drawing, painting, dancing, religion, gaming, music). See podcat:SportsEntertainment for sports and entertainment, and podcat:Groups for formal memberships tied to a hobby or interest."@en .
+    rdfs:comment "A hobby, pastime or topic that interests or inspires you, one pod per hobby or topic — drawing, painting, dancing, music, gaming, religion — and the articles, web links, documents and images you collect about it. See podcat:SportsEntertainment for sports and entertainment, podcat:Education for lessons, and podcat:Groups for formal memberships tied to a hobby or interest."@en .
 
 #################################################################
 #    podcat:Things
@@ -484,7 +484,7 @@ podcat:Things rdf:type skos:Concept ;
     skos:prefLabel "Things"@en ;
     skos:broader podcat:HomeBelongings ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Personal possessions — valuables, electronics, furniture, collections, and the cards and documents you carry. See podcat:Homes for the home itself and podcat:Vehicles for cars and other vehicles."@en .
+    rdfs:comment "Personal possessions — valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, along with their receipts, manuals and warranties. See podcat:Homes for the home itself and podcat:Vehicles for cars and other vehicles. See podcat:HomeProviders for a home warranty company that covers a home's systems."@en .
 
 #################################################################
 #    podcat:Vehicles and narrower concepts
@@ -506,7 +506,7 @@ podcat:Homes rdf:type skos:Concept ;
     skos:prefLabel "Homes"@en ;
     skos:broader podcat:HomeBelongings ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Owning or renting a home, apartment, or other dwelling — the residence itself, its address and dates, leases and deeds; a home you have left carries the podcat:Former tag. See podcat:HomeProviders for the landlords, utilities and other firms that serve it."@en .
+    rdfs:comment "Owning or renting a home, apartment, or other dwelling — the residence itself, its address and dates, leases and deeds, and the renovations and improvements made to it; a home you have left carries the podcat:Former tag. See podcat:HomeProviders for the landlords, utilities and other firms that serve it."@en .
 
 podcat:HomeProviders rdf:type skos:Concept ;
     skos:prefLabel "Home Providers"@en ;
@@ -522,7 +522,7 @@ podcat:Projects rdf:type skos:Concept ;
     skos:prefLabel "Projects"@en ;
     skos:broader podcat:Work ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Involvement in a specific project or initiative."@en .
+    rdfs:comment "Involvement in a specific project or initiative at work. See podcat:Homes for a renovation of your home."@en .
 
 #################################################################
 #    podcat:Legal
@@ -582,7 +582,7 @@ podcat:Education rdf:type skos:Concept ;
     skos:prefLabel "Education"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Educational history and ongoing learning — schools, degrees, certifications, transcripts, enrolled courses, and conferences attended for professional development or life-long learning. See podcat:Caregivers for daycare and after-school care."@en .
+    rdfs:comment "Educational history and ongoing learning — schools, degrees, certifications, transcripts, enrolled courses, and conferences attended for professional development or life-long learning. See podcat:Caregivers for daycare and after-school care. A child's school, tutoring and lessons are tagged here in that child's pod space, one pod per school or program. See podcat:SportsEntertainment for a team or league."@en .
 
 #################################################################
 #    podcat:SportsEntertainment
@@ -592,7 +592,7 @@ podcat:SportsEntertainment rdf:type skos:Concept ;
     skos:prefLabel "Sports & Entertainment"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Sports events (watching or participating) and entertainment (movies, plays, jazz clubs). Favorite teams/groups, venues, streaming services, ticketing. See podcat:Information for other interests."@en .
+    rdfs:comment "Sports events (watching or participating) and entertainment (movies, plays, jazz clubs). Favorite teams/groups, venues, streaming services, ticketing. A team, league or club you or your child play in is tagged here, in the player's pod space. See podcat:Education for lessons and coaching, and podcat:HobbiesTopics for other interests."@en .
 
 #################################################################
 #    Pet concepts

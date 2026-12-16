@@ -4,13 +4,14 @@ flowchart TD
     classDef service fill:#e6e6e6,stroke:#aaa,color:#333
     classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
     classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
 
     subgraph ctx["Graph"]
         direction LR
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n655e442e50be[":Self\n(Person)"]:::person
-    ndd46388d445e("Alice"):::lit
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    n8612ac93dd74("Alice"):::lit
 
-    n655e442e50be -->|"GivenName"| ndd46388d445e
+    n61a8e87382f0 -->|"GivenName"| n8612ac93dd74

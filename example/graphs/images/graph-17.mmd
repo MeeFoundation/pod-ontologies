@@ -4,10 +4,11 @@ flowchart TD
     classDef service fill:#e6e6e6,stroke:#aaa,color:#333
     classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
     classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
 
     subgraph ctx["Graph"]
         direction LR
-        ctx_meta["claimant: :Self\nformTopic: :Sophia_Walker\nshape: pshapes:HealthWellnessShape"]:::meta
+        ctx_meta["claimant: :Self\nformTopic: :Sophia_Walker\nshape: pshapes:HealthShape"]:::meta
     end
 
     n63627e09f098[":Sophia_Height\n(Height)"]
@@ -16,15 +17,15 @@ flowchart TD
     n3e2e4cda2542("Inch"):::lit
     n93058f21ecf0("52"):::lit
     n5c342cd9b178[":Sophia_Walker\n(Person)"]:::person
-    n09c958480d1e{"BlueEyeColor"}
-    n51c8d082aa97{"ScalpHair"}
-    n6f6ad4df3991("Brown"):::lit
+    n6f9e003e8eff{"BlueEyeColor"}
+    nee4376b06f96{"ScalpHair"}
+    nfc0d357e3250("Brown"):::lit
 
     nf8718e945451 -->|"isRatioMeasurementOf"| n63627e09f098
     n42c6b45a18df -->|"isCarrierOf"| nf8718e945451
     n42c6b45a18df -->|"usesMeasurementUnit"| n3e2e4cda2542
     n42c6b45a18df -->|"hasDecimalValue"| n93058f21ecf0
     n5c342cd9b178 -->|"bearerOf"| n63627e09f098
-    n5c342cd9b178 -->|"bearerOf"| n09c958480d1e
-    n5c342cd9b178 -->|"hasContinuantPart"| n51c8d082aa97
-    n51c8d082aa97 -->|"HairColor"| n6f6ad4df3991
+    n5c342cd9b178 -->|"bearerOf"| n6f9e003e8eff
+    n5c342cd9b178 -->|"hasContinuantPart"| nee4376b06f96
+    nee4376b06f96 -->|"HairColor"| nfc0d357e3250

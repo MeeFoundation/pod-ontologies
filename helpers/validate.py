@@ -23,7 +23,12 @@ Each pod gets two passes:
    :SharedPodShape constrains creator/owner with `sh:class p:Person` and
    :CGraphShape constrains claimant with
    `sh:or ( [sh:class p:Person] [sh:class o:Organization] [sh:class service:Service] )`,
-   and those individuals are typed only in the graph Turtle.
+   and those individuals are typed only in the graph Turtle. A form shape
+   that a template names as a `pod:formShape` or `pod:memberShape` is
+   deactivated here (its targets stripped), even when it sits in one of these
+   files: it says what one graph's form requires, so it is the template
+   pass's business, and a required field on it would otherwise fire on every
+   `persona:Person` in the pod.
 
 2. **Template pass** — each graph that carries a `shape:` value, checked
    on its own against the shape that value names. A graph's `shape:` is
@@ -157,10 +162,11 @@ SHAPE_TO_FILE = {
     "ResidenceShape":                "other/shacl/residences-shacl.ttl",
     "ItineraryShape":                "other/shacl/itineraries-shacl.ttl",
     "PrimaryCarePhysicianShape":     "shacl/persona-shacl.ttl",
+    "SpecialistShape":               "shacl/persona-shacl.ttl",
     "CheckingAccountShape":          "other/shacl/banking-shacl.ttl",
     "DebitCardShape":                "other/shacl/banking-shacl.ttl",
     "SSNShape":                      "shacl/persona-shacl.ttl",
-    "HealthWellnessShape":           "shacl/persona-shacl.ttl",
+    "HealthShape":           "shacl/persona-shacl.ttl",
     "PossessionsShape":              "shacl/persona-shacl.ttl",
     "PersonalityAssessmentShape":    "shacl/persona-shacl.ttl",
     "ContactInfoShape":      "shacl/contactinfo-shacl.ttl",
@@ -281,14 +287,32 @@ def build_base(out_path, files):
     )
 
 
+POD_NS = "http://mee.foundation/ontologies/pod#"
+
+
+def template_form_shapes():
+    """Every shape a template names as a pod:formShape or pod:memberShape,
+    in the core templates and in every category extension bundle."""
+    t = Graph()
+    for path in ["pod-category-templates.ttl", *glob.glob("pod-category-ext/*.ttl")]:
+        t.parse(path, format="turtle")
+    return {o for p in ("formShape", "memberShape")
+            for o in t.objects(None, URIRef(POD_NS + p))}
+
+
 def build_pod_shapes():
     """Merge the general shapes files into one, dropping owl:imports so
     nothing tries to resolve an ontology IRI over the network (the same
-    removal scope_shape already makes for a single per-template file)."""
+    removal scope_shape already makes for a single per-template file), and
+    deactivating every template form shape among them (see the module
+    docstring's Pod pass)."""
     g = Graph()
     for path in POD_SHAPES_FILES:
         g.parse(path, format="turtle")
     g.remove((None, OWL.imports, None))
+    for shape in template_form_shapes():
+        for tp in TARGET_PROPS:
+            g.remove((shape, tp, None))
     fd, out_path = tempfile.mkstemp(suffix=".ttl")
     os.close(fd)
     g.serialize(destination=out_path, format="turtle")

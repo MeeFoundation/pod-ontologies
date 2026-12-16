@@ -389,7 +389,7 @@ Throughout this section, `sources:` is both the file's real Turtle prefix and it
 
 - `sources:authoritativeSource` — links a structured record to the one carrier of it that wins when its carriers disagree, or when the record's own values disagree with them. At most one value, always one of the record's own carriers (`is carrier of`), never a scan. Range CCO's Information Bearing Artifact (`cco:ont00000798`), which covers both a paper original or card and a source item; no `rdfs:domain`, as for `sources:derivedBy`. Separate from `sources:derivedBy`, which records what the values were read from rather than what decides between them.
 
-**Possible addition:** `sources:WebLink` — a URL or a saved web page brought as a source (`podcat:Information` already names web links among its contents). Not defined yet: nothing in the app ingests one, and it would first need reconciling with `p:WebURL`, which is a person's own web address rather than a source.
+**Possible addition:** `sources:WebLink` — a URL or a saved web page brought as a source (`podcat:HobbiesTopics` already names web links among its contents). Not defined yet: nothing in the app ingests one, and it would first need reconciling with `p:WebURL`, which is a person's own web address rather than a source.
 
 ### Records, Paper Originals, Scans and Credentials
 

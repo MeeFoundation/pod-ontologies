@@ -181,7 +181,7 @@ the default space's name, `Alice Walker`, followed by ` (default)` as the app sh
 but space folders, and nothing directly in a space folder but pod folders.
 
 `<Name>` is the pod's own name, exactly as the DataBook's `title:` field gives it — verbatim, same
-case, spacing and punctuation (e.g. `Acme`, `Paula Arnold`, `Health & Wellness`) — and the
+case, spacing and punctuation (e.g. `Acme`, `Paula Arnold`, `Sophia's Health`) — and the
 folder carries the same name. Nothing else goes into the filename: not the pod's
 category tags, not a role, and no numeric disambiguator. A folder holds **at most one** DataBook, and FS-5 requires
 it to agree with the folder's `_pod-files` marker, so a pod folder carries exactly one.

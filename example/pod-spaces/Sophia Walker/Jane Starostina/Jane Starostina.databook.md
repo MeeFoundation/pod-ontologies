@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-14
+id: http://www.example.org/elepod/pods/pod-14
 title: "Jane Starostina"
 type: pod-databook
 version: 1.7.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Jane Starostina" pod (category tag: podcat:PrimaryCarePhysicians; user tag: "Sophia"). It sits in Alice's pod space for Sophia, Jane being Sophia's doctor rather than Alice's. It is a one-member pod with one member entry about :Self and one graph about :Jane_Starostina (the pod's subject).
-tpod:
+pod:
   categoryTag:
     - "podcat:PrimaryCarePhysicians"
   space:
-    id: "http://www.example.org/tpod/spaces/space-1"
+    id: "http://www.example.org/elepod/spaces/space-1"
     name: "Sophia Walker"
     root: "podcat:Person"
     subject: ":Sophia_Walker"
@@ -19,16 +19,16 @@ tpod:
   userTag:
     - "Sophia"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-34"
+    id: "http://www.example.org/elepod/graphs/graph-34"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-22"
+    - id: "http://www.example.org/elepod/tools/tool-22"
       type: "form"
       formTopic: ":Jane_Starostina"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-25"
+        - id: "http://www.example.org/elepod/graphs/graph-25"
           claimant: ":Self"
           shape:
             - "pshapes:PrimaryCarePhysicianShape"
@@ -48,8 +48,8 @@ This graph captures Alice's own bare identity claim (just her given name) — th
 
 ```turtle
 <!-- databook:id: alice-jane-starostina-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-34#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-34#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -75,8 +75,8 @@ This graph captures Alice's record of Dr. Jane Starostina, who is the primary ca
 
 ```turtle
 <!-- databook:id: jane-starostina-alice-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-25#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-25#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

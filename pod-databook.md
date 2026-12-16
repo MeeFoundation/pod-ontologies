@@ -70,19 +70,19 @@ above for why it is a folder here and nothing at all at runtime.
 
 One pod DataBook carries three things:
 
-- **document fields** — six YAML keys describing the file itself, above the `tpod:` block;
-- **the `tpod:` block** — the pod's creator and owners, the member's own tags, and its links to the
+- **document fields** — six YAML keys describing the file itself, above the `pod` block;
+- **the `pod` block** — the pod's creator and owners, the member's own tags, and its links to the
   graphs below, whose keys map onto properties defined in `pod.ttl`. See
   [Pod Ontology](README.md#pod-ontology) in README.md for what each property *means*; this
   document says how each is *written*;
-- **the body** — one `### Graph NN` section per graph the `tpod:` block links, each holding that
+- **the body** — one `### Graph NN` section per graph the `pod` block links, each holding that
   graph's own Turtle.
 
 A graph has no file of its own: it lives inside the pod DataBook that links it, as one
-`tpod.member`/`tpod.tool[].graph` entry plus one body section.
+`pod.member`/`pod.tool[].graph` entry plus one body section.
 
 **A graph's containing pod is wherever its entry physically lives.** There is no back-pointer
-from a graph to the pod that links it — a pod asserts `tpod.member` and `tpod.tool`, and that is
+from a graph to the pod that links it — a pod asserts `pod.member` and `pod.tool`, and that is
 the only direction the link runs.
 Two pods can never share a folder here: a file sitting in it would be ambiguously part of both, and
 the marker being a folder of one fixed reserved name, of which a directory can hold only one, makes
@@ -91,7 +91,7 @@ that structurally impossible rather than merely forbidden.
 **The rest of a pod's content is not in this file.** The DataBook holds the structured content and
 the metadata about the pod itself; a pod's unstructured content sits beside it:
 
-- **the note** — the pod's one `pod:Note` tool, carried here as one Markdown file named after the folder (`X.md` inside the folder `X`) rather than as a `tpod.tool` entry, shown in
+- **the note** — the pod's one `pod:Note` tool, carried here as one Markdown file named after the folder (`X.md` inside the folder `X`) rather than as a `pod.tool` entry, shown in
   the app's Note area, and absent when the note is empty. Naming it after its folder is the folder-note convention PKM tools such as
   Obsidian use, which is what lets this repo's example pods be browsed in one. It is Markdown because that
   is what the app's export of a note writes, not because the note is Markdown: a link to another
@@ -109,7 +109,7 @@ the metadata about the pod itself; a pod's unstructured content sits beside it:
   contents are the part of a pod's folder that every member receives. No other subfolder is ever
   another pod (integrity.md's FS-5);
 - **the chat** — the pod's optional `pod:Chat` tool, a stream shared by the pod's members, neither a
-  `tpod.tool` entry nor a file in the folder; like this file's own content, it lives inside the app.
+  `pod.tool` entry nor a file in the folder; like this file's own content, it lives inside the app.
 
 Neither the note, the meta note nor the attachments are named or listed anywhere in the DataBook:
 there is no note-filename field and no attachment manifest, the note is found by its name and the
@@ -174,7 +174,7 @@ folder under the same name:
 example/pod-spaces/<Space>/<Name>/<Name>.databook.md
 ```
 
-`<Space>` is the space's `pod:spaceName` — its `tpod.space.name`, or for a pod with no `tpod.space`
+`<Space>` is the space's `pod:spaceName` — its `pod.space.name`, or for a pod with no `pod.space`
 the default space's name, `Alice Walker`, followed by ` (default)` as the app shows it: the folder
 `example/pod-spaces/Alice Walker (default)/`. The five space folders are `Alice Walker (default)`,
 `Sophia Walker`, `Paula Arnold`, `Acme` and `Ginger`. Nothing goes directly in `example/pod-spaces/`
@@ -194,11 +194,11 @@ below.
 
 ## Frontmatter
 
-Every pod DataBook opens with the same six YAML fields, above its `tpod:` block and in this order:
+Every pod DataBook opens with the same six YAML fields, above its `pod` block and in this order:
 `id`, `title`, `type`, `version`, `created`, `description`. They describe the DataBook itself rather
 than the pod's content — only `id` reaches RDF at all, and none of the six corresponds to a
-property in `pod.ttl`. The pod's content proper is the `tpod:` block below them, documented in
-[The `tpod` Block](#the-tpod-block).
+property in `pod.ttl`. The pod's content proper is the `pod` block below them, documented in
+[The `pod` Block](#the-pod-block).
 
 <a id="pod-id"></a>
 
@@ -237,7 +237,7 @@ names no one and cannot. The context strings keep this hash and signature apart 
 over the same bytes; without the founding event, which only members hold, the id reveals neither
 creator nor creation time.
 
-This repo's own example data uses sequential `http://www.example.org/tpod/pods/pod-<NN>` ids instead
+This repo's own example data uses sequential `http://www.example.org/elepod/pods/pod-<NN>` ids instead
 (see integrity.md's YAML-3) — the same flat, opaque shape, deliberately simple for one worked
 example living entirely under a single shared example domain, and not unique once real pods belong
 to many different users' independent instances.
@@ -289,20 +289,20 @@ tooling and not synthesized into RDF. Throughout the example pods it follows one
 opens `Pod DataBook for folder "<title>"`, naming the pod's category tags, then characterizes the
 pod's own shape — how many members it has, and what its tool is about if it carries one.
 
-## The `tpod` Block
+## The `pod` Block
 
-Below the six document fields sits a single `tpod:` mapping carrying the pod's own content and the
+Below the six document fields sits a single `pod` mapping carrying the pod's own content and the
 member's own tags on it. Its non-graph keys map one-for-one onto properties defined in `pod.ttl`:
 
 | YAML field | Ontology property | Cardinality | Meaning |
 |------------|-------------------|-------------|---------|
-| `tpod.creator` | `pod:creator` | 1 | Who created this pod's content — a `p:Person` |
-| `tpod.owner` | `pod:owner` | 1+ (required, no upper bound) | Which of the pod's members hold the owner role — always includes `tpod.creator`'s own value; a `p:Person`, never an `s:Service` |
-| `tpod.categoryTag` | `pod:categoryTag` | 0..N | A category concept the member has tagged this pod with — a `skos:Concept` individual in `podcat:PodCategoryScheme` (e.g. `"podcat:FriendsOthers"`) or in a [category extension](README.md#category-extensions)'s own scheme (e.g. `"bhscat:BostonHubSociety"`). Any number of values, every one falling under the root of the pod's space (`tpod.space.root`, or `podcat:Person` in the default space), and a pod with none is of the UserDefined (Custom) category. Only the concepts the member chose are written — implied broader concepts never are. The member's own, never shared; each offered as a suggestion when the pod is shared (see [Joining a Pod](app-behavior.md#joining-a-pod)) |
-| `tpod.space` | `pod:space` | 0..1 (absent = default space) | The pod space this pod sits in — whose life it belongs to (see [Pod Spaces](README.md#pod-spaces)). Absent for a pod in the default space, whose IRI `http://www.example.org/tpod/spaces/space-0` is synthesized and never written. Otherwise a mapping of three required keys and one optional one: `id`, the space's own IRI (`http://www.example.org/tpod/spaces/space-<N>`); `name`, the space's name (`pod:spaceName`); `root`, `"podcat:Person"` or `"podcat:Organization"` (`pod:spaceRoot`); and optionally `subject`, the person or organization whose life the space holds, e.g. `":Paula_Arnold"` (`pod:spaceSubject`). The default space's name (the user's own) and subject (`:Self`) are synthesized too, never written. Every pod in one space restates the same mapping, so each pod's synthesis is self-contained (integrity.md's YAML-11). The member's own, never shared; its name offered as a suggestion when the pod is shared |
-| `tpod.userTag` | `pod:userTag` | 0..N | A free-text tag the member minted (e.g. a pet's name, to gather every pod about that pet). The member's own secret tag: never shared, never propagated, and never sent as a suggestion |
-| `tpod.connector` | `pod:connector` | 0..N | A connector linking the member's own copy of the pod to a capability on their own device — an address book, a web browser (see [Connectors](README.md#connectors)). Always written as a list; see [`tpod.connector` Entries](#tpodconnector-entries) below. The member's own, never shared |
-| `tpod.moduleTag` | `pod:moduleTag` | 0..N | A tag written by this member's own service module for its own bookkeeping. Each entry is a mapping of three sub-keys — `namespace`, `key`, `value` (`pod:tagNamespace`/`pod:tagKey`/`pod:tagValue`), e.g. `namespace: "foundation.mee.applecontacts"`, `key: "group"`, `value: "Christmas List"` — not a single string. Never displayed and never findable by the user — reachable only by the writing module, within its own namespace — and **local to this member's copy** — the one piece of pod content that does not propagate on a share |
+| `pod.creator` | `pod:creator` | 1 | Who created this pod's content — a `p:Person` |
+| `pod.owner` | `pod:owner` | 1+ (required, no upper bound) | Which of the pod's members hold the owner role — always includes `pod.creator`'s own value; a `p:Person`, never an `s:Service` |
+| `pod.categoryTag` | `pod:categoryTag` | 0..N | A category concept the member has tagged this pod with — a `skos:Concept` individual in `podcat:PodCategoryScheme` (e.g. `"podcat:FriendsOthers"`) or in a [category extension](README.md#category-extensions)'s own scheme (e.g. `"bhscat:BostonHubSociety"`). Any number of values, every one falling under the root of the pod's space (`pod.space.root`, or `podcat:Person` in the default space), and a pod with none is of the UserDefined (Custom) category. Only the concepts the member chose are written — implied broader concepts never are. The member's own, never shared; each offered as a suggestion when the pod is shared (see [Joining a Pod](app-behavior.md#joining-a-pod)) |
+| `pod.space` | `pod:space` | 0..1 (absent = default space) | The pod space this pod sits in — whose life it belongs to (see [Pod Spaces](README.md#pod-spaces)). Absent for a pod in the default space, whose IRI `http://www.example.org/elepod/spaces/space-0` is synthesized and never written. Otherwise a mapping of three required keys and one optional one: `id`, the space's own IRI (`http://www.example.org/elepod/spaces/space-<N>`); `name`, the space's name (`pod:spaceName`); `root`, `"podcat:Person"` or `"podcat:Organization"` (`pod:spaceRoot`); and optionally `subject`, the person or organization whose life the space holds, e.g. `":Paula_Arnold"` (`pod:spaceSubject`). The default space's name (the user's own) and subject (`:Self`) are synthesized too, never written. Every pod in one space restates the same mapping, so each pod's synthesis is self-contained (integrity.md's YAML-11). The member's own, never shared; its name offered as a suggestion when the pod is shared |
+| `pod.userTag` | `pod:userTag` | 0..N | A free-text tag the member minted (e.g. a pet's name, to gather every pod about that pet). The member's own secret tag: never shared, never propagated, and never sent as a suggestion |
+| `pod.connector` | `pod:connector` | 0..N | A connector linking the member's own copy of the pod to a capability on their own device — an address book, a web browser (see [Connectors](README.md#connectors)). Always written as a list; see [`pod.connector` Entries](#podconnector-entries) below. The member's own, never shared |
+| `pod.moduleTag` | `pod:moduleTag` | 0..N | A tag written by this member's own service module for its own bookkeeping. Each entry is a mapping of three sub-keys — `namespace`, `key`, `value` (`pod:tagNamespace`/`pod:tagKey`/`pod:tagValue`), e.g. `namespace: "foundation.mee.applecontacts"`, `key: "group"`, `value: "Christmas List"` — not a single string. Never displayed and never findable by the user — reachable only by the writing module, within its own namespace — and **local to this member's copy** — the one piece of pod content that does not propagate on a share |
 
 Values are written as quoted CURIEs (`"podcat:Pets"`) or bare local names (`":Self"`); both are
 resolved to full IRIs by `helpers/databook_graphs.py`. **Any key whose cardinality allows more than
@@ -311,12 +311,12 @@ one value may be written either as a YAML list or, when it holds a single value,
 below. The example pods nonetheless write `categoryTag` as a list even when it holds a single
 value (`categoryTag:` followed by `- "podcat:Pets"`), so adding a second tag is a one-line change.
 
-There is no *pod-level* `tpod.subject` field — who or what a pod's content is about is derived from
-`tpod.member`/`tpod.tool` rather than asserted independently (see integrity.md's YAML-4); the
-`subject:` key that does appear sits inside each `tpod.member` entry, naming that member rather than
+There is no *pod-level* `pod.subject` field — who or what a pod's content is about is derived from
+`pod.member`/`pod.tool` rather than asserted independently (see integrity.md's YAML-4); the
+`subject:` key that does appear sits inside each `pod.member` entry, naming that member rather than
 the pod's own subject.
 
-The two remaining keys, `tpod.member` and `tpod.tool`, are link-valued: each entry names one graph
+The two remaining keys, `pod.member` and `pod.tool`, are link-valued: each entry names one graph
 embedded in this same file's body. In ontology terms:
 
 | Property | Value | Cardinality | Meaning |
@@ -325,11 +325,11 @@ embedded in this same file's body. In ontology terms:
 | `pod:tool` | `pod:Tool` | 0..N — a pod with none is the ordinary case, and nothing caps how many it may carry (see [Tools](README.md#tools)) | Each tool brings its own data format and its own UI contribution; a form tool states, once, what its content is about (`pod:formTopic`) |
 | `pod:formGraph` | `pod:FormGraph` | 1+ (required) on a live `pod:Form`, capped in practice at the pod's own member count, per tool (see integrity.md's YAML-8) | The graphs beneath one tool, one per claiming member; a different range from `pod:member`, since a tool's `pod:formTopic` need not be a PDN-mappable identity |
 
-Nothing in an entry marks its own kind. The list it sits in settles it: a `tpod.member` entry is a
-`pod:MemberGraph`, a graph under a `tpod.tool` entry is a `pod:FormGraph`. The two are `owl:disjointWith`,
+Nothing in an entry marks its own kind. The list it sits in settles it: a `pod.member` entry is a
+`pod:MemberGraph`, a graph under a `pod.tool` entry is a `pod:FormGraph`. The two are `owl:disjointWith`,
 so neither ever carries the other's fields.
 
-### `tpod.member` Entries
+### `pod.member` Entries
 
 One entry per member graph — at least one required, no upper bound. A single entry may be written as
 a bare mapping rather than a one-item list. Sub-keys:
@@ -341,22 +341,22 @@ a bare mapping rather than a one-item list. Sub-keys:
 | `subject` | yes | The party whose member entry this graph is — see [`subject` / `formTopic` Vocabulary](#subject--formtopic-vocabulary) |
 | `shape` | no | The `sh:NodeShape` CURIE the graph's content conforms to (`pod:shape`), e.g. `"pshapes:ContactInfoShape"`. May itself be a list where one graph's content satisfies several shapes at once. A graph with no `shape:` is skipped by the template validation pass |
 
-### `tpod.tool` Entries
+### `pod.tool` Entries
 
 One entry per tool the pod carries; zero is the ordinary case. Always written as a list. Sub-keys:
 
 | Sub-key | Required | Value |
 |---------|----------|-------|
 | `id` | yes | The tool's full IRI — see [Tool Ids](#tool-ids) |
-| `type` | yes | Which tool class this is: `form`, `calendar`, `canvas` or `map`, mapping to `pod:Form`/`pod:Calendar`/`pod:Canvas`/`pod:Map`. Only `form` has a content model today, and it is the only one that appears in the example pods. A connector (`contacts`, `browser`) is never a `tpod.tool` entry — see [`tpod.connector` Entries](#tpodconnector-entries) |
+| `type` | yes | Which tool class this is: `form`, `calendar`, `canvas` or `map`, mapping to `pod:Form`/`pod:Calendar`/`pod:Canvas`/`pod:Map`. Only `form` has a content model today, and it is the only one that appears in the example pods. A connector (`contacts`, `browser`) is never a `pod.tool` entry — see [`pod.connector` Entries](#podconnector-entries) |
 | `formTopic` | yes on a form | What the tool's content is about (`pod:formTopic`) — any resource IRI, stated once by the tool rather than repeated on each graph beneath it |
 | `graph` | yes on a form | A list of that tool's own graph entries, at least one |
 
 Each entry in `graph:` carries `id`, `claimant`, and optionally `shape`, exactly as a
-`tpod.member` entry does — but **never `subject`**: a tool graph's about-ness lives one level up, on the tool's
+`pod.member` entry does — but **never `subject`**: a tool graph's about-ness lives one level up, on the tool's
 single `formTopic`.
 
-### `tpod.connector` Entries
+### `pod.connector` Entries
 
 One entry per connector the member has on their own copy of the pod; zero is the ordinary case.
 Always written as a list. Sub-keys, and no others — a connector holds no pod content:
@@ -421,7 +421,7 @@ names it.
 
 ## Graph Ids and Named Graphs
 
-A graph lives physically inside its owning pod-databook's `tpod.member`/`tpod.tool[].graph` entries and
+A graph lives physically inside its owning pod-databook's `pod.member`/`pod.tool[].graph` entries and
 body (see [Pod/Category split](CLAUDE.md#key-architectural-patterns)) — it has no file or
 filename of its own. Each entry's own `id` (which doubles as the graph's
 own named-graph identity, `{id}#graph`) does not re-encode `claimant`/what the graph is about/the
@@ -431,14 +431,14 @@ simply wherever the entry physically lives — encoding them a second time would
 It follows a single flat pattern instead:
 
 ```
-http://www.example.org/tpod/graphs/graph-<NN>
+http://www.example.org/elepod/graphs/graph-<NN>
 ```
 
 `<NN>` is the same graph number used everywhere else for this graph — the diagram label, the
 `### Graph NN` body heading, and its `<a id="graph-NN">` anchor. It is zero-padded to two digits up
 to `graph-99`, and runs on into three digits from `graph-100` — the numbers are minted in one flat
 sequence with no leading zero beyond that padding, so `graph-09` and `graph-100` are both
-well-formed while `graph-009` is not. A `tpod.member`/`tpod.tool[].graph` entry carries this full IRI
+well-formed while `graph-009` is not. A `pod.member`/`pod.tool[].graph` entry carries this full IRI
 directly as its own `id` field — there's no separate list to cross-reference it against.
 
 **DataBook IRI convention**: a document's `id:` and its `graph.named_graph:` always differ by the
@@ -447,7 +447,7 @@ identifier making that block independently addressable as `{id}#{block-id}`.
 
 ### Tool Ids
 
-A live tool is named by its own IRI, carried as its `tpod.tool` entry's `id`, and that IRI is the
+A live tool is named by its own IRI, carried as its `pod.tool` entry's `id`, and that IRI is the
 tool's id. It exists so that a block link in the pod's note — a link to one of the pod's own tools
 (see [Pod Contents](app-behavior.md#pod-contents) in app-behavior.md) — has something stable to
 resolve by. A tool's position among its pod's tools would not do: reordering the tools, or removing
@@ -470,7 +470,7 @@ This repo's example data uses a flat sequence instead, under the same example do
 and pods:
 
 ```
-http://www.example.org/tpod/tools/tool-<NN>
+http://www.example.org/elepod/tools/tool-<NN>
 ```
 
 padded the way graph ids are — two digits up to `tool-99`, three from `tool-100` — and numbered in
@@ -482,7 +482,7 @@ note may link to it, a link that resolves only in that member's copy, since no o
 the connector. Its ids follow a sequence of their own,
 
 ```
-http://www.example.org/tpod/connectors/connector-<NN>
+http://www.example.org/elepod/connectors/connector-<NN>
 ```
 
 padded and checked exactly as tool ids are.
@@ -505,7 +505,7 @@ graphs were authored by other people: `:Self` is Alice's everywhere in it, whoev
 
 ### `claimant` Vocabulary
 
-A `tpod.member`/`tpod.tool[].graph` entry's own `claimant:` field takes the local IRI of a `p:Person`,
+A `pod.member`/`pod.tool[].graph` entry's own `claimant:` field takes the local IRI of a `p:Person`,
 `o:Organization`, or `s:Service` individual. Which of the three a graph names turns on who is
 *really* making the claim, not on which member mechanically carries it. Specifically: `:Self` (the
 user's `p:Person`) for self-claimed graphs; a named `p:Person` individual when another user claims
@@ -532,15 +532,15 @@ data-modeling convention, not something any property formally enforces.)
 ### `subject` / `formTopic` Vocabulary
 
 Which of the two about-ness fields applies is settled entirely by the list the entry sits in — a
-`tpod.member` entry is a `pod:MemberGraph` and carries `subject:` (the party whose member entry it is,
-always a PDN-mappable identity), a graph under a `tpod.tool` entry is a `pod:FormGraph` and carries no
+`pod.member` entry is a `pod:MemberGraph` and carries `subject:` (the party whose member entry it is,
+always a PDN-mappable identity), a graph under a `pod.tool` entry is a `pod:FormGraph` and carries no
 about-ness field of its own — its topic is the holding tool's single `formTopic:` (what the content
 is about, which need not be a PDN identity at all). Neither kind ever carries the other's field. See
 `pod.ttl`, and [Graphs](README.md#graphs) in README.md, for why the two are separate properties on
 separate disjoint classes.
 
 **Examples** (id local-name, which list it sits in, and the corresponding field values found in that
-same `tpod.member`/`tpod.tool[].graph` entry), drawn from the worked example in
+same `pod.member`/`pod.tool[].graph` entry), drawn from the worked example in
 [example.md](example.md):
 
 | Id local-name | List | About (`subject`/`formTopic`) | Claimed by | Containing pod |
@@ -556,8 +556,8 @@ same `tpod.member`/`tpod.tool[].graph` entry), drawn from the worked example in
 
 ## Body Structure
 
-Below the closing `---` of the frontmatter, the body holds one section per graph the `tpod:` block
-links — every graph, whether it came from `tpod.member` or from a `tpod.tool`'s own `graph:` list, in
+Below the closing `---` of the frontmatter, the body holds one section per graph the `pod` block
+links — every graph, whether it came from `pod.member` or from a `pod.tool`'s own `graph:` list, in
 one flat sequence under a single `## Graphs` heading. Nothing in the body says which list a graph
 came from; the frontmatter already settled that.
 
@@ -575,7 +575,7 @@ The fence opens with two HTML-comment marker lines before any prefix declaration
 
 ```
 <!-- databook:id: <human-readable-slug> -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-NN#graph -->
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-NN#graph -->
 ```
 
 `databook:graph:` is the `{id}#graph` named-graph IRI, and it is the marker the tooling actually
@@ -607,7 +607,7 @@ A complete, minimal pod DataBook — one member entry and one form tool with one
 
 ````markdown
 ---
-id: http://www.example.org/tpod/pods/pod-NN
+id: http://www.example.org/elepod/pods/pod-NN
 title: "Pod Name"
 type: pod-databook
 version: 1.0.0
@@ -615,11 +615,11 @@ created: 2026-01-31
 description: >
   Pod DataBook for folder "Pod Name", tagged podcat:Concept. One-member pod with one member
   entry about :Self and one tool graph about :Topic.
-tpod:
+pod:
   categoryTag:
     - "podcat:Concept"
   space:                       # omit for a pod in the default space
-    id: "http://www.example.org/tpod/spaces/space-N"
+    id: "http://www.example.org/elepod/spaces/space-N"
     name: "Space Name"
     root: "podcat:Person"
     subject: ":Party"          # optional
@@ -628,16 +628,16 @@ tpod:
   userTag:
     - "a tag"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-NN"
+    - id: "http://www.example.org/elepod/graphs/graph-NN"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-NN"
+    - id: "http://www.example.org/elepod/tools/tool-NN"
       type: "form"
       formTopic: ":Topic"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-MM"
+        - id: "http://www.example.org/elepod/graphs/graph-MM"
           claimant: ":Self"
           shape: "someshapes:SomeShape"
 ---
@@ -655,8 +655,8 @@ This graph captures …
 
 ```turtle
 <!-- databook:id: some-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-NN#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-NN#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
@@ -676,7 +676,7 @@ This graph captures …
 
 ```turtle
 <!-- databook:id: some-tool-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-MM#graph -->
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-MM#graph -->
 …
 ```
 ````
@@ -690,17 +690,17 @@ No single tool checks the whole format. It is enforced in three places:
   entry carries), YAML-3 (`pod-<NN>` id pattern), FS-5 (folder ↔ pod-databook structure),
   YAML-5 (`title:` matches the folder's OS name), TTL-3/TTL-4 (a `shape:` value against the
   graph's own content, and against the templates of the pod's category tags), YAML-9
-  (`tpod.categoryTag`/`tpod.userTag`/`tpod.moduleTag` well-formedness), YAML-10 (`tool-<NN>` id pattern and
-  uniqueness), YAML-11 (`tpod.space` well-formedness), and TTL-9 (pod spaces across every pod,
+  (`pod.categoryTag`/`pod.userTag`/`pod.moduleTag` well-formedness), YAML-10 (`tool-<NN>` id pattern and
+  uniqueness), YAML-11 (`pod.space` well-formedness), and TTL-9 (pod spaces across every pod,
   and each pod's tags against its space's root).
 - **`helpers/validate.py`** — synthesizes `pod:` triples from the frontmatter and runs SHACL
   (`shacl/pod-shacl.ttl` and friends) against them, plus a per-graph template pass driven by each
   entry's `shape:` value. See [Validation](example.md#validation) in example.md for the commands.
 - **`helpers/databook_graphs.py`** — the parser, and the de facto machine-readable spec for which
   keys are actually consumed. It reads exactly: top-level `id` and `type`;
-  `tpod.categoryTag`, `tpod.space.{id,name,root,subject}`, `tpod.creator`, `tpod.owner`, `tpod.userTag`, `tpod.moduleTag[].{namespace,key,value}`;
-  `tpod.member[].{id,claimant,subject,shape}`; and
-  `tpod.tool[].{id,type,formTopic,graph[].{id,claimant,shape}}`; and `tpod.connector[].{id,type}`. No other key is consumed anywhere; an
+  `pod.categoryTag`, `pod.space.{id,name,root,subject}`, `pod.creator`, `pod.owner`, `pod.userTag`, `pod.moduleTag[].{namespace,key,value}`;
+  `pod.member[].{id,claimant,subject,shape}`; and
+  `pod.tool[].{id,type,formTopic,graph[].{id,claimant,shape}}`; and `pod.connector[].{id,type}`. No other key is consumed anywhere; an
   unrecognized key is silently ignored.
 
 ## Open Questions
@@ -756,7 +756,7 @@ nothing to say about what a calendar's entries or a canvas's drawing surface loo
 A connector (`pod:Contacts`, `pod:Browser`) has none by design: what it brings in becomes ordinary
 pod content, a graph or a file in one.
 
-Settling any of them lands in two places: a `tpod.tool` entry needs whatever keys that kind's data
+Settling any of them lands in two places: a `pod.tool` entry needs whatever keys that kind's data
 calls for alongside `type`, and the body needs somewhere to put the content.
 `formTopic`/`formGraph` are scoped to `pod:Form` precisely so a kind with a different shape is not
 forced through them. A calendar's entries are plausibly still graphs, and so still Turtle; a canvas's

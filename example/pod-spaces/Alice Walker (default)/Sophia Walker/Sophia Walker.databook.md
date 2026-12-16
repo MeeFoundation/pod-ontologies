@@ -1,12 +1,12 @@
 ---
-id: http://www.example.org/tpod/pods/pod-12
+id: http://www.example.org/elepod/pods/pod-12
 title: "Sophia Walker"
 type: pod-databook
 version: 2.1.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Sophia Walker" pod (category tag: podcat:ImmediateFamily; user tag: "Sophia"). It is a two-member pod — Alice (:Self) and her husband Dave — that also carries a form tool about :Sophia_Walker, Alice's daughter. Alice has not shared it with Sophia, so she is the pod's subject rather than one of its members: Alice added the tool manually and chose the Contact Info template (pshapes:ContactInfoShape) for it, even though podcat:ImmediateFamily's own template pod declares no tool.
-tpod:
+pod:
   categoryTag:
     - "podcat:ImmediateFamily"
   creator: ":Self"
@@ -14,20 +14,20 @@ tpod:
   userTag:
     - "Sophia"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-21"
+    - id: "http://www.example.org/elepod/graphs/graph-21"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-05"
+    - id: "http://www.example.org/elepod/graphs/graph-05"
       claimant: ":Dave"
       subject: ":Dave"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-24"
+    - id: "http://www.example.org/elepod/tools/tool-24"
       type: "form"
       formTopic: ":Sophia_Walker"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-07"
+        - id: "http://www.example.org/elepod/graphs/graph-07"
           claimant: ":Self"
           shape: "pshapes:ContactInfoShape"
 ---
@@ -45,8 +45,8 @@ This graph captures Dave's self-claimed family persona as transmitted from Dave'
 
 ```turtle
 <!-- databook:id: dave-family-dave-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-05#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-05#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -74,8 +74,8 @@ This graph captures Alice's Contact Info record of her daughter Sophia Walker. A
 
 ```turtle
 <!-- databook:id: sophia-family-alice-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-07#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-07#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -108,8 +108,8 @@ This graph captures Alice Walker's family relationships. It records that Sophia 
 
 ```turtle
 <!-- databook:id: alice-family-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-21#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-21#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

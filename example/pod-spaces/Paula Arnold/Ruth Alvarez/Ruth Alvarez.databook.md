@@ -1,32 +1,32 @@
 ---
-id: http://www.example.org/tpod/pods/pod-57
+id: http://www.example.org/elepod/pods/pod-57
 title: "Ruth Alvarez"
 type: pod-databook
 version: 1.0.0
 created: 2026-11-16
 description: >
   Pod DataBook for the "Ruth Alvarez" pod (category tag: podcat:PrimaryCarePhysicians). It sits in Alice's pod space for Paula: Dr. Ruth Alvarez is Paula's primary care physician, whom Alice keeps on record so she can help her mother with appointments. It is a one-member pod with one member entry about :Self and one graph about :Ruth_Alvarez (the pod's subject).
-tpod:
+pod:
   categoryTag:
     - "podcat:PrimaryCarePhysicians"
   space:
-    id: "http://www.example.org/tpod/spaces/space-2"
+    id: "http://www.example.org/elepod/spaces/space-2"
     name: "Paula Arnold"
     root: "podcat:Person"
     subject: ":Paula_Arnold"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-111"
+    id: "http://www.example.org/elepod/graphs/graph-111"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-39"
+    - id: "http://www.example.org/elepod/tools/tool-39"
       type: "form"
       formTopic: ":Ruth_Alvarez"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-112"
+        - id: "http://www.example.org/elepod/graphs/graph-112"
           claimant: ":Self"
           shape:
             - "pshapes:PrimaryCarePhysicianShape"
@@ -46,8 +46,8 @@ This graph captures Alice's own bare identity claim (just her given name) — th
 
 ```turtle
 <!-- databook:id: ruth-alvarez-alice-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-111#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-111#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -73,8 +73,8 @@ This graph captures Alice's record of Dr. Ruth Alvarez, her mother Paula's prima
 
 ```turtle
 <!-- databook:id: ruth-alvarez-alice-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-112#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-112#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

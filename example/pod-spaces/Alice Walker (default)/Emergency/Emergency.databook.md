@@ -1,41 +1,41 @@
 ---
-id: http://www.example.org/tpod/pods/pod-65
+id: http://www.example.org/elepod/pods/pod-65
 title: "Emergency"
 type: pod-databook
 version: 2.0.0
 created: 2026-12-15
 description: >
   Pod DataBook for the "Emergency" pod (category tag: podcat:Emergency), in Alice's default pod space: the Walker household's emergency plan. Dave created the pod and shared it with Alice and Sophia, so it is a three-member pod with member entries about :Dave, :Self and :Sophia_Walker, and one form tool whose topic is the plan itself (:Walker_Emergency_Plan), to which each member contributes one graph.
-tpod:
+pod:
   categoryTag:
     - "podcat:Emergency"
   creator: ":Dave"
   owner: ":Dave"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-128"
+    - id: "http://www.example.org/elepod/graphs/graph-128"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-130"
+    - id: "http://www.example.org/elepod/graphs/graph-130"
       claimant: ":Dave"
       subject: ":Dave"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-131"
+    - id: "http://www.example.org/elepod/graphs/graph-131"
       claimant: ":Sophia_Walker"
       subject: ":Sophia_Walker"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-48"
+    - id: "http://www.example.org/elepod/tools/tool-48"
       type: "form"
       formTopic: ":Walker_Emergency_Plan"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-129"
+        - id: "http://www.example.org/elepod/graphs/graph-129"
           claimant: ":Dave"
           shape: "emergencyshapes:EmergencyPlanShape"
-        - id: "http://www.example.org/tpod/graphs/graph-132"
+        - id: "http://www.example.org/elepod/graphs/graph-132"
           claimant: ":Self"
           shape: "emergencyshapes:EmergencyPlanShape"
-        - id: "http://www.example.org/tpod/graphs/graph-133"
+        - id: "http://www.example.org/elepod/graphs/graph-133"
           claimant: ":Sophia_Walker"
           shape: "emergencyshapes:EmergencyPlanShape"
 ---
@@ -53,8 +53,8 @@ This graph captures Alice's own bare identity claim (just her given name) — he
 
 ```turtle
 <!-- databook:id: emergency-alice-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-128#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-128#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -80,8 +80,8 @@ This graph is Dave's part of the Walker household's emergency plan — the house
 
 ```turtle
 <!-- databook:id: emergency-dave-plan-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-129#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-129#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix emergency: <http://mee.foundation/ontologies/emergency#> .
 @prefix med: <http://mee.foundation/ontologies/medical#> .
@@ -128,8 +128,8 @@ This graph captures Dave's own bare identity claim (just his given name) — his
 
 ```turtle
 <!-- databook:id: emergency-dave-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-130#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-130#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -155,8 +155,8 @@ This graph captures Sophia's own bare identity claim (just her given name) — h
 
 ```turtle
 <!-- databook:id: emergency-sophia-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-131#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-131#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -184,8 +184,8 @@ Paula's phone number is a copied value. Paula gave it in her own member entry in
 
 ```turtle
 <!-- databook:id: emergency-alice-plan-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-132#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-132#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix emergency: <http://mee.foundation/ontologies/emergency#> .
 @prefix med: <http://mee.foundation/ontologies/medical#> .
@@ -226,7 +226,7 @@ Paula's phone number is a copied value. Paula gave it in her own member entry in
     rdf:subject :Walker_Emergency_Contact_Paula ;
     rdf:predicate emergency:contactPhone ;
     rdf:object "+19165550172" ;
-    prov:wasDerivedFrom <http://www.example.org/tpod/graphs/graph-57> .  # where Paula claimed it
+    prov:wasDerivedFrom <http://www.example.org/elepod/graphs/graph-57> .  # where Paula claimed it
 ```
 
 <a id="graph-133"></a>
@@ -240,8 +240,8 @@ This graph is Sophia's part of the household's emergency plan: her own `emergenc
 
 ```turtle
 <!-- databook:id: emergency-sophia-plan-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-133#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-133#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix emergency: <http://mee.foundation/ontologies/emergency#> .
 @prefix med: <http://mee.foundation/ontologies/medical#> .

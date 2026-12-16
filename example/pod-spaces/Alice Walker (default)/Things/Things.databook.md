@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-11
+id: http://www.example.org/elepod/pods/pod-11
 title: "Things"
 type: pod-databook
 version: 1.4.0
@@ -8,22 +8,22 @@ description: >
   Pod DataBook for the "Things" pod (category tag: podcat:Things). It is a one-member pod with one
   member entry about :Self and one tool graph about :Self, the Possessions form podcat:Things
   declares, carrying Alice's wallet, her cards, and the places she keeps them.
-tpod:
+pod:
   categoryTag:
     - "podcat:Things"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-118"
+    id: "http://www.example.org/elepod/graphs/graph-118"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-43"
+    - id: "http://www.example.org/elepod/tools/tool-43"
       type: "form"
       formTopic: ":Self"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-22"
+        - id: "http://www.example.org/elepod/graphs/graph-22"
           claimant: ":Self"
           shape: "pshapes:PossessionsShape"
 ---
@@ -41,8 +41,8 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 ```turtle
 <!-- databook:id: alice-things-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-118#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-118#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -68,8 +68,8 @@ This graph is the pod's tool graph, the Possessions form `podcat:Things` declare
 
 ```turtle
 <!-- databook:id: alice-possessions-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-22#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-22#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

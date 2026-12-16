@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-58
+id: http://www.example.org/elepod/pods/pod-58
 title: "Marriage License"
 type: pod-databook
 version: 1.0.0
@@ -13,22 +13,22 @@ description: >
   her home; the tool graph also holds a file,
   marriage-certificate.pdf, a scan of that paper, so the scan is Alice's claim like every other
   value in the graph.
-tpod:
+pod:
   categoryTag:
     - "podcat:MarriageLicenses"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-114"
+    id: "http://www.example.org/elepod/graphs/graph-114"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-41"
+    - id: "http://www.example.org/elepod/tools/tool-41"
       type: "form"
       formTopic: ":Alice_Dave_Marriage"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-115"
+        - id: "http://www.example.org/elepod/graphs/graph-115"
           claimant: ":Self"
           shape: "marriageshapes:MarriageRecordShape"
 ---
@@ -46,8 +46,8 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 ```turtle
 <!-- databook:id: alice-marriage-license-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-114#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-114#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -73,8 +73,8 @@ This graph records Alice's marriage to Dave — this pod's tool content. Alice s
 
 ```turtle
 <!-- databook:id: alice-dave-marriage-record-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-115#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-115#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix marriages: <http://mee.foundation/ontologies/marriages#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .

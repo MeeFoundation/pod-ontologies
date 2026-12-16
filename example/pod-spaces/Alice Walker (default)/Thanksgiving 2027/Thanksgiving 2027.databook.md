@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-66
+id: http://www.example.org/elepod/pods/pod-66
 title: "Thanksgiving 2027"
 type: pod-databook
 version: 1.0.0
@@ -12,7 +12,7 @@ description: >
   podcat:Holidays template declares no tool, so the pod carries no form; its content is its note,
   which all four edit, a chat Alice added, and three attachments. Neither the note nor the chat
   has a tool entry here, and the chat's messages are not carried in this scaffolding.
-tpod:
+pod:
   categoryTag:
     - "podcat:Holidays"
   creator: ":Self"
@@ -20,19 +20,19 @@ tpod:
     - ":Self"
     - ":Dave"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-134"
+    - id: "http://www.example.org/elepod/graphs/graph-134"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-135"
+    - id: "http://www.example.org/elepod/graphs/graph-135"
       claimant: ":Dave"
       subject: ":Dave"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-136"
+    - id: "http://www.example.org/elepod/graphs/graph-136"
       claimant: ":Paula_Arnold"
       subject: ":Paula_Arnold"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-137"
+    - id: "http://www.example.org/elepod/graphs/graph-137"
       claimant: ":Fred_Flintstone"
       subject: ":Fred_Flintstone"
       shape: "pshapes:ContactInfoShape"
@@ -51,8 +51,8 @@ This graph captures Alice's own bare identity claim (just her given name) — he
 
 ```turtle
 <!-- databook:id: thanksgiving-alice-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-134#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-134#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -78,8 +78,8 @@ This graph captures Dave's own bare identity claim (just his given name) — his
 
 ```turtle
 <!-- databook:id: thanksgiving-dave-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-135#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-135#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -105,8 +105,8 @@ This graph captures Paula's own bare identity claim (just her given name) — he
 
 ```turtle
 <!-- databook:id: thanksgiving-paula-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-136#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-136#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -132,8 +132,8 @@ This graph captures Fred's own bare identity claim (just his given name) — his
 
 ```turtle
 <!-- databook:id: thanksgiving-fred-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-137#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-137#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

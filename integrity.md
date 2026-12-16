@@ -4,7 +4,7 @@ This file holds the project's integrity checks, split out of [CLAUDE.md](CLAUDE.
 
 Files inside any directory named `under-development/` (at any depth) are works-in-progress and must be **excluded from all integrity checks** below.
 
-After any change to a graph (its `tpod.member` entry or `tpod.tool[].graph` entry, or its `### Graph NN` body section) or a pod DataBook, verify the following.
+After any change to a graph (its `pod.member` entry or `pod.tool[].graph` entry, or its `### Graph NN` body section) or a pod DataBook, verify the following.
 
 ## The four kinds
 
@@ -65,7 +65,7 @@ The display-only elements are an italic two-line **view header** at the top left
 
 - **PNG-1b — Retired.** It required every pod-databook other than an invisible root pod to appear as a box in some branch diagram. Pods do not nest, so there is no root pod and no branch to place a pod under; whether every pod is drawn somewhere is settled by the redraw itself (PNG-1).
 
-- **PNG-1c — A pod box's graph shapes match its DataBook's `member`/`tool` links exactly, both in count and in type**: Shape, not fill, is what distinguishes a `pod:member` graph from a tool's own graph — a square for a tool graph, and for a `member` graph either a circle, when its subject is a human (`p:Person`), or an octagon, when its subject is an `s:Service`. Fill/outline color is a separate, independent fact showing only who claimed that graph — see PNG-8's legend and PNG-10. For the count and field checks below, circles and octagons both count as member shapes: the circle/octagon split is a further fact about *that member's own identity type*, orthogonal to which list the graph is filed in. For every pod box: (1) the total number of shapes attached to it (circles plus squares together) must equal the total number of that pod-databook's own `tpod.member` entries plus the graphs nested under all its `tpod.tool` entries — no more, no fewer; (2) every circle's own numbered label must correspond to a `tpod.member` entry, and every square's own numbered label must correspond to one of a tool's own graphs — never the reverse. A pod's several tools are not distinguished by shape: every tool graph is a square regardless of which tool holds it. A small document icon for a pod file or attachment (e.g. `companies.png`'s "VC" credential icons in the PRIVO and Facenook boxes) is not a graph shape and is excluded from both counts; its fill follows PNG-10's signed-credential rule instead. This is a visual check (no automated image parsing), but the script below prints every pod's own member/tool graph numbers, split by field, for direct cross-reference against whichever diagram box is being checked — e.g. `pets.png`'s "Ginger" box shows one circle (`Self [36]`) and one square (`Ginger [37]`), matching `Ginger.databook.md`'s own one member (graph-36) and one tool graph (graph-37); its "Medical" box shows two circles (`Self [33]`, `Paula [57]`) and one square (`Ginger [32]`), matching `Medical.databook.md`'s two members (graph-33, graph-57) and one tool graph (graph-32). Run:
+- **PNG-1c — A pod box's graph shapes match its DataBook's `member`/`tool` links exactly, both in count and in type**: Shape, not fill, is what distinguishes a `pod:member` graph from a tool's own graph — a square for a tool graph, and for a `member` graph either a circle, when its subject is a human (`p:Person`), or an octagon, when its subject is an `s:Service`. Fill/outline color is a separate, independent fact showing only who claimed that graph — see PNG-8's legend and PNG-10. For the count and field checks below, circles and octagons both count as member shapes: the circle/octagon split is a further fact about *that member's own identity type*, orthogonal to which list the graph is filed in. For every pod box: (1) the total number of shapes attached to it (circles plus squares together) must equal the total number of that pod-databook's own `pod.member` entries plus the graphs nested under all its `pod.tool` entries — no more, no fewer; (2) every circle's own numbered label must correspond to a `pod.member` entry, and every square's own numbered label must correspond to one of a tool's own graphs — never the reverse. A pod's several tools are not distinguished by shape: every tool graph is a square regardless of which tool holds it. A small document icon for a pod file or attachment (e.g. `companies.png`'s "VC" credential icons in the PRIVO and Facenook boxes) is not a graph shape and is excluded from both counts; its fill follows PNG-10's signed-credential rule instead. This is a visual check (no automated image parsing), but the script below prints every pod's own member/tool graph numbers, split by field, for direct cross-reference against whichever diagram box is being checked — e.g. `pets.png`'s "Ginger" box shows one circle (`Self [36]`) and one square (`Ginger [37]`), matching `Ginger.databook.md`'s own one member (graph-36) and one tool graph (graph-37); its "Medical" box shows two circles (`Self [33]`, `Paula [57]`) and one square (`Ginger [32]`), matching `Medical.databook.md`'s two members (graph-33, graph-57) and one tool graph (graph-32). Run:
 
 ```python
 import re, glob, yaml
@@ -85,22 +85,22 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fm = frontmatter(path)
     if not fm or fm.get('type') != 'pod-databook':
         continue
-    tpod = fm.get('tpod', {}) or {}
-    members = local_names(tpod.get('member'))
-    tools = tpod.get('tool') or []
+    pod_block = fm.get('pod', {}) or {}
+    members = local_names(pod_block.get('member'))
+    tools = pod_block.get('tool') or []
     tool_graphs = []
     for tool in (tools if isinstance(tools, list) else [tools]):
         tool_graphs += local_names(tool.get('graph'))
     print(f"{fm.get('title')!r:30} member(circle)={members}  tool(square)={tool_graphs}")
 ```
 
-- **PNG-1d — Numbered graph circles/squares have matching embedded graphs**: Every numbered graph circle or square (e.g. `[10]`, `[17]`) shown in a diagram must correspond to a `tpod.member` entry or a tool's own graph (equivalently, a `### Graph NN` body section) in some pod-databook under `example/pod-spaces/` whose id contains that number (e.g. `(10)`, `(17)`).
+- **PNG-1d — Numbered graph circles/squares have matching embedded graphs**: Every numbered graph circle or square (e.g. `[10]`, `[17]`) shown in a diagram must correspond to a `pod.member` entry or a tool's own graph (equivalently, a `### Graph NN` body section) in some pod-databook under `example/pod-spaces/` whose id contains that number (e.g. `(10)`, `(17)`).
 
 - **PNG-1e — Retired.** It matched each diagram's child arrows to folder nesting under `example/pod-spaces/`. Pods do not nest, and in `example/pod-spaces/` no pod folder sits inside another (FS-5), so there are no child links to match. The grey connectors the 15 diagrams draw join a group header to the pods listed under it (PNG-1i); they are display-only and say nothing about nesting.
 
-- **PNG-1f — Green category-tag lines and grey user-tag text match the pod's tags**: Below the name, a pod box shows its own tags, with the hash the UI uses for a tag. The **category tags** share one green line, each written `#<prefLabel>` and separated by a space, in `tpod.categoryTag` order, giving each concept's `skos:prefLabel`, from `pod-categories.ttl` or from a category extension's own file under `pod-category-ext/`, with every space inside it removed (README's [Tags](README.md#tags)). Apart from the removed spaces the label must match its concept's `skos:prefLabel` verbatim, case and punctuation included, no more and no fewer words, and never abbreviated: `#Home&Belongings`, never `#Home & Belongings` or `#Home`. A tag written with a space in it is an error, in a box, a group header or a view header alike. The line is shown even when the label equals the pod's own name: `groups.png`'s "Boston Hub Society" box shows `#BostonHubSociety`. No green line is drawn only for a pod with no category tags. The **user tags** follow in grey, each as `#<tag>`, likewise without spaces, one per `tpod.userTag` value, and none for a pod with none: `pets.png`'s three boxes each show `#Ginger`, and `work.png`'s three each show `#Acme`. A box shows no implied (broader) tag. The broader concepts appear only as group headers (PNG-1i). This is a visual check. PNG-1i's script prints every pod's green and grey lines for cross-reference: for example, `home.png`'s "Paradise" box shows `#Homes` and its "Boston" box `#Homes #Former`, matching their tags `podcat:Homes` and, for Boston, `podcat:Former` as well, and `travel.png`'s "Kyoto Trip 2027" box shows `#Trips`.
+- **PNG-1f — Green category-tag lines and grey user-tag text match the pod's tags**: Below the name, a pod box shows its own tags, with the hash the UI uses for a tag. The **category tags** share one green line, each written `#<prefLabel>` and separated by a space, in `pod.categoryTag` order, giving each concept's `skos:prefLabel`, from `pod-categories.ttl` or from a category extension's own file under `pod-category-ext/`, with every space inside it removed (README's [Tags](README.md#tags)). Apart from the removed spaces the label must match its concept's `skos:prefLabel` verbatim, case and punctuation included, no more and no fewer words, and never abbreviated: `#Home&Belongings`, never `#Home & Belongings` or `#Home`. A tag written with a space in it is an error, in a box, a group header or a view header alike. The line is shown even when the label equals the pod's own name: `groups.png`'s "Boston Hub Society" box shows `#BostonHubSociety`. No green line is drawn only for a pod with no category tags. The **user tags** follow in grey, each as `#<tag>`, likewise without spaces, one per `pod.userTag` value, and none for a pod with none: `pets.png`'s three boxes each show `#Ginger`, and `work.png`'s three each show `#Acme`. A box shows no implied (broader) tag. The broader concepts appear only as group headers (PNG-1i). This is a visual check. PNG-1i's script prints every pod's green and grey lines for cross-reference: for example, `home.png`'s "Paradise" box shows `#Homes` and its "Boston" box `#Homes #Former`, matching their tags `podcat:Homes` and, for Boston, `podcat:Former` as well, and `travel.png`'s "Kyoto Trip 2027" box shows `#Trips`.
 
-- **PNG-1g — Black curly-brace `{NN}` label matches the pod's own `pod-<NN>` id**: Every pod box ends with a small black `{NN}` label in curly braces: the pod's own number. It sits on its own last line, or at the end of the last tag line (`#Ginger {41}`, `#Groups {27}`). It must equal the number in the pod-databook's own `id: http://www.example.org/tpod/pods/pod-<NN>` (see YAML-3), written without its zero padding. Group headers, space panels and the view header carry no `{NN}`, since they are not pods. Don't confuse this label with the `[NN]` labels on graph shapes (PNG-1d): those are graph numbers in square brackets on a circle, octagon or square, while this is the pod's own number in curly braces on the box itself. This is a visual check (no automated OCR), but the script below, and PNG-1i's, print every pod's actual `pod-<NN>` for cross-reference. For example, `friends-others.png`'s "Bob Johnson" box shows `{16}` and its "Fred Flintstone" box `{17}`; `sophia.png`'s "Sophia Walker" box shows `{12}`, "Sophia's Health" `{13}`, "Jane Starostina" `{14}` and "Appointment" `{15}`; `pets.png`'s "Ginger" box shows `{41}`, "Medical" `{40}` and "Untitled-1" `{42}`; and `travel.png`'s "Kyoto Trip 2027" box shows `{47}` and "Hilton" `{52}`. Run:
+- **PNG-1g — Black curly-brace `{NN}` label matches the pod's own `pod-<NN>` id**: Every pod box ends with a small black `{NN}` label in curly braces: the pod's own number. It sits on its own last line, or at the end of the last tag line (`#Ginger {41}`, `#Groups {27}`). It must equal the number in the pod-databook's own `id: http://www.example.org/elepod/pods/pod-<NN>` (see YAML-3), written without its zero padding. Group headers, space panels and the view header carry no `{NN}`, since they are not pods. Don't confuse this label with the `[NN]` labels on graph shapes (PNG-1d): those are graph numbers in square brackets on a circle, octagon or square, while this is the pod's own number in curly braces on the box itself. This is a visual check (no automated OCR), but the script below, and PNG-1i's, print every pod's actual `pod-<NN>` for cross-reference. For example, `friends-others.png`'s "Bob Johnson" box shows `{16}` and its "Fred Flintstone" box `{17}`; `sophia.png`'s "Sophia Walker" box shows `{12}`, "Sophia's Health" `{13}`, "Jane Starostina" `{14}` and "Appointment" `{15}`; `pets.png`'s "Ginger" box shows `{41}`, "Medical" `{40}` and "Untitled-1" `{42}`; and `travel.png`'s "Kyoto Trip 2027" box shows `{47}` and "Hilton" `{52}`. Run:
 
 ```python
 import glob, re
@@ -109,7 +109,7 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     if 'under-development' in path.split('/'):
         continue
     text = open(path).read()
-    m = re.search(r'^id:\s*http://www\.example\.org/tpod/pods/(pod-\d{2})', text, re.MULTILINE)
+    m = re.search(r'^id:\s*http://www\.example\.org/elepod/pods/(pod-\d{2})', text, re.MULTILINE)
     if m:
         print(f'{m.group(1)}  {path}')
 ```
@@ -178,10 +178,10 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fm = yaml.safe_load(m.group(1)) if m else None
     if not fm:
         continue
-    tpod = fm.get('tpod', {}) or {}
+    pod_block = fm.get('pod', {}) or {}
     num = re.search(r'pod-0*(\d+)$', str(fm.get('id', '')))
-    grey = ' '.join(tagtext(t) for t in as_list(tpod.get('userTag'))) or '-'
-    tags = as_list(tpod.get('categoryTag'))
+    grey = ' '.join(tagtext(t) for t in as_list(pod_block.get('userTag'))) or '-'
+    tags = as_list(pod_block.get('categoryTag'))
     # The box's one green line carries every tag; the box itself is drawn once
     # under each tag's header chain, so a multi-tag pod gets one row per tag.
     green = ' '.join(tagtext(labels.get(t, '???')) for t in tags) or '-'
@@ -202,7 +202,7 @@ The 15 diagrams are: `example/images/friends-others.png`, `example/images/sophia
 - `vehicles.png`'s "RAV4" (pod-44, `{44}`, graphs `[62]`/`[63]`) is Alice's car, and its "Honda" (pod-55, `{55}`, graphs `[107]`/`[108]`) her mother Paula's.
 - `travel.png`'s "Kyoto Trip 2027" (pod-47, `{47}`, graphs `[66]`/`[68]`/`[69]`/`[91]`) has two member circles ("Self" `[66]`, "Dave" `[68]`) and two tool-graph squares sharing one subject ("Kyoto" `[69]`/`[91]`, claimed by Self and Dave respectively). With one tool graph per member, it is the first worked example to reach `pod:formGraph`'s real upper bound (YAML-8).
 
-**PNG-2 — Diagram ↔ files ↔ example.md coverage**: Every numbered graph circle in any of the 15 pod diagrams (`example/images/`) must have (a) a corresponding embedded graph section — a `tpod.member` or `tpod.tool[].graph` entry plus its `### Graph NN` body section — inside a pod-databook file under `example/pod-spaces/`, and (b) a row in one of the tables in the **Graphs** section of `example.md`. Conversely, every row in those tables must correspond to an embedded graph that actually exists — and to that alone: a row does **not** need a numbered circle in any diagram. The 15 diagrams are not required to draw every graph; every graph is documented — a row in `example.md`'s **Graphs** section and a PNG in `example/graphs/images/` (FS-2 and FS-3) — whether or not any diagram draws it. If a circle exists in a diagram but has no embedded graph or `example.md` row, report it rather than creating a graph to match: the DataBooks are authoritative (PNG-1).
+**PNG-2 — Diagram ↔ files ↔ example.md coverage**: Every numbered graph circle in any of the 15 pod diagrams (`example/images/`) must have (a) a corresponding embedded graph section — a `pod.member` or `pod.tool[].graph` entry plus its `### Graph NN` body section — inside a pod-databook file under `example/pod-spaces/`, and (b) a row in one of the tables in the **Graphs** section of `example.md`. Conversely, every row in those tables must correspond to an embedded graph that actually exists — and to that alone: a row does **not** need a numbered circle in any diagram. The 15 diagrams are not required to draw every graph; every graph is documented — a row in `example.md`'s **Graphs** section and a PNG in `example/graphs/images/` (FS-2 and FS-3) — whether or not any diagram draws it. If a circle exists in a diagram but has no embedded graph or `example.md` row, report it rather than creating a graph to match: the DataBooks are authoritative (PNG-1).
 
 **PNG-3 — `pod.ttl` matches `images/pod-ontology/pod.png`**: `Pod` carries one property arrow, `attachment` (to a `sources:SourceItem` box, drawn **0..N**, matching `pod:attachment`'s range — `other/sources.ttl`, referenced by name with no `owl:imports` — and its unbounded cardinality: the unclaimed files every member receives). A pod's claimed files are `pod:file` values on its graphs, drawn off `CGraph` in `graph.png` (PNG-4), so no `file` arrow appears in `pod.png`. The two classification properties, `pod:category` and `pod:categoryTag`, both range over the classificatory `skos:Concept` (a concept in `podcat:PodCategoryScheme`, pod-categories.ttl, or in a category extension's own scheme); pods do not nest, so there is no tree-position class for either to be confused with. Both record what kind of thing a pod is, and neither needs `owl:imports pod-categories.ttl` (referenced by name only, mirroring `pod:creator`'s identical pattern). No `note` or `chat` arrow is drawn off `Pod`: the pod's note and chat are tools, `pod:Note` and `pod:Chat`, reached by `tool` and drawn in `tool.png` (PNG-7). The diagram does show two arrows off `SecretPod` with no counterpart in `pod.ttl` — a deliberate, accepted exception to 12a/12b below, README.md describing both concepts' intended semantics in its Documentation-only Properties section, and neither ever reified as a triple in any real graph: `metaNote` (to a placeholder box, `(note data object) 1..1` — each member's own secret note about the pod, in the note's format but never sent to another member) and `toolData` (to a placeholder box, `TBD 0..1` — data of the member's own about the pod's tools, not yet defined). `Pod` (abstract, blue) carries the one `attachment` arrow. `Pod` splits into two disjoint kinds (`owl:disjointWith` — a pod is always exactly one, never both): `TemplatePod` (abstract, blue, a reusable class-level template) carries `category` (to a `skos:Concept` box, **0..1** — the one concept the template is for, carried by every template except `ctpl:UserDefinedTemplatePod`, which carries none), `memberShape` (to a `sh:NodeShape` box, 0..N) and `declaresTool` (to a `pod:Tool` box, 0..N); `SharedPod` (concrete, black, an actual pod as every member holds it alike) carries `member` (to a `pod:MemberGraph` box, 1..N, no fixed upper bound), `tool` (to a `pod:Tool` box, **1..N** — every pod carries its note), `creator` (to a `p:Person` box, 1..1) and `owner` (to its own `p:Person` box, 1..N, no fixed upper bound — every arrow in this diagram carries its own target label, so `creator` and `owner` are drawn as two separate `p:Person` boxes rather than sharing one). `SharedPod` has one subclass, `SecretPod` (concrete, black, a member's own copy of the pod, which is how every pod a user holds is typed), drawn below it with a subclass arrow, carrying what that member alone holds: `connector` (to a `pod:Connector` box, 0..N — links to capabilities on the member's own device, never shared), `space` (to a `pod:PodSpace` box, **1..1**, which in turn carries `spaceRoot` (to a `skos:Concept` box, 1..1), `spaceName` (to an `xsd:string` box, 1..1) and `spaceSubject` (to an `xsd:anyURI` box, 0..1) — `pod.ttl`'s Pod Spaces section), and the three tag properties `categoryTag` (to a `skos:Concept` box, **0..N**), `userTag` (to an `xsd:string` box, 0..N) and `moduleTag` (to a `pod:ModuleTag` box, 0..N) — `pod.ttl`'s Pod Tags section — plus the documentation-only `metaNote` and `toolData` above. The three tag arrows and `space` hang off `SecretPod`, never off `Pod` or `SharedPod`: their domain is `pod:SecretPod` deliberately, since none of them is ever sent to another member and a `TemplatePod` seeds no tags. `category` and `categoryTag` hang off different boxes for the same reason: `category` names the one concept a template is for and never appears on a held pod, while `categoryTag` is a member's own classification of a pod, zero or more concepts. The three tags point at different kinds of target because they are different shapes: a category tag is a concept, a user tag is a bare literal, and a module tag is a value node. `ModuleTag` and the `Tool` hierarchy are **not** drawn in this diagram: each has its own, `images/pod-ontology/tag.png` (PNG-6) and `images/pod-ontology/tool.png` (PNG-7). Here they appear only as arrow targets — a `pod:ModuleTag` box off `moduleTag`, and a `pod:Tool` box off both `tool` and `declaresTool` — never as members of the `Pod` hierarchy, which neither has an `rdfs:subClassOf` relation to. There is no `shape` arrow off `SharedPod` or `SecretPod` at all — a pod stores no shape of its own; the `shape` property that does exist has domain `pod:Graph` and is drawn in `graph.png` (PNG-4) (each graph's own `pod:shape`, set from the template that supplied the graph, is the validation authority for that graph; there is no single template of a pod to derive a pod-level shape from, a pod carrying zero or more category tags) — and no pod-level `subject` arrow off either of them — there is no such property (a pod's own subject is derived from its tools' own `pod:formTopic` values, or failing those from `member`'s own `pod:subject` values, rather than stored on the pod itself; those two are real, surviving properties, scoped to `pod:Tool` and `pod:MemberGraph` rather than to a pod — see PNG-4). `TemplatePod` has no subclasses of its own, and no individual is ever typed both `TemplatePod` and `SharedPod` (and so never `SecretPod` either) — every template individual in `pod-category-templates.ttl` is typed solely `TemplatePod`. No arrow points from `Pod`, `TemplatePod`, `SharedPod` or `SecretPod` to any tree-position box at all — pods do not nest, and both classification arrows point to `skos:Concept`. This diagram is the ontology-level (not example-data) picture of `pod:Pod`'s structure — the member-composition hierarchy and its content-linking properties. A single "Key" box in the lower right carries three swatches, in this order — blue "Abstract", black "Concrete and visible", green "Concrete but hidden" — and the class-box colors track them exactly: blue is `pod:abstract true` in `pod.ttl` (`Pod` and `TemplatePod`, and nothing else here) and black is every remaining concrete class. The Key lists exactly the swatches this diagram actually uses — two here, since the one green ("concrete but hidden") class, `ModuleTag`, is drawn in `tag.png` instead. A concrete class may only be green where `pod.ttl` or `README.md` actually says the user never sees it; absent that, it is black. Unlike PNG-1 (example diagrams, where the diagram always wins), this check does not presume which side is authoritative when the two disagree — surface the discrepancy and ask:
 
@@ -220,7 +220,7 @@ The split into two leaves is the diagram's substantive claim, and it is a PDN-la
 - **13d** — every `pod:` property whose domain is one of these four classes, defined in `pod.ttl`, appears in the diagram under the correct box (catches new properties added to the ttl but never drawn, or drawn under the wrong box).
 - **13e** — the hierarchy `Graph` → `CGraph` → `MemberGraph`/`FormGraph` shown in the diagram matches `pod.ttl`'s actual `rdfs:subClassOf` relationships by class local name, and the two leaves carry `owl:disjointWith` one another. `Graph` and `CGraph` are both `pod:abstract true`; the two leaves are not.
 - **13f** — the class-label colors match `pod.ttl`'s `pod:abstract` annotations: `Graph` and `CGraph` blue (both `pod:abstract true`), `MemberGraph` and `FormGraph` black (neither carries it). The Key box lists exactly the swatches the diagram actually uses — two here, since nothing in this diagram is hidden from the user; do not paste `pod.png`'s third, green swatch in unless a hidden class is ever added.
-- **13g** — no subclasses appear below `MemberGraph` or `FormGraph` — `pod.ttl` defines none for either. If any appear here or in `pod.ttl`, reconcile them. Check also that `pod:member`'s `rdfs:range` is `pod:MemberGraph` and `pod:formGraph`'s is `pod:FormGraph` (the ranges are what type a real graph, since nothing in a `tpod.member` entry or a tool's own graph marks its own kind — see YAML-2).
+- **13g** — no subclasses appear below `MemberGraph` or `FormGraph` — `pod.ttl` defines none for either. If any appear here or in `pod.ttl`, reconcile them. Check also that `pod:member`'s `rdfs:range` is `pod:MemberGraph` and `pod:formGraph`'s is `pod:FormGraph` (the ranges are what type a real graph, since nothing in a `pod.member` entry or a tool's own graph marks its own kind — see YAML-2).
 
 **PNG-5 — `pod-categories.ttl` matches `images/pod-categories/pod-categories.png`**: This diagram is the picture of `pod-categories.ttl`'s SKOS concept scheme, not an OWL class hierarchy: `podcat:PodCategoryScheme` (a `skos:ConceptScheme` box) carries `hasTopConcept` arrows to `podcat:Person`/`podcat:Organization`/`podcat:Pet`, each a plain `skos:Concept` box (there is no `podcat:Category` class anywhere in the diagram — every box is an individual, not a class), each with representative narrower-concept examples reachable via `broader` arrows drawn concept → concept (Groups/Family/Work → Person; Suppliers/Employees → Organization; Health/Care & Feeding/Records → Pet). There is no `templatePod` arrow anywhere — `pod-categories.ttl` defines no such property; a templated concept's reusable content is found from `pod-category-templates.ttl`'s side instead (see PNG-3), not drawn on this diagram at all. No `Folder`/`CategoryDefined`/`UserDefined` boxes and no `child`/`pod`/`category`/`catType`/`label` arrows should appear anywhere. This diagram does not presume which side is authoritative when the two disagree — surface the discrepancy and ask. After any change to `pod-categories.ttl` or to this diagram, verify:
 
@@ -270,7 +270,7 @@ Its legend is the same six titled boxes the 15 example diagrams carry, stacked i
 
   Each pod box shows no icon of any kind, no folder icon and no separate "note" or "chat" icon (a pod's note and chat are tools, `pod:Note` and `pod:Chat`, drawn in `tool.png` — PNG-7), just the filled box itself. Re-verify each box's circles and squares remain a valid illustration of the properties and cardinalities described in the Pod and Graph Ontology sections of `README.md` after any change to those properties.
 
-**PNG-9 — a pod carries no category tag if and only if it is drawn with the Custom fill**: Every pod drawn in `images/folder-mapping.png`, `representative-pods.png` and the 15 example diagrams (PNG-1h) carries a **fill** set by its category type: tan/Person, light blue/Organization, pale yellow/Pet, or purple/None (Custom), from the top concept its `pod:categoryTag` values reach — always one, its pod space's root (TTL-9). The Custom case is the one this check pins down: a pod is drawn purple **exactly when** its pod-databook carries no `tpod.categoryTag` value at all, the Custom category being identified by that absence and nothing else — a [qualifier](README.md#qualifier-categories) not counting, so a pod tagged only with qualifiers is Custom too. A pod carrying any category tag is never purple, and a pod carrying none is never anything else. In `folder-mapping.png` the fill sits on the folder icon itself. That diagram pictures the repo's development scaffolding rather than a pod as the app holds it, which is also why it draws a Pod DataBook file, unlike the 15 example diagrams. It draws `example/pod-spaces/` as a white folder holding the white space folder "Alice Walker (default)", which holds two sibling pod folders, "Bob Johnson" and "Fred Flintstone" (both tag `podcat:FriendsOthers`, so both tan). Fred Flintstone is expanded to show its DataBook, note file, its `_pod-files` folder (the pod marker, holding files A and B) and its `_attachment-files` folder (holding attachments C and D). Only a folder that is a pod carries fill at all: `pod-spaces`, the space folder, `_pod-files` and `_attachment-files` stay white, and the key names that distinction, the tan/white split being exactly the pod/not-a-pod test. Every folder name is black. The diagram carries no Custom or Organization pod, so its key lists the tan swatch, labeled "Folder that is a pod (category tag under Person)", and the white one, "Folder not associated with a pod", which names the pod/not-a-pod test. That is the rule for this diagram's key generally, matching PNG-3's for `pod.png`: the key lists exactly the swatches the drawing actually uses, so a swatch whose case is not drawn comes out rather than standing as an unexercised entry. This is a visual check (no automated pixel/OCR comparison), but the script below computes, for every real pod, its category tags and their labels, its category type, and the fill the rule calls for, for direct cross-reference against whichever diagram box or folder is being checked. It reports `UNRESOLVED` for a tag it cannot follow to `podcat:Person` or `podcat:Organization`, and `MIXED` for a pod whose tags reach both, which TTL-9 also flags. Run:
+**PNG-9 — a pod carries no category tag if and only if it is drawn with the Custom fill**: Every pod drawn in `images/folder-mapping.png`, `representative-pods.png` and the 15 example diagrams (PNG-1h) carries a **fill** set by its category type: tan/Person, light blue/Organization, pale yellow/Pet, or purple/None (Custom), from the top concept its `pod:categoryTag` values reach — always one, its pod space's root (TTL-9). The Custom case is the one this check pins down: a pod is drawn purple **exactly when** its pod-databook carries no `pod.categoryTag` value at all, the Custom category being identified by that absence and nothing else — a [qualifier](README.md#qualifier-categories) not counting, so a pod tagged only with qualifiers is Custom too. A pod carrying any category tag is never purple, and a pod carrying none is never anything else. In `folder-mapping.png` the fill sits on the folder icon itself. That diagram pictures the repo's development scaffolding rather than a pod as the app holds it, which is also why it draws a Pod DataBook file, unlike the 15 example diagrams. It draws `example/pod-spaces/` as a white folder holding the white space folder "Alice Walker (default)", which holds two sibling pod folders, "Bob Johnson" and "Fred Flintstone" (both tag `podcat:FriendsOthers`, so both tan). Fred Flintstone is expanded to show its DataBook, note file, its `_pod-files` folder (the pod marker, holding files A and B) and its `_attachment-files` folder (holding attachments C and D). Only a folder that is a pod carries fill at all: `pod-spaces`, the space folder, `_pod-files` and `_attachment-files` stay white, and the key names that distinction, the tan/white split being exactly the pod/not-a-pod test. Every folder name is black. The diagram carries no Custom or Organization pod, so its key lists the tan swatch, labeled "Folder that is a pod (category tag under Person)", and the white one, "Folder not associated with a pod", which names the pod/not-a-pod test. That is the rule for this diagram's key generally, matching PNG-3's for `pod.png`: the key lists exactly the swatches the drawing actually uses, so a swatch whose case is not drawn comes out rather than standing as an unexercised entry. This is a visual check (no automated pixel/OCR comparison), but the script below computes, for every real pod, its category tags and their labels, its category type, and the fill the rule calls for, for direct cross-reference against whichever diagram box or folder is being checked. It reports `UNRESOLVED` for a tag it cannot follow to `podcat:Person` or `podcat:Organization`, and `MIXED` for a pod whose tags reach both, which TTL-9 also flags. Run:
 
 ```python
 import glob, re, yaml
@@ -323,8 +323,8 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fm = yaml.safe_load(m.group(1)) if m else None
     if not fm:
         continue
-    tpod = fm.get('tpod', {}) or {}
-    tags = as_list(tpod.get('categoryTag'))   # zero or more per pod
+    pod_block = fm.get('pod', {}) or {}
+    tags = as_list(pod_block.get('categoryTag'))   # zero or more per pod
     title = fm.get('title')
     kinds = [t for t in tags if t not in QUAL]
     tops = {top_of(t) for t in kinds}
@@ -341,7 +341,7 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     print(f'{title:35s} tags={shown:50s} label={label:40s} fill={FILL[kind]}')
 ```
 
-If a diagram box's fill doesn't match this script's output for the corresponding pod, update `tpod.categoryTag` only if the *data* is actually wrong. Otherwise the box is what needs redrawing. No diagram colors a pod's name: every name is black, the category tags being shown on their own green line (PNG-1f), which the script's `label` column gives.
+If a diagram box's fill doesn't match this script's output for the corresponding pod, update `pod.categoryTag` only if the *data* is actually wrong. Otherwise the box is what needs redrawing. No diagram colors a pod's name: every name is black, the category tags being shown on their own green line (PNG-1f), which the script's `label` column gives.
 
 **PNG-10 — a graph shape's claim-fill color matches its graph's own `claimant`**: PNG-1c settles a pod box's graph *shapes* (a circle per `member` entry, a square per tool graph) and explicitly defers their **fill** to PNG-8's legend, as "a separate, independent fact showing who claimed that graph". PNG-1h then checks only the *pod box*'s own Person/Organization/Custom fill and its name-text color. So the claim-fill of the circles and squares themselves — the one color that encodes `pod:claimant` — was defined but verified nowhere, in any of the 15 diagrams. This check closes that gap. The rule, per PNG-8's legend, is a three-way partition of every drawn graph shape, decided entirely by that graph's own `claimant`:
 
@@ -436,15 +436,15 @@ for f in glob.glob('example/pod-spaces/**/*.databook.md', recursive=True):
         if pod not in UNDRAWN_OK:
             print(f'UNDRAWN {f}: pod {pod!r} is in no row of DIAGRAM')
         continue
-    tpod = fmatter.get('tpod', {}) or {}
-    # Every graph the pod links: its tpod.member entries, plus the graphs nested
-    # under each tpod.tool. A tool's graphs sit one level deeper than a member
+    pod_block = fmatter.get('pod', {}) or {}
+    # Every graph the pod links: its pod.member entries, plus the graphs nested
+    # under each pod.tool. A tool's graphs sit one level deeper than a member
     # entry (the tool states its own formTopic once, above them), so they have
     # to be walked into — they are drawn as squares and carry a claimant of
     # their own exactly as member circles do.
-    entries = tpod.get('member') or []
+    entries = pod_block.get('member') or []
     entries = list(entries) if isinstance(entries, list) else [entries]
-    tools = tpod.get('tool') or []
+    tools = pod_block.get('tool') or []
     for t in (tools if isinstance(tools, list) else [tools]):
         if not isinstance(t, dict):
             continue
@@ -574,7 +574,7 @@ These read a `.ttl` file and ask a question about **triples**, so every one pars
 import subprocess, sys
 import rdflib
 
-TPOD = rdflib.Namespace('http://www.example.org/tpod#')
+EX = rdflib.Namespace('http://www.example.org/elepod#')
 PER  = rdflib.URIRef('http://mee.foundation/ontologies/persona#Person')
 SN   = rdflib.URIRef('http://mee.foundation/ontologies/persona#hasSocialNetwork')
 PART = rdflib.URIRef('http://purl.obolibrary.org/obo/BFO_0000115')
@@ -607,7 +607,7 @@ designated |= {p for m in designated for p in g.objects(m, MENTION_PERSON)}
 exempt  = (designated
            | {s for prop in PROFESSIONAL for s in g.subjects(prop, None)})
 
-orphans = sorted(name(p) for p in persons - reached - exempt - {TPOD.Self})
+orphans = sorted(name(p) for p in persons - reached - exempt - {EX.Self})
 if orphans:
     print(f"ORPHAN Person(s), in no social network: {', '.join(orphans)}")
     print("  Fix: add each to a Social Network individual via BFO_0000115 in the graph")
@@ -620,7 +620,7 @@ else:
 
 This is the one check script that uses `rdflib` rather than regex/YAML parsing like the rest: the question is genuine graph reachability over a merged dump whose `BFO_0000115` values are written as multi-object lists, which a regex would read wrong. `rdflib` is already a dependency of `helpers/draw.py` and `helpers/validate.py`, so this adds nothing new to install.
 
-**TTL-2 — IRI roots: `mee.foundation/ontologies` for foundational files, `www.example.org` for example data**: Every foundational ontology and SHACL shapes file — `persona.ttl`, `pod.ttl`, `pod-categories.ttl`, `pod-category-templates.ttl`, `organization.ttl`, `service.ttl`, every `*-shacl.ttl` companion (each living in a `shacl/` subfolder directly below the ontology file it validates — the foundational ones under the repo-root `shacl/`, each `other/*.ttl` peer ontology's own under `other/shacl/`, one recursive glob covers all of them), and every `other/*.ttl` peer ontology (`other/pets.ttl`, `other/vehicles.ttl`, `other/identity-documents.ttl`, globbed the same way) — must declare its `owl:Ontology` IRI under `http://mee.foundation/ontologies/`. There is no separate canonical category/pod DataBook tree to check — the canonical tree's IRI roots are covered by `pod-categories.ttl`/`pod-category-templates.ttl` themselves. Every DataBook under `example/pod-spaces/` (excluding `under-development/`) represents Alice's own example instance data, so both its own `id:` and every `tpod.member[]`/`tpod.tool[].graph[].id` value it carries must be grounded under `http://www.example.org/` — `https://` is deliberately rejected here, not just accepted alongside it, since every identifier in the example data (pod ids and graph ids alike) was standardized on the plain `http://` scheme for consistency; a stray `https://` is exactly the kind of drift this check exists to catch. Run:
+**TTL-2 — IRI roots: `mee.foundation/ontologies` for foundational files, `www.example.org` for example data**: Every foundational ontology and SHACL shapes file — `persona.ttl`, `pod.ttl`, `pod-categories.ttl`, `pod-category-templates.ttl`, `organization.ttl`, `service.ttl`, every `*-shacl.ttl` companion (each living in a `shacl/` subfolder directly below the ontology file it validates — the foundational ones under the repo-root `shacl/`, each `other/*.ttl` peer ontology's own under `other/shacl/`, one recursive glob covers all of them), and every `other/*.ttl` peer ontology (`other/pets.ttl`, `other/vehicles.ttl`, `other/identity-documents.ttl`, globbed the same way) — must declare its `owl:Ontology` IRI under `http://mee.foundation/ontologies/`. There is no separate canonical category/pod DataBook tree to check — the canonical tree's IRI roots are covered by `pod-categories.ttl`/`pod-category-templates.ttl` themselves. Every DataBook under `example/pod-spaces/` (excluding `under-development/`) represents Alice's own example instance data, so both its own `id:` and every `pod.member[]`/`pod.tool[].graph[].id` value it carries must be grounded under `http://www.example.org/` — `https://` is deliberately rejected here, not just accepted alongside it, since every identifier in the example data (pod ids and graph ids alike) was standardized on the plain `http://` scheme for consistency; a stray `https://` is exactly the kind of drift this check exists to catch. Run:
 
 ```python
 import os, re, glob, yaml
@@ -670,9 +670,9 @@ def check_pod_tree_id_roots(pattern, expected_prefixes):
         if iri and not any(str(iri).startswith(p) for p in expected_prefixes):
             print(f'WRONG ID ROOT: {path} -> {iri}')
             errors += 1
-        tpod = fm.get('tpod') or {}
-        entries = [e for e in as_list(tpod.get('member')) if isinstance(e, dict)]
-        for tool in as_list(tpod.get('tool')):          # a tool's own graph ids
+        pod_block = fm.get('pod') or {}
+        entries = [e for e in as_list(pod_block.get('member')) if isinstance(e, dict)]
+        for tool in as_list(pod_block.get('tool')):          # a tool's own graph ids
             if isinstance(tool, dict):                # live one level down, in
                 entries += [g for g in as_list(tool.get('graph'))  # its own
                             if isinstance(g, dict)]   # graph list.
@@ -689,7 +689,7 @@ print('OK — no IRI-root violations found.' if errors == 0 else f'{errors} viol
 
 If a violation is found, rename the offending file's `owl:Ontology`/`id:` IRI to the correct root, and update every catalog entry and cross-reference that pointed at the old IRI to match (see FS-1's validation commands, which also hardcode these IRIs).
 
-**TTL-3 — `pod:shape`'s declared shape must resolve to an `rdf:type` actually asserted in the graph's own embedded Turtle body**: `pod:shape` (`pod.ttl`) is a real `owl:AnnotationProperty` (domain `pod:Graph`, range `sh:NodeShape`, cardinality 0..N), synthesized into RDF from each `tpod.member[]`/`tpod.tool[].graph[].shape` YAML value by `helpers/yaml-to-rdf.py`. But SHACL validation of a templated graph never actually reads this synthesized triple — each per-template shape (e.g. `:PassportShape`) fires purely via its own `sh:targetClass`, matching whatever `rdf:type` is asserted directly in the graph's body (e.g. `:Alice_US_Passport rdf:type identitydocuments:Passport`), completely independent of `shape:`. So nothing else cross-checks that a graph's declared `shape:` shape's own `sh:targetClass` actually names a class asserted on an individual in its own body — a typo'd or stale `shape:` value would go undetected, silently decoupled from what SHACL is actually validating. This is not itself an OWL/SHACL-expressible constraint (same reasoning as YAML-4/YAML-6/YAML-7/YAML-8 — it requires dereferencing the graph's own embedded Turtle content, not just its YAML frontmatter), so it's checked here instead. For every pod-databook under `example/pod-spaces/` (excluding `under-development/`) with a `tpod.member[]`/`tpod.tool[].graph[].shape` value, resolve that shape CURIE to its own `sh:targetClass` (scanning `shacl/persona-shacl.ttl`/`shacl/contactinfo-shacl.ttl` and every `other/shacl/`, `persona-ext/shacl/`, and `pod-category-ext/shacl/` shapes file for the matching shape — the recursive `**/shacl/*.ttl` glob TTL-2 already describes, and the same scan TTL-4 runs), then verify that same graph's own embedded Turtle body asserts `rdf:type` (directly, on some individual) to that resolved class. **Exempt**: `pshapes:ContactInfoShape` and `bhsshapes:MemberShape` — per `helpers/validate.py`'s own module docstring, these are the broad, class-wide shapes (`sh:targetClass persona:Person`) that `helpers/validate.py` re-targets, at actual validation time, at only the *substantive* `persona:Person` individual(s) present in a graph, precisely because it's legitimate for a `pod:member`-list graph (required to carry this shape unconditionally, per TTL-7) to contain none at all — e.g. graph-01 (`Boston Hub Society.databook.md`, whose member shape is `bhsshapes:MemberShape` rather than `ContactInfoShape` — the exemption covers both for exactly the same reason) is the society's own member stub, typing `:BHS_Service` as `service:ServiceProvider` and `:BHS` as `o:Organization`, never `persona:Person`; graph-27 (`Citibank.databook.md`) is the bank's own member stub, carrying its name, website, and institutional self-description, typing `:Citibank_Service`/`:Citibank` the same way; and graph-96 (`Arca.databook.md`) is a backup service's own member stub, typing `:Arca_Backup` as `service:ArcaBackup` and `:Arca` as `o:Organization` — both correctly, vacuously satisfy `ContactInfoShape` in real SHACL validation with zero `persona:Person` individuals present. Every other shape (e.g. `idocshapes:PassportShape`, `bankingshapes:DebitCardShape`) targets a narrow, specific document/account class that a declaring graph always does instantiate for real (e.g. the real Citibank debit-card graph asserts `rdf:type cco:ent00000051` directly, alongside `banking:DebitCard`), so no other exemption is needed. Run:
+**TTL-3 — `pod:shape`'s declared shape must resolve to an `rdf:type` actually asserted in the graph's own embedded Turtle body**: `pod:shape` (`pod.ttl`) is a real `owl:AnnotationProperty` (domain `pod:Graph`, range `sh:NodeShape`, cardinality 0..N), synthesized into RDF from each `pod.member[]`/`pod.tool[].graph[].shape` YAML value by `helpers/yaml-to-rdf.py`. But SHACL validation of a templated graph never actually reads this synthesized triple — each per-template shape (e.g. `:PassportShape`) fires purely via its own `sh:targetClass`, matching whatever `rdf:type` is asserted directly in the graph's body (e.g. `:Alice_US_Passport rdf:type identitydocuments:Passport`), completely independent of `shape:`. So nothing else cross-checks that a graph's declared `shape:` shape's own `sh:targetClass` actually names a class asserted on an individual in its own body — a typo'd or stale `shape:` value would go undetected, silently decoupled from what SHACL is actually validating. This is not itself an OWL/SHACL-expressible constraint (same reasoning as YAML-4/YAML-6/YAML-7/YAML-8 — it requires dereferencing the graph's own embedded Turtle content, not just its YAML frontmatter), so it's checked here instead. For every pod-databook under `example/pod-spaces/` (excluding `under-development/`) with a `pod.member[]`/`pod.tool[].graph[].shape` value, resolve that shape CURIE to its own `sh:targetClass` (scanning `shacl/persona-shacl.ttl`/`shacl/contactinfo-shacl.ttl` and every `other/shacl/`, `persona-ext/shacl/`, and `pod-category-ext/shacl/` shapes file for the matching shape — the recursive `**/shacl/*.ttl` glob TTL-2 already describes, and the same scan TTL-4 runs), then verify that same graph's own embedded Turtle body asserts `rdf:type` (directly, on some individual) to that resolved class. **Exempt**: `pshapes:ContactInfoShape` and `bhsshapes:MemberShape` — per `helpers/validate.py`'s own module docstring, these are the broad, class-wide shapes (`sh:targetClass persona:Person`) that `helpers/validate.py` re-targets, at actual validation time, at only the *substantive* `persona:Person` individual(s) present in a graph, precisely because it's legitimate for a `pod:member`-list graph (required to carry this shape unconditionally, per TTL-7) to contain none at all — e.g. graph-01 (`Boston Hub Society.databook.md`, whose member shape is `bhsshapes:MemberShape` rather than `ContactInfoShape` — the exemption covers both for exactly the same reason) is the society's own member stub, typing `:BHS_Service` as `service:ServiceProvider` and `:BHS` as `o:Organization`, never `persona:Person`; graph-27 (`Citibank.databook.md`) is the bank's own member stub, carrying its name, website, and institutional self-description, typing `:Citibank_Service`/`:Citibank` the same way; and graph-96 (`Arca.databook.md`) is a backup service's own member stub, typing `:Arca_Backup` as `service:ArcaBackup` and `:Arca` as `o:Organization` — both correctly, vacuously satisfy `ContactInfoShape` in real SHACL validation with zero `persona:Person` individuals present. Every other shape (e.g. `idocshapes:PassportShape`, `bankingshapes:DebitCardShape`) targets a narrow, specific document/account class that a declaring graph always does instantiate for real (e.g. the real Citibank debit-card graph asserts `rdf:type cco:ent00000051` directly, alongside `banking:DebitCard`), so no other exemption is needed. Run:
 
 ```python
 import yaml, glob, sys
@@ -743,9 +743,9 @@ for f in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=True)
     fm, body = load(f)
     if not fm:
         continue
-    tpod = fm.get('tpod') or {}
-    graphs = as_list(tpod.get('member'))
-    for tool in as_list(tpod.get('tool')):
+    pod_block = fm.get('pod') or {}
+    graphs = as_list(pod_block.get('member'))
+    for tool in as_list(pod_block.get('tool')):
         graphs += as_list(tool.get('graph')) if isinstance(tool, dict) else []
     for g_entry in graphs:
         if not isinstance(g_entry, dict) or not g_entry.get('shape'):
@@ -785,7 +785,7 @@ print('All shape-declaring graphs assert a matching rdf:type.'
 
 If a violation is found: fix whichever side is wrong — either the `shape:` YAML value (if the graph's own asserted `rdf:type` is correct and `template:` names the wrong shape), or the body's `rdf:type` (if `template:` reflects the intended classification and the body was never updated to match).
 
-**TTL-4 — a `member` graph's `shape:` value, and a declared tool's graph's, must be among the shapes its category tags' templates declare**: TTL-3 only compares a graph's `shape:` value against its own body content — this check goes one level higher, comparing it against what the pod's category tags declare as authoritative. For every pod-databook under `example/pod-spaces/` (excluding `under-development/`), `tpod.categoryTag` is read as a list (zero or more values), and each tag is looked up by the reverse lookup `?tc pod:category X` (README's Lazy Instantiation pattern) among the `pod:TemplatePod` individuals of `pod-category-templates.ttl` and every category extension bundle under `pod-category-ext/`. A pod carrying no category tag is looked up instead against `ctpl:UserDefinedTemplatePod`, the one template carrying no `pod:category`, which is what such a pod takes its member baseline from. The templates reached are pooled: every `tpod.member`-list graph carrying a `shape:` value must have that value among the union of their `pod:memberShape` values; and, for each tool that is **the declared one** — on a pod at least one of whose templates declares a tool, a tool any of whose graphs carries one of their declared tools' `pod:formShape` values — every graph beneath it carrying a `shape:` value must be among the union of those `pod:formShape` values — direct CURIE-set membership, since `pod:shape`'s range is `sh:NodeShape` (`pod.ttl`), the same range `pod:memberShape`/`pod:formShape` already carry, so no `sh:targetClass` resolution and no named exemptions are needed. Any other tool is one the user added by hand, and is **not** checked against any shape at all: any pod may gain tools no template declared, as many as the user likes, and the user picks each one's shape themselves — from the app's full list of shapes — so no template has authority over it. That covers both a tool on a pod none of whose templates declares one and a further tool beside the declared one (`Paradise.databook.md`'s Service Account form, beside the Residence form `podcat:Homes` declares). A declared tool whose every graph carries a wrong shape is therefore read as hand-added and passes here, but then the declared tool is missing from the pod, which TTL-5 reports. A tag whose concept has no template contributes nothing — a defensive branch, not a live case, since TTL-6 and TTL-8's 39d guarantee every concept has one. This is not itself an OWL/SHACL-expressible constraint (same reasoning as YAML-4/YAML-6/YAML-7/YAML-8/TTL-3 — it requires dereferencing values across the template files, not just pod-databook YAML), so it's checked here instead. Run:
+**TTL-4 — a `member` graph's `shape:` value, and a declared tool's graph's, must be among the shapes its category tags' templates declare**: TTL-3 only compares a graph's `shape:` value against its own body content — this check goes one level higher, comparing it against what the pod's category tags declare as authoritative. For every pod-databook under `example/pod-spaces/` (excluding `under-development/`), `pod.categoryTag` is read as a list (zero or more values), and each tag is looked up by the reverse lookup `?tc pod:category X` (README's Lazy Instantiation pattern) among the `pod:TemplatePod` individuals of `pod-category-templates.ttl` and every category extension bundle under `pod-category-ext/`. A pod carrying no category tag is looked up instead against `ctpl:UserDefinedTemplatePod`, the one template carrying no `pod:category`, which is what such a pod takes its member baseline from. The templates reached are pooled: every `pod.member`-list graph carrying a `shape:` value must have that value among the union of their `pod:memberShape` values; and, for each tool that is **the declared one** — on a pod at least one of whose templates declares a tool, a tool any of whose graphs carries one of their declared tools' `pod:formShape` values — every graph beneath it carrying a `shape:` value must be among the union of those `pod:formShape` values — direct CURIE-set membership, since `pod:shape`'s range is `sh:NodeShape` (`pod.ttl`), the same range `pod:memberShape`/`pod:formShape` already carry, so no `sh:targetClass` resolution and no named exemptions are needed. Any other tool is one the user added by hand, and is **not** checked against any shape at all: any pod may gain tools no template declared, as many as the user likes, and the user picks each one's shape themselves — from the app's full list of shapes — so no template has authority over it. That covers both a tool on a pod none of whose templates declares one and a further tool beside the declared one (`Paradise.databook.md`'s Service Account form, beside the Residence form `podcat:Homes` declares). A declared tool whose every graph carries a wrong shape is therefore read as hand-added and passes here, but then the declared tool is missing from the pod, which TTL-5 reports. A tag whose concept has no template contributes nothing — a defensive branch, not a live case, since TTL-6 and TTL-8's 39d guarantee every concept has one. This is not itself an OWL/SHACL-expressible constraint (same reasoning as YAML-4/YAML-6/YAML-7/YAML-8/TTL-3 — it requires dereferencing values across the template files, not just pod-databook YAML), so it's checked here instead. Run:
 
 ```python
 import glob, re, yaml
@@ -829,11 +829,11 @@ def frontmatter(path):
 def as_list(v):
     return [] if v is None else (v if isinstance(v, list) else [v])
 
-def reached_templates(tpod):
-    # tpod.categoryTag is a list, zero or more per pod. Each tag reaches its own
+def reached_templates(pod_block):
+    # pod.categoryTag is a list, zero or more per pod. Each tag reaches its own
     # template; a pod with no tag at all reaches ctpl:UserDefinedTemplatePod's
     # (keyed None). A tag whose concept has no template contributes nothing.
-    tags = as_list(tpod.get('categoryTag'))
+    tags = as_list(pod_block.get('categoryTag'))
     keys = [expand(c) for c in tags] if tags else [None]
     return [templates[k] for k in keys if k in templates]
 
@@ -844,8 +844,8 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fm = frontmatter(path)
     if not fm:
         continue
-    tpod = fm.get('tpod') or {}
-    reached = reached_templates(tpod)
+    pod_block = fm.get('pod') or {}
+    reached = reached_templates(pod_block)
     if not reached:
         continue  # no TemplatePod for any of this pod's tags — nothing to check
     allowed = {
@@ -859,14 +859,14 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
 
     def entries_for(field):
         if field == 'member':
-            return [e for e in as_list(tpod.get('member')) if isinstance(e, dict)]
+            return [e for e in as_list(pod_block.get('member')) if isinstance(e, dict)]
         # Only the declared tool is checked: the one any of whose graphs carries
         # a declared pod:formShape. Every other tool was added by hand — on a pod
         # none of whose templates declares one, or beside the declared one — and
         # the user picks its shape freely, so no template has a say.
         if not declares_tool:
             return []
-        return [g for t in as_list(tpod.get('tool')) if isinstance(t, dict)
+        return [g for t in as_list(pod_block.get('tool')) if isinstance(t, dict)
                   if any(sh in allowed['tool'] for g in graphs(t) for sh in as_list(g.get('shape')))
                   for g in graphs(t)]
 
@@ -890,10 +890,10 @@ print("All member/tool shape: values are among their category tags' templates' s
 
 If a violation is found: either the graph's `shape:` value is wrong (fix it to a shape one of the pod's category tags' templates declares), or the `pod:memberShape` value or the declared tool's `pod:formShape` value(s) on the corresponding template are wrong/missing (add the correct one), or — if the graph is genuinely a different kind of content than its tag's template expects — reconsider whether it belongs in `member` vs. under a tool, or whether the pod carries the right category tags.
 
-**TTL-5 — a pod carries everything its category tags' templates require**: TTL-4 only checks a `shape:` value once one is already present — it never flags a `tpod.member`-list graph that is missing one outright, nor a declared tool that is missing from the pod altogether. This check closes both gaps, against the same templates TTL-4 reaches from the pod's `tpod.categoryTag` values (or `ctpl:UserDefinedTemplatePod`, for a pod carrying no category tag):
+**TTL-5 — a pod carries everything its category tags' templates require**: TTL-4 only checks a `shape:` value once one is already present — it never flags a `pod.member`-list graph that is missing one outright, nor a declared tool that is missing from the pod altogether. This check closes both gaps, against the same templates TTL-4 reaches from the pod's `pod.categoryTag` values (or `ctpl:UserDefinedTemplatePod`, for a pod carrying no category tag):
 
-- **Member shapes** — every `tpod.member`-list graph must carry, among its `shape:` value(s), every `pod:memberShape` value of every template reached. The mapping is unconditional, with no exception for which shape it happens to be (see `app-behavior.md`'s Lazy Instantiation section).
-- **Declared tools** — every tool any reached template declares must be present on the pod. When a member adds a category tag naming a concept that has a template, Lazy Instantiation gives the pod each tool that template declares and the pod does not already carry; removing a tag never removes a tool, and tools are shared content, so the tool reaches every member even though the tag does not. A declared connector goes instead on the tagging member's own copy, as a `tpod.connector` entry. So for every declared form tool, some `tpod.tool` graph must carry each of its `pod:formShape` values; for every declared tool of another kind, the pod must carry a `tpod.tool` entry of that `type`; and for every declared connector (`ctpl:IdVerificationTemplatePod`'s `pod:Browser`, say), the pod must carry a `tpod.connector` entry of that `type`. A pod may carry more tools and connectors than its templates declare — a removed tag's among them; only a missing one is a violation.
+- **Member shapes** — every `pod.member`-list graph must carry, among its `shape:` value(s), every `pod:memberShape` value of every template reached. The mapping is unconditional, with no exception for which shape it happens to be (see `app-behavior.md`'s Lazy Instantiation section).
+- **Declared tools** — every tool any reached template declares must be present on the pod. When a member adds a category tag naming a concept that has a template, Lazy Instantiation gives the pod each tool that template declares and the pod does not already carry; removing a tag never removes a tool, and tools are shared content, so the tool reaches every member even though the tag does not. A declared connector goes instead on the tagging member's own copy, as a `pod.connector` entry. So for every declared form tool, some `pod.tool` graph must carry each of its `pod:formShape` values; for every declared tool of another kind, the pod must carry a `pod.tool` entry of that `type`; and for every declared connector (`ctpl:IdVerificationTemplatePod`'s `pod:Browser`, say), the pod must carry a `pod.connector` entry of that `type`. A pod may carry more tools and connectors than its templates declare — a removed tag's among them; only a missing one is a violation.
 
 Both are direct CURIE-set membership, since `pod:shape`'s range is `sh:NodeShape` (`pod.ttl`), the same range `pod:memberShape`/`pod:formShape` already carry, so no label resolution and no named exceptions are needed. A tag whose concept has no template contributes nothing — the same defensive branch as TTL-4. This is not itself an OWL/SHACL-expressible constraint (same reasoning as YAML-4/YAML-6/YAML-7/YAML-8/TTL-3/TTL-4 — it requires dereferencing values across the template files, not just pod-databook YAML), so it's checked here instead. Run:
 
@@ -940,11 +940,11 @@ def frontmatter(path):
 def as_list(v):
     return [] if v is None else (v if isinstance(v, list) else [v])
 
-def reached_templates(tpod):
-    # tpod.categoryTag is a list, zero or more per pod. Each tag reaches its own
+def reached_templates(pod_block):
+    # pod.categoryTag is a list, zero or more per pod. Each tag reaches its own
     # template; a pod with no tag at all reaches ctpl:UserDefinedTemplatePod's
     # (keyed None). A tag whose concept has no template contributes nothing.
-    tags = as_list(tpod.get('categoryTag'))
+    tags = as_list(pod_block.get('categoryTag'))
     keys = [expand(c) for c in tags] if tags else [None]
     return [templates[k] for k in keys if k in templates]
 
@@ -955,14 +955,14 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fm = frontmatter(path)
     if not fm:
         continue
-    tpod = fm.get('tpod') or {}
-    reached = reached_templates(tpod)
+    pod_block = fm.get('pod') or {}
+    reached = reached_templates(pod_block)
     if not reached:
         continue  # no TemplatePod for any of this pod's tags
 
     # Member shapes: the union of every reached template's pod:memberShape.
     required = set().union(*(r['member'] for r in reached))
-    for entry in as_list(tpod.get('member')):
+    for entry in as_list(pod_block.get('member')):
         if not isinstance(entry, dict):
             continue
         missing = required - set(as_list(entry.get('shape')))
@@ -972,12 +972,12 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
                   f"required pod:shape value(s) {sorted(missing)}")
 
     # Declared tools: Lazy Instantiation added each one when its tag was added.
-    live = [t for t in as_list(tpod.get('tool')) if isinstance(t, dict)]
+    live = [t for t in as_list(pod_block.get('tool')) if isinstance(t, dict)]
     live_types = {t.get('type', 'form') for t in live}
-    # Connectors sit in tpod.connector, the member's own; a declared
-    # connector is checked against that list, never against tpod.tool.
+    # Connectors sit in pod.connector, the member's own; a declared
+    # connector is checked against that list, never against pod.tool.
     CONNECTOR_KINDS = {'contacts', 'browser'}
-    connector_types = {c.get('type') for c in as_list(tpod.get('connector')) if isinstance(c, dict)}
+    connector_types = {c.get('type') for c in as_list(pod_block.get('connector')) if isinstance(c, dict)}
     live_shapes = {s for t in live for g in as_list(t.get('graph')) if isinstance(g, dict)
                      for s in as_list(g.get('shape'))}
     for r in reached:
@@ -992,7 +992,7 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
                 if kind not in connector_types:
                     violations += 1
                     print(f"VIOLATION {path}: {r['name']} declares a {kind} connector, "
-                          f"but the pod carries no tpod.connector entry of type {kind!r}")
+                          f"but the pod carries no pod.connector entry of type {kind!r}")
             elif kind not in live_types:
                 violations += 1
                 print(f"VIOLATION {path}: {r['name']} declares a {kind} tool, "
@@ -1001,7 +1001,7 @@ print("Every pod carries every member shape and declared tool its category tags'
       if violations == 0 else f'{violations} violation(s) found.')
 ```
 
-If a violation is found: for a missing member shape, add the missing `shape:` value(s) to the graph's own `tpod.member[]` entry, and verify (per TTL-3) that the graph's own individual — usually its `:Self` claim, per the required minimal `GivenName` stub — actually satisfies the shape's constraints; if it doesn't yet, add the missing content rather than just the shape value. For a missing declared tool, add the tool the template declares — for a form tool, with a graph carrying the declared `pod:formShape` — or, if the pod should not carry that category tag at all, remove the tag. Never remove a tool to satisfy this check.
+If a violation is found: for a missing member shape, add the missing `shape:` value(s) to the graph's own `pod.member[]` entry, and verify (per TTL-3) that the graph's own individual — usually its `:Self` claim, per the required minimal `GivenName` stub — actually satisfies the shape's constraints; if it doesn't yet, add the missing content rather than just the shape value. For a missing declared tool, add the tool the template declares — for a form tool, with a graph carrying the declared `pod:formShape` — or, if the pod should not carry that category tag at all, remove the tag. Never remove a tool to satisfy this check.
 
 **TTL-6 — every category concept has a matching `pod:TemplatePod`**: Every `skos:Concept` in `pod-categories.ttl`'s `podcat:PodCategoryScheme` — **including** the three SKOS top concepts `podcat:Person`/`podcat:Organization`/`podcat:Pet`, which a real pod may legitimately carry as a category tag (a pod standing for an organization, in a space for it, is tagged `podcat:Organization`) — must have a matching `pod:TemplatePod` in `pod-category-templates.ttl` carrying that same `pod:category` value. This is the reverse direction of TTL-4/TTL-5's own reverse lookup (`?tc pod:category podcat:X`): those checks skip a category tag outright when its concept has no `TemplatePod` at all, so nothing else catches a category that should have one but doesn't. This is not itself an OWL/SHACL-expressible constraint (same reasoning as YAML-4/YAML-6/YAML-7/YAML-8/TTL-3/TTL-4/TTL-5 — it requires cross-referencing every concept in `pod-categories.ttl` against every individual in `pod-category-templates.ttl`, not just parsing one file's own YAML or Turtle in isolation), so it's checked here instead. Run:
 
@@ -1031,7 +1031,7 @@ print("Every category concept, top concepts included, has a matching TemplatePod
       if violations == 0 else f'{violations} violation(s) found.')
 ```
 
-If a violation is found: add a new `ctpl:XTemplatePod` individual to `pod-category-templates.ttl` for the missing category, following the standard pattern for a category with no document type of its own — `pod:memberShape pshapes:ContactInfoShape` and no `pod:declaresTool` at all — unless the category genuinely has its own document/record type, in which case follow the pattern of an existing tool-declaring template instead (see `pod-category-templates.ttl`'s row in core-files.md). Adding a new `TemplatePod` also brings the category into scope for TTL-4/TTL-5 and `helpers/validate.py` — re-run those afterward, since any real pod carrying that category tag then needs its own `tpod.member` graph(s) to carry the matching `pod:shape` value (TTL-5) and may need minimal `GivenName` content added if it doesn't already have any (TTL-3 and the template pass).
+If a violation is found: add a new `ctpl:XTemplatePod` individual to `pod-category-templates.ttl` for the missing category, following the standard pattern for a category with no document type of its own — `pod:memberShape pshapes:ContactInfoShape` and no `pod:declaresTool` at all — unless the category genuinely has its own document/record type, in which case follow the pattern of an existing tool-declaring template instead (see `pod-category-templates.ttl`'s row in core-files.md). Adding a new `TemplatePod` also brings the category into scope for TTL-4/TTL-5 and `helpers/validate.py` — re-run those afterward, since any real pod carrying that category tag then needs its own `pod.member` graph(s) to carry the matching `pod:shape` value (TTL-5) and may need minimal `GivenName` content added if it doesn't already have any (TTL-3 and the template pass).
 
 **TTL-7 — every `pod:TemplatePod` individual carries a `pod:memberShape`, and every one in `pod-category-templates.ttl` carries `pshapes:ContactInfoShape`**: Every `pod:memberShape` value in `pod-category-templates.ttl` is the identical `pshapes:ContactInfoShape` — a `pod:member` graph is always validated as a basic contact-info profile, regardless of category, while any category-specific content lives in a tool instead (see `app-behavior.md`'s Lazy Instantiation section). This is asserted directly and explicitly on every individual, on purpose — not hoisted onto the `pod:TemplatePod` class itself via an OWL restriction, since nothing in this project's own validation pipeline runs a reasoner to materialize such an entailment (`helpers/validate.py` validates literal asserted triples only, via `riot`/`shacl validate`), and TTL-4/TTL-5/TTL-6 above all rely on literally finding this triple in each individual's own block. This check exists to catch a new `TemplatePod` added without it (e.g. by hand, skipping the standard pattern), which SHACL itself wouldn't catch either (`shacl/pod-shacl.ttl`'s `:TemplatePodShape` allows zero or more `pod:memberShape` values, no minimum). This is not itself an OWL/SHACL-expressible constraint (same reasoning as TTL-6 above), so it's checked here instead.
 
@@ -1123,7 +1123,7 @@ print("Every category extension concept maps into the core taxonomy and has a te
 
 If a violation is found: for **39a**/**39b**/**39c**, fix the concept's own block — it belongs to its publisher's scheme and reaches the core taxonomy only through a single `skos:broadMatch`. For **39d**, add a `pod:TemplatePod` for it to the same file, carrying `pod:category` naming the concept and a `pod:memberShape` naming whichever shape the extension publishes (TTL-7's second half requires the `pod:memberShape`; unlike a `pod-category-templates.ttl` template, it need not be `pshapes:ContactInfoShape` — a bundle differing there is the entire purpose of an extension).
 
-**TTL-9 — pod spaces are well formed, and every pod's tags fall under its space's root**: Every pod sits in exactly one `pod:PodSpace` (`pod:space`), and that space carries exactly one `pod:spaceRoot` (`podcat:Person`, `podcat:Organization` or `podcat:Pet`), exactly one `pod:spaceName` and at most one `pod:spaceSubject` (see README's [Pod Spaces](README.md#pod-spaces)). `shacl/pod-shacl.ttl` states each space's own cardinalities, but `helpers/validate.py` validates one pod at a time, and some of what makes a set of spaces right reads across every pod, or reaches into the graphs. So this check runs over every pod at once. It reads the triples `helpers/yaml-to-rdf.py` synthesizes from every pod's `tpod.` frontmatter, plus `helpers/extract-all.py`'s merged graph content (for the subjects' types only), plus `pod-categories.ttl` and every `pod-category-ext/` bundle. It verifies:
+**TTL-9 — pod spaces are well formed, and every pod's tags fall under its space's root**: Every pod sits in exactly one `pod:PodSpace` (`pod:space`), and that space carries exactly one `pod:spaceRoot` (`podcat:Person`, `podcat:Organization` or `podcat:Pet`), exactly one `pod:spaceName` and at most one `pod:spaceSubject` (see README's [Pod Spaces](README.md#pod-spaces)). `shacl/pod-shacl.ttl` states each space's own cardinalities, but `helpers/validate.py` validates one pod at a time, and some of what makes a set of spaces right reads across every pod, or reaches into the graphs. So this check runs over every pod at once. It reads the triples `helpers/yaml-to-rdf.py` synthesizes from every pod's `pod.` frontmatter, plus `helpers/extract-all.py`'s merged graph content (for the subjects' types only), plus `pod-categories.ttl` and every `pod-category-ext/` bundle. It verifies:
 
 - **9a** — exactly one space carries `pod:spaceSubject :Self`, the default space, and it is rooted at `podcat:Person`;
 - **9b** — every space carries exactly one `pod:spaceRoot`, one of the three top concepts, exactly one `pod:spaceName` and at most one `pod:spaceSubject` (pods placed in the same space must agree on all three — YAML-11 checks the same at YAML level);
@@ -1140,7 +1140,7 @@ from rdflib.namespace import RDF, SKOS
 
 POD = rdflib.Namespace('http://mee.foundation/ontologies/pod#')
 PODCAT = rdflib.Namespace('http://mee.foundation/ontologies/pod-categories#')
-SELF = rdflib.URIRef('http://www.example.org/tpod#Self')
+SELF = rdflib.URIRef('http://www.example.org/elepod#Self')
 # The party type each root implies for a space's pod:spaceSubject.
 KIND = {PODCAT.Person: rdflib.URIRef('http://mee.foundation/ontologies/persona#Person'),
         PODCAT.Organization: rdflib.URIRef('http://mee.foundation/ontologies/organization#Organization'),
@@ -1223,7 +1223,7 @@ for e in errors:
 print('TTL-9', 'PASS' if not errors else f'FAIL ({len(errors)})')
 ```
 
-If a violation is found: for **9a**–**9c**, fix the `tpod.space` mapping of the pods involved (a pod with no `tpod.space` is in the default space, whose subject `:Self` is synthesized and never written). For **9d**, either retag the pod with a concept under its space's root or move it to a space whose root the tag reaches. For **9e**, either correct the space's `subject` or its `root`, or — if the subject really is a person or organization nobody has typed yet — type it in the graph that introduces it.
+If a violation is found: for **9a**–**9c**, fix the `pod.space` mapping of the pods involved (a pod with no `pod.space` is in the default space, whose subject `:Self` is synthesized and never written). For **9d**, either retag the pod with a concept under its space's root or move it to a space whose root the tag reaches. For **9e**, either correct the space's `subject` or its `root`, or — if the subject really is a person or organization nobody has typed yet — type it in the graph that introduces it.
 
 **TTL-10 — every property a user can state is a field of some form**: A form is the only place the user sees or enters structured content: the app derives each of its fields from one `sh:property` constraint of the graph's own `pod:shape` (app-behavior.md's [Form Fields from SHACL Shapes](app-behavior.md#form-fields-from-shacl-shapes)). Shapes are open, so a triple no constraint names still validates, but no form shows it, and neither the user nor the Assistant can enter it. This check closes that gap from both sides, with `helpers/form-coverage.py`:
 
@@ -1280,14 +1280,14 @@ If a violation is found: for **12a**, replace the field with one whose path is *
 These read a pod DataBook's **YAML frontmatter**, and sometimes its Markdown body, exactly as written — before any triple is synthesized from it. That is the point: several of them hunt malformations that synthesis would coerce, drop, or collapse away.
 
 
-**YAML-1 — Graph id naming convention**: Every `tpod.member[]`/`tpod.tool[].graph[]` entry's own `id` value's local-name (the string after the final `/`) — across all pod-databooks in `example/pod-spaces/` — must follow the flat pattern `graph-<NN>`, where `<NN>` is the graph's own number — zero-padded to two digits up to `graph-99`, three digits from `graph-100` on — matching the graph's own diagram label, `### Graph NN` body heading, and `<a id="graph-NN">` anchor. If an id does not match this pattern, flag it rather than silently renaming — the entry's `id` also doubles as the graph's own named-graph identity (`{id}#graph`), so changing it is a bigger operation than a file rename ever was.
+**YAML-1 — Graph id naming convention**: Every `pod.member[]`/`pod.tool[].graph[]` entry's own `id` value's local-name (the string after the final `/`) — across all pod-databooks in `example/pod-spaces/` — must follow the flat pattern `graph-<NN>`, where `<NN>` is the graph's own number — zero-padded to two digits up to `graph-99`, three digits from `graph-100` on — matching the graph's own diagram label, `### Graph NN` body heading, and `<a id="graph-NN">` anchor. If an id does not match this pattern, flag it rather than silently renaming — the entry's `id` also doubles as the graph's own named-graph identity (`{id}#graph`), so changing it is a bigger operation than a file rename ever was.
 
-**YAML-2 — `member`/`tool`/`connector` entry well-formedness** (the format itself is specified in [pod-databook.md](pod-databook.md#the-tpod-block)): Each `tpod.member` entry carries a graph's full metadata directly (`id`, `claimant`, `subject`, and optionally `shape`), each `tpod.tool` entry (`type` one of `form`, `calendar`, `canvas`, `map`) carries its own `id`/`type`/`formTopic` plus a nested `graph` list whose entries carry `id`, `claimant` and optionally `shape`, and each `tpod.connector` entry carries exactly `id` and `type` (`contacts` or `browser`), a connector holding no pod content — rather than a bare local-name reference into a separate list, so there's no cross-list consistency left to check. A tool graph carries no about-ness field of its own: its topic is the tool's single `formTopic`, which is exactly what makes several members' claims unable to disagree about what they are about. `formTopic` and the nested `graph` list are both scoped to a **form** tool (`pod:Form` is the one tool class with a content model — see `pod.ttl`'s Pod Tools section), so an entry of any other type (`calendar`, `canvas`, `contacts`, `map`, `browser`) carries neither. But a malformed entry (e.g. a stray bare string left over from a hand edit, or a missing required field) would otherwise go unnoticed. Which about-ness field an entry carries depends on which list it sits in, since the two lists hold different classes of graph (`pod.ttl`): a `tpod.member` entry is a `pod:MemberGraph` and carries `subject`, while a `tpod.tool[].graph` entry is a `pod:FormGraph` and carries no about-ness field of its own — its topic is the holding tool's single `formTopic`. Neither kind ever carries the other's field — they are `owl:disjointWith`, enforced by `shacl/pod-shacl.ttl`'s `:FormGraphShape` `sh:maxCount 0` guard. For every pod-databook under `example/pod-spaces/`, verify that every tool entry carries an `id` (its pattern and uniqueness are YAML-10's), that every `tpod.member` entry and every tool graph is a mapping (never a bare string), that its `id` matches the `graph-<NN>` id pattern (see YAML-1), that `claimant` is present (required on both kinds, per `:CGraphShape`), and that the entry carries exactly its own list's about-ness field and not the other's; `template` stays optional (see TTL-5 for when it's actually required). Run:
+**YAML-2 — `member`/`tool`/`connector` entry well-formedness** (the format itself is specified in [pod-databook.md](pod-databook.md#the-pod-block)): Each `pod.member` entry carries a graph's full metadata directly (`id`, `claimant`, `subject`, and optionally `shape`), each `pod.tool` entry (`type` one of `form`, `calendar`, `canvas`, `map`) carries its own `id`/`type`/`formTopic` plus a nested `graph` list whose entries carry `id`, `claimant` and optionally `shape`, and each `pod.connector` entry carries exactly `id` and `type` (`contacts` or `browser`), a connector holding no pod content — rather than a bare local-name reference into a separate list, so there's no cross-list consistency left to check. A tool graph carries no about-ness field of its own: its topic is the tool's single `formTopic`, which is exactly what makes several members' claims unable to disagree about what they are about. `formTopic` and the nested `graph` list are both scoped to a **form** tool (`pod:Form` is the one tool class with a content model — see `pod.ttl`'s Pod Tools section), so an entry of any other type (`calendar`, `canvas`, `contacts`, `map`, `browser`) carries neither. But a malformed entry (e.g. a stray bare string left over from a hand edit, or a missing required field) would otherwise go unnoticed. Which about-ness field an entry carries depends on which list it sits in, since the two lists hold different classes of graph (`pod.ttl`): a `pod.member` entry is a `pod:MemberGraph` and carries `subject`, while a `pod.tool[].graph` entry is a `pod:FormGraph` and carries no about-ness field of its own — its topic is the holding tool's single `formTopic`. Neither kind ever carries the other's field — they are `owl:disjointWith`, enforced by `shacl/pod-shacl.ttl`'s `:FormGraphShape` `sh:maxCount 0` guard. For every pod-databook under `example/pod-spaces/`, verify that every tool entry carries an `id` (its pattern and uniqueness are YAML-10's), that every `pod.member` entry and every tool graph is a mapping (never a bare string), that its `id` matches the `graph-<NN>` id pattern (see YAML-1), that `claimant` is present (required on both kinds, per `:CGraphShape`), and that the entry carries exactly its own list's about-ness field and not the other's; `template` stays optional (see TTL-5 for when it's actually required). Run:
 
 ```python
 import glob, re, yaml
 
-GRAPH_ID_RE = re.compile(r'^http://www\.example\.org/tpod/graphs/graph-(?:\d{2}|[1-9]\d{2})$')
+GRAPH_ID_RE = re.compile(r'^http://www\.example\.org/elepod/graphs/graph-(?:\d{2}|[1-9]\d{2})$')
 
 def frontmatter(path):
     text = open(path, encoding='utf-8').read()
@@ -1304,11 +1304,11 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fm = frontmatter(path)
     if not fm or fm.get('type') != 'pod-databook':
         continue
-    tpod = fm.get('tpod', {}) or {}
+    pod_block = fm.get('pod', {}) or {}
     # Every graph the pod links, paired with which list it came from: member
     # entries directly, tool graphs one level down under each tool.
-    entries = [('member', e) for e in as_list(tpod.get('member'))]
-    for i, tool in enumerate(as_list(tpod.get('tool'))):
+    entries = [('member', e) for e in as_list(pod_block.get('member'))]
+    for i, tool in enumerate(as_list(pod_block.get('tool'))):
         if not isinstance(tool, dict):
             print(f'{path}: tool entry {i} is not a mapping: {tool!r}')
             errors += 1
@@ -1341,7 +1341,7 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     # A connector (pod.ttl's Pod Connectors) is the member's own link to
     # their device: {id, type} and nothing else — it holds no pod content,
     # so no graph and no formTopic.
-    for i, conn in enumerate(as_list(tpod.get('connector'))):
+    for i, conn in enumerate(as_list(pod_block.get('connector'))):
         if not isinstance(conn, dict):
             print(f'{path}: connector entry {i} is not a mapping: {conn!r}')
             errors += 1
@@ -1386,12 +1386,12 @@ if not errors:
 
 If a malformed entry is found, fix it directly (turn a stray bare string back into a full mapping, correct the id, or add the missing `id`/`claimant`/`subject`/`formTopic`).
 
-**YAML-3 — Pod id naming convention**: This check applies only to `example/pod-spaces/` — the example user's own pods — since there is no separate canonical-instance file tree: the canonical tree is the `podcat:PodCategoryScheme` SKOS concept scheme in `pod-categories.ttl` itself, with class-level templates in `pod-category-templates.ttl`. A pod-databook's `id:` is deliberately independent of its filename — the filename stays the folder's own verbatim name per the [Filename Convention](pod-databook.md#filename-convention), but the `id:` value is a flat, opaque, globally-unique identifier, following the same reasoning and pattern as the [Graph Ids and Named Graphs](pod-databook.md#graph-ids-and-named-graphs)'s `graph-<NN>`: a pod's name need not be unique, so encoding it into the id would risk a collision the moment two pods shared a name, and nothing in the repo actually depends on the id's string *structure* — it's purely a self-contained RDF subject identifier for that one pod, never cross-referenced by another pod, a graph, or a catalog file. Every `id:` value — across all pod-databooks in `example/pod-spaces/` — must follow the flat pattern `http://www.example.org/tpod/pods/pod-<NN>`, where `<NN>` is a zero-padded two-digit number, assigned once at creation and never reused or renumbered. Every `<NN>` must be globally unique across `example/pod-spaces/`. Run:
+**YAML-3 — Pod id naming convention**: This check applies only to `example/pod-spaces/` — the example user's own pods — since there is no separate canonical-instance file tree: the canonical tree is the `podcat:PodCategoryScheme` SKOS concept scheme in `pod-categories.ttl` itself, with class-level templates in `pod-category-templates.ttl`. A pod-databook's `id:` is deliberately independent of its filename — the filename stays the folder's own verbatim name per the [Filename Convention](pod-databook.md#filename-convention), but the `id:` value is a flat, opaque, globally-unique identifier, following the same reasoning and pattern as the [Graph Ids and Named Graphs](pod-databook.md#graph-ids-and-named-graphs)'s `graph-<NN>`: a pod's name need not be unique, so encoding it into the id would risk a collision the moment two pods shared a name, and nothing in the repo actually depends on the id's string *structure* — it's purely a self-contained RDF subject identifier for that one pod, never cross-referenced by another pod, a graph, or a catalog file. Every `id:` value — across all pod-databooks in `example/pod-spaces/` — must follow the flat pattern `http://www.example.org/elepod/pods/pod-<NN>`, where `<NN>` is a zero-padded two-digit number, assigned once at creation and never reused or renumbered. Every `<NN>` must be globally unique across `example/pod-spaces/`. Run:
 
 ```python
 import glob, re
 
-pattern = re.compile(r'^http://www\.example\.org/tpod/pods/pod-(\d{2})$')
+pattern = re.compile(r'^http://www\.example\.org/elepod/pods/pod-(\d{2})$')
 seen = {}
 errors = 0
 for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=True)):
@@ -1402,7 +1402,7 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fid = m.group(1).strip() if m else ''
     pm = pattern.match(fid)
     if not pm:
-        print(f'MALFORMED  {path}  id={fid!r} does not match http://www.example.org/tpod/pods/pod-<NN>')
+        print(f'MALFORMED  {path}  id={fid!r} does not match http://www.example.org/elepod/pods/pod-<NN>')
         errors += 1
         continue
     nn = pm.group(1)
@@ -1416,9 +1416,9 @@ print('YAML-3: OK' if errors == 0 else f'YAML-3: {errors} issue(s) found')
 
 If a malformed id is found, fix it to match the pattern. If a duplicate `<NN>` is found, assign the newer pod the next unused number — never renumber an existing pod's id, since (like a graph id) it may already be referenced by an external peer over the PDN. This rule has no exceptions for `example/pod-spaces/`, fictional as its data is — treat every id there exactly as if a real external PDN peer might already hold a reference to it.
 
-Note: this check's `^id:\s*(\S+)` regex is anchored at true line-start with no leading whitespace, so it only ever matches a file's own top-level `id:` line — a nested, indented `tpod.member[]`/`tpod.tool[].graph[].id` value never matches this anchor and is intentionally out of scope here (a graph's `id` is not expected to relate to its owning pod file's name at all; see YAML-1 for that). This imposes a requirement on any script that writes `tpod.member`/`tpod.tool`: never emit an unindented `id:` at column 0.
+Note: this check's `^id:\s*(\S+)` regex is anchored at true line-start with no leading whitespace, so it only ever matches a file's own top-level `id:` line — a nested, indented `pod.member[]`/`pod.tool[].graph[].id` value never matches this anchor and is intentionally out of scope here (a graph's `id` is not expected to relate to its owning pod file's name at all; see YAML-1 for that). This imposes a requirement on any script that writes `pod.member`/`pod.tool`: never emit an unindented `id:` at column 0.
 
-**YAML-4 — a pod's subject is derived from its tools plus `member`, never stored**: There is no independently-asserted pod-level subject property (nor a pod-level `tpod.subject` field — the `subject:` key sits inside each `tpod.member` entry, naming that member) — who or what a pod's relationship is about is computed, not stored, by a simple two-branch rule. The two branches read properties at *different levels*, since a tool states its topic once for all the graphs beneath it while a member entry carries its own subject directly (`pod.ttl`): a `member` entry is a `pod:MemberGraph` carrying `pod:subject`, while a tool's graphs are `pod:FormGraph`s carrying no about-ness of their own, the tool's single `pod:formTopic` standing for all of them. **If the pod has any form tools**, the full set of distinct `pod:formTopic` values among them is the pod's subject (e.g. `Appointment.databook.md`, a two-member pod: `member` holds Dave's and Self's graphs, and its one form tool is about Sophia — subject is `:Sophia_Walker`); **otherwise** the subject is the full set of distinct `pod:subject` values among `member` — the pod's own active members (e.g. `Bob Johnson.databook.md`, a two-member pod with no tool but its note: subject is `:Self` and `:Bob_Johnson` together; `Fred Flintstone.databook.md`, likewise: `:Self` and `:Fred_Flintstone` together). `Boston Hub Society.databook.md` shows the first branch taking over from the second: as a three-member pod it would derive `:BHS_Service`, `:Bob_Johnson`, and `:Self` together, but its one manually-added form tool — BHS's own organizational profile, claimed by BHS — narrows the derived subject to `:BHS` alone. `Paradise.databook.md` carries two form tools — its Residence form, about `:Self`, and a Service Account form added by hand, about `:Alice_PGE_Account` — so its derived subject is both topics together; the rule and this check generalize to any number, a pod being free to hold as many tools as it likes. A tool's topic is explicitly **allowed** to duplicate a `member` subject — this is the normal shape for every template-declared form tool whose pod's `pod:member` content is just the generic `ContactInfoShape` contact-info stub (claimed by and about `:Self`) while the pod's real content lives in the tool, also about `:Self` (e.g. `Google.databook.md`, `SSN.databook.md`, `Paradise.databook.md`): the stub `member` isn't a distinct party the derived subject needs to separately surface, so the derivation switching to the tool set alone (ignoring `member`) is intended, not a masking bug. This check therefore only reports each pod's derived subject for reference — it does not flag member/tool subject overlap as a violation. Run:
+**YAML-4 — a pod's subject is derived from its tools plus `member`, never stored**: There is no independently-asserted pod-level subject property (nor a pod-level `pod.subject` field — the `subject:` key sits inside each `pod.member` entry, naming that member) — who or what a pod's relationship is about is computed, not stored, by a simple two-branch rule. The two branches read properties at *different levels*, since a tool states its topic once for all the graphs beneath it while a member entry carries its own subject directly (`pod.ttl`): a `member` entry is a `pod:MemberGraph` carrying `pod:subject`, while a tool's graphs are `pod:FormGraph`s carrying no about-ness of their own, the tool's single `pod:formTopic` standing for all of them. **If the pod has any form tools**, the full set of distinct `pod:formTopic` values among them is the pod's subject (e.g. `Appointment.databook.md`, a two-member pod: `member` holds Dave's and Self's graphs, and its one form tool is about Sophia — subject is `:Sophia_Walker`); **otherwise** the subject is the full set of distinct `pod:subject` values among `member` — the pod's own active members (e.g. `Bob Johnson.databook.md`, a two-member pod with no tool but its note: subject is `:Self` and `:Bob_Johnson` together; `Fred Flintstone.databook.md`, likewise: `:Self` and `:Fred_Flintstone` together). `Boston Hub Society.databook.md` shows the first branch taking over from the second: as a three-member pod it would derive `:BHS_Service`, `:Bob_Johnson`, and `:Self` together, but its one manually-added form tool — BHS's own organizational profile, claimed by BHS — narrows the derived subject to `:BHS` alone. `Paradise.databook.md` carries two form tools — its Residence form, about `:Self`, and a Service Account form added by hand, about `:Alice_PGE_Account` — so its derived subject is both topics together; the rule and this check generalize to any number, a pod being free to hold as many tools as it likes. A tool's topic is explicitly **allowed** to duplicate a `member` subject — this is the normal shape for every template-declared form tool whose pod's `pod:member` content is just the generic `ContactInfoShape` contact-info stub (claimed by and about `:Self`) while the pod's real content lives in the tool, also about `:Self` (e.g. `Google.databook.md`, `SSN.databook.md`, `Paradise.databook.md`): the stub `member` isn't a distinct party the derived subject needs to separately surface, so the derivation switching to the tool set alone (ignoring `member`) is intended, not a masking bug. This check therefore only reports each pod's derived subject for reference — it does not flag member/tool subject overlap as a violation. Run:
 
 ```python
 import re, yaml, glob
@@ -1432,15 +1432,15 @@ for f in glob.glob('example/pod-spaces/**/*.databook.md', recursive=True):
     fm = frontmatter(f)
     if not fm:
         continue
-    tpod = fm.get('tpod', {}) or {}
-    if not tpod.get('member'):
+    pod_block = fm.get('pod', {}) or {}
+    if not pod_block.get('member'):
         continue
     # A member entry carries its own subject directly; a tool carries one
     # topic for all its graphs at once, so the two branches read different
     # levels (pod:subject on the graph vs pod:formTopic on the tool).
-    pt = tpod.get('member') or []
+    pt = pod_block.get('member') or []
     pt = pt if isinstance(pt, list) else [pt]
-    tools = tpod.get('tool') or []
+    tools = pod_block.get('tool') or []
     tools = tools if isinstance(tools, list) else [tools]
     pt_subs = {t.get('subject') for t in pt}
     # pod:formTopic is scoped to pod:Form, so only a form tool
@@ -1454,7 +1454,7 @@ print()
 print('Derived subjects listed above for every pod — member/tool subject overlap is allowed, not a violation.')
 ```
 
-**YAML-5 — Pod-databook `title:` is the pod's name and matches its own folder's OS name, and the folder sits in its space's folder** (a scaffolding check — at runtime there is no folder at all, and the app's own record of the name is authoritative outright): `title:` is defined as the pod's own name — it is always exactly the name of the filesystem folder that holds the pod-databook, and the two are kept in sync (a folder rename means updating `title:` to match, never the reverse); `title:` is never an independent display-name override of the folder's name. The [Filename Convention](pod-databook.md#filename-convention) already requires a pod-databook's *filename root* to be an exact copy of its folder's own name, but that convention is about the filename — not the separate `title:` YAML field, which several other checks (notably PNG-1a's box-label match) treat as authoritative for what a pod "is called." The invariant: for every pod-databook under `example/pod-spaces/`, `title:` must equal `os.path.basename` of the folder it directly lives in, verbatim (same case/spacing/punctuation rule as the filename convention — no kebab-casing, no paraphrasing). The pod folder in turn must sit directly in the folder of the pod space the pod sits in: a folder named for its `tpod.space.name`, or, for a pod with no `tpod.space`, `Alice Walker (default)`, the default space's name as the app shows it (`DEFAULT_SPACE_NAME` in `helpers/databook_graphs.py`, plus ` (default)`). Run:
+**YAML-5 — Pod-databook `title:` is the pod's name and matches its own folder's OS name, and the folder sits in its space's folder** (a scaffolding check — at runtime there is no folder at all, and the app's own record of the name is authoritative outright): `title:` is defined as the pod's own name — it is always exactly the name of the filesystem folder that holds the pod-databook, and the two are kept in sync (a folder rename means updating `title:` to match, never the reverse); `title:` is never an independent display-name override of the folder's name. The [Filename Convention](pod-databook.md#filename-convention) already requires a pod-databook's *filename root* to be an exact copy of its folder's own name, but that convention is about the filename — not the separate `title:` YAML field, which several other checks (notably PNG-1a's box-label match) treat as authoritative for what a pod "is called." The invariant: for every pod-databook under `example/pod-spaces/`, `title:` must equal `os.path.basename` of the folder it directly lives in, verbatim (same case/spacing/punctuation rule as the filename convention — no kebab-casing, no paraphrasing). The pod folder in turn must sit directly in the folder of the pod space the pod sits in: a folder named for its `pod.space.name`, or, for a pod with no `pod.space`, `Alice Walker (default)`, the default space's name as the app shows it (`DEFAULT_SPACE_NAME` in `helpers/databook_graphs.py`, plus ` (default)`). Run:
 
 ```python
 import os, re, yaml
@@ -1483,7 +1483,7 @@ for path, folder_name, fm in found:
     if folder_name != title:
         print(f'MISMATCH  {path}  folder={folder_name!r}  title={title!r}')
         errors += 1
-    space = (fm.get('tpod') or {}).get('space')
+    space = (fm.get('pod') or {}).get('space')
     want = space.get('name') if isinstance(space, dict) else DEFAULT_FOLDER
     have = os.path.basename(os.path.dirname(os.path.dirname(path)))
     if have != want:
@@ -1511,10 +1511,10 @@ for f in glob.glob('example/pod-spaces/**/*.databook.md', recursive=True):
     fm = frontmatter(f)
     if not fm:
         continue
-    tpod = fm.get('tpod', {}) or {}
-    if not tpod.get('member'):
+    pod_block = fm.get('pod', {}) or {}
+    if not pod_block.get('member'):
         continue
-    pt = tpod.get('member') or []
+    pt = pod_block.get('member') or []
     pt = pt if isinstance(pt, list) else [pt]
     subs = [t.get('subject') for t in pt]
     if not any(s == ':Self' for s in subs):
@@ -1525,7 +1525,7 @@ print('All pods have :Self as a member.' if violations == 0 else f'{violations} 
 
 If a violation is found, add a new minimal graph claimed by and about `:Self` (following the pattern in `Medical.databook.md`, `Jane Starostina.databook.md`, or `Sophia's Health.databook.md` — a single `designated by` → `GivenName` triple is enough), assign it the next free `graph-<NN>`, put it in `member`, and move whatever was in that slot under a `tool` entry instead.
 
-**YAML-7 — `pod:owner`'s two subset invariants: creator ⊆ owner, and owner ⊆ member-subjects**: There is no OWL/SHACL-expressible way to check either invariant, since both require dereferencing values or comparing across fields rather than counting/matching a single path's cardinality — the same reasoning as YAML-4/YAML-6. For every pod-databook under `example/pod-spaces/` (excluding `under-development/`) with a `tpod.owner` value: (a) `tpod.creator`'s own value must appear among `tpod.owner`'s values — the creator is always at least the pod's initial owner, and this repo's example data never demonstrates a promotion, so today `tpod.owner` always equals exactly `[tpod.creator]`, but the check only requires creator ⊆ owner, not equality, so a future example demonstrating promotion (owner as a proper superset of creator) would still pass; (b) every value in `tpod.owner` must equal the `pod:subject` of at least one of that pod's `tpod.member` graphs — an owner must always be one of the pod's actual members, never a non-member. Run:
+**YAML-7 — `pod:owner`'s two subset invariants: creator ⊆ owner, and owner ⊆ member-subjects**: There is no OWL/SHACL-expressible way to check either invariant, since both require dereferencing values or comparing across fields rather than counting/matching a single path's cardinality — the same reasoning as YAML-4/YAML-6. For every pod-databook under `example/pod-spaces/` (excluding `under-development/`) with a `pod.owner` value: (a) `pod.creator`'s own value must appear among `pod.owner`'s values — the creator is always at least the pod's initial owner, and this repo's example data never demonstrates a promotion, so today `pod.owner` always equals exactly `[pod.creator]`, but the check only requires creator ⊆ owner, not equality, so a future example demonstrating promotion (owner as a proper superset of creator) would still pass; (b) every value in `pod.owner` must equal the `pod:subject` of at least one of that pod's `pod.member` graphs — an owner must always be one of the pod's actual members, never a non-member. Run:
 
 ```python
 import re, yaml, glob
@@ -1542,17 +1542,17 @@ for f in glob.glob('example/pod-spaces/**/*.databook.md', recursive=True):
     fm = frontmatter(f)
     if not fm:
         continue
-    tpod = fm.get('tpod', {}) or {}
-    owner = tpod.get('owner') or []
+    pod_block = fm.get('pod', {}) or {}
+    owner = pod_block.get('owner') or []
     owner = owner if isinstance(owner, list) else [owner]
     if not owner:
         continue
-    creator = tpod.get('creator')
+    creator = pod_block.get('creator')
     if creator and creator not in owner:
         violations += 1
         print(f'VIOLATION {f}: creator {creator!r} not in owner {owner!r} (creator must be a subset of owner)')
 
-    mt = tpod.get('member') or []
+    mt = pod_block.get('member') or []
     mt = mt if isinstance(mt, list) else [mt]
     member_subs = {t.get('subject') for t in mt}
     bad_owners = [o for o in owner if o not in member_subs]
@@ -1562,11 +1562,11 @@ for f in glob.glob('example/pod-spaces/**/*.databook.md', recursive=True):
 print('All pods satisfy the owner subset invariants.' if violations == 0 else f'{violations} violation(s) found.')
 ```
 
-If a violation is found: for (a), add the missing creator value to `tpod.owner`. For (b), either add a `tpod.member` graph whose subject matches the owner value, or remove that value from `tpod.owner` if it doesn't actually belong.
+If a violation is found: for (a), add the missing creator value to `pod.owner`. For (b), either add a `pod.member` graph whose subject matches the owner value, or remove that value from `pod.owner` if it doesn't actually belong.
 
 **YAML-8 — `pod:formGraph`'s real upper bound is the pod's own member count: one graph per member, each with a distinct claimant**: `pod:formGraph` carries no OWL/SHACL-expressible maximum — `shacl/pod-shacl.ttl`'s `:LiveToolShape` asserts only `sh:minCount 1` — but in practice its upper bound is exactly the pod's own member count, since every value represents one of the pod's own members making their own claim about the tool's single `pod:formTopic` (see README.md's Tools section). Concretely, two things must both hold for every tool on every pod-databook under `example/pod-spaces/` (excluding `under-development/`): (a) each tool graph's `pod:claimant` must resolve to one of that same pod's own members — a tool's graph is never claimed by a non-member; and (b) within one tool, no two graphs may share the same claimant — each member gets at most one claim on that tool's topic. Together these two facts are what actually cap the count at the member count, rather than any cardinality restriction. The cap is per tool, not per pod: a pod carrying several tools may hold as many graphs in total as it has tools times members. This is not itself an OWL/SHACL-expressible constraint (same reasoning as YAML-4/YAML-6/YAML-7 — it requires dereferencing each graph's own `claimant`, and each `member` value's own `subject`, not just counting or matching cardinalities), so it's checked here instead.
 
-"Resolves to one of the pod's members" is satisfied two ways, because a claimant is the party *really* making the claim rather than the member that mechanically carries it (see `pod.ttl`'s `pod:claimant` comment). Either the claimant **is** a `tpod.member` subject directly — the ordinary case, covering every `p:Person` and every `service:Service` that claims under its own IRI — or it is the `service:providedBy` organization **of** a member subject, which is how a `service:ServiceProvider` member's content gets attributed to the organization behind it. Both of the example data's organization claimants take the second route: `Boston Hub Society.databook.md`'s graph-92 is claimed by `:BHS` while the member subject is `:BHS_Service`, and `Citibank.databook.md`'s graph-76 is claimed by `:Citibank` while the member subject is `:Citibank_Service`. The `providedBy` link lives in the graph Turtle, not the frontmatter, so the script below reads it out of the pod's own embedded graph bodies. Run:
+"Resolves to one of the pod's members" is satisfied two ways, because a claimant is the party *really* making the claim rather than the member that mechanically carries it (see `pod.ttl`'s `pod:claimant` comment). Either the claimant **is** a `pod.member` subject directly — the ordinary case, covering every `p:Person` and every `service:Service` that claims under its own IRI — or it is the `service:providedBy` organization **of** a member subject, which is how a `service:ServiceProvider` member's content gets attributed to the organization behind it. Both of the example data's organization claimants take the second route: `Boston Hub Society.databook.md`'s graph-92 is claimed by `:BHS` while the member subject is `:BHS_Service`, and `Citibank.databook.md`'s graph-76 is claimed by `:Citibank` while the member subject is `:Citibank_Service`. The `providedBy` link lives in the graph Turtle, not the frontmatter, so the script below reads it out of the pod's own embedded graph bodies. Run:
 
 ```python
 import re, yaml, glob
@@ -1583,12 +1583,12 @@ for f in glob.glob('example/pod-spaces/**/*.databook.md', recursive=True):
     fm = frontmatter(f)
     if not fm:
         continue
-    tpod = fm.get('tpod', {}) or {}
-    tools = tpod.get('tool') or []
+    pod_block = fm.get('pod', {}) or {}
+    tools = pod_block.get('tool') or []
     tools = tools if isinstance(tools, list) else [tools]
     if not tools:
         continue
-    mt = tpod.get('member') or []
+    mt = pod_block.get('member') or []
     mt = mt if isinstance(mt, list) else [mt]
     member_subs = {t.get('subject') for t in mt}
     # A pod:claimant may also be the service:providedBy organization of a
@@ -1623,7 +1623,7 @@ print('All pods satisfy the tool-graph claimant invariants (member-only, distinc
 
 If a violation is found: for a tool graph claimed by a non-member, either add that claimant as a new `member` entry first, or — if the claimant is the organization behind a `service:ServiceProvider` that is already a member — add the missing `service:providedBy` triple to that service's own member graph, or reconsider whether the claim really belongs in this pod's tool at all. For a repeated claimant within one tool, merge the two graphs' content into one — a single member can only make one claim about a given tool's topic, not two.
 
-**YAML-9 — pod tag well-formedness**: A pod's three tag fields — `tpod.categoryTag`, `tpod.userTag` and `tpod.moduleTag` (`pod:categoryTag`/`pod:userTag`/`pod:moduleTag`, `pod.ttl`'s Pod Tags section) — are each optional and each 0..N, but they are different shapes and SHACL reaches different distances into each, so what is left for this check differs by kind. **`tpod.categoryTag`** is a list of concept CURIEs, and `:SecretPodShape` checks each value is a `skos:Concept` in some scheme, so what is left here is only what synthesis hides: a value that is **not a string**, the field being **present but empty**, and a CURIE **repeated** on one pod, which RDF collapses to a single triple before validation runs. A tag together with one of its own broader concepts is deliberately not flagged: the broader one is redundant, being implied anyway, but harmless. **`tpod.userTag`** is a plain string, and `shacl/pod-shacl.ttl`'s `:SecretPodShape` constrains it only to a non-empty one (`sh:minLength 1`), leaving all three of the original failure modes here. *Whitespace*: `" Ginger"` and `"Ginger"` are distinct strings that `sh:minLength` accepts equally, and a padded tag silently fails to match its own unpadded twin in a tag search. *Type confusion*: a YAML value that isn't a string at all — a bare `2027` parsing as an integer, or a nested mapping left behind by a hand edit — reaches synthesis as a non-string, and `helpers/databook_graphs.py`'s `emit_lit()` stringifies whatever it is rather than rejecting it. *Duplication*: RDF is a set, so a tag repeated twice under this property collapses to a single triple *before* validation ever runs, making the duplicate permanently invisible to SHACL no matter what constraint is written. **`tpod.moduleTag`** is a nested mapping per value, and its three sub-keys become `pod:tagNamespace`/`pod:tagKey`/`pod:tagValue` on a `pod:ModuleTag` node that `:ModuleTagShape` constrains directly — spelling, cardinality and surrounding whitespace included. This check therefore does **not** repeat those regexes; duplicating them here would only let the two drift. What it covers for this kind is what no SHACL constraint can reach: a **sub-value that is not a string**, which `emit_lit()` stringifies into something that may well pass (a YAML float `1.2` becomes `"1.2"` and satisfies the reverse-DNS pattern outright); an **entry that is not a mapping at all**, typically a leftover flat `"AppleContacts/Christmas_List"` string from the retired opaque-string form, which SHACL can only report as three anonymous `sh:minCount` failures with no hint that the YAML shape is the problem; an **unrecognized extra sub-key**, which the emitter drops silently so RDF never learns it existed; the field being **present but empty**, indistinguishable in RDF from the field being absent; and **duplication**, which changes character here rather than disappearing — two identical entries synthesize two *distinct* blank nodes, so unlike a repeated literal the duplicate really is present after synthesis, but comparing sibling nodes needs a SPARQL query rather than any core SHACL constraint, and this repo uses `sh:sparql` nowhere. Deduplication is on the whole `(namespace, key, value)` triple, never on `(namespace, key)` alone: a contact sitting in three Apple Contacts Groups is legitimately three tags sharing one namespace and one key. Duplication *across* kinds is deliberately not flagged — the two properties are separate. This check reads YAML directly, before synthesis, which is the only point at which any of it is still observable. Run:
+**YAML-9 — pod tag well-formedness**: A pod's three tag fields — `pod.categoryTag`, `pod.userTag` and `pod.moduleTag` (`pod:categoryTag`/`pod:userTag`/`pod:moduleTag`, `pod.ttl`'s Pod Tags section) — are each optional and each 0..N, but they are different shapes and SHACL reaches different distances into each, so what is left for this check differs by kind. **`pod.categoryTag`** is a list of concept CURIEs, and `:SecretPodShape` checks each value is a `skos:Concept` in some scheme, so what is left here is only what synthesis hides: a value that is **not a string**, the field being **present but empty**, and a CURIE **repeated** on one pod, which RDF collapses to a single triple before validation runs. A tag together with one of its own broader concepts is deliberately not flagged: the broader one is redundant, being implied anyway, but harmless. **`pod.userTag`** is a plain string, and `shacl/pod-shacl.ttl`'s `:SecretPodShape` constrains it only to a non-empty one (`sh:minLength 1`), leaving all three of the original failure modes here. *Whitespace*: `" Ginger"` and `"Ginger"` are distinct strings that `sh:minLength` accepts equally, and a padded tag silently fails to match its own unpadded twin in a tag search. *Type confusion*: a YAML value that isn't a string at all — a bare `2027` parsing as an integer, or a nested mapping left behind by a hand edit — reaches synthesis as a non-string, and `helpers/databook_graphs.py`'s `emit_lit()` stringifies whatever it is rather than rejecting it. *Duplication*: RDF is a set, so a tag repeated twice under this property collapses to a single triple *before* validation ever runs, making the duplicate permanently invisible to SHACL no matter what constraint is written. **`pod.moduleTag`** is a nested mapping per value, and its three sub-keys become `pod:tagNamespace`/`pod:tagKey`/`pod:tagValue` on a `pod:ModuleTag` node that `:ModuleTagShape` constrains directly — spelling, cardinality and surrounding whitespace included. This check therefore does **not** repeat those regexes; duplicating them here would only let the two drift. What it covers for this kind is what no SHACL constraint can reach: a **sub-value that is not a string**, which `emit_lit()` stringifies into something that may well pass (a YAML float `1.2` becomes `"1.2"` and satisfies the reverse-DNS pattern outright); an **entry that is not a mapping at all**, typically a leftover flat `"AppleContacts/Christmas_List"` string from the retired opaque-string form, which SHACL can only report as three anonymous `sh:minCount` failures with no hint that the YAML shape is the problem; an **unrecognized extra sub-key**, which the emitter drops silently so RDF never learns it existed; the field being **present but empty**, indistinguishable in RDF from the field being absent; and **duplication**, which changes character here rather than disappearing — two identical entries synthesize two *distinct* blank nodes, so unlike a repeated literal the duplicate really is present after synthesis, but comparing sibling nodes needs a SPARQL query rather than any core SHACL constraint, and this repo uses `sh:sparql` nowhere. Deduplication is on the whole `(namespace, key, value)` triple, never on `(namespace, key)` alone: a contact sitting in three Apple Contacts Groups is legitimately three tags sharing one namespace and one key. Duplication *across* kinds is deliberately not flagged — the two properties are separate. This check reads YAML directly, before synthesis, which is the only point at which any of it is still observable. Run:
 
 ```python
 import glob, re, yaml
@@ -1645,13 +1645,13 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fm = frontmatter(path)
     if not fm or fm.get('type') != 'pod-databook':
         continue
-    tpod = fm.get('tpod', {}) or {}
+    pod_block = fm.get('pod', {}) or {}
 
-    # tpod.categoryTag — a list of concept CURIEs. Their being concepts in a
+    # pod.categoryTag — a list of concept CURIEs. Their being concepts in a
     # scheme is :SecretPodShape's business; only the YAML shape and exact
     # duplicates, which RDF would collapse silently, are checked here.
-    if 'categoryTag' in tpod:
-        values = as_list(tpod.get('categoryTag'))
+    if 'categoryTag' in pod_block:
+        values = as_list(pod_block.get('categoryTag'))
         if not values:
             print(f'VIOLATION {path}: categoryTag is present but empty — omit the field instead')
             violations += 1
@@ -1666,10 +1666,10 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
                 violations += 1
             seen.add(v)
 
-    # tpod.userTag — a plain string, so all three original failure modes
+    # pod.userTag — a plain string, so all three original failure modes
     # still apply to it unchanged.
-    if 'userTag' in tpod:
-        values = as_list(tpod.get('userTag'))
+    if 'userTag' in pod_block:
+        values = as_list(pod_block.get('userTag'))
         if not values:
             print(f'VIOLATION {path}: userTag is present but empty — omit the field instead')
             violations += 1
@@ -1691,12 +1691,12 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
                 violations += 1
             seen.add(v)
 
-    # tpod.moduleTag — a nested namespace/key/value mapping per entry.
+    # pod.moduleTag — a nested namespace/key/value mapping per entry.
     # The namespace and key *spellings* are :ModuleTagShape's business
     # (sh:pattern); what is checked here is only the YAML shape SHACL never
     # sees.
-    if 'moduleTag' in tpod:
-        entries = as_list(tpod.get('moduleTag'))
+    if 'moduleTag' in pod_block:
+        entries = as_list(pod_block.get('moduleTag'))
         if not entries:
             print(f'VIOLATION {path}: moduleTag is present but empty — omit the field instead')
             violations += 1
@@ -1740,15 +1740,15 @@ print('Every pod tag is well-formed.' if violations == 0 else f'{violations} vio
 
 If a violation is found: quote a value that parsed as a number, trim the padding, drop the duplicate, restore a flat-string `moduleTag` entry to the three-sub-key mapping form, or delete a tag field that carries nothing rather than leaving it present and empty. Never "fix" a duplicate by moving one copy to a different tag kind just to silence the check — if the same label genuinely belongs to two kinds that is legal and this check already permits it, but a duplicate *within* one kind is always an editing slip. Nor should a repeated `(namespace, key)` pair be "fixed" by inventing a second key: a contact in two Apple Contacts Groups is two entries differing only in `value`, which is exactly right.
 
-**YAML-10 — Tool and connector id naming convention and uniqueness**: A live tool is named by its own IRI, carried as its `tpod.tool` entry's `id` — the id a block link in the pod's note resolves by (see [Tool Ids](pod-databook.md#tool-ids)). A live connector is named the same way, by its `tpod.connector` entry's `id`, following its own flat pattern `http://www.example.org/tpod/connectors/connector-<NN>` in its own sequence, padded and checked exactly as tool ids are. In `example/pod-spaces/` that id follows the flat pattern `http://www.example.org/tpod/tools/tool-<NN>`, padded the way graph ids are — two digits up to `tool-99`, three from `tool-100` — and numbered in a single sequence across `example/pod-spaces/`, so no number is used twice. YAML-2 checks that every tool entry carries an `id` at all; this check checks what it says. The id is not related to the tool's kind, topic, position or pod, so nothing beyond the pattern and uniqueness is checked. Run:
+**YAML-10 — Tool and connector id naming convention and uniqueness**: A live tool is named by its own IRI, carried as its `pod.tool` entry's `id` — the id a block link in the pod's note resolves by (see [Tool Ids](pod-databook.md#tool-ids)). A live connector is named the same way, by its `pod.connector` entry's `id`, following its own flat pattern `http://www.example.org/elepod/connectors/connector-<NN>` in its own sequence, padded and checked exactly as tool ids are. In `example/pod-spaces/` that id follows the flat pattern `http://www.example.org/elepod/tools/tool-<NN>`, padded the way graph ids are — two digits up to `tool-99`, three from `tool-100` — and numbered in a single sequence across `example/pod-spaces/`, so no number is used twice. YAML-2 checks that every tool entry carries an `id` at all; this check checks what it says. The id is not related to the tool's kind, topic, position or pod, so nothing beyond the pattern and uniqueness is checked. Run:
 
 ```python
 import glob, re, yaml
 
 # A tool and a connector each have their own flat id sequence.
 KINDS = {
-    'tool':      re.compile(r'^http://www\.example\.org/tpod/tools/tool-(\d{2}|[1-9]\d{2,})$'),
-    'connector': re.compile(r'^http://www\.example\.org/tpod/connectors/connector-(\d{2}|[1-9]\d{2,})$'),
+    'tool':      re.compile(r'^http://www\.example\.org/elepod/tools/tool-(\d{2}|[1-9]\d{2,})$'),
+    'connector': re.compile(r'^http://www\.example\.org/elepod/connectors/connector-(\d{2}|[1-9]\d{2,})$'),
 }
 
 def frontmatter(path):
@@ -1768,13 +1768,13 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     if not fm or fm.get('type') != 'pod-databook':
         continue
     for kind, pattern in KINDS.items():
-        for i, entry in enumerate(as_list((fm.get('tpod') or {}).get(kind))):
+        for i, entry in enumerate(as_list((fm.get('pod') or {}).get(kind))):
             if not isinstance(entry, dict) or not entry.get('id'):
                 continue  # YAML-2's finding, not this check's
             eid = entry['id']
             m = pattern.match(eid)
             if not m:
-                print(f'MALFORMED  {path}  {kind} entry {i} id={eid!r} does not match http://www.example.org/tpod/{kind}s/{kind}-<NN>')
+                print(f'MALFORMED  {path}  {kind} entry {i} id={eid!r} does not match http://www.example.org/elepod/{kind}s/{kind}-<NN>')
                 errors += 1
                 continue
             nn = int(m.group(1))
@@ -1788,13 +1788,13 @@ print('YAML-10: OK' if errors == 0 else f'YAML-10: {errors} issue(s) found')
 
 If a malformed id is found, fix it to match the pattern. If a duplicate number is found, give the newer tool the next unused number — never renumber an existing tool's id, since a block link in some member's copy of the note may already resolve by it. As with YAML-3, this holds for `example/pod-spaces/` too, fictional as its data is.
 
-**YAML-11 — `tpod.space` well-formedness**: A pod in any space but the default carries `tpod.space`, a mapping of three required string keys and one optional one — `id`, the space's own IRI, following the flat pattern `http://www.example.org/tpod/spaces/space-<N>`; `name`, the space's name; `root`, `"podcat:Person"`, `"podcat:Organization"` or `"podcat:Pet"`; and, optionally, `subject`, the party whose life the space holds (see [The `tpod` Block](pod-databook.md#the-tpod-block)). A pod in the default space carries no `tpod.space` at all: `space-0`, its name and its subject `:Self` are synthesized by `helpers/databook_graphs.py` and never written, so no written mapping may name `:Self`. Every pod in one space restates the same mapping, so that each pod's synthesis is self-contained; this check verifies they agree. TTL-9 checks the rest over the synthesized triples. Run:
+**YAML-11 — `pod.space` well-formedness**: A pod in any space but the default carries `pod.space`, a mapping of three required string keys and one optional one — `id`, the space's own IRI, following the flat pattern `http://www.example.org/elepod/spaces/space-<N>`; `name`, the space's name; `root`, `"podcat:Person"`, `"podcat:Organization"` or `"podcat:Pet"`; and, optionally, `subject`, the party whose life the space holds (see [The `pod` Block](pod-databook.md#the-pod-block)). A pod in the default space carries no `pod.space` at all: `space-0`, its name and its subject `:Self` are synthesized by `helpers/databook_graphs.py` and never written, so no written mapping may name `:Self`. Every pod in one space restates the same mapping, so that each pod's synthesis is self-contained; this check verifies they agree. TTL-9 checks the rest over the synthesized triples. Run:
 
 ```python
 import glob, re, yaml
 from collections import defaultdict
 
-ID = re.compile(r'^http://www\.example\.org/tpod/spaces/space-([1-9]\d*)$')
+ID = re.compile(r'^http://www\.example\.org/elepod/spaces/space-([1-9]\d*)$')
 ROOTS = {'podcat:Person', 'podcat:Organization', 'podcat:Pet'}
 REQUIRED, OPTIONAL = {'id', 'name', 'root'}, {'subject'}
 
@@ -1810,26 +1810,26 @@ for path in sorted(glob.glob('example/pod-spaces/**/*.databook.md', recursive=Tr
     fm = frontmatter(path)
     if not fm or fm.get('type') != 'pod-databook':
         continue
-    space = (fm.get('tpod') or {}).get('space')
+    space = (fm.get('pod') or {}).get('space')
     if space is None:
         continue  # the default space
     if not isinstance(space, dict):
-        print(f'NOT A MAPPING  {path}  tpod.space={space!r}')
+        print(f'NOT A MAPPING  {path}  pod.space={space!r}')
         errors += 1
         continue
     keys = set(space)
     if not REQUIRED <= keys or keys - REQUIRED - OPTIONAL:
-        print(f'KEYS  {path}  tpod.space has {sorted(keys)}; required {sorted(REQUIRED)}, optional {sorted(OPTIONAL)}')
+        print(f'KEYS  {path}  pod.space has {sorted(keys)}; required {sorted(REQUIRED)}, optional {sorted(OPTIONAL)}')
         errors += 1
     if not all(isinstance(v, str) and v.strip() == v and v for v in space.values()):
-        print(f'NOT A STRING  {path}  tpod.space values must all be non-empty, unpadded strings: {space!r}')
+        print(f'NOT A STRING  {path}  pod.space values must all be non-empty, unpadded strings: {space!r}')
         errors += 1
         continue
     if not ID.match(space.get('id', '')):
-        print(f'MALFORMED  {path}  tpod.space.id={space.get("id")!r} is not .../spaces/space-<N> (space-0, the default, is never written)')
+        print(f'MALFORMED  {path}  pod.space.id={space.get("id")!r} is not .../spaces/space-<N> (space-0, the default, is never written)')
         errors += 1
     if space.get('root') not in ROOTS:
-        print(f'ROOT  {path}  tpod.space.root={space.get("root")!r} is not podcat:Person, podcat:Organization or podcat:Pet')
+        print(f'ROOT  {path}  pod.space.root={space.get("root")!r} is not podcat:Person, podcat:Organization or podcat:Pet')
         errors += 1
     if space.get('subject') == ':Self':
         print(f'SELF  {path}  only the default space has subject :Self, and it is never written')
@@ -1845,7 +1845,7 @@ print('YAML-11: OK' if errors == 0 else f'YAML-11: {errors} issue(s) found')
 
 If an issue is found, copy the space's mapping from another pod already in it, or, for a new space, mint the next unused `space-<N>`.
 
-**YAML-12 — the files named in a DataBook's graphs match `_pod-files`**: A file is a claim by the graph it is asserted in: a graph's files are the `sources:SourceItem` individuals in its own Turtle (`pod.ttl`'s `pod:CGraph`), each naming its file with `sources:fileName`. So every file in a pod folder's `_pod-files` must be named by exactly one source item in the pod's DataBook, and every name a source item gives must be a file there. The format is specified in [pod-databook.md](pod-databook.md#files). Four things must hold for every pod-databook under `example/pod-spaces/` (excluding `under-development/`): (a) the frontmatter carries no `file:` key on any `tpod.member[]` or `tpod.tool[].graph[]` entry, files being written in the Turtle alone; (b) each `sources:fileName` value is a plain file name — no `/`, no `\`, not `.` or `..` — and exists in the pod folder's `_pod-files`; (c) no name is given by two source items in the same DataBook; and (d) every file in `_pod-files` other than `.gitkeep` is named by some source item. The `.gitkeep` is not a file of the pod and may not be named. `_attachment-files` is outside this check: an attachment is named by no graph. This check reads each DataBook's text as written, frontmatter and Turtle body, and the folder beside it (a scaffolding check in that sense, since a running Elepod has no folder): RDF would collapse two identical source items, and nothing in a triple says whether a file exists on disk. Run:
+**YAML-12 — the files named in a DataBook's graphs match `_pod-files`**: A file is a claim by the graph it is asserted in: a graph's files are the `sources:SourceItem` individuals in its own Turtle (`pod.ttl`'s `pod:CGraph`), each naming its file with `sources:fileName`. So every file in a pod folder's `_pod-files` must be named by exactly one source item in the pod's DataBook, and every name a source item gives must be a file there. The format is specified in [pod-databook.md](pod-databook.md#files). Four things must hold for every pod-databook under `example/pod-spaces/` (excluding `under-development/`): (a) the frontmatter carries no `file:` key on any `pod.member[]` or `pod.tool[].graph[]` entry, files being written in the Turtle alone; (b) each `sources:fileName` value is a plain file name — no `/`, no `\`, not `.` or `..` — and exists in the pod folder's `_pod-files`; (c) no name is given by two source items in the same DataBook; and (d) every file in `_pod-files` other than `.gitkeep` is named by some source item. The `.gitkeep` is not a file of the pod and may not be named. `_attachment-files` is outside this check: an attachment is named by no graph. This check reads each DataBook's text as written, frontmatter and Turtle body, and the folder beside it (a scaffolding check in that sense, since a running Elepod has no folder): RDF would collapse two identical source items, and nothing in a triple says whether a file exists on disk. Run:
 
 ```python
 import glob, os, re, yaml
@@ -1861,9 +1861,9 @@ for f in sorted(glob.glob('example/pod-spaces/*/*/*.databook.md')):
     pods += 1
     text = open(f, encoding='utf-8').read()
     _, fm_text, body = text.split('---', 2)
-    tpod = (yaml.safe_load(fm_text) or {}).get('tpod') or {}
-    entries = [e for e in as_list(tpod.get('member')) if isinstance(e, dict)]
-    for t in as_list(tpod.get('tool')):
+    pod_block = (yaml.safe_load(fm_text) or {}).get('pod') or {}
+    entries = [e for e in as_list(pod_block.get('member')) if isinstance(e, dict)]
+    for t in as_list(pod_block.get('tool')):
         if isinstance(t, dict):
             entries += [g for g in as_list(t.get('graph')) if isinstance(g, dict)]
     for e in entries:
@@ -1905,11 +1905,11 @@ for f in sorted(glob.glob('example/pod-spaces/*/*/*.databook.md')):
     if 'under-development' in f.split(os.sep):
         continue
     _, fm_text, body = open(f, encoding='utf-8').read().split('---', 2)
-    tpod = (yaml.safe_load(fm_text) or {}).get('tpod') or {}
-    mem = [e for e in as_list(tpod.get('member')) if isinstance(e, dict)]
+    pod_block = (yaml.safe_load(fm_text) or {}).get('pod') or {}
+    mem = [e for e in as_list(pod_block.get('member')) if isinstance(e, dict)]
     members[f] = {e.get('subject') for e in mem}
     entries = list(mem)
-    for t in as_list(tpod.get('tool')):
+    for t in as_list(pod_block.get('tool')):
         if isinstance(t, dict):
             entries += [g for g in as_list(t.get('graph')) if isinstance(g, dict)]
     for e in entries:
@@ -1924,7 +1924,7 @@ problems = 0
 for gid, origin, f in copies:
     name, oname = gid.rsplit('/', 1)[-1], origin.rsplit('/', 1)[-1]
     if gid not in graphs:
-        problems += 1; print(f'UNLINKED {name} in {f}: holds a copy but no tpod entry links it'); continue
+        problems += 1; print(f'UNLINKED {name} in {f}: holds a copy but no pod entry links it'); continue
     if origin not in graphs:
         problems += 1; print(f'NO ORIGIN {name} → {oname}: names no graph of any pod'); continue
     holder, origin_claimant = graphs[gid][0], graphs[origin][0]
@@ -1946,16 +1946,16 @@ These read the **filesystem** — folder structure, filenames, which image files
 
 **FS-1 — Validation documentation completeness**: The `## Validation` section of `example.md` must document a single validator, `helpers/validate.py`, run from the repo root as `python3 helpers/validate.py`. There are no "tiers" — that two-tier split (a global merged-data run plus a per-graph run) was retired because merging every pod into one default graph unions facts that the self-containment convention deliberately keeps per-graph, manufacturing violations no real query would see (the same reasoning as the [Named graph scoping of `BFO_0000115`](CLAUDE.md#key-architectural-patterns) note). The script walks every pod-databook under `example/pod-spaces/` (skipping `under-development/`), validating **each pod in isolation from every other pod** — no two pods' data ever reach the same `shacl validate` call — and gives each pod two passes:
 
-1. **Pod pass** — data is the pod's whole content at once: every one of its embedded graphs' Turtle (via `databook_graphs.iter_graph_blocks()`) plus the `pod:` triples synthesized from that pod's own `tpod.*` frontmatter (via `databook_graphs.process_pod_databook()`, shared with `helpers/yaml-to-rdf.py`). Shapes are the four general shapes files merged into one graph with `owl:imports` stripped: `shacl/pod-shacl.ttl`, `shacl/persona-shacl.ttl`, `shacl/organization-shacl.ttl`, `shacl/service-shacl.ttl`. The graph Turtle must be in this data, not just the frontmatter triples — `:SharedPodShape` constrains `creator`/`owner` with `sh:class p:Person` and `:CGraphShape` constrains `claimant` with `sh:or ( [sh:class p:Person] [sh:class o:Organization] [sh:class service:Service] )`, and those individuals are typed only in the graph Turtle. This pass is the only thing that validates `pod-shacl` against real instance data.
+1. **Pod pass** — data is the pod's whole content at once: every one of its embedded graphs' Turtle (via `databook_graphs.iter_graph_blocks()`) plus the `pod:` triples synthesized from that pod's own `pod.*` frontmatter (via `databook_graphs.process_pod_databook()`, shared with `helpers/yaml-to-rdf.py`). Shapes are the four general shapes files merged into one graph with `owl:imports` stripped: `shacl/pod-shacl.ttl`, `shacl/persona-shacl.ttl`, `shacl/organization-shacl.ttl`, `shacl/service-shacl.ttl`. The graph Turtle must be in this data, not just the frontmatter triples — `:SharedPodShape` constrains `creator`/`owner` with `sh:class p:Person` and `:CGraphShape` constrains `claimant` with `sh:or ( [sh:class p:Person] [sh:class o:Organization] [sh:class service:Service] )`, and those individuals are typed only in the graph Turtle. This pass is the only thing that validates `pod-shacl` against real instance data.
 2. **Template pass** — each graph carrying a `shape:` value, checked on its own against the shape that value names. Since `pod:shape`'s range is `sh:NodeShape` (`pod.ttl`), the value already names the shape directly, with no label-to-shape resolution; the script's `SHAPE_TO_FILE` table only maps that shape's local name to which physical `*-shacl.ttl` file defines it, since `pshapes:` shapes are split across `shacl/persona-shacl.ttl` and `shacl/contactinfo-shacl.ttl`. A graph with no `template:` value is skipped. A shapes file whose shapes reach another file's shape through `sh:node` has that file loaded beside it, per the script's `SHAPE_DEPENDENCIES` table (`other/shacl/marriages-shacl.ttl` loads `other/shacl/mentions-shacl.ttl`). Each resolved shape is scoped so it can't fire outside the one graph being checked: every other shape co-located in the same physical file is deactivated, and — only for `ContactInfoShape` (`sh:targetClass persona:Person`, the one class broad enough to risk an incidental same-type individual, e.g. a bare `:Self` reasserted by the self-containment convention) — the shape is re-targeted (`sh:targetNode`) at only the *substantive* `persona:Person` individual(s) in that graph.
 
 The two passes use **different base merges**, both built once per run: `pod-category-templates.ttl` is in the template pass's base but deliberately excluded from the pod pass's, so `pod-shacl`'s `:PodShape` can't fire on the 102 `ctpl:*TemplatePod` individuals — generic class-level content bound to no real person. The script exits non-zero on any violation or unresolved shape, so it doubles as a CI-style gate.
 
 `example.md` must also document the **merged whole-example dump** (`helpers/extract-all.py` + `helpers/yaml-to-rdf.py` + `riot`) separately from validation, with the warning that the general shapes must never be run against it. That dump exists for the questions that genuinely need the union — TTL-1's cross-pod reachability, and loading the example into a triplestore — not for SHACL. If the algorithm changes, update `example.md`'s Validation section and `helpers/validate.py` to match.
 
-**FS-2 — PNG file location**: The diagram PNG for every embedded graph (each `tpod.member`/`tpod.tool[].graph` entry across every pod-databook under `example/pod-spaces/`) must be stored directly in `example/graphs/images/` (flat, no subfolders — not `images/example/`). Files in `under-development/` are excluded. There is no exemption: **every** embedded graph gets a PNG, whether or not any of the 15 diagrams draws it (PNG-2) — being undrawn has no bearing on whether a graph is diagrammed individually or documented.
+**FS-2 — PNG file location**: The diagram PNG for every embedded graph (each `pod.member`/`pod.tool[].graph` entry across every pod-databook under `example/pod-spaces/`) must be stored directly in `example/graphs/images/` (flat, no subfolders — not `images/example/`). Files in `under-development/` are excluded. There is no exemption: **every** embedded graph gets a PNG, whether or not any of the 15 diagrams draws it (PNG-2) — being undrawn has no bearing on whether a graph is diagrammed individually or documented.
 
-**FS-3 — PNG filename convention**: Every diagram PNG in `example/graphs/images/` must use the same base filename as the graph's own `tpod.member[]`/`tpod.tool[].graph[].id` local-name (the string after the final `/`), with `.png` appended. For example, id local-name `graph-14` → `graph-14.png`. If the PNG does not yet exist, the graph's Diagram cell in `example.md` must be marked `*(todo)*` rather than left blank. This applies uniformly to every graph.
+**FS-3 — PNG filename convention**: Every diagram PNG in `example/graphs/images/` must use the same base filename as the graph's own `pod.member[]`/`pod.tool[].graph[].id` local-name (the string after the final `/`), with `.png` appended. For example, id local-name `graph-14` → `graph-14.png`. If the PNG does not yet exist, the graph's Diagram cell in `example.md` must be marked `*(todo)*` rather than left blank. This applies uniformly to every graph.
 
 **FS-4 — No broken image links in `README.md`/`example.md`/`app-behavior.md`**: Every PNG path referenced in `README.md`, `example.md`, or `app-behavior.md` (both `<img src="...">` tags and `[view](...)` table links) must resolve to an actual file on disk. Run:
 
@@ -1972,7 +1972,7 @@ missing = [p for p in sorted(set(pngs)) if not os.path.exists(p)]
 
 If any `MISSING:` lines appear, either add the file or update the link.
 
-**FS-5 — `example/pod-spaces/` holds one folder per pod space, and in each one folder per pod, none nested**: **This whole check is a scaffolding check.** Elepod persists nothing in the user's filesystem (see [storage.md](storage.md)), so at runtime there are no folders and no marker; every rule below governs `example/pod-spaces/`, the layout this repo carries on disk so that real pod content can be validated and diagrammed before there is an app to hold it (see [Development Scaffolding](pod-databook.md#development-scaffolding) in pod-databook.md). Pods do not nest, and neither do pod spaces, and the scaffolding mirrors both: every pod-databook sits at exactly `example/pod-spaces/<Space>/<Name>/<Name>.databook.md` — in a space folder directly under `example/pod-spaces/`, then a pod folder directly in that, whose name equals the databook's filename stem verbatim (see the [Filename Convention](pod-databook.md#filename-convention)) — and no pod folder sits inside another. A space folder is not a pod: it holds pod folders and nothing else. A folder is a **pod** iff it directly contains a `_pod-files` folder — that folder is simultaneously the pod's files and its marker; an optional `_attachment-files` folder holds the pod's attachments and marks nothing — and the `*.databook.md` carrying the pod's structured content must agree with it in both directions, which is what keeps the scaffolding from drifting. This check reads no frontmatter; that each pod folder sits in the folder of the space its `tpod.space` names is YAML-5. Like everything else here, these rules are meaningless once the app ships. The rules:
+**FS-5 — `example/pod-spaces/` holds one folder per pod space, and in each one folder per pod, none nested**: **This whole check is a scaffolding check.** Elepod persists nothing in the user's filesystem (see [storage.md](storage.md)), so at runtime there are no folders and no marker; every rule below governs `example/pod-spaces/`, the layout this repo carries on disk so that real pod content can be validated and diagrammed before there is an app to hold it (see [Development Scaffolding](pod-databook.md#development-scaffolding) in pod-databook.md). Pods do not nest, and neither do pod spaces, and the scaffolding mirrors both: every pod-databook sits at exactly `example/pod-spaces/<Space>/<Name>/<Name>.databook.md` — in a space folder directly under `example/pod-spaces/`, then a pod folder directly in that, whose name equals the databook's filename stem verbatim (see the [Filename Convention](pod-databook.md#filename-convention)) — and no pod folder sits inside another. A space folder is not a pod: it holds pod folders and nothing else. A folder is a **pod** iff it directly contains a `_pod-files` folder — that folder is simultaneously the pod's files and its marker; an optional `_attachment-files` folder holds the pod's attachments and marks nothing — and the `*.databook.md` carrying the pod's structured content must agree with it in both directions, which is what keeps the scaffolding from drifting. This check reads no frontmatter; that each pod folder sits in the folder of the space its `pod.space` names is YAML-5. Like everything else here, these rules are meaningless once the app ships. The rules:
 
 1. **Nothing sits loose in `example/pod-spaces/` or in a space folder** — a (non-hidden) file directly in either is an error.
 2. **Every folder directly in `example/pod-spaces/` is a space folder**: it holds no pod-databook, no `_pod-files` and no `_attachment-files` of its own, and at least one pod folder.

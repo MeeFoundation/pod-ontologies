@@ -1,12 +1,12 @@
 ---
-id: http://www.example.org/tpod/pods/pod-17
+id: http://www.example.org/elepod/pods/pod-17
 title: "Fred Flintstone"
 type: pod-databook
 version: 1.4.0
 created: 2026-08-03
 description: >
   Pod DataBook for the "Fred Flintstone" pod (category tag: podcat:FriendsOthers). It is a two-member pod with two members about :Fred_Flintstone and :Self, and a pod:Contacts connector that syncs Fred with Alice's Apple Contacts. Alice's own graph (graph-29) holds two files, file 1.md and file 2.md, claims she makes; the pod also carries two attachments, attachment 1.md and attachment 2.md, which no party claims and every member receives.
-tpod:
+pod:
   categoryTag:
     - "podcat:FriendsOthers"
   creator: ":Self"
@@ -16,16 +16,16 @@ tpod:
       key: "group"
       value: "Christmas List"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-31"
+    - id: "http://www.example.org/elepod/graphs/graph-31"
       claimant: ":Fred_Flintstone"
       subject: ":Fred_Flintstone"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-29"
+    - id: "http://www.example.org/elepod/graphs/graph-29"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
   connector:
-    - id: "http://www.example.org/tpod/connectors/connector-04"
+    - id: "http://www.example.org/elepod/connectors/connector-04"
       type: "contacts"
 ---
 
@@ -42,8 +42,8 @@ This graph captures Alice Walker's self-claimed persona in her 1:1 relationship 
 
 ```turtle
 <!-- databook:id: alice-fred-alice-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-29#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-29#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -115,8 +115,8 @@ This graph captures Fred Flintstone's self-claimed persona, transmitted from Fre
 
 ```turtle
 <!-- databook:id: fred-fred-fred-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-31#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-31#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

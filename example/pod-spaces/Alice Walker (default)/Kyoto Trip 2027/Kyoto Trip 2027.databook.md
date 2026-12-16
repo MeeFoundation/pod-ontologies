@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-47
+id: http://www.example.org/elepod/pods/pod-47
 title: "Kyoto Trip 2027"
 type: pod-databook
 version: 2.1.0
@@ -14,29 +14,29 @@ description: >
   per member, see YAML-8) and mirroring how a tool's topic may be claimed from more than one side
   (see the Medical Appointment pod's two "Med. Appt mt." squares in README.md's Representative
   Pods diagram).
-tpod:
+pod:
   categoryTag:
     - "podcat:Trips"
   creator: ":Self"
   owner: ":Self"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-66"
+    - id: "http://www.example.org/elepod/graphs/graph-66"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-68"
+    - id: "http://www.example.org/elepod/graphs/graph-68"
       claimant: ":Dave"
       subject: ":Dave"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-33"
+    - id: "http://www.example.org/elepod/tools/tool-33"
       type: "form"
       formTopic: ":Kyoto_Trip_2027"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-69"
+        - id: "http://www.example.org/elepod/graphs/graph-69"
           claimant: ":Self"
           shape: "itineraryshapes:ItineraryShape"
-        - id: "http://www.example.org/tpod/graphs/graph-91"
+        - id: "http://www.example.org/elepod/graphs/graph-91"
           claimant: ":Dave"
           shape: "itineraryshapes:ItineraryShape"
 ---
@@ -54,8 +54,8 @@ This graph is one of the pod's two required `member` entries — Alice's own bar
 
 ```turtle
 <!-- databook:id: alice-kyoto-trip-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-66#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-66#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -101,8 +101,8 @@ This graph is the pod's second required `member` entry — Dave's own self-claim
 
 ```turtle
 <!-- databook:id: dave-dave-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-68#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-68#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -129,8 +129,8 @@ This graph is one of the pod's two tool graphs — Alice's own claim about the t
 
 ```turtle
 <!-- databook:id: alice-kyoto-trip-tool-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-69#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-69#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -160,8 +160,8 @@ This graph is the pod's second tool graph — Dave's own contribution to the tri
 
 ```turtle
 <!-- databook:id: dave-kyoto-trip-tool-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-91#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-91#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

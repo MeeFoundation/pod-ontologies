@@ -733,7 +733,7 @@ pod's instance data, so merging those in doesn't break the isolation.
 Each pod gets two passes.
 
 **1 — the pod pass.** The pod's whole content at once: every one of its embedded graphs' Turtle,
-plus the `pod:` triples synthesized from its own `tpod.*` frontmatter
+plus the `pod:` triples synthesized from its own `pod.*` frontmatter
 (`databook_graphs.process_pod_databook()`). This is validated against the four general shapes
 files — `shacl/pod-shacl.ttl` (the pod model itself: `pod:category` on a template and `pod:categoryTag` on an
 instance, each a concept in some scheme, the `pod:TemplatePod`/`pod:SharedPod` split and its `pod:SecretPod` subclass, `pod:creator`/`pod:owner`/`pod:member`/`pod:tool`, and
@@ -746,7 +746,7 @@ in the graph Turtle.
 
 **2 — the template pass.** Each graph carrying a `shape:` value, checked on its own against the
 shape that value names. Driven entirely by data already in each pod-databook's own
-`tpod.member[]`/`tpod.tool[].graph[]` entries. Since `pod:shape`'s range is `sh:NodeShape` (`pod.ttl`), the value
+`pod.member[]`/`pod.tool[].graph[]` entries. Since `pod:shape`'s range is `sh:NodeShape` (`pod.ttl`), the value
 *names the shape itself* (e.g. `idocshapes:PassportShape`); the only work left is
 locating which physical `*-shacl.ttl` file defines a shape of that name — `pshapes:` shapes are
 split across `shacl/persona-shacl.ttl` and `shacl/contactinfo-shacl.ttl` — done via the
@@ -798,9 +798,9 @@ integrity.md's TTL-1 ("no orphan Persons"), whose reachability question only mak
 pod at once, and loading the example into a triplestore for ad-hoc SPARQL. To produce it:
 
 ```bash
-python3 helpers/extract-all.py example > /tmp/tpod-data.ttl   # every embedded graph's turtle
-python3 helpers/yaml-to-rdf.py . > /tmp/tpod-yaml.ttl         # the pod: triples from every pod's frontmatter
-riot --output=turtle /tmp/tpod-data.ttl /tmp/tpod-yaml.ttl > /tmp/tpod-merged.ttl
+python3 helpers/extract-all.py example > /tmp/pod-data.ttl   # every embedded graph's turtle
+python3 helpers/yaml-to-rdf.py . > /tmp/pod-yaml.ttl         # the pod: triples from every pod's frontmatter
+riot --output=turtle /tmp/pod-data.ttl /tmp/pod-yaml.ttl > /tmp/pod-merged.ttl
 ```
 
 Do **not** run the general SHACL shapes against this merged file — that is exactly the global-merge

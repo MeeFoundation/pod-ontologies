@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-54
+id: http://www.example.org/elepod/pods/pod-54
 title: "Facenook"
 type: pod-databook
 version: 1.2.0
@@ -20,30 +20,30 @@ description: >
   Facenook account (graph-106), the same sa:ServiceAccount pattern the Google, ATT and Arca pods
   use; and Alice's copy carries a pod:Browser connector, which no template declared here and the
   app added during the presenting flow.
-tpod:
+pod:
   categoryTag:
     - "podcat:Companies"
   creator: ":Self"
   owner: ":Self"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-104"
+    - id: "http://www.example.org/elepod/graphs/graph-104"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-105"
+    - id: "http://www.example.org/elepod/graphs/graph-105"
       claimant: ":Self"
       subject: ":Facenook_Site"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-04"
+    - id: "http://www.example.org/elepod/tools/tool-04"
       type: "form"
       formTopic: ":Alice_Facenook_Account"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-106"
+        - id: "http://www.example.org/elepod/graphs/graph-106"
           claimant: ":Self"
           shape: "sashapes:ServiceAccountShape"
   connector:
-    - id: "http://www.example.org/tpod/connectors/connector-01"
+    - id: "http://www.example.org/elepod/connectors/connector-01"
       type: "browser"
 ---
 
@@ -60,8 +60,8 @@ This graph is one of the pod's two required `member` entries — Alice's own bar
 
 ```turtle
 <!-- databook:id: alice-facenook-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-104#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-104#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -89,8 +89,8 @@ Like graph 103, it declares `pshapes:ContactInfoShape` while carrying no `person
 
 ```turtle
 <!-- databook:id: facenook-site-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-105#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-105#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix service: <http://mee.foundation/ontologies/service#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -112,8 +112,8 @@ This graph captures Alice's basic claim about her Facenook account itself — th
 
 ```turtle
 <!-- databook:id: alice-facenook-subject-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-106#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-106#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

@@ -37,7 +37,7 @@ To decide, for each of these, which classes and properties are suggested and whe
 
 ### 2. Example triples in the scaffolding
 
-The example DataBooks carry no note or chat triples. To decide whether, once item 1 is settled, `pod-databook.md` should give them a place, either as a `tpod.tool` entry with a body section or by generating them from each pod's `X.md`, so that integrity checks and Assistant use cases can exercise them.
+The example DataBooks carry no note or chat triples. To decide whether, once item 1 is settled, `pod-databook.md` should give them a place, either as a `pod.tool` entry with a body section or by generating them from each pod's `X.md`, so that integrity checks and Assistant use cases can exercise them.
 
 ## Assistant
 

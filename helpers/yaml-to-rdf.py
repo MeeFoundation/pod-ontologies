@@ -1,37 +1,37 @@
 #!/usr/bin/env python3
 """
-yaml-to-rdf.py  —  Synthesize pod: triples from the `tpod.` YAML
+yaml-to-rdf.py  —  Synthesize pod: triples from the `pod.` YAML
 frontmatter of pod-databooks.
 
 Why this exists: Turtle-block extraction only pulls fenced Turtle out of a
-DataBook — but pod-databook files carry most of their content as `tpod.`
+DataBook — but pod-databook files carry most of their content as `pod.`
 YAML frontmatter, not Turtle. Without this script, pod:Pod individuals
 (and pod:MemberGraph's subject/claimant) never appear in the graph SHACL
 validates, so shacl/pod-shacl.ttl's :MemberGraphShape never fires against real
-instance data. This script closes that gap by mapping each `tpod.` field to
+instance data. This script closes that gap by mapping each `pod.` field to
 its corresponding ontology property, matching the mapping tables
-documented in pod-databook.md's "The `tpod` Block" section.
+documented in pod-databook.md's "The `pod` Block" section.
 
 There is no category-side synthesis here at all — pod-categories.ttl 1.31.0
 deleted podcat:Folder and its subclasses podcat:CategoryDefined/podcat:UserDefined
 outright, along with podcat:child/podcat:pod/podcat:category/podcat:catType/podcat:label.
 Pods do not nest, so there is no tree position to model. A pod's
 classification is its pod:categoryTag values (pod.ttl), zero or more, read
-directly from the explicit `tpod.categoryTag` YAML list below — never derived from the filename
+directly from the explicit `pod.categoryTag` YAML list below — never derived from the filename
 or the folder.
 
 Since graph-databooks were merged into their owning pod-databooks (each
 graph's Turtle content and Overview now live in that pod file's body; its
 `id`/`claimant`/`shape`, plus the `subject` a member entry carries
 list calls for, now live directly on that same graph's own
-`tpod.member`/`tpod.tool[].graph` entry — see pod-databook.md's "Graph Ids
+`pod.member`/`pod.tool[].graph` entry — see pod-databook.md's "Graph Ids
 and Named Graphs" section), there is no separate `example/graphs/*.databook.md`
 glob any more: `process_pod_databook` below also emits the same triples per
 `member`/`tool[].graph` entry that a standalone graph-databook file's frontmatter
 used to supply.
 
 A graph's `claimant` and its about-ness value are typed on its plain
-`tpod.member[]`/`tpod.tool[].graph[].id`, not that id + "#graph" — matching pod.ttl's
+`pod.member[]`/`pod.tool[].graph[].id`, not that id + "#graph" — matching pod.ttl's
 pod:claimant/pod:subject doc comments, and the IRI
 pod:member/pod:formGraph actually reference.
 

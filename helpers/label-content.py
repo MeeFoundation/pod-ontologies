@@ -98,11 +98,11 @@ def kind_of(types, onto):
     return None
 
 
-def graph_ids(tpod):
-    for entry in as_list(tpod.get("member")):
+def graph_ids(pod_block):
+    for entry in as_list(pod_block.get("member")):
         if isinstance(entry, dict) and "id" in entry:
             yield entry["id"]
-    for tool in as_list(tpod.get("tool")):
+    for tool in as_list(pod_block.get("tool")):
         if isinstance(tool, dict):
             for entry in as_list(tool.get("graph")):
                 if isinstance(entry, dict) and "id" in entry:
@@ -116,8 +116,8 @@ def check_graphs():
         if skip(path):
             continue
         fm_text, _, body = split_frontmatter(open(path).read())
-        tpod = (yaml.safe_load(fm_text) or {}).get("tpod") or {}
-        for gid in graph_ids(tpod):
+        pod_block = (yaml.safe_load(fm_text) or {}).get("pod") or {}
+        for gid in graph_ids(pod_block):
             lines = extract_graph_block(body, gid + "#graph")
             if lines is None:
                 continue

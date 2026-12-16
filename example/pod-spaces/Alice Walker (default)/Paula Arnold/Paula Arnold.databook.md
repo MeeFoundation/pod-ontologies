@@ -1,12 +1,12 @@
 ---
-id: http://www.example.org/tpod/pods/pod-19
+id: http://www.example.org/elepod/pods/pod-19
 title: "Paula Arnold"
 type: pod-databook
 version: 1.10.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Paula Arnold" pod (category tag: podcat:ImmediateFamily; user tag: "Acme"). Paula is Alice's mother and also her Acme colleague. The pod sits in Alice's default pod space, so its tags must fall under podcat:Person, and the Acme connection is carried by the user tag and by graph 06 rather than by a podcat:Employees tag. Alice also keeps a separate pod space for Paula, which holds pods about Paula's own life. Alice has not shared the pod with Paula, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Paula is held by a form tool she added by hand, whose topic is :Paula_Arnold. Paula's phone number in that record was copied from her own claim in the Ginger Medical pod, and records where it came from.
-tpod:
+pod:
   categoryTag:
     - "podcat:ImmediateFamily"
   creator: ":Self"
@@ -14,16 +14,16 @@ tpod:
   userTag:
     - "Acme"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-20"
+    id: "http://www.example.org/elepod/graphs/graph-20"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-36"
+    - id: "http://www.example.org/elepod/tools/tool-36"
       type: "form"
       formTopic: ":Paula_Arnold"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-06"
+        - id: "http://www.example.org/elepod/graphs/graph-06"
           claimant: ":Self"
           shape: "pshapes:ContactInfoShape"
 ---
@@ -43,8 +43,8 @@ Paula's phone number is a copied value. Paula gave it in her own member entry in
 
 ```turtle
 <!-- databook:id: paula-acme-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-06#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-06#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -71,7 +71,7 @@ Paula's phone number is a copied value. Paula gave it in her own member entry in
     [  # designated by → Phone, copied from Paula's own claim in the Medical pod about Ginger
         rdf:type cco:ent00000023 ;
         <https://w3id.org/cco-domains/cco/ont00001765> "+19165550172" ;
-        prov:wasDerivedFrom <http://www.example.org/tpod/graphs/graph-57>  # where Paula claimed it
+        prov:wasDerivedFrom <http://www.example.org/elepod/graphs/graph-57>  # where Paula claimed it
     ] ;
 
     persona:hasRelative [  # relative, confirmed → :Self
@@ -95,8 +95,8 @@ This graph captures Alice Walker's employee identity at Acme. It records her wor
 
 ```turtle
 <!-- databook:id: alice-acme-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-20#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-20#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

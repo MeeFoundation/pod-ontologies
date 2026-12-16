@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-53
+id: http://www.example.org/elepod/pods/pod-53
 title: "PRIVO"
 type: pod-databook
 version: 1.2.0
@@ -16,22 +16,22 @@ description: >
   a file, privo-age-credential.json, held in PRIVO's own graph (graph-103) and so claimed by
   PRIVO Inc.; it is kept exactly as PRIVO Inc. issued and signed it. Alice's pod:Browser connector comes from podcat:IdVerification's
   template and holds no graph of its own.
-tpod:
+pod:
   categoryTag:
     - "podcat:IdVerification"
   creator: ":Self"
   owner: ":Self"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-102"
+    - id: "http://www.example.org/elepod/graphs/graph-102"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-103"
+    - id: "http://www.example.org/elepod/graphs/graph-103"
       claimant: ":PRIVO"
       subject: ":PRIVO_Site"
       shape: "pshapes:ContactInfoShape"
   connector:
-    - id: "http://www.example.org/tpod/connectors/connector-02"
+    - id: "http://www.example.org/elepod/connectors/connector-02"
       type: "browser"
 ---
 
@@ -48,8 +48,8 @@ This graph is one of the pod's two required `member` entries — Alice's own bar
 
 ```turtle
 <!-- databook:id: alice-privo-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-102#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-102#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -77,8 +77,8 @@ Like graph 96, this `member` graph declares `pshapes:ContactInfoShape` (required
 
 ```turtle
 <!-- databook:id: privo-site-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-103#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-103#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix service: <http://mee.foundation/ontologies/service#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

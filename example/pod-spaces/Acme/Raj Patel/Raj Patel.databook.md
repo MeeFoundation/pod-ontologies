@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-60
+id: http://www.example.org/elepod/pods/pod-60
 title: "Raj Patel"
 type: pod-databook
 version: 1.0.0
 created: 2026-12-14
 description: >
   Pod DataBook for the "Raj Patel" pod (category tag: podcat:Employees; user tag: "Acme"). Raj is one of Alice's coworkers at Acme. Alice keeps a pod space for Acme, so Raj's pod sits there, tagged podcat:Employees, beside her own Alice Walker pod, and it is Raj's one pod: Alice works with him and has met him, but he has no Colleagues pod in her default space, since Colleagues holds only the work people none of her organization spaces holds. Raj has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Raj is held by a form tool she added by hand, whose topic is :Raj_Patel.
-tpod:
+pod:
   categoryTag:
     - "podcat:Employees"
   space:
-    id: "http://www.example.org/tpod/spaces/space-3"
+    id: "http://www.example.org/elepod/spaces/space-3"
     name: "Acme"
     root: "podcat:Organization"
     subject: ":Acme"
@@ -19,16 +19,16 @@ tpod:
   userTag:
     - "Acme"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-119"
+    id: "http://www.example.org/elepod/graphs/graph-119"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-44"
+    - id: "http://www.example.org/elepod/tools/tool-44"
       type: "form"
       formTopic: ":Raj_Patel"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-120"
+        - id: "http://www.example.org/elepod/graphs/graph-120"
           claimant: ":Self"
           shape: "pshapes:ContactInfoShape"
 ---
@@ -46,8 +46,8 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 ```turtle
 <!-- databook:id: raj-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-119#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-119#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -91,8 +91,8 @@ This graph captures Alice's record of Raj Patel, one of her coworkers at Acme: h
 
 ```turtle
 <!-- databook:id: raj-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-120#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-120#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

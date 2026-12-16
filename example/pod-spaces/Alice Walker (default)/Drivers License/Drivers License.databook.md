@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-09
+id: http://www.example.org/elepod/pods/pod-09
 title: "Drivers License"
 type: pod-databook
 version: 2.1.0
@@ -13,22 +13,22 @@ description: >
   is its authoritative source. The tool graph holds two files, each Alice's claim like every
   other value in the graph: the credential, ca-dmv-license-credential.json, from which the app
   parsed the record's values, and drivers-license-front.png, Alice's photo of the card's front.
-tpod:
+pod:
   categoryTag:
     - "podcat:DriversLicenses"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-15"
+    id: "http://www.example.org/elepod/graphs/graph-15"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-14"
+    - id: "http://www.example.org/elepod/tools/tool-14"
       type: "form"
       formTopic: ":Self"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-79"
+        - id: "http://www.example.org/elepod/graphs/graph-79"
           claimant: ":Self"
           shape: "idocshapes:DriversLicenseShape"
 ---
@@ -46,8 +46,8 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 ```turtle
 <!-- databook:id: alice-drivers-license-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-15#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-15#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -73,8 +73,8 @@ This graph captures Alice Walker's California driver's license identity data —
 
 ```turtle
 <!-- databook:id: alice-driverslicense-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-79#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-79#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix identitydocuments: <http://mee.foundation/ontologies/identity-documents#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

@@ -1,27 +1,27 @@
 ---
-id: http://www.example.org/tpod/pods/pod-59
+id: http://www.example.org/elepod/pods/pod-59
 title: "Pebbles Flintstone"
 type: pod-databook
 version: 1.0.0
 created: 2026-12-09
 description: >
   Pod DataBook for the "Pebbles Flintstone" pod (category tag: podcat:FriendsOthers). Pebbles is the daughter of Alice's friend Fred Flintstone, and Alice has a relationship of her own with her. Pebbles is Fred's family, not Alice's, so the pod is tagged Friends & Others rather than from Family, and it sits in Alice's default pod space beside the Fred Flintstone pod. That Pebbles is Fred's daughter is recorded in the pod's content (graph 117), not by its tag or placement. Pebbles has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Pebbles is held by a form tool she added by hand, whose topic is :Pebbles_Flintstone.
-tpod:
+pod:
   categoryTag:
     - "podcat:FriendsOthers"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-116"
+    id: "http://www.example.org/elepod/graphs/graph-116"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-42"
+    - id: "http://www.example.org/elepod/tools/tool-42"
       type: "form"
       formTopic: ":Pebbles_Flintstone"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-117"
+        - id: "http://www.example.org/elepod/graphs/graph-117"
           claimant: ":Self"
           shape: "pshapes:ContactInfoShape"
 ---
@@ -39,8 +39,8 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 ```turtle
 <!-- databook:id: pebbles-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-116#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-116#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -84,8 +84,8 @@ This graph captures Alice's record of Pebbles Flintstone, the daughter of her fr
 
 ```turtle
 <!-- databook:id: pebbles-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-117#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-117#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

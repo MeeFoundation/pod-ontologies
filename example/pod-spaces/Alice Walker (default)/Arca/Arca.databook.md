@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-50
+id: http://www.example.org/elepod/pods/pod-50
 title: "Arca"
 type: pod-databook
 version: 1.2.0
@@ -14,26 +14,26 @@ description: >
   :Citibank_Service and :BHS_Service, service:ServiceProvider individuals that act for the
   organization behind them rather than for a member. The account Alice holds with Arca is the topic of the pod's tool (graph-97), the same
   sa:ServiceAccount pattern the Google and ATT pods already use.
-tpod:
+pod:
   categoryTag:
     - "podcat:Companies"
   creator: ":Self"
   owner: ":Self"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-95"
+    - id: "http://www.example.org/elepod/graphs/graph-95"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-96"
+    - id: "http://www.example.org/elepod/graphs/graph-96"
       claimant: ":Arca_Backup"
       subject: ":Arca_Backup"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-02"
+    - id: "http://www.example.org/elepod/tools/tool-02"
       type: "form"
       formTopic: ":Alice_Arca_Account"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-97"
+        - id: "http://www.example.org/elepod/graphs/graph-97"
           claimant: ":Self"
           shape: "sashapes:ServiceAccountShape"
 ---
@@ -51,8 +51,8 @@ This graph is one of the pod's two required `member` entries — Alice's own bar
 
 ```turtle
 <!-- databook:id: alice-arca-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-95#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-95#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -80,8 +80,8 @@ Like graph 01 and graph 27, this `member` graph declares `pshapes:ContactInfoSha
 
 ```turtle
 <!-- databook:id: arca-backup-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-96#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-96#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix service: <http://mee.foundation/ontologies/service#> .
@@ -118,8 +118,8 @@ This graph captures Alice's basic claim about her Arca account itself — as the
 
 ```turtle
 <!-- databook:id: alice-arca-subject-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-97#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-97#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

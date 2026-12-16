@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-15
+id: http://www.example.org/elepod/pods/pod-15
 title: "Appointment"
 type: pod-databook
 version: 2.5.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Appointment" pod (category tag: podcat:MedicalAppointments; user tag: "Sophia"). It sits in Alice's pod space for Sophia; Dave places it in a space of his own. It is a two-member pod with two members about :Dave and :Self and one tool graph about :Sophia_Walker, Alice and Dave's daughter.
-tpod:
+pod:
   categoryTag:
     - "podcat:MedicalAppointments"
   space:
-    id: "http://www.example.org/tpod/spaces/space-1"
+    id: "http://www.example.org/elepod/spaces/space-1"
     name: "Sophia Walker"
     root: "podcat:Person"
     subject: ":Sophia_Walker"
@@ -19,20 +19,20 @@ tpod:
   userTag:
     - "Sophia"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-28"
+    - id: "http://www.example.org/elepod/graphs/graph-28"
       claimant: ":Dave"
       subject: ":Dave"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-30"
+    - id: "http://www.example.org/elepod/graphs/graph-30"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-23"
+    - id: "http://www.example.org/elepod/tools/tool-23"
       type: "form"
       formTopic: ":Sophia_Walker"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-26"
+        - id: "http://www.example.org/elepod/graphs/graph-26"
           claimant: ":Self"
           shape:
             - "medshapes:CareSummaryShape"
@@ -52,8 +52,8 @@ This graph captures Alice's shared care summary for their daughter, Sophia Walke
 
 ```turtle
 <!-- databook:id: alice-sophia-medical-appointment-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-26#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-26#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -212,8 +212,8 @@ This graph captures Dave's own self-claimed persona and contact info, shared dir
 
 ```turtle
 <!-- databook:id: dave-self-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-28#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-28#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -261,8 +261,8 @@ This graph captures Alice Walker's own self-claimed contact info, kept in this p
 
 ```turtle
 <!-- databook:id: alice-self-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-30#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-30#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

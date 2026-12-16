@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-18
+id: http://www.example.org/elepod/pods/pod-18
 title: "Alice Walker"
 type: pod-databook
 version: 1.5.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Alice Walker" pod (category tag: podcat:Employees; user tag: "Acme"). It sits in Alice's Organization-rooted pod space for Acme, which is why its podcat:Employees tag — a concept under podcat:Organization — is allowed. It is a one-member pod with one member entry about :Self.
-tpod:
+pod:
   categoryTag:
     - "podcat:Employees"
   space:
-    id: "http://www.example.org/tpod/spaces/space-3"
+    id: "http://www.example.org/elepod/spaces/space-3"
     name: "Acme"
     root: "podcat:Organization"
     subject: ":Acme"
@@ -19,7 +19,7 @@ tpod:
   userTag:
     - "Acme"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-10"
+    id: "http://www.example.org/elepod/graphs/graph-10"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
@@ -38,8 +38,8 @@ This graph captures Alice Walker's professional contact info in ContactInfo form
 
 ```turtle
 <!-- databook:id: alice-contact-info-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-10#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-10#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

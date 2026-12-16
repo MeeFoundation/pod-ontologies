@@ -7,14 +7,14 @@ extract-graph.py, extract-all.py, yaml-to-rdf.py and validate.py.
 
 Since graph-databooks were merged into their owning pod-databooks, a pod
 file's body may contain several ```turtle fences — one per embedded graph
-(each `tpod.member`/`tpod.tool[].graph` entry in that pod's frontmatter is one such
+(each `pod.member`/`pod.tool[].graph` entry in that pod's frontmatter is one such
 graph's own metadata dict). Each fence still carries its own
 `<!-- databook:graph: {graph_id}#graph -->` marker, computed from the
 graph's own `id` per the unchanged `{id}#graph` named-graph convention
 (pod-databook.md's "Graph Ids and Named Graphs") — so isolating one graph's fence
 only requires knowing that graph's `id`, no new marker scheme.
 
-Also carries `resolve()`/`as_list()` — needed wherever a `tpod.*` YAML value
+Also carries `resolve()`/`as_list()` — needed wherever a `pod.*` YAML value
 (a CURIE or a bare `:X` local name) must become the same full IRI — and the
 `pod:` triple synthesis (`process_pod_databook()`/`process_embedded_graph()`)
 that turns one pod-databook's frontmatter into Turtle. Both `yaml-to-rdf.py`
@@ -26,13 +26,13 @@ import re
 
 FRONTMATTER_RE = re.compile(r"^(---\n)(.*?\n)(---\n?)(.*)$", re.DOTALL)
 
-TPOD_NS = "http://www.example.org/tpod#"
+EX_NS = "http://www.example.org/elepod#"
 POD = "http://mee.foundation/ontologies/pod#"
 
 # The example user's default pod space — rooted at podcat:Person, named with
 # the example user's own name, and the one space whose pod:spaceSubject is
-# :Self. A pod with no `tpod.space` key sits in it.
-DEFAULT_SPACE = "http://www.example.org/tpod/spaces/space-0"
+# :Self. A pod with no `pod.space` key sits in it.
+DEFAULT_SPACE = "http://www.example.org/elepod/spaces/space-0"
 DEFAULT_SPACE_NAME = "Alice Walker"
 
 PREFIXES = {
@@ -41,16 +41,16 @@ PREFIXES = {
     "persona": "http://mee.foundation/ontologies/persona#",
     "pets": "http://mee.foundation/ontologies/pets#",
     "vehicles": "http://mee.foundation/ontologies/vehicles#",
-    # A category extension's own namespace (pod-category-ext/). A tpod.categoryTag
+    # A category extension's own namespace (pod-category-ext/). A pod.categoryTag
     # value may name a concept in an extension's scheme rather than in
     # podcat:PodCategoryScheme — see pod.ttl's pod:categoryTag comment. One entry
     # per published extension.
     "bhscat": "http://mee.foundation/ontologies/pod-category-ext/boston-hub-society#",
-    # Shape namespaces — a tpod.member[]/tpod.tool[].graph[].shape value is a
+    # Shape namespaces — a pod.member[]/pod.tool[].graph[].shape value is a
     # sh:NodeShape CURIE (pod:shape's range, pod.ttl), not a type label
     # class name, so these must resolve too. Same base URIs pod-category-templates.ttl
     # and each extension's own @prefix block declare. An unlisted prefix does
-    # not raise — resolve() falls through to the tpod example namespace — so a
+    # not raise — resolve() falls through to the example namespace — so a
     # missing row here is silent, and every shape prefix in use needs one.
     "pshapes": "http://mee.foundation/ontologies/persona/shapes#",
     "petshapes": "http://mee.foundation/ontologies/pets/shapes#",
@@ -69,7 +69,7 @@ PREFIXES = {
     "bhsshapes": "http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes#",
 }
 
-# The three sub-keys of one tpod.moduleTag entry, mapped to the
+# The three sub-keys of one pod.moduleTag entry, mapped to the
 # pod:ModuleTag datatype property each becomes (pod.ttl's Module
 # Tag section). Spelled out rather than derived from the key name, so a grep
 # for pod:tagNamespace finds this line.
@@ -79,7 +79,7 @@ TAG_SUBKEYS = {
     "value": "tagValue",
 }
 
-# Which pod:Tool subclass a tpod.tool entry's own `type` key names (pod.ttl's
+# Which pod:Tool subclass a pod.tool entry's own `type` key names (pod.ttl's
 # Pod Tools section). Spelled out rather than title-cased from the key, so a
 # grep for pod:Form finds this line, and so an unknown type is a
 # KeyError here rather than a triple naming a class that does not exist.
@@ -90,9 +90,9 @@ TOOL_TYPES = {
     "map": "Map",
 }
 
-# Which pod:Connector subclass a tpod.connector entry's own `type` key names
+# Which pod:Connector subclass a pod.connector entry's own `type` key names
 # (pod.ttl's Pod Connectors section) — kept apart from TOOL_TYPES so that a
-# connector written into tpod.tool, or a tool into tpod.connector, is a
+# connector written into pod.tool, or a tool into pod.connector, is a
 # KeyError rather than a triple on the wrong side of the shared/secret line.
 CONNECTOR_TYPES = {
     "contacts": "Contacts",
@@ -101,19 +101,19 @@ CONNECTOR_TYPES = {
 
 
 def resolve(val):
-    """Resolve a YAML-string value (curie or bare tpod local name) to a full
-    IRI. A `tpod.member`/`tpod.tool[].graph` entry's own `id` is already a full IRI
+    """Resolve a YAML-string value (curie or bare local name) to a full
+    IRI. A `pod.member`/`pod.tool[].graph` entry's own `id` is already a full IRI
     (it doubles as the graph's actual named-graph identity), so it's used
     directly rather than passed through here."""
     if val.startswith("http://") or val.startswith("https://"):
         return val
     if val.startswith(":"):
-        return TPOD_NS + val[1:]
+        return EX_NS + val[1:]
     if ":" in val:
         prefix, local = val.split(":", 1)
         if prefix in PREFIXES:
             return PREFIXES[prefix] + local
-    return TPOD_NS + val
+    return EX_NS + val
 
 
 def as_list(v):
@@ -169,9 +169,9 @@ def extract_graph_block(body_text, target_graph):
     return None
 
 
-def graph_entries(tpod):
-    """Every graph entry a pod links, flattened into one list: its tpod.member
-    entries first, then the graphs nested under each tpod.tool. Tool graphs sit
+def graph_entries(pod_block):
+    """Every graph entry a pod links, flattened into one list: its pod.member
+    entries first, then the graphs nested under each pod.tool. Tool graphs sit
     one level deeper than member entries because a tool states its own
     formTopic once, above them; so that a caller reading a single graph does
     not have to walk back up to find it, each tool graph is returned with its
@@ -179,8 +179,8 @@ def graph_entries(tpod):
     read-time convenience only and are never written back to a databook —
     storing them per graph is exactly what carrying formTopic on the tool
     avoids."""
-    out = list(as_list(tpod.get("member")))
-    for tool in as_list(tpod.get("tool")):
+    out = list(as_list(pod_block.get("member")))
+    for tool in as_list(pod_block.get("tool")):
         if not isinstance(tool, dict):
             continue
         for g in as_list(tool.get("graph")):
@@ -193,7 +193,7 @@ def graph_entries(tpod):
 
 def find_graph_entry(entries, graph_arg):
     """Match graph_arg (an id or id-local-name) against an iterable of graph
-    entry dicts — callers pass in graph_entries(tpod), since a member entry or
+    entry dicts — callers pass in graph_entries(pod_block), since a member entry or
     any tool's own graph can hold the graph being looked for."""
     for g in entries or []:
         if not isinstance(g, dict):
@@ -216,7 +216,7 @@ def term(node):
 def tag_node(pod_id, index):
     """A stable blank-node label for one pod:ModuleTag value node,
     derived from the pod's own id local-name plus the value's position in
-    tpod.moduleTag. Turtle scopes a blank-node label to one document and
+    pod.moduleTag. Turtle scopes a blank-node label to one document and
     yaml-to-rdf.py emits every pod in the tree into a single document, so a
     label unique only within one process_pod_databook() call would silently
     merge two pods' tag nodes into one. A pod id is already globally unique
@@ -230,7 +230,7 @@ def tool_node(pod_id, entry, index):
     the entry's `id` — what a note's block links resolve by (pod-databook.md's
     Tool Ids). An entry with no `id` is malformed, and falls back to a blank-node
     label derived the way tag_node() derives a pod:ModuleTag's, from the pod's
-    own id local-name plus the tool's position in tpod.tool, so that it still
+    own id local-name plus the tool's position in pod.tool, so that it still
     synthesizes and then fails :LiveToolShape's sh:nodeKind sh:IRI instead of
     vanishing; integrity.md's YAML-2 and YAML-10 catch the same thing at YAML
     level, where they can name the file."""
@@ -259,7 +259,7 @@ def emit_obj(triples, subj, prop, obj_iri):
 
 def emit_lit(triples, subj, prop, lit):
     """Emit an xsd:string-typed literal triple — pod:userTag and the three
-    pod:ModuleTag parts are the only `tpod.` values that are literals
+    pod:ModuleTag parts are the only `pod.` values that are literals
     rather than IRIs, so they can't go through emit_obj()/resolve(): a tag is
     a plain string, never a CURIE or a local name."""
     escaped = str(lit).replace("\\", "\\\\").replace('"', '\\"')
@@ -270,7 +270,7 @@ def emit_lit(triples, subj, prop, lit):
 
 def process_pod_databook(fm, triples):
     subj = fm["id"]
-    tpod = fm.get("tpod", {}) or {}
+    pod_block = fm.get("pod", {}) or {}
 
     emit_type(triples, subj, POD + "Pod")
 
@@ -282,18 +282,18 @@ def process_pod_databook(fm, triples):
     # yet still carries a minimal stub pod:member entry rather than
     # omitting member content. Member count
     # itself is never stored — it's simply the number of distinct
-    # subject values among tpod.member, derivable by counting whenever
+    # subject values among pod.member, derivable by counting whenever
     # needed. There is no further pod type to emit: a pod that carries
     # a tool holds pod:tool values, not a subclass.
     emit_type(triples, subj, POD + "SharedPod")
     emit_type(triples, subj, POD + "SecretPod")
 
-    if tpod.get("creator"):
-        emit_obj(triples, subj, POD + "creator", resolve(tpod["creator"]))
+    if pod_block.get("creator"):
+        emit_obj(triples, subj, POD + "creator", resolve(pod_block["creator"]))
 
     # pod:owner — one or more p:Person IRIs, resolved the same way as
     # pod:creator (never a bare graph-local-name).
-    for owner_iri in as_list(tpod.get("owner")):
+    for owner_iri in as_list(pod_block.get("owner")):
         emit_obj(triples, subj, POD + "owner", resolve(owner_iri))
 
     # pod:categoryTag — 0..N skos:Concept CURIEs, domain pod:SecretPod
@@ -302,18 +302,18 @@ def process_pod_databook(fm, triples):
     # derived at search time and never asserted. as_list() lets a single
     # bare string stand in for a one-element list. pod:category is never
     # emitted here — it belongs to pod:TemplatePod alone.
-    for cat in as_list(tpod.get("categoryTag")):
+    for cat in as_list(pod_block.get("categoryTag")):
         emit_obj(triples, subj, POD + "categoryTag", resolve(cat))
 
     # pod:space — exactly one pod:PodSpace per pod (pod.ttl's Pod Spaces
-    # section). A pod in the default space carries no `tpod.space` key and is
+    # section). A pod in the default space carries no `pod.space` key and is
     # placed in DEFAULT_SPACE, rooted at podcat:Person, named
     # DEFAULT_SPACE_NAME and with :Self as its subject. A pod in any other
-    # space carries `tpod.space` as a mapping — `id`, `name`, `root` and
+    # space carries `pod.space` as a mapping — `id`, `name`, `root` and
     # optionally `subject` — so each pod's synthesis is self-contained, every
     # pod in a space restating the same values (integrity.md's YAML-11 checks
     # they agree).
-    space = tpod.get("space")
+    space = pod_block.get("space")
     if space is None:
         emit_obj(triples, subj, POD + "space", DEFAULT_SPACE)
         emit_type(triples, DEFAULT_SPACE, POD + "PodSpace")
@@ -334,17 +334,17 @@ def process_pod_databook(fm, triples):
     # pod:userTag — 0..N plain xsd:string values, domain pod:SecretPod
     # (pod.ttl's Pod Tags section), so emitted after the pod:SecretPod
     # typing above. as_list() lets a single bare string stand in for a
-    # one-element list, the same latitude tpod.owner and a graph entry's own
+    # one-element list, the same latitude pod.owner and a graph entry's own
     # template already get. No resolve() here — a user tag is a literal, not
     # a CURIE.
-    for tag in as_list(tpod.get("userTag")):
+    for tag in as_list(pod_block.get("userTag")):
         emit_lit(triples, subj, POD + "userTag", tag)
 
     # pod:moduleTag — 0..N, each value a pod:ModuleTag node
     # rather than a literal (an owl:ObjectProperty), carrying exactly one
     # pod:tagNamespace/pod:tagKey/pod:tagValue. as_list() applies to the
     # outer sequence only — a lone mapping may stand in for a one-element
-    # list, the same latitude tpod.member gets — and never to the three
+    # list, the same latitude pod.member gets — and never to the three
     # sub-values, each of which is exactly one scalar; coercing there would
     # turn a YAML error into a confusing sh:maxCount violation. The node and
     # its type are emitted even when the entry is malformed, so a missing
@@ -352,7 +352,7 @@ def process_pod_databook(fm, triples):
     # rather than the tag vanishing from the synthesized graph unremarked;
     # integrity.md's YAML-9 catches the same thing at YAML level, where it
     # can name the file and the sub-key.
-    for i, tag in enumerate(as_list(tpod.get("moduleTag"))):
+    for i, tag in enumerate(as_list(pod_block.get("moduleTag"))):
         node = tag_node(subj, i)
         emit_obj(triples, subj, POD + "moduleTag", node)
         emit_type(triples, node, POD + "ModuleTag")
@@ -362,7 +362,7 @@ def process_pod_databook(fm, triples):
             if sub_key in tag:
                 emit_lit(triples, node, POD + prop, tag[sub_key])
 
-    for entry in as_list(tpod.get("member")):
+    for entry in as_list(pod_block.get("member")):
         emit_obj(triples, subj, POD + "member", entry["id"])
         process_embedded_graph(entry, triples, "member")
 
@@ -374,7 +374,7 @@ def process_pod_databook(fm, triples):
     # content is about, is carried once by the tool rather than repeated on
     # each graph beneath it, which is what makes its graphs unable to
     # disagree about what they are about.
-    for i, entry in enumerate(as_list(tpod.get("tool"))):
+    for i, entry in enumerate(as_list(pod_block.get("tool"))):
         node = tool_node(subj, entry, i)
         emit_obj(triples, subj, POD + "tool", node)
         emit_type(triples, node, POD + TOOL_TYPES[entry.get("type", "form")])
@@ -388,7 +388,7 @@ def process_pod_databook(fm, triples):
     # copy to a capability on their own device (pod.ttl's Pod Connectors
     # section), so emitted on the pod:SecretPod alongside its space and tags.
     # Type only: a connector holds no pod content.
-    for i, entry in enumerate(as_list(tpod.get("connector"))):
+    for i, entry in enumerate(as_list(pod_block.get("connector"))):
         node = connector_node(subj, entry, i)
         emit_obj(triples, subj, POD + "connector", node)
         emit_type(triples, node, POD + CONNECTOR_TYPES[entry.get("type")])
@@ -407,8 +407,8 @@ def process_pod_databook(fm, triples):
 
 
 def process_embedded_graph(graph, triples, kind):
-    """Emit the graph typing plus claimant/shape for one tpod.member[] or
-    tpod.tool[].graph[] entry. `kind` is "member" or "tool", and is what decides
+    """Emit the graph typing plus claimant/shape for one pod.member[] or
+    pod.tool[].graph[] entry. `kind` is "member" or "tool", and is what decides
     the type: pod:MemberGraph for a member entry, pod:FormGraph for a tool's own
     graph (pod.ttl's two disjoint pod:CGraph leaves). Nothing in the entry
     itself marks which kind it is; the list it was read from settles it,

@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-06
+id: http://www.example.org/elepod/pods/pod-06
 title: "SSN"
 type: pod-databook
 version: 2.1.0
@@ -8,22 +8,22 @@ description: >
   Pod DataBook for the "SSN" pod (category tag: podcat:SSNs). It is a one-member pod with one
   member entry about :Self and one tool graph about :Self (the pod's subject), carrying
   Alice's Social Security number.
-tpod:
+pod:
   categoryTag:
     - "podcat:SSNs"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-23"
+    id: "http://www.example.org/elepod/graphs/graph-23"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-12"
+    - id: "http://www.example.org/elepod/tools/tool-12"
       type: "form"
       formTopic: ":Self"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-80"
+        - id: "http://www.example.org/elepod/graphs/graph-80"
           claimant: ":Self"
           shape: "pshapes:SSNShape"
 ---
@@ -41,8 +41,8 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 ```turtle
 <!-- databook:id: alice-ssn-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-23#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-23#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -68,8 +68,8 @@ This graph captures Alice Walker's Social Security Administration record — thi
 
 ```turtle
 <!-- databook:id: alice-ssa-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-80#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-80#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

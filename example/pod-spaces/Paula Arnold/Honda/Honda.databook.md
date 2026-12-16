@@ -1,32 +1,32 @@
 ---
-id: http://www.example.org/tpod/pods/pod-55
+id: http://www.example.org/elepod/pods/pod-55
 title: "Honda"
 type: pod-databook
 version: 1.3.0
 created: 2026-11-16
 description: >
   Pod DataBook for the "Honda" pod (category tag: podcat:Vehicles) in Alice's pod space for Paula, where Alice keeps track of Paula's car. Its podcat:Vehicles tag means Paula's vehicles rather than Alice's own, whose RAV4 pod carries the same tag in her default space; the space is what tells the two apart. It is a one-member pod with one member entry about :Self, plus the Vehicle form tool podcat:Vehicles' template pod declares, about :Paula_Honda, Paula's car.
-tpod:
+pod:
   categoryTag:
     - "podcat:Vehicles"
   space:
-    id: "http://www.example.org/tpod/spaces/space-2"
+    id: "http://www.example.org/elepod/spaces/space-2"
     name: "Paula Arnold"
     root: "podcat:Person"
     subject: ":Paula_Arnold"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-107"
+    id: "http://www.example.org/elepod/graphs/graph-107"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-37"
+    - id: "http://www.example.org/elepod/tools/tool-37"
       type: "form"
       formTopic: ":Paula_Honda"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-108"
+        - id: "http://www.example.org/elepod/graphs/graph-108"
           claimant: ":Self"
           shape: "vehicleshapes:VehicleShape"
 ---
@@ -44,8 +44,8 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 ```turtle
 <!-- databook:id: paula-things-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-107#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-107#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -71,8 +71,8 @@ This graph captures Alice's record of her mother Paula's car, a 2015 Honda Fit, 
 
 ```turtle
 <!-- databook:id: paula-things-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-108#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-108#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix vehicles: <http://mee.foundation/ontologies/vehicles#> .
 @prefix wd: <http://www.wikidata.org/entity/> .

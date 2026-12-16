@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-08
+id: http://www.example.org/elepod/pods/pod-08
 title: "Paradise"
 type: pod-databook
 version: 2.2.0
@@ -11,29 +11,29 @@ description: >
   second, added by hand, holds one graph about :Alice_PGE_Account, typed
   serviceaccounts:ServiceAccount, carrying her PG&E utility account. The pod's derived subject is
   both topics together.
-tpod:
+pod:
   categoryTag:
     - "podcat:Homes"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-18"
+    id: "http://www.example.org/elepod/graphs/graph-18"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-19"
+    - id: "http://www.example.org/elepod/tools/tool-19"
       type: "form"
       formTopic: ":Self"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-83"
+        - id: "http://www.example.org/elepod/graphs/graph-83"
           claimant: ":Self"
           shape: "residenceshapes:ResidenceShape"
-    - id: "http://www.example.org/tpod/tools/tool-40"
+    - id: "http://www.example.org/elepod/tools/tool-40"
       type: "form"
       formTopic: ":Alice_PGE_Account"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-113"
+        - id: "http://www.example.org/elepod/graphs/graph-113"
           claimant: ":Self"
           shape: "sashapes:ServiceAccountShape"
 ---
@@ -51,8 +51,8 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 ```turtle
 <!-- databook:id: alice-paradise-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-18#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-18#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -78,8 +78,8 @@ This graph captures Alice Walker's current residential address: 123 Sleepy Hollo
 
 ```turtle
 <!-- databook:id: alice-paradise-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-83#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-83#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -143,8 +143,8 @@ This graph captures Alice's account with PG&E, the gas and electric utility serv
 
 ```turtle
 <!-- databook:id: alice-paradise-utility-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-113#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-113#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

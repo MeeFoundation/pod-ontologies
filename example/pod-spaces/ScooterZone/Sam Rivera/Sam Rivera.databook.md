@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-62
+id: http://www.example.org/elepod/pods/pod-62
 title: "Sam Rivera"
 type: pod-databook
 version: 1.0.0
 created: 2026-12-14
 description: >
   Pod DataBook for the "Sam Rivera" pod (category tag: podcat:Employees; user tag: "ScooterZone"). Alice tags the pod "ScooterZone", for the firm Sam works for, which is how her ScooterZone view gathers it. Sam works for ScooterZone, Inc., one of Acme's customers, and Alice works with Sam on Acme's business. Having met Sam and had an exchange with them, Alice keeps a pod about Sam. Like every pod about Acme's dealings with ScooterZone other than its relationship pod, it sits in Alice's pod space for ScooterZone, whose subject is :ScooterZone, tagged podcat:Employees: Sam is one of ScooterZone's employees, not Acme's. The ScooterZone pod, tagged podcat:Customers, stays in Alice's Acme space and links to this space. This is Sam's one pod, and Sam has no Colleagues pod in Alice's default space. Sam has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Sam is held by a form tool she added by hand, whose topic is :Sam_Rivera.
-tpod:
+pod:
   categoryTag:
     - "podcat:Employees"
   space:
-    id: "http://www.example.org/tpod/spaces/space-5"
+    id: "http://www.example.org/elepod/spaces/space-5"
     name: "ScooterZone"
     root: "podcat:Organization"
     subject: ":ScooterZone"
@@ -19,16 +19,16 @@ tpod:
   userTag:
     - "ScooterZone"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-123"
+    id: "http://www.example.org/elepod/graphs/graph-123"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-46"
+    - id: "http://www.example.org/elepod/tools/tool-46"
       type: "form"
       formTopic: ":Sam_Rivera"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-124"
+        - id: "http://www.example.org/elepod/graphs/graph-124"
           claimant: ":Self"
           shape: "pshapes:ContactInfoShape"
 ---
@@ -46,8 +46,8 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 ```turtle
 <!-- databook:id: sam-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-123#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-123#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -91,8 +91,8 @@ This graph captures Alice's record of Sam Rivera, who works for ScooterZone, Inc
 
 ```turtle
 <!-- databook:id: sam-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-124#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-124#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

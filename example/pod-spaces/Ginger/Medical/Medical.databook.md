@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-40
+id: http://www.example.org/elepod/pods/pod-40
 title: "Medical"
 type: pod-databook
 version: 2.7.0
 created: 2026-08-21
 description: >
   Pod DataBook for the "Medical" pod (category tag: podcat:PetMedications; user tag: "Ginger"). It is a two-member pod, shared by Alice with Paula, with two members (about :Self and :Paula_Arnold) and one graph about :Ginger, Alice's cat (the pod's subject). It sits in Alice's pod space for Ginger, rooted at podcat:Pet.
-tpod:
+pod:
   categoryTag:
     - "podcat:PetMedications"
   space:
-    id: "http://www.example.org/tpod/spaces/space-4"
+    id: "http://www.example.org/elepod/spaces/space-4"
     name: "Ginger"
     root: "podcat:Pet"
     subject: ":Ginger"
@@ -19,20 +19,20 @@ tpod:
   userTag:
     - "Ginger"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-33"
+    - id: "http://www.example.org/elepod/graphs/graph-33"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-57"
+    - id: "http://www.example.org/elepod/graphs/graph-57"
       claimant: ":Paula_Arnold"
       subject: ":Paula_Arnold"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-27"
+    - id: "http://www.example.org/elepod/tools/tool-27"
       type: "form"
       formTopic: ":Ginger"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-32"
+        - id: "http://www.example.org/elepod/graphs/graph-32"
           claimant: ":Self"
           shape: "medshapes:MedicationListShape"
 ---
@@ -50,8 +50,8 @@ This graph is one of the pod's two `member` entries, satisfying the two-member b
 
 ```turtle
 <!-- databook:id: alice-ginger-medications-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-33#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-33#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -85,8 +85,8 @@ This pod was created by Alice and later shared with Paula, making the pod a two-
 
 ```turtle
 <!-- databook:id: paula-ginger-medications-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-57#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-57#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -121,8 +121,8 @@ This graph captures Alice's record of her cat Ginger's medications — an amoxic
 
 ```turtle
 <!-- databook:id: ginger-medications-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-32#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-32#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix med: <http://mee.foundation/ontologies/medical#> .
 @prefix pets: <http://mee.foundation/ontologies/pets#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

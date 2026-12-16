@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-35
+id: http://www.example.org/elepod/pods/pod-35
 title: "Acme"
 type: pod-databook
 version: 1.5.0
@@ -12,7 +12,7 @@ description: >
   with one member entry about :Self, plus one form tool about :Acme itself —
   Alice's employer's own o:Organization profile, which she added with the
   Organization form (oshapes:OrganizationShape).
-tpod:
+pod:
   categoryTag:
     - "podcat:Work"
   creator: ":Self"
@@ -20,16 +20,16 @@ tpod:
   userTag:
     - "Acme"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-53"
+    id: "http://www.example.org/elepod/graphs/graph-53"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-35"
+    - id: "http://www.example.org/elepod/tools/tool-35"
       type: "form"
       formTopic: ":Acme"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-94"
+        - id: "http://www.example.org/elepod/graphs/graph-94"
           claimant: ":Self"
           shape: "oshapes:OrganizationShape"
 ---
@@ -47,8 +47,8 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 ```turtle
 <!-- databook:id: alice-acme-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-53#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-53#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -77,8 +77,8 @@ about Acme.
 
 ```turtle
 <!-- databook:id: alice-acme-org-profile-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-94#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-94#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

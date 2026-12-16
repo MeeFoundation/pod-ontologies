@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-64
+id: http://www.example.org/elepod/pods/pod-64
 title: "RocketScooter"
 type: pod-databook
 version: 1.0.0
 created: 2026-12-14
 description: >
   Pod DataBook for the "RocketScooter" pod (category tag: podcat:Projects(org); user tag: "ScooterZone"). The pod holds Acme's RocketScooter project for ScooterZone, Inc., one of Acme's customers, and Alice works on it with Sam Rivera, ScooterZone's procurement manager. It sits in Alice's pod space for ScooterZone, whose subject is :ScooterZone, not in her Acme space: ScooterZone's one pod in the Acme space is its relationship pod, tagged podcat:Customers, and every other pod about Acme's dealings with ScooterZone goes in the ScooterZone space, where its tag reads as ScooterZone's projects. It is a one-member pod with a single member entry about :Self; the podcat:Projects(org) template declares no tool, so the pod carries its note alone.
-tpod:
+pod:
   categoryTag:
     - "podcat:Projects(org)"
   space:
-    id: "http://www.example.org/tpod/spaces/space-5"
+    id: "http://www.example.org/elepod/spaces/space-5"
     name: "ScooterZone"
     root: "podcat:Organization"
     subject: ":ScooterZone"
@@ -19,7 +19,7 @@ tpod:
   userTag:
     - "ScooterZone"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-127"
+    id: "http://www.example.org/elepod/graphs/graph-127"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
@@ -38,8 +38,8 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 ```turtle
 <!-- databook:id: rocketscooter-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-127#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-127#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

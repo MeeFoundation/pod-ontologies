@@ -6,7 +6,7 @@
 #
 # helpers/draw.py takes a pod-databook plus one graph id and always writes
 # <graph-NN>.mmd/.png into example/graphs/images/, so this hook enumerates each
-# staged databook's own tpod.member and tpod.tool[].graph ids and draws them one by one,
+# staged databook's own pod.member and pod.tool[].graph ids and draws them one by one,
 # from the repo root (draw.py resolves its output path relative to the cwd).
 #
 # Note: draw.py is not byte-deterministic — its literal node ids are rehashed on
@@ -33,9 +33,9 @@ while IFS= read -r f; do
 import sys, yaml
 from databook_graphs import as_list, split_frontmatter
 fm_text, _, _ = split_frontmatter(open(sys.argv[1]).read())
-tpod = (yaml.safe_load(fm_text) or {}).get("tpod") or {}
-entries = [e for e in as_list(tpod.get("member")) if isinstance(e, dict)]
-for tool in as_list(tpod.get("tool")):
+pod_block = (yaml.safe_load(fm_text) or {}).get("pod") or {}
+entries = [e for e in as_list(pod_block.get("member")) if isinstance(e, dict)]
+for tool in as_list(pod_block.get("tool")):
     if isinstance(tool, dict):
         entries += [g for g in as_list(tool.get("graph")) if isinstance(g, dict)]
 for e in entries:

@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-27
+id: http://www.example.org/elepod/pods/pod-27
 title: "Chestnut Hill Village Association"
 type: pod-databook
 version: 1.1.0
@@ -11,30 +11,30 @@ description: >
   association's own organizational profile. Unlike the Boston Hub Society, the association runs no PDN
   node of its own, so it joins the pod through no service:ServiceProvider of its own and Alice
   self-enters its profile: every one of this pod's graphs is claimed by one of its three human members.
-tpod:
+pod:
   categoryTag:
     - "podcat:Groups"
   creator: ":Self"
   owner: ":Self"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-09"
+    - id: "http://www.example.org/elepod/graphs/graph-09"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-45"
+    - id: "http://www.example.org/elepod/graphs/graph-45"
       claimant: ":Marcy"
       subject: ":Marcy"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-100"
+    - id: "http://www.example.org/elepod/graphs/graph-100"
       claimant: ":Henry"
       subject: ":Henry"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-16"
+    - id: "http://www.example.org/elepod/tools/tool-16"
       type: "form"
       formTopic: ":CHVA"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-101"
+        - id: "http://www.example.org/elepod/graphs/graph-101"
           claimant: ":Self"
           shape: "oshapes:OrganizationShape"
 ---
@@ -52,8 +52,8 @@ This graph captures Alice Walker's Chestnut Hill Village Association profile —
 
 ```turtle
 <!-- databook:id: alice-chva-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-09#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-09#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -119,8 +119,8 @@ This graph captures Marcy's Chestnut Hill Village Association profile as transmi
 
 ```turtle
 <!-- databook:id: marcy-chva-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-45#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-45#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -153,8 +153,8 @@ This graph captures Henry's Chestnut Hill Village Association profile as transmi
 
 ```turtle
 <!-- databook:id: henry-chva-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-100#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-100#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -187,8 +187,8 @@ This graph captures the Chestnut Hill Village Association's own organizational p
 
 ```turtle
 <!-- databook:id: chva-org-profile-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-101#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-101#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

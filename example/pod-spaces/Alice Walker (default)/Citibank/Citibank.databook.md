@@ -1,5 +1,5 @@
 ---
-id: http://www.example.org/tpod/pods/pod-04
+id: http://www.example.org/elepod/pods/pod-04
 title: "Citibank"
 type: pod-databook
 version: 2.3.0
@@ -12,29 +12,29 @@ description: >
   member-capable, so the bank participates through :Citibank_Service, the service:ServiceProvider
   it provides; both that member graph and the tool graph are claimed by :Citibank itself, the
   party really making those claims.
-tpod:
+pod:
   categoryTag:
     - "podcat:BankingPayments"
   creator: ":Self"
   owner: ":Self"
   member:
-    - id: "http://www.example.org/tpod/graphs/graph-27"
+    - id: "http://www.example.org/elepod/graphs/graph-27"
       claimant: ":Citibank"
       subject: ":Citibank_Service"
       shape: "pshapes:ContactInfoShape"
-    - id: "http://www.example.org/tpod/graphs/graph-77"
+    - id: "http://www.example.org/elepod/graphs/graph-77"
       claimant: ":Self"
       subject: ":Self"
       shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-10"
+    - id: "http://www.example.org/elepod/tools/tool-10"
       type: "form"
       formTopic: ":Self"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-75"
+        - id: "http://www.example.org/elepod/graphs/graph-75"
           claimant: ":Self"
           shape: "sashapes:ServiceAccountShape"
-        - id: "http://www.example.org/tpod/graphs/graph-76"
+        - id: "http://www.example.org/elepod/graphs/graph-76"
           claimant: ":Citibank"
           shape:
             - "sashapes:ServiceAccountShape"
@@ -55,8 +55,8 @@ This graph captures the identity Citibank presents as one of the pod's two membe
 
 ```turtle
 <!-- databook:id: citibank-org-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-27#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-27#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix service: <http://mee.foundation/ontologies/service#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -94,8 +94,8 @@ This graph is one of the pod's two required `member` entries, claimed by and abo
 
 ```turtle
 <!-- databook:id: alice-citibank-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-77#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-77#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -132,8 +132,8 @@ Its service URI is a copied value. Citibank gave it in its own record of the acc
 
 ```turtle
 <!-- databook:id: alice-citibank-self-asserted-account-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-75#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-75#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -158,7 +158,7 @@ Its service URI is a copied value. Citibank gave it in its own record of the acc
     rdf:subject :Alice_Citibank_Online ;
     rdf:predicate cco:ent00000036 ;
     rdf:object "https://online.citi.com"^^xsd:anyURI ;
-    prov:wasDerivedFrom <http://www.example.org/tpod/graphs/graph-76> .  # where Citibank claimed it
+    prov:wasDerivedFrom <http://www.example.org/elepod/graphs/graph-76> .  # where Citibank claimed it
 
 :Self <https://w3id.org/cco-domains/cco/ent00000045> :Alice_Citibank_Online .  # holds user account
 ```
@@ -174,8 +174,8 @@ This graph captures Alice Walker's financial relationship with Citibank. Citiban
 
 ```turtle
 <!-- databook:id: citibank-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-76#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-76#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix o: <http://mee.foundation/ontologies/organization#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

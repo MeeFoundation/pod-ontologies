@@ -1,27 +1,27 @@
 ---
-id: http://www.example.org/tpod/pods/pod-56
+id: http://www.example.org/elepod/pods/pod-56
 title: "Marcus Bell"
 type: pod-databook
 version: 1.0.0
 created: 2026-11-16
 description: >
   Pod DataBook for the "Marcus Bell" pod (category tag: podcat:PrimaryCarePhysicians), in Alice's default pod space: Dr. Marcus Bell is Alice's own primary care physician. It is a one-member pod with one member entry about :Self and one graph about :Marcus_Bell (the pod's subject).
-tpod:
+pod:
   categoryTag:
     - "podcat:PrimaryCarePhysicians"
   creator: ":Self"
   owner: ":Self"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-109"
+    id: "http://www.example.org/elepod/graphs/graph-109"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-38"
+    - id: "http://www.example.org/elepod/tools/tool-38"
       type: "form"
       formTopic: ":Marcus_Bell"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-110"
+        - id: "http://www.example.org/elepod/graphs/graph-110"
           claimant: ":Self"
           shape:
             - "pshapes:PrimaryCarePhysicianShape"
@@ -41,8 +41,8 @@ This graph captures Alice's own bare identity claim (just her given name) — th
 
 ```turtle
 <!-- databook:id: marcus-bell-alice-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-109#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-109#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -68,8 +68,8 @@ This graph captures Alice's record of Dr. Marcus Bell, her own primary care phys
 
 ```turtle
 <!-- databook:id: marcus-bell-alice-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-110#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-110#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

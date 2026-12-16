@@ -264,10 +264,10 @@ def ontology_universe():
 
 def graph_entries(fm):
     """(entry, is_member) for every graph of a pod."""
-    tpod = fm.get("tpod", {})
-    member = tpod.get("member") or []
+    pod_block = fm.get("pod", {})
+    member = pod_block.get("member") or []
     entries = [(e, True) for e in (member if isinstance(member, list) else [member])]
-    for tool in tpod.get("tool") or []:
+    for tool in pod_block.get("tool") or []:
         entries += [(e, False) for e in tool.get("graph") or []]
     return entries
 

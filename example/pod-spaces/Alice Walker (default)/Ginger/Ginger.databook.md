@@ -1,12 +1,12 @@
 ---
-id: http://www.example.org/tpod/pods/pod-41
+id: http://www.example.org/elepod/pods/pod-41
 title: "Ginger"
 type: pod-databook
 version: 1.7.0
 created: 2026-08-22
 description: >
   Pod DataBook for the "Ginger" pod (category tag: podcat:Pets; user tag: "Ginger"). A pod for Alice's specific cat, Ginger, named by Alice but tagged with the generic Pets category rather than being Custom. It is a one-member pod with one member entry about :Self and one graph about :Ginger (the pod's subject), typed pets:Pet and carrying his name, species, breed, birth date, current body weight, sex, and spay/neuter status.
-tpod:
+pod:
   categoryTag:
     - "podcat:Pets"
   creator: ":Self"
@@ -14,16 +14,16 @@ tpod:
   userTag:
     - "Ginger"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-36"
+    id: "http://www.example.org/elepod/graphs/graph-36"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-26"
+    - id: "http://www.example.org/elepod/tools/tool-26"
       type: "form"
       formTopic: ":Ginger"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-37"
+        - id: "http://www.example.org/elepod/graphs/graph-37"
           claimant: ":Self"
           shape: "petshapes:PetShape"
 ---
@@ -41,8 +41,8 @@ This graph is the pod's one required `member` entry — a pod with a single `mem
 
 ```turtle
 <!-- databook:id: alice-ginger-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-36#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-36#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -76,8 +76,8 @@ This graph captures Alice's basic claim about Ginger himself — just enough to 
 
 ```turtle
 <!-- databook:id: alice-ginger-subject-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-37#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-37#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix pets: <http://mee.foundation/ontologies/pets#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

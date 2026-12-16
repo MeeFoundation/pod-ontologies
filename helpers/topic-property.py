@@ -59,8 +59,8 @@ def main():
         if "under-development" in path.split(os.sep):
             continue
         fm_text, _, body = split_frontmatter(open(path).read())
-        tpod = (yaml.safe_load(fm_text) or {}).get("tpod") or {}
-        for tool in as_list(tpod.get("tool")):
+        pod_block = (yaml.safe_load(fm_text) or {}).get("pod") or {}
+        for tool in as_list(pod_block.get("tool")):
             if not isinstance(tool, dict) or tool.get("type") != "form":
                 continue
             topic = rdflib.URIRef(resolve(tool["formTopic"]))

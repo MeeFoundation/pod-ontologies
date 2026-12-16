@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-61
+id: http://www.example.org/elepod/pods/pod-61
 title: "Lena Ortiz"
 type: pod-databook
 version: 1.0.0
 created: 2026-12-14
 description: >
   Pod DataBook for the "Lena Ortiz" pod (category tag: podcat:Contacts; user tag: "Acme"). Lena is a lead Acme met at a trade show, where Alice talked with her at Acme's booth; she works for Northwind Labs, a firm Acme keeps no pod for, so she has a pod of her own. It sits in Alice's pod space for Acme, tagged podcat:Contacts under Sales & Marketing, and it remains Lena's one pod now that Alice has met her: she has no Colleagues pod in Alice's default space. Lena has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Lena is held by a form tool she added by hand, whose topic is :Lena_Ortiz.
-tpod:
+pod:
   categoryTag:
     - "podcat:Contacts"
   space:
-    id: "http://www.example.org/tpod/spaces/space-3"
+    id: "http://www.example.org/elepod/spaces/space-3"
     name: "Acme"
     root: "podcat:Organization"
     subject: ":Acme"
@@ -19,16 +19,16 @@ tpod:
   userTag:
     - "Acme"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-121"
+    id: "http://www.example.org/elepod/graphs/graph-121"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-45"
+    - id: "http://www.example.org/elepod/tools/tool-45"
       type: "form"
       formTopic: ":Lena_Ortiz"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-122"
+        - id: "http://www.example.org/elepod/graphs/graph-122"
           claimant: ":Self"
           shape: "pshapes:ContactInfoShape"
 ---
@@ -46,8 +46,8 @@ This graph is the pod's required `member` entry, claimed by and about Alice: her
 
 ```turtle
 <!-- databook:id: lena-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-121#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-121#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
@@ -91,8 +91,8 @@ This graph captures Alice's record of Lena Ortiz, a lead Acme met at a trade sho
 
 ```turtle
 <!-- databook:id: lena-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-122#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-122#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .

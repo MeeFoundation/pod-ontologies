@@ -1,16 +1,16 @@
 ---
-id: http://www.example.org/tpod/pods/pod-13
+id: http://www.example.org/elepod/pods/pod-13
 title: "Sophia's Health"
 type: pod-databook
 version: 1.9.0
 created: 2026-07-10
 description: >
   Pod DataBook for the "Sophia's Health" pod (category tag: podcat:Health; user tag: "Sophia"). It sits in Alice's pod space for Sophia, since what it records belongs to Sophia's life rather than Alice's; its name reads as the placement rule does: Sophia's health, not Alice's. It is a one-member pod with one member entry about :Self and one graph about :Sophia_Walker (the pod's subject).
-tpod:
+pod:
   categoryTag:
     - "podcat:Health"
   space:
-    id: "http://www.example.org/tpod/spaces/space-1"
+    id: "http://www.example.org/elepod/spaces/space-1"
     name: "Sophia Walker"
     root: "podcat:Person"
     subject: ":Sophia_Walker"
@@ -19,16 +19,16 @@ tpod:
   userTag:
     - "Sophia"
   member:
-    id: "http://www.example.org/tpod/graphs/graph-35"
+    id: "http://www.example.org/elepod/graphs/graph-35"
     claimant: ":Self"
     subject: ":Self"
     shape: "pshapes:ContactInfoShape"
   tool:
-    - id: "http://www.example.org/tpod/tools/tool-21"
+    - id: "http://www.example.org/elepod/tools/tool-21"
       type: "form"
       formTopic: ":Sophia_Walker"
       graph:
-        - id: "http://www.example.org/tpod/graphs/graph-17"
+        - id: "http://www.example.org/elepod/graphs/graph-17"
           claimant: ":Self"
           shape: "pshapes:HealthShape"
 ---
@@ -46,8 +46,8 @@ This graph captures Alice's own bare identity claim (just her given name) — th
 
 ```turtle
 <!-- databook:id: alice-health-wellness-member-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-35#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-35#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -73,8 +73,8 @@ This graph captures Sophia Walker's physical body characteristics — properties
 
 ```turtle
 <!-- databook:id: sophia-health-graph -->
-<!-- databook:graph: http://www.example.org/tpod/graphs/graph-17#graph -->
-@prefix : <http://www.example.org/tpod#> .
+<!-- databook:graph: http://www.example.org/elepod/graphs/graph-17#graph -->
+@prefix : <http://www.example.org/elepod#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

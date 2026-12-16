@@ -25,4 +25,4 @@ Two families carpool their daughters to a weekly soccer match and want a map in 
 - `README.md`: Tools (Live Positions), Connectors, Graphs, and the `podcat:SportsEntertainment` description, matching `pod-categories.ttl`.
 - `app-behavior.md`: Map Area and Location. `pod-databook.md`: the `pod.tool` `graph`/`window` keys and the `location` connector type.
 - The example: the Soccer Carpool pod in Alice's space for Sophia, with member graphs 138–142, map graphs 143–147, tools 49 and 50, and Alice's Location connector. Pebbles has an instance of her own, and is a member of that pod alone.
-- Diagrams to redraw: `images/pod-ontology/tool.png`, `images/pod-ontology/graph.png` and `example/images/sophia.png`.
+- Diagrams to redraw: `images/pod-ontology/tool.png`, `images/pod-ontology/graph.png` and `example/images/sophia.png`, now split into `sophia-1.png` and `sophia-2.png`.

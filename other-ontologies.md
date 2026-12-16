@@ -348,7 +348,7 @@ Throughout this section, `emergency:` is both the file's real Turtle prefix and 
 
 ### Emergency Ontology Validation
 
-`other/shacl/emergency-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). The example carries no emergency plan.
+`other/shacl/emergency-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked emergency plan, see [example.md](example.md#emergency-plan).
 
 ## Mentions Ontology
 

@@ -1,0 +1,61 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Self\nshape: ['emergencyshapes:EmergencyPlanShape', 'medshapes:MedicalHistoryShape']"]:::meta
+    end
+
+    nf663ed622a3a[":Alice_Emergency_Contact_Dave\n(EmergencyContact)"]
+    n649c520d7289("Dave Walker"):::lit
+    n5385e460d2e9[":Dave\n(Person)"]:::person
+    ne5c602a8fe3c("Husband"):::lit
+    nbfe78c3c0e51("+19165550198"):::lit
+    n2caeb9b5523a["graph 28\nclaimed by :Dave\nin Appointment"]:::origin
+    n0d6d5583883a("1"):::lit
+    nc1a78717b98a[":Alice_Emergency_Contact_Paula\n(EmergencyContact)"]
+    ndddcadc03bfd("Paula Arnold"):::lit
+    ne59288a374b5[":Paula_Arnold\n(Person)"]:::person
+    n5fa433647267("Mother"):::lit
+    nc9dfa98c35eb("+19165550172"):::lit
+    n30431567bc4d["graph 57\nclaimed by :Paula_Arnold\nin Medical"]:::origin
+    nb5e4b704e2db("2"):::lit
+    n8e6a1a6085ab[":Alice_Emergency_Plan\n(EmergencyPlan)"]
+    n61a8e87382f0[":Self\n(Person)"]:::person
+    ne85938d5f171("The mailbox at the end of our driveway"):::lit
+    n6aca8b648fc0("The Chico Mall parking lot, by the north entrance"):::lit
+    n58a04281d959("Leave by the Skyway toward Chico; if it is closed, take Clark Road south. Alice collects Sophia from school; Dave takes Ginger in her carrier. The go-bag is on the hall closet shelf."):::lit
+    naad2f7118e7a("Gas: the meter on the north side of the house, a quarter turn with the wrench hanging beside it. Water: the main valve in the box by the street. Electric: the main breaker in the garage panel."):::lit
+    n5d09509bd817[":Alice_Medical_History\n(MedicalHistory)"]
+    n721de25b12ea("Penicillin"):::lit
+    ne530197bda49("Mild asthma"):::lit
+    nd07ee09aafb2("Carries an albuterol inhaler in her purse."):::lit
+
+    nf663ed622a3a -->|"nameAsWritten"| n649c520d7289
+    nf663ed622a3a -->|"person"| n5385e460d2e9
+    nf663ed622a3a -->|"relationship"| ne5c602a8fe3c
+    nf663ed622a3a -->|"contactPhone"| nbfe78c3c0e51
+    nbfe78c3c0e51 -.->|"copied from"| n2caeb9b5523a
+    nf663ed622a3a -->|"priority"| n0d6d5583883a
+    nc1a78717b98a -->|"nameAsWritten"| ndddcadc03bfd
+    nc1a78717b98a -->|"person"| ne59288a374b5
+    nc1a78717b98a -->|"relationship"| n5fa433647267
+    nc1a78717b98a -->|"contactPhone"| nc9dfa98c35eb
+    nc9dfa98c35eb -.->|"copied from"| n30431567bc4d
+    nc1a78717b98a -->|"priority"| nb5e4b704e2db
+    n8e6a1a6085ab -->|"forPerson"| n61a8e87382f0
+    n8e6a1a6085ab -->|"contact"| nf663ed622a3a
+    n8e6a1a6085ab -->|"contact"| nc1a78717b98a
+    n8e6a1a6085ab -->|"meetingPlace"| ne85938d5f171
+    n8e6a1a6085ab -->|"meetingPlace"| n6aca8b648fc0
+    n8e6a1a6085ab -->|"evacuationPlan"| n58a04281d959
+    n8e6a1a6085ab -->|"utilityShutoffs"| naad2f7118e7a
+    n5d09509bd817 -->|"forPatient"| n61a8e87382f0
+    n5d09509bd817 -->|"allergy"| n721de25b12ea
+    n5d09509bd817 -->|"condition"| ne530197bda49
+    n5d09509bd817 -->|"medicalHistoryNote"| nd07ee09aafb2

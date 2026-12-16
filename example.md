@@ -52,7 +52,7 @@ A category tag says what kind of thing a pod is about, never whose (see README's
 
 | Space | Root | Subject | Pods in it |
 |---|---|---|---|
-| Alice Walker (default) | `podcat:Person` | `:Self` | 27 pods, *Sophia Walker*, *Paula Arnold*, *Acme* and *Ginger* included |
+| Alice Walker (default) | `podcat:Person` | `:Self` | 28 pods, *Sophia Walker*, *Paula Arnold*, *Acme* and *Ginger* included |
 | Sophia Walker | `podcat:Person` | `:Sophia_Walker` | Sophia's Health, Jane Starostina, Appointment |
 | Paula Arnold | `podcat:Person` | `:Paula_Arnold` | Honda, Ruth Alvarez |
 | Acme | `podcat:Organization` | `:Acme` | Alice Walker, Raj Patel, Lena Ortiz, ScooterZone |
@@ -72,13 +72,15 @@ Two of Alice's views show why spaces are needed: in each, a category tag says wh
 
 ### Placing Pods in Spaces
 
+Alice is free to put any pod in any of her spaces, or every pod in her one default space, and to give a pod category tags, user tags, or no tags at all; the app checks only that a pod's category tags fall beneath its space's root. If she uses the Assistant, it suggests a space and a category tag for each new pod, and how to rearrange the pods she already has, by README's placement rules and the category tags she has given them (assistant.md's [Coaching and Auto-Filing](assistant.md#coaching-and-auto-filing)). This section assumes she has followed those suggestions.
+
 Every one of Alice's pods is placed by README's [test](README.md#placing-pods-in-spaces) and [rules](README.md#the-placement-rules): a pod belongs in the space of the party whose life it is part of, and its category tag says whose. Reading each tag with a space's subject in front of it settles where the pod goes:
 
 - **Relationship pods stay in her default space.** *Sophia Walker* and *Paula Arnold* are Alice's Immediate Family, *Ginger* her Pets and *Acme* her Work, so all four sit in her default space even though Alice also keeps a space for each of those parties. So do *Bob Johnson*, *Fred Flintstone* and *Pebbles Flintstone*, tagged Friends & Others. One level out, *ScooterZone* is the relationship pod of Acme's customer ScooterZone, Inc., tagged Customers, so it sits in her Acme space even though she also keeps a space for ScooterZone.
 - **Pods about another party's own life go in that party's space.** *Sophia's Health* holds Sophia's Health, *Jane Starostina* one of her Primary Care Physicians and *Appointment* one of her Medical Appointments. *Honda* is Paula's Vehicles and *Ruth Alvarez* one of her Primary Care Physicians. *Medical* and *Untitled-1* are Ginger's medical care and her care & feeding. *Sam Rivera* is one of ScooterZone's Employees, and *RocketScooter*, Acme's project for ScooterZone, is one of ScooterZone's Projects (org): the organization's work with a firm is part of that firm's account. Were Alice to record Sophia's Social Security number, it would join Sophia's pods, tagged `podcat:SSNs` (see [Taking Care of Sophia](#taking-care-of-sophia)).
 - **Who a pod is about does not decide.** *Sophia Walker* and *Sophia's Health* both have Sophia as their form topic, yet sit in different spaces. *Marcus Bell* is about Marcus but is one of Alice's own Primary Care Physicians, so it sits in her default space. And Alice's *Alice Walker* pod, about nobody but herself, is one of Acme's Employees, so it sits in Acme's space.
 - **Spaces only for lives Alice helps run.** She has spaces for her daughter, her mother, her cat, her employer and her employer's customer ScooterZone, the five parties whose own affairs she keeps pods about, ScooterZone's because she keeps pods about Acme's dealings with it beyond its relationship pod. Bob, Fred and Pebbles have relationship pods and no space, and need none: that Pebbles is Fred's daughter is no reason for a space for Fred.
-- **No untagged pods.** Every one of Alice's forty pods carries a category tag, so the rule's case for an untagged pod never arises.
+- **No untagged pods.** Every one of Alice's forty-one pods carries a category tag, so the rule's case for an untagged pod never arises.
 
 Run through README's [Placement Rules](README.md#the-placement-rules), the pods whose placement the possessive reading alone does not settle — those with more than one party, and those whose matter is a thing rather than a person — come out as follows. Alice is M throughout; "parties" and the "step" in the Matter column are as the Placement Rules define them.
 
@@ -104,11 +106,11 @@ The rule places pods, not claims, and Alice uses that latitude once: Paula is al
 
 ## Alice's Pods and Spaces
 
-Alice holds forty pods in all. Every one carries a category tag, and each sits in one of her pod spaces (see [Pod Spaces](#pod-spaces)). The sections below follow the taxonomy: the top-level categories of its Person, Pet and Organization branches, in the order README lists them, each taking the pods whose category tag falls beneath it, whichever space they sit in. A top-level category that none of Alice's pods falls under says so. [Pods Mentioned](#pods-mentioned) lists the pods in the same order.
+Alice holds forty-one pods in all. Every one carries a category tag, and each sits in one of her pod spaces (see [Pod Spaces](#pod-spaces)). The sections below follow the taxonomy: the top-level categories of its Person, Pet and Organization branches, in the order README lists them, each taking the pods whose category tag falls beneath it, whichever space they sit in. A top-level category that none of Alice's pods falls under says so. [Pods Mentioned](#pods-mentioned) lists the pods in the same order.
 
 ### Person Categories
 
-Thirty-two of Alice's pods carry a tag from the Person branch. Twenty-seven sit in her default space, and the other five in her spaces for Sophia and for Paula, which are rooted at `podcat:Person` too.
+Thirty-three of Alice's pods carry a tag from the Person branch. Twenty-eight sit in her default space, and the other five in her spaces for Sophia and for Paula, which are rooted at `podcat:Person` too.
 
 #### Family
 
@@ -196,6 +198,14 @@ Three of these pods — *Sophia's Health*, *Jane Starostina* and *Appointment* �
 ##### Primary Care Physicians
 
 Alice keeps a pod for her own primary care physician, [*Marcus Bell*](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md>), in her default space, and one for her mother's, [*Ruth Alvarez*](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md>), in her space for Paula. Like *Jane Starostina*, each is tagged `podcat:PrimaryCarePhysicians` and holds the Primary Care Physician form ([graph 110](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md#graph-110>), [graph 112](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md#graph-112>)), and each pod's required `member` entry ([graph 109](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md#graph-109>), [graph 111](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md#graph-111>)) is the usual given-name stub. Only their spaces tell the three doctors' pods apart, which is why her Primary Care Physicians view shows them side by side (see [Pod Spaces](#pod-spaces)).
+
+#### Emergency
+
+##### Emergency Plan
+
+Alice keeps her own [*Emergency*](<example/pod-spaces/Alice Walker (default)/Emergency/Emergency.databook.md>) pod (`podcat:Emergency`) in her default space. Its form, the one the category's template declares, holds two records ([graph 129](<example/pod-spaces/Alice Walker (default)/Emergency/Emergency.databook.md#graph-129>)). The `emergency:EmergencyPlan` lists whom to call — Dave first, then her mother Paula — two meeting places, an evacuation plan (her home is in Paradise, California, where a wildfire can close the roads), and where the gas, water and electric shutoffs are. The `med:MedicalHistory` beside it gives responders her allergy and her condition. Each contact is an `emergency:EmergencyContact`, a `mention:PersonMention` Alice has confirmed as `:Dave` or `:Paula_Arnold`.
+
+Both phone numbers are copies. Dave gave his in his member entry in the *Appointment* pod (graph 28), and Paula gave hers in the *Medical* pod about Ginger (graph 57). Alice copied each into the plan, and an `rdf:Statement` reifying each copied triple carries `prov:wasDerivedFrom` naming where it came from. Alice is the pod's only member and had already received both numbers, so the app copied them without a warning. If either number changes, it offers to update every copy (app-behavior.md's [Copying Content Between Pods](app-behavior.md#copying-content-between-pods)). The pod's required `member` entry ([graph 128](<example/pod-spaces/Alice Walker (default)/Emergency/Emergency.databook.md#graph-128>)) is the usual given-name stub. Were Alice to keep a plan for Sophia, it would be a pod of its own, tagged `podcat:Emergency`, in her space for Sophia.
 
 #### Money
 
@@ -481,7 +491,7 @@ None of Alice's pods falls under Finances (org).
 
 ## Pods Mentioned
 
-A summary of all forty pods under `example/pod-spaces/`, in the order [Alice's Pods and Spaces](#alices-pods-and-spaces) takes them: by branch, then by the top-level category each pod's category tag falls beneath. User tags and pod spaces are Alice's own and secret to her; a pod with no space noted sits in her default space.
+A summary of all forty-one pods under `example/pod-spaces/`, in the order [Alice's Pods and Spaces](#alices-pods-and-spaces) takes them: by branch, then by the top-level category each pod's category tag falls beneath. User tags and pod spaces are Alice's own and secret to her; a pod with no space noted sits in her default space.
 
 | Branch | Top-Level Category | Name | Pod DataBook | Subject(s) | Category Tag | Space | User Tags | Graphs |
 |---|---|---|---|---|---|---|---|---|
@@ -498,6 +508,7 @@ A summary of all forty pods under `example/pod-spaces/`, in the order [Alice's P
 | Person | Health | Medical Appointment | [Appointment.databook.md](<example/pod-spaces/Sophia Walker/Appointment/Appointment.databook.md>) {15} | Sophia Walker | `podcat:MedicalAppointments` | Sophia Walker | "Sophia" | 26, 28, 30 |
 | Person | Health | Marcus Bell | [Marcus Bell.databook.md](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md>) {56} | Marcus Bell | `podcat:PrimaryCarePhysicians` | — | — | 109, 110 |
 | Person | Health | Ruth Alvarez | [Ruth Alvarez.databook.md](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md>) {57} | Ruth Alvarez | `podcat:PrimaryCarePhysicians` | Paula Arnold | — | 111, 112 |
+| Person | Emergency | Emergency | [Emergency.databook.md](<example/pod-spaces/Alice Walker (default)/Emergency/Emergency.databook.md>) {65} | Self | `podcat:Emergency` | — | — | 128, 129 |
 | Person | Money | Citibank | [Citibank.databook.md](<example/pod-spaces/Alice Walker (default)/Citibank/Citibank.databook.md>) {4} | Self | `podcat:BankingPayments` | — | — | 27, 75, 76, 77 |
 | Person | Home & Belongings | Boston | [Boston.databook.md](<example/pod-spaces/Alice Walker (default)/Boston/Boston.databook.md>) {7} | Self | `podcat:Homes`, `podcat:Former` | — | — | 13, 82 |
 | Person | Home & Belongings | Paradise | [Paradise.databook.md](<example/pod-spaces/Alice Walker (default)/Paradise/Paradise.databook.md>) {8} | Self, Alice's PG&E Account | `podcat:Homes` | — | — | 18, 83, 113 |
@@ -568,6 +579,8 @@ Every graph in Alice's pods, grouped as [Pods Mentioned](#pods-mentioned) groups
 | Health | 110 | [Marcus Bell.databook.md](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md#graph-110>) {56} | `podcat:PrimaryCarePhysicians` | `:Self` | `:Marcus_Bell` | Alice's record of Dr. Marcus Bell, her own primary care physician — name and specialty (Internal Medicine); the pod's form-tool graph, in her default space | [view](example/graphs/images/graph-110.png) |
 | Health | 111 | [Ruth Alvarez.databook.md](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md#graph-111>) {57} | `podcat:PrimaryCarePhysicians` | `:Self` | `:Self` | The Ruth Alvarez pod's required `member` entry — Alice's given-name stub | [view](example/graphs/images/graph-111.png) |
 | Health | 112 | [Ruth Alvarez.databook.md](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md#graph-112>) {57} | `podcat:PrimaryCarePhysicians` | `:Self` | `:Ruth_Alvarez` | Alice's record of Dr. Ruth Alvarez, her mother Paula's primary care physician — name and specialty (Geriatrics); the pod's form-tool graph, in her space for Paula | [view](example/graphs/images/graph-112.png) |
+| Emergency | 128 | [Emergency.databook.md](<example/pod-spaces/Alice Walker (default)/Emergency/Emergency.databook.md#graph-128>) {65} | `podcat:Emergency` | `:Self` | `:Self` | The *Emergency* pod's required `member` entry — Alice's given-name stub | [view](example/graphs/images/graph-128.png) |
+| Emergency | 129 | [Emergency.databook.md](<example/pod-spaces/Alice Walker (default)/Emergency/Emergency.databook.md#graph-129>) {65} | `podcat:Emergency` | `:Self` | `:Self` | Alice's emergency plan — contacts Dave and Paula (each a confirmed `emergency:EmergencyContact`, phone copied with `prov:wasDerivedFrom` on a reifying `rdf:Statement`), meeting places, evacuation plan, utility shutoffs — and the `med:MedicalHistory` responders need | [view](example/graphs/images/graph-129.png) |
 | Money | 27 | [Citibank.databook.md](<example/pod-spaces/Alice Walker (default)/Citibank/Citibank.databook.md#graph-27>) {4} | `podcat:BankingPayments` | `:Citibank` | `:Citibank_Service` | The Citibank pod's other required `member` entry — the identity Citibank presents as a member, carried by `:Citibank_Service`, the `s:ServiceProvider` the bank provides, plus the bank's own name, website, and institutional self-description on `:Citibank`; claimed by Citibank, alongside its own claimed record about Alice (graph 76) | [view](example/graphs/images/graph-27.png) |
 | Money | 75 | [Citibank.databook.md](<example/pod-spaces/Alice Walker (default)/Citibank/Citibank.databook.md#graph-75>) {4} | `podcat:BankingPayments` | `:Self` | `:Self` | Alice's own self-asserted claim about her Citibank online service account — username and password as she herself knows them, distinct from Citibank's own record (graph 76); its service URI copied from graph 76, the origin recorded on a reified `rdf:Statement` | [view](example/graphs/images/graph-75.png) |
 | Money | 76 | [Citibank.databook.md](<example/pod-spaces/Alice Walker (default)/Citibank/Citibank.databook.md#graph-76>) {4} | `podcat:BankingPayments` | `:Citibank` | `:Self` | Citibank's own claimed record about Alice, transmitted from its PDN node — VISA debit card, linked checking account, and online service account; claimed by `:Citibank`, the organization, not by the `s:ServiceProvider` that carries its membership | [view](example/graphs/images/graph-76.png) |

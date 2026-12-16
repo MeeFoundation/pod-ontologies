@@ -414,8 +414,9 @@ DIAGRAM = {
 }
 SPLIT = {}                                    # pod sets drawn across more than one diagram
 # Pods no diagram draws, deliberately: no persistent view of Alice's needs them.
-# The Things pod's graphs 22 and 118 are documented in example.md's Possessions section.
-UNDRAWN_OK = {'Things'}
+# The Things pod's graphs 22 and 118 are documented in example.md's Possessions section,
+# and the Emergency pod's graphs 128 and 129 in its Emergency Plan section.
+UNDRAWN_OK = {'Things', 'Emergency'}
 DRAWN_IN = {}                                 # a pod may be drawn in several diagrams
 for d, pods in DIAGRAM.items():
     for pod in pods:

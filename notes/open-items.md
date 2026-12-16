@@ -93,13 +93,9 @@ Every file in the example pods is now a typed `sources:SourceItem` in its graph,
 
 Raised 2026-12-08 during the review of the Personal categories ([2026-12-08-personal-categories-review.md](2026-12-08-personal-categories-review.md)).
 
-### 1. A concept for medical specialists
+### 1. Emergency information
 
-A specialist (cardiologist, dermatologist) can be tagged `podcat:MedicalProviders` today, which brings no form. A `podcat:MedicalSpecialist` beside `podcat:PrimaryCarePhysicians` could declare the same specialty form. Worth adding only if specialists are common enough to want that form from the tag.
-
-### 2. Emergency information
-
-Item 2 was raised 2026-12-15 by an outside review of the Personal categories ([2026-12-15-personal-categories-labels.md](2026-12-15-personal-categories-labels.md)). Emergency contacts, plans and "who to call" have no obvious category. Health care proxies are under `podcat:Legal`, and the contacts themselves are people with pods of their own. To decide: whether this is a category, a form, or an app feature that gathers what other pods already hold.
+This item was raised 2026-12-15 by an outside review of the Personal categories ([2026-12-15-personal-categories-labels.md](2026-12-15-personal-categories-labels.md)). Emergency contacts, plans and "who to call" have no obvious category. Health care proxies are under `podcat:Legal`, and the contacts themselves are people with pods of their own. Emergency information is three kinds of thing: who to call, what to do (a household plan: meeting place, evacuation route, shutoffs), and what responders need to know (allergies, medications, conditions, proxy, insurance cards), the last already held by other pods. Duplicating it into one Emergency pod is not the objection it seems: when the user edits a value they copied, the app shows every other copy and offers to update them all (app-behavior.md's [Copying Content Between Pods](../app-behavior.md#copying-content-between-pods)). To decide: whether this is one Emergency category whose pod holds contacts, plan and medical summary together, separate pieces (a contacts field, a plans category, an app view), or an app feature alone; and, for a category, which area it sits under.
 
 ## Medical records
 

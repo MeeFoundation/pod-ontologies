@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.42.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.43.0> ;
     dc:date "2026-12-15"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -319,13 +319,19 @@ podcat:MedicalProviders rdf:type skos:Concept ;
     skos:prefLabel "Medical Providers"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medical providers and practices you see for care, one pod per provider, such as a specialist, a clinic, or a hospital. See podcat:MedicalAppointments for an appointment with one, and podcat:Caregivers for non-medical care at home, such as a home aide."@en .
+    rdfs:comment "Medical providers and practices you see for care, one pod per provider, such as a clinic, a hospital, or an urgent care center. See podcat:PrimaryCarePhysicians and podcat:Specialists for individual physicians, podcat:MedicalAppointments for an appointment with one, and podcat:Caregivers for non-medical care at home, such as a home aide."@en .
 
 podcat:PrimaryCarePhysicians rdf:type skos:Concept ;
     skos:prefLabel "Primary Care Physicians"@en ;
     skos:broader podcat:MedicalProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your primary care doctor, the physician you generally see first for checkups, referrals, and everyday health concerns, including name, contact information, and the name of the provider they are associated with."@en .
+    rdfs:comment "Your primary care doctor, the physician you generally see first for checkups, referrals, and everyday health concerns, including name, contact information, and the name of the provider they are associated with. See podcat:Specialists for a physician you see for one kind of condition."@en .
+
+podcat:Specialists rdf:type skos:Concept ;
+    skos:prefLabel "Specialists"@en ;
+    skos:broader podcat:MedicalProviders ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "A medical specialist you see for one kind of condition, one pod per specialist — a cardiologist, dermatologist, allergist, endocrinologist or other physician — including name, contact information, specialty, and the name of the provider they are associated with. See podcat:PrimaryCarePhysicians for your primary care doctor."@en .
 
 podcat:MedicalAppointments rdf:type skos:Concept ;
     skos:prefLabel "Medical Appointments"@en ;

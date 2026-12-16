@@ -714,7 +714,7 @@ omission.
 A pod has at most one chat stream — its optional `pod:Chat` tool — and where it has one it lives
 inside the app, alongside the content this document specifies. Like every tool, the chat projects
 its messages into the pod graph (see [The Pod Graph](README.md#the-pod-graph) in README.md). This
-format carries none of those triples: no example DataBook has a chat, and that is a gap in the
+format carries none of those triples: no example DataBook carries its chat's messages, and that is a gap in the
 scaffolding only, not in the model.
 
 Two facts shape how the chat is held and projected. A chat is unlike the other content: a note

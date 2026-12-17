@@ -5,12 +5,14 @@ type: pod-databook
 version: 1.0.0
 created: 2026-12-17
 description: >
-  Pod DataBook for the "Priya Shah" pod (category tag: podcat:Colleagues). Alice met Priya Shah while Priya was ScooterZone's operations lead on Acme's RocketScooter project, and while their working relationship stayed within that one dealing, Priya's pod sat in Alice's pod space for ScooterZone, tagged podcat:Employees. Priya has since left ScooterZone for Northwind Labs, and she and Alice still work together. Their working relationship now spans more than one organizational setting, so Priya is a colleague: the relationship is Alice's own, and Alice moved the pod to her default space and retagged it podcat:Colleagues, since podcat:Employees cannot sit in a Person-rooted space. Alice keeps no other pod about Priya. Priya has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Priya is held by a form tool she added by hand, whose topic is :Priya_Shah.
+  Pod DataBook for the "Priya Shah" pod (category tag: podcat:Colleagues; user tag: "Acme"). Alice tags the pod "Acme", since she works with Priya in her job at Acme, which is how her Acme view gathers it. Alice met Priya Shah while Priya was ScooterZone's operations lead on Acme's RocketScooter project, and while their working relationship stayed within that one dealing, Priya's pod sat in Alice's pod space for ScooterZone, tagged podcat:Employees. Priya has since left ScooterZone for Northwind Labs, and she and Alice still work together. Their working relationship now spans more than one organizational setting, so Priya is a colleague: the relationship is Alice's own, and Alice moved the pod to her default space and retagged it podcat:Colleagues, since podcat:Employees cannot sit in a Person-rooted space. Alice keeps no other pod about Priya. Priya has no instance of the app, so it is a single-member pod: its one member entry is about :Self, and Alice's record of Priya is held by a form tool she added by hand, whose topic is :Priya_Shah.
 pod:
   categoryTag:
     - "podcat:Colleagues"
   creator: ":Self"
   owner: ":Self"
+  userTag:
+    - "Acme"
   member:
     id: "http://www.example.org/elepod/graphs/graph-151"
     claimant: ":Self"

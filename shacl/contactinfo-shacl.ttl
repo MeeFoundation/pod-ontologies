@@ -14,8 +14,8 @@
 
 <http://mee.foundation/ontologies/persona/shapes/contactinfo> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/persona> ;
-    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.11.0> ;
-    dc:date "2026-12-13"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/persona/shapes/contactinfo/1.12.0> ;
+    dc:date "2026-12-17"^^xsd:date ;
     rdfs:label "ContactInfo Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape pshapes:ContactInfoShape.
                     Apply in addition to shacl/persona-shacl.ttl when validating a Contact Info graph file."""@en .
@@ -28,7 +28,7 @@
 #             JobTitle, contact channels (Email/Phone/Web, each with its
 #             context and features), addresses, photo, the people this
 #             person knows and their close kin, anniversaries, when
-#             the claimant came to know them, personalInfo, notes
+#             the claimant came to know them, personalInfo, remarks
 #################################################################
 
 :ContactInfoShape
@@ -217,8 +217,8 @@
         sh:path <https://w3id.org/cco-domains/cco/ont00001917> ;  # described by
         dash:editor dash:DetailsEditor ;
         sh:class cco:ent00000048 ;  # note
-        sh:node :NoteFieldShape ;
-        sh:name "Notes"@en
+        sh:node :RemarkFieldShape ;
+        sh:name "Remarks"@en
     ] .
 
 
@@ -356,7 +356,7 @@
         sh:name "Level"@en
     ] .
 
-:NoteFieldShape
+:RemarkFieldShape
     a sh:NodeShape ;
     sh:property [
         sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value

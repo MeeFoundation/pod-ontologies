@@ -419,7 +419,7 @@ too, without asking.
 When the user says when they met someone, or how long they have known
 them, put the date in Known since on the Contact Info about that person
 (or in the user's entry in their member form), as precisely as the user
-said it: a year, a month or a day. How they met goes in that form's Notes,
+said it: a year, a month or a day. How they met goes in that form's Remarks,
 in the user's words. Record it from the user's side only; it says nothing
 about when the other person came to know the user. A wedding date goes in
 the spouse's Anniversary field, of kind wedding, in the pod about the

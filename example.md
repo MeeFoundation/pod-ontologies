@@ -208,7 +208,7 @@ Three of these pods — [*Sophia's Health*](<example/pod-spaces/Sophia Walker/So
 | **Complementarity** | Only one claimant fills the field | That claimant's value, with nothing to set against it |
 | **Conflict** | Both fill a single-valued field, with different values | Both values side by side, each marked with its claimant |
 
-Neither graph overrides the other: each value stays its own claimant's claim, and a conflict stands until one of them changes their own. A repeatable field, such as Notes, phones or emails, never conflicts: two claimants' different values there are simply both listed. The Notes field here belongs to the Contact Info form: each value is a note one claimant attaches to a person in their own graph. It is not the pod's note (`pod:Note`), which every member edits together and no one claims. The pod has one conflict about each of its three people. Every complementary value in it fills a field the other claimant left empty.
+Neither graph overrides the other: each value stays its own claimant's claim, and a conflict stands until one of them changes their own. A repeatable field, such as Remarks, phones or emails, never conflicts: two claimants' different values there are simply both listed. The pod has one conflict about each of its three people. Every complementary value in it fills a field the other claimant left empty.
 
 **Sophia** — her form tool, Alice's graph [7](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-07>) and Dave's graph [148](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-148>):
 
@@ -218,7 +218,7 @@ Neither graph overrides the other: each value stays its own claimant's claim, an
 | Family name | Walker | Walker | Agreement |
 | Birthdate | 2014-05-12 | 2014-05-21 | **Conflict** |
 | Alternate name | — | Soph | Complementarity |
-| Notes | — | Plays defense on her school soccer team | Complementarity |
+| Remarks | — | Plays defense on her school soccer team | Complementarity |
 
 **Alice** — her member form, her own graph [21](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-21>) and Dave's graph [150](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-150>):
 
@@ -229,7 +229,7 @@ Neither graph overrides the other: each value stays its own claimant's claim, an
 | Alternate name | Alice Walker | — | Complementarity |
 | Relatives | Sophia Walker, her daughter | — | Complementarity |
 | Social network | Sophia Walker, Dave | — | Complementarity |
-| Notes | — | Ring size: 6 | Complementarity |
+| Remarks | — | Ring size: 6 | Complementarity |
 
 **Dave** — his member form, his own graph [5](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-05>) and Alice's graph [149](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-149>):
 
@@ -237,7 +237,7 @@ Neither graph overrides the other: each value stays its own claimant's claim, an
 |---|---|---|---|
 | Given name | Dave | Dave | Agreement |
 | Organization name | Self-Employed | Butte County Office of Education | **Conflict** |
-| Notes | — | Shirt size: L; shoe size: 11 | Complementarity |
+| Remarks | — | Shirt size: L; shoe size: 11 | Complementarity |
 
 In all:
 

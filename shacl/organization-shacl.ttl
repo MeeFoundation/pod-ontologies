@@ -10,8 +10,8 @@
 
 <http://mee.foundation/ontologies/organization/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/organization> ;
-    owl:versionIRI <http://mee.foundation/ontologies/organization/shapes/1.10.0> ;
-    dc:date "2026-12-13"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/organization/shapes/1.11.0> ;
+    dc:date "2026-12-17"^^xsd:date ;
     rdfs:label "Organization Ontology SHACL Validation Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the Organization Ontology."@en .
 
@@ -58,7 +58,7 @@
         sh:path <https://w3id.org/cco-domains/cco/ont00001917> ;  # described by
         dash:editor dash:DetailsEditor ;
         sh:class <https://w3id.org/cco-domains/cco/ent00000048> ;  # note
-        sh:name "Notes"@en ;
+        sh:name "Remarks"@en ;
         sh:node [
             sh:property [
                 sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value

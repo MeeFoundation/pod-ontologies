@@ -8,9 +8,9 @@
 @base <http://mee.foundation/ontologies/acquaintance> .
 
 <http://mee.foundation/ontologies/acquaintance> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/acquaintance/1.0.0> ;
-    dc:date "2026-12-13"^^xsd:date ;
-    owl:versionInfo "Version 1.0.0 - acq:knownSince, when the claimant came to know a person"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/acquaintance/1.1.0> ;
+    dc:date "2026-12-17"^^xsd:date ;
+    owl:versionInfo "Version 1.1.0 - how they met points to the form's Remarks field"@en ;
     rdfs:label "Acquaintance Ontology"@en ;
     rdfs:comment """A persona-ext/ peer ontology (see persona-ext/directory-profile.ttl's own
                     rdfs:comment for how persona-ext/ differs from other/) for the facts a person's
@@ -42,6 +42,6 @@ acq:knownSince rdf:type owl:DatatypeProperty ;
     rdfs:label "known since"@en ;
     rdfs:comment """When the claimant came to know this person: the date they met, or began to know
                     them, as precisely as the claimant can say it, an xsd:date, xsd:gYearMonth or
-                    xsd:gYear. How they met is free text in the same form's Notes. Not a wedding
+                    xsd:gYear. How they met is free text in the same form's Remarks. Not a wedding
                     date, which is a persona:Anniversary of kind 'wedding'."""@en ;
     rdfs:domain persona:Person .

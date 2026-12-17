@@ -1058,7 +1058,7 @@ The Acquaintance ontology (`persona-ext/acquaintance.ttl`) is the second persona
 
 - **`acq:knownSince`** — optional, at most one value. When the claimant came to know the person: the date they met, or began to know them, as precisely as the claimant can say it — an `xsd:date`, `xsd:gYearMonth` or `xsd:gYear`. An `owl:DatatypeProperty`, domain `p:Person`.
 
-Like every Contact Info value, it is one claimant's claim about the person their graph describes, so it says something about the claimant too: the user's own graph about a person, carrying `acq:knownSince`, says when the user came to know them. It is recorded from the claimant's side only; nothing is inferred about the other person's knowing the claimant. How they met is free text in the same form's Notes, and a wedding date is not a `acq:knownSince` value but a `p:Anniversary` of kind `wedding`.
+Like every Contact Info value, it is one claimant's claim about the person their graph describes, so it says something about the claimant too: the user's own graph about a person, carrying `acq:knownSince`, says when the user came to know them. It is recorded from the claimant's side only; nothing is inferred about the other person's knowing the claimant. How they met is free text in the same form's Remarks, and a wedding date is not a `acq:knownSince` value but a `p:Anniversary` of kind `wedding`.
 
 ### Acquaintance Ontology Files
 

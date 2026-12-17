@@ -1,0 +1,26 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n93ff3c12817b[":Alice_Priya_Network\n(SocialNetwork)"]
+    nfd14be469f8c{"PersonMention"}
+    n4c266e3c54be("Priya Shah"):::lit
+    n38198c39ec32[":Priya_Shah\n(Person)"]:::person
+    n8ca8daf09588[":Self\n(Person)"]:::person
+    ne142bb1dfbf3("Alice"):::lit
+
+    n93ff3c12817b -->|"namedMember"| nfd14be469f8c
+    nfd14be469f8c -->|"nameAsWritten"| n4c266e3c54be
+    nfd14be469f8c -->|"person"| n38198c39ec32
+    n93ff3c12817b -->|"hasMemberPart"| n38198c39ec32
+    n8ca8daf09588 -->|"GivenName"| ne142bb1dfbf3
+    n8ca8daf09588 -->|"hasSocialNetwork"| n93ff3c12817b

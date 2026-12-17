@@ -1,0 +1,25 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Priya_Shah\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n38198c39ec32[":Priya_Shah\n(Person)"]:::person
+    n25f60c92465e("Priya"):::lit
+    n28362cd79f42("Shah"):::lit
+    n2341cf5f16f6("priya.shah@northwindlabs.com"):::lit
+    n0b700e80459e("Northwind Labs"):::lit
+    na4788a38ae1f("Director of Fleet Operations"):::lit
+
+    n38198c39ec32 -->|"GivenName"| n25f60c92465e
+    n38198c39ec32 -->|"FamilyName"| n28362cd79f42
+    n38198c39ec32 -->|"EmailAddress"| n2341cf5f16f6
+    n38198c39ec32 -->|"OrganizationName"| n0b700e80459e
+    n38198c39ec32 -->|"JobTitle"| na4788a38ae1f

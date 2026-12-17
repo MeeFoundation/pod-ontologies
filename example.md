@@ -208,7 +208,7 @@ Three of these pods — [*Sophia's Health*](<example/pod-spaces/Sophia Walker/So
 | **Complementarity** | Only one claimant fills the field | That claimant's value, with nothing to set against it |
 | **Conflict** | Both fill a single-valued field, with different values | Both values side by side, each marked with its claimant |
 
-Neither graph overrides the other: each value stays its own claimant's claim, and a conflict stands until one of them changes their own. A repeatable field, such as Notes, phones or emails, never conflicts: two claimants' different values there are simply both listed. The pod has one conflict about each of its three people. Every complementary value in it fills a field the other claimant left empty.
+Neither graph overrides the other: each value stays its own claimant's claim, and a conflict stands until one of them changes their own. A repeatable field, such as Notes, phones or emails, never conflicts: two claimants' different values there are simply both listed. The Notes field here belongs to the Contact Info form: each value is a note one claimant attaches to a person in their own graph. It is not the pod's note (`pod:Note`), which every member edits together and no one claims. The pod has one conflict about each of its three people. Every complementary value in it fills a field the other claimant left empty.
 
 **Sophia** — her form tool, Alice's graph [7](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-07>) and Dave's graph [148](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-148>):
 

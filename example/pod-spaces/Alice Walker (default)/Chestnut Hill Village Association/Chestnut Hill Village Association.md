@@ -27,7 +27,7 @@ Neighbors' own recommendations — not endorsements by the association.
 
 ## Spring cleanup work list
 
-- [ ] Clear the storm drains at both ends of Chestnut Road
+- [x] Clear the storm drains at both ends of Chestnut Road
 - [ ] Mulch the Village Lane verge
 - [ ] Repaint the Orchard Way signpost
 - [ ] Haul brush to the town transfer station (Henry has the trailer)

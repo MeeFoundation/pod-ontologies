@@ -444,7 +444,7 @@ The other optional tool kinds — `pod:Chat`, `pod:Calendar`, `pod:Canvas` and `
 The Note area is what the pod's note tool (`pod:Note`) contributes to the UI: a rich-text editor for the pod's one note. Its formatting is Markdown-like, and Markdown typed into it (`#`, `**`, `-`, `[[`) is accepted as a shortcut, but what it edits is the note's own working format rather than Markdown source, and what it displays is rendered from the note's projection into the pod graph (see [Pod Contents](#pod-contents) above). It provides:
 
 - Headings, bold/italic/strikethrough, inline code and code blocks, blockquotes
-- Bulleted, numbered, and nested lists, plus checklist/to-do items
+- Bulleted, numbered, and nested lists, plus checklist items, whose boxes any member can tick or untick in place; a tick is an edit to the note like any other, reaching every member and merging with their own changes
 - Tables
 - Links — ordinary URLs; pod links to other pods, with autocomplete over the user's own pods as they type `[[`; and block links to the pod's own tools, graphs, files and attachments, with autocomplete over those (see [Pod Contents](#pod-contents) above for how each kind resolves)
 - Inline image/embed preview

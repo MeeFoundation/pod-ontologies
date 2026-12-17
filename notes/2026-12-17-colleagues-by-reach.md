@@ -1,0 +1,9 @@
+# Colleagues by Reach
+
+- **The rule.** A person known through work is placed by the reach of the working relationship, measured in **contexts**: one organizational setting the user deals with them in — the user's employer internally, or one dealing between the user's organization and a firm. The test: *if the dealing that introduced them ended, would the relationship remain?*
+- **Never met** → beside the context that captured them: a `podcat:Contacts` pod in that organization's space, or a name in a firm's pod. Unmet work people come only from an organization's marketing, events or research. Friends & Others no longer takes a never-met work contact.
+- **Met, one context** → a pod in that context's space, tagged with what they are there (Employees, Consultants, Candidates, Advisors, Board of Directors, Contacts, Analysts), or a name in the firm's pod. `podcat:Colleagues` in the default space only when the user keeps no space for that context.
+- **Met, across contexts** → a colleague: `podcat:Colleagues` in the default space, the user's own relationship like a friendship. Evidence: either party moved organizations, the person works with several firms the user deals with, or the relationship continued after the dealing ended. The user may also promote someone early.
+- **Both pods allowed.** A colleague's default-space pod may sit beside a pod in an organization's space about their place in that organization's life, as a friend's may. "A person an organization space holds is never also tagged Colleagues" is gone.
+- **Party links** now also join two of the user's pods sharing a derived subject other than the user; when a new pod's subject already has a pod in another setting's space, the app offers Colleagues.
+- **Unchanged.** Family overrides work; a colleague who is a friend carries both tags; the Colleagues tag is removed, not marked Former, when work ends. The example pods (Raj, Lena, Sam) are all one-context people and stay where they are.

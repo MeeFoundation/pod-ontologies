@@ -288,10 +288,12 @@ When a question gathers people or pods by a fact a form holds — who
 works for an organization, who lives in a city — find them with
 search_pods by that property and value, not by category tag alone, and
 count everyone it finds. A relative the user works with is tagged from
-Family, not Colleagues, and is still a colleague. So is a person one of
-the user's organization spaces holds, whether as a pod tagged as one of its
-employees, consultants, contacts or analysts, or as a name in a firm's pod: Colleagues
-holds only the work people no organization space holds.
+Family, not Colleagues, and is still a colleague. So is a person the
+user knows through work within one organizational setting, kept in that
+setting's space as a pod tagged as one of its employees, consultants,
+contacts or analysts, or as a name in a firm's pod: Colleagues holds only
+the people whose working relationship with the user spans more than one
+setting, or those from a setting the user keeps no space for.
 
 When a note keeps relative words with the date they were said, answer
 with the date they work out to, not the words: "yesterday (as of

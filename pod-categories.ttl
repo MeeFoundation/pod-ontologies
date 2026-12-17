@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.51.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.52.0> ;
     dc:date "2026-12-16"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -893,7 +893,7 @@ podcat:Suppliers rdf:type skos:Concept ;
     skos:prefLabel "Suppliers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Companies that supply goods or services to this organization, including its landlords and utilities. Law firms and lawyers are tagged podcat:LawFirms, under Legal (org), instead, and analyst firms podcat:Analysts, even when the organization pays them. See podcat:Partners for firms it works with as peers, and Finances (org) for its banks, investors, insurers, and financial advisors. This pod is the supplier's one pod in the organization's space, holding what the supplier is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the supplier once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
+    rdfs:comment "Companies that supply goods or services to this organization, including its landlords and utilities. Law firms and lawyers are tagged podcat:LawFirms, under Legal (org), instead, and analyst firms podcat:Analysts, even when the organization pays them. See podcat:Partners for firms it works with as peers, and Finances for its banks, investors, insurers, and financial advisors. This pod is the supplier's one pod in the organization's space, holding what the supplier is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the supplier once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
 
 podcat:Legal\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Legal (org)"@en ;
@@ -913,50 +913,50 @@ podcat:Government\(org\) rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Interactions with government organizations — business registrations, licenses and permits, and regulatory filings. See Taxes (org) for tax filings."@en .
 
-podcat:Finances\(org\) rdf:type skos:Concept ;
-    skos:prefLabel "Finances (org)"@en ;
+podcat:Finances rdf:type skos:Concept ;
+    skos:prefLabel "Finances"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Corporate finance-related matters."@en .
 
 podcat:BankingPayments\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Banking & Payments (org)"@en ;
-    skos:broader podcat:Finances\(org\) ;
+    skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Firms that help organizations store, access, move, and invest their cash. These include Retail Banks & Credit Unions, which provide checking accounts, savings accounts, and debit cards. These also include Payment Processors like Visa, Mastercard, or PayPal, and Brokerage Firms like Charles Schwab and mutual fund companies like Vanguard or Fidelity, which invest the organization's cash."@en .
 
 podcat:Investors rdf:type skos:Concept ;
     skos:prefLabel "Investors"@en ;
-    skos:broader podcat:Finances\(org\) ;
+    skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "The parties that invest in the organization, one pod per investor. They include venture capital and private equity firms, angel investors, and, for a nonprofit, its major donors and grant-making foundations, each with its contacts, terms, and holdings. See podcat:Fundraising for each round or campaign in which the organization raises money."@en .
 
 podcat:Fundraising rdf:type skos:Concept ;
     skos:prefLabel "Fundraising"@en ;
-    skos:broader podcat:Finances\(org\) ;
+    skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "The organization's efforts to raise money, one pod per effort. That covers an equity or debt round, a donor or capital campaign, a grant application, or a crowdfunding drive, each with its target, timeline, pitch materials, prospects, and commitments. See podcat:Investors for the parties who invest, each with a pod of its own there, and Lending & Credit (org) for a loan from a bank."@en .
 
 podcat:LendingCredit\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Lending & Credit (org)"@en ;
-    skos:broader podcat:Finances\(org\) ;
+    skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Banks or specialized companies that give loans for specific purposes, and Credit Card Issuers that give employees a card for travel and related expenses."@en .
 
 podcat:Insurance\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Insurance (org)"@en ;
-    skos:broader podcat:Finances\(org\) ;
+    skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Firms that protect organizations from risks."@en .
 
 podcat:Advisory\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Advisory (org)"@en ;
-    skos:broader podcat:Finances\(org\) ;
+    skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "Financial planners, outsourced CFO consultants, accountants, bookkeepers, and tax preparers. See podcat:Consultants and podcat:Advisors for consultants and advisors outside finance, and Taxes (org) for the filings themselves."@en .
 
 podcat:Taxes\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Taxes (org)"@en ;
-    skos:broader podcat:Finances\(org\) ;
+    skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
     rdfs:comment "The organization's tax filings and records, one pod per filing period — income, payroll, and sales tax returns, and correspondence with tax authorities. See Advisory (org) for the accountants who prepare them."@en .

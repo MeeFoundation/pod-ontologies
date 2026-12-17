@@ -511,9 +511,9 @@ None of Alice's pods falls under Legal (org).
 
 None of Alice's pods falls under Government (org).
 
-#### Finances (org)
+#### Finances
 
-None of Alice's pods falls under Finances (org).
+None of Alice's pods falls under Finances.
 
 ## Pods Mentioned
 

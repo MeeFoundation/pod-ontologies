@@ -352,7 +352,7 @@ If a diagram box's fill doesn't match this script's output for the corresponding
 
 Claim fill is therefore a two-state fact — self or not-self — and nothing more. There is no third "Delegate" fill: a service's claims are green like any other non-self party's, and *who* a member is (human vs. service) is carried by the member shape instead, not by its color. That keeps the two facts orthogonal, so a shape's fill can be read without knowing anything about its claimant's type.
 
-The palette values are exact, so this is mechanically checkable by sampling the PNGs directly rather than by eye. Only the two *filled* states can be counted — an unfilled Self shape is the same white as the page background — but that is enough for any single miscolor, since it always moves a shape between buckets and so changes a filled count. The one blind spot is a pair of offsetting errors inside the same diagram — one shape wrongly unfilled and another wrongly filled the same color — which leaves the totals intact; the counts are small enough that such a pair is worth a glance at the diagram when it is edited. (This is exactly how `companies.png`'s `Arca` `[96]` circle was caught: claimed by `:Arca_Backup`, it was drawn unfilled, leaving `companies.png` with 0 green shapes where the data calls for 1.) Legend swatches are excluded by area — a real circle or square is ~96×96px, a swatch far smaller. Each diagram is matched to its pods by the script's `DIAGRAM` table, which records, by pod name, the pods each of the 17 diagrams draws; `sophia-1.png` and `sophia-2.png` together draw one set of pods, so they are summed and compared jointly. The table follows the diagrams as drawn: when a diagram is redrawn, update its row. A pod in no row is reported as undrawn. Requires `pip install pillow`. Run:
+The palette values are exact, so this is mechanically checkable by sampling the PNGs directly rather than by eye. Only the two *filled* states can be counted — an unfilled Self shape is the same white as the page background — but that is enough for any single miscolor, since it always moves a shape between buckets and so changes a filled count. The one blind spot is a pair of offsetting errors inside the same diagram — one shape wrongly unfilled and another wrongly filled the same color — which leaves the totals intact; the counts are small enough that such a pair is worth a glance at the diagram when it is edited. (This is exactly how `companies.png`'s `Arca` `[96]` circle was caught: claimed by `:Arca_Backup`, it was drawn unfilled, leaving `companies.png` with 0 green shapes where the data calls for 1.) Legend swatches are excluded by area — a real circle or square is ~96×96px, a swatch far smaller. A region must also be roughly square (its shorter side at least 0.7 of its longer), since two callout lines meeting a pod box's edge can cut a shape-sized triangle out of a grey space panel; such a sliver is at most about 0.6, while graph shapes are 1.0 and file icons about 0.8. Proportion is used rather than how much of its bounding box a region fills, since the text inside a circle brings its fill down to about 0.6, as low as a triangle's. Each diagram is matched to its pods by the script's `DIAGRAM` table, which records, by pod name, the pods each of the 17 diagrams draws; `sophia-1.png` and `sophia-2.png` together draw one set of pods, so they are summed and compared jointly. The table follows the diagrams as drawn: when a diagram is redrawn, update its row. A pod in no row is reported as undrawn. Requires `pip install pillow`. Run:
 
 ```python
 import re, glob, os, yaml
@@ -362,6 +362,8 @@ from PIL import Image
 PAL = {(220, 250, 221): 'green', (235, 235, 235): 'gray'}
 MIN_AREA = 2000   # a real graph shape is ~96x96px; legend swatches are far smaller
 MAX_SIDE = 130    # nor larger: a grey space panel (#EBEBEB, PNG-1i) is no graph shape
+MIN_ASPECT = 0.7  # and roughly square: shapes are ~96x96, file icons ~52x66 (0.79);
+                  # a sliver of space panel cut off by callout lines is far flatter
 
 def frontmatter(path):
     text = open(path, encoding='utf-8').read()
@@ -392,7 +394,8 @@ def filled_shapes(path):
                     if 0 <= m < W and 0 <= n < H and not seen[m][n] and PAL.get(px[m, n]) == colour:
                         seen[m][n] = True
                         stack.append((m, n))
-            if area >= MIN_AREA and max(xs[1] - xs[0], ys[1] - ys[0]) < MAX_SIDE:
+            w, h = xs[1] - xs[0] + 1, ys[1] - ys[0] + 1
+            if area >= MIN_AREA and max(w, h) <= MAX_SIDE and min(w, h) / max(w, h) >= MIN_ASPECT:
                 counts[colour] += 1
     return counts
 

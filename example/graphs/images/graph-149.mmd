@@ -1,0 +1,21 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nsubject: :Dave\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n09f1bbfc1b91[":Dave\n(Person)"]:::person
+    nd5d8f28138e8("Dave"):::lit
+    nc4a315a9578d("Butte County Office of Education"):::lit
+    n0881f5675d2c("Shirt size: L; shoe size: 11"):::lit
+
+    n09f1bbfc1b91 -->|"GivenName"| nd5d8f28138e8
+    n09f1bbfc1b91 -->|"OrganizationName"| nc4a315a9578d
+    n09f1bbfc1b91 -->|"ont00001917"| n0881f5675d2c

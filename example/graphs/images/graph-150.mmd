@@ -1,0 +1,21 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Dave\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
+    end
+
+    n8ca8daf09588[":Self\n(Person)"]:::person
+    n027b839443d6("Alice"):::lit
+    nd80589bf9ecd("Senior Software Engineer"):::lit
+    nb6eecf9b6ecc("Ring size: 6"):::lit
+
+    n8ca8daf09588 -->|"GivenName"| n027b839443d6
+    n8ca8daf09588 -->|"JobTitle"| nd80589bf9ecd
+    n8ca8daf09588 -->|"ont00001917"| nb6eecf9b6ecc

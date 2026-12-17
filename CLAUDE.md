@@ -76,8 +76,11 @@ Every graph below is an embedded section (a `pod.member`/`pod.tool[].graph` entr
 | Graph — File | Purpose |
 |------|---------|
 | Graph 06 — `example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md` | Paula Arnold as Alice's Acme colleague and her mother — claimed by Alice; the pod's manually-added tool graph, since Alice has not shared the pod with Paula (Paula is the pod's subject, not its member). Her phone number is the example's one copied value: copied from Paula's own claim in graph 57, its node carrying `prov:wasDerivedFrom` naming graph 57, and copied without a warning since this pod's only member, Alice, received it there. Alice keeps a separate pod space for Paula |
-| Graph 07 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Sophia Walker as Alice's daughter — claimed by Alice; the pod's manually-added tool graph |
-| Graph 05 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Dave's own self-claimed family persona — the pod's second `member` entry |
+| Graph 07 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Sophia Walker as Alice's daughter — claimed by Alice; the pod's manually-added tool graph; her birth date (2014-05-12) conflicts with Dave's in graph 148 |
+| Graph 05 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Dave's own self-claimed family persona — the pod's second `member` entry; his employer (Self-Employed) conflicts with Alice's claim in graph 149 |
+| Graph 148 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Dave's record of Sophia — the form tool's second graph, beside Alice's graph 07, claimed by Dave; her names, nickname, a soccer note and a birth date (2014-05-21) that conflicts with the one Alice records in graph 07 (2014-05-12) |
+| Graph 149 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Alice's entry in Dave's member form — his given name, clothing sizes, and an employer (Butte County Office of Education) that conflicts with his own in graph 05 (Self-Employed); claimant `:Self`, subject `:Dave` |
+| Graph 150 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Dave's entry in Alice's member form — her given name, ring size, and a job title (Senior Software Engineer) that conflicts with her own in graph 21 (Software Engineer); claimant `:Dave`, subject `:Self` |
 | Graph 08 — `example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md` | Alice Walker as seen by Bob Johnson — claimed by Bob |
 | Graph 04 — `example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md` | Alice's notes about Bob Johnson — her entry in his member form; favorite drink: oat milk cappuccino; known since 2019 (`acq:knownSince`) |
 | Graph 02 — `example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md` | Bob Johnson's self-claimed persona; social network with Alice |
@@ -116,7 +119,7 @@ Every graph below is an embedded section (a `pod.member`/`pod.tool[].graph` entr
 | Graph 23 — `example/pod-spaces/Alice Walker (default)/SSN/SSN.databook.md` | The SSN pod's required `member` entry, claimed by Alice — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) |
 | Graph 80 — `example/pod-spaces/Alice Walker (default)/SSN/SSN.databook.md` | Alice's Social Security Number — the pod's tool graph, validated directly by `shacl/persona-shacl.ttl`'s `:SSNShape` (no dedicated template class) |
 | Graph 12 — `example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md` | Alice's 1:1 graph with Bob; social network with Bob as member |
-| Graph 21 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Alice's family graph — social network with Sophia Walker and Dave as members |
+| Graph 21 — `example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md` | Alice's family graph — social network with Sophia Walker and Dave as members; her job title (Software Engineer) conflicts with Dave's claim in graph 150 |
 | Graph 118 — `example/pod-spaces/Alice Walker (default)/Things/Things.databook.md` | The Things pod's required `member` entry, claimed by Alice — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`) |
 | Graph 22 — `example/pod-spaces/Alice Walker (default)/Things/Things.databook.md` | Alice's possessions, the pod's tool graph, the Possessions form `podcat:Things` declares (`pshapes:PossessionsShape`) — wallet, driver's license card (`:Alice_DriversLicense_Card`, the same card graph 79 records as a carrier of her license), payment card and health insurance card, all three located in the wallet, and SSN card, located in a filing cabinet in her bedroom in `:Alice_Home` — the cabinet and bedroom created on the fly by the card's pick-or-create Kept in field (`pshapes:PlaceShape`), their own facts asserted here |
 | Graph 20 — `example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md` | Alice's Acme employee graph; social network with Paula Arnold |
@@ -202,7 +205,7 @@ Triplestore (Fuseki) — loads all DataBook files directly:
   │   ├─ AddressOntology.ttl
   │   └─ StagingOntology.ttl → BFO terms
   ├─ example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md      (embeds graphs 06, 20)
-  ├─ example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md  (embeds graphs 05, 07, 21)
+  ├─ example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md  (embeds graphs 05, 07, 21, 148, 149, 150)
   ├─ … (all other pod-databooks, each embedding one or more numbered graphs via pod.member/pod.tool)
   └─ example/pod-spaces/Sophia Walker/Sophia's Health/Sophia's Health.databook.md  (embeds graph 17)
 

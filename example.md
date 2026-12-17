@@ -122,6 +122,8 @@ Three pods fall under Family, all in Alice's default space: one for her daughter
 
 To capture her relationship with her daughter, Sophia Walker, Alice created a [*Sophia Walker*](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>) pod, tagged `podcat:ImmediateFamily` and carrying her user tag "Sophia". Its two members are Alice herself ([graph 21](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-21>)) and her husband Dave ([graph 5](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-05>)), who declined the suggested `podcat:ImmediateFamily` when he joined and tagged the pod "Sophia" himself. Alice has not shared the pod with Sophia, so she is not one of its members: Alice selected the pod and tapped **Add Tool**, and from the modal dialog that asks which template the new form's information should follow, she kept the default, *Contact Info* (`pshapes:ContactInfoShape`) — the dialog offers many other choices alongside it, from *Debit Card* to [*Passport*](<example/pod-spaces/Alice Walker (default)/Passport/Passport.databook.md>) to *Trip Itinerary* (see app-behavior.md's [Adding a Tool](app-behavior.md#adding-a-tool)). That added a hand-entered graph about Sophia, held by a form tool on the pod ([graph 7](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-07>)). That manual step is what gives a pod tagged only `podcat:ImmediateFamily` — a category whose template pod declares no tool — a form tool all the same, with Sophia as its derived subject (see integrity.md's YAML-4).
 
+The pod shows each of its three people through both of its members' eyes. Besides his own member entry, Dave has an entry in Alice's member form ([graph 150](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-150>)), and Alice one in his ([graph 149](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-149>)), as Alice and Bob Johnson do in theirs. Dave's own record of Sophia is the form tool's second graph ([graph 148](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-148>)), beside Alice's, the one per member the tool allows. Where their claims meet, they agree, complement each other or conflict, as [Conflict and complementarity](#conflict-and-complementarity) under Health sets out.
+
 The pods about Sophia's own health sit in Alice's space for Sophia, under [Health](#health).
 
 ##### Paula Arnold
@@ -196,6 +198,54 @@ Alice's husband Dave is involved in taking care of their daughter. The two paren
 Three of these pods — [*Sophia's Health*](<example/pod-spaces/Sophia Walker/Sophia's Health/Sophia's Health.databook.md>), [*Jane Starostina*](<example/pod-spaces/Sophia Walker/Jane Starostina/Jane Starostina.databook.md>) and [*Appointment*](<example/pod-spaces/Sophia Walker/Appointment/Appointment.databook.md>) — belong to Sophia's life rather than to Alice's own, so Alice keeps them in a pod space for Sophia (see [Pod Spaces](#pod-spaces) above). Their tags mean what they would in Alice's own space — health, a primary care physician, a medical appointment — but Sophia's. Dave received the [*Appointment*](<example/pod-spaces/Sophia Walker/Appointment/Appointment.databook.md>) pod with no word of Alice's space, and where it sits on his side is his own choice. Its name, though, is shared: like [*Sophia Walker*](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>), it is a two-member pod whose form tool is about a third party, Sophia, so it is not a bare two-member pod, and its one name is kept in sync on both sides and renamable by either parent (see app-behavior.md's [Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing)). Were Alice to record Sophia's Social Security number, it would go there too, in a pod of its own tagged `podcat:SSNs` like her own [*SSN*](<example/pod-spaces/Alice Walker (default)/SSN/SSN.databook.md>) pod: it is Sophia's government record, not Alice's immediate family, so it does not belong in the [*Sophia Walker*](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>) pod, and if Dave should hold it as well, Alice shares the SSN pod with him.
 
 <p align="center"><img src="example/images/sophia-1.png" alt="Sophia's pods, part 1 — Sophia Walker, in Alice's default space"></p>
+
+<a id="conflict-and-complementarity"></a>
+**Conflict and complementarity.** Because every person in the *Sophia Walker* pod has a graph claimed by Alice and one claimed by Dave, each of the pod's three forms (Sophia's form tool and Alice's and Dave's member forms) gathers two claimants' values field by field. Each field the two graphs touch falls into one of three cases:
+
+| Case | When | What the form shows |
+|---|---|---|
+| **Agreement** | Both claimants give the same value | The one value, claimed by both |
+| **Complementarity** | Only one claimant fills the field | That claimant's value, with nothing to set against it |
+| **Conflict** | Both fill a single-valued field, with different values | Both values side by side, each marked with its claimant |
+
+Neither graph overrides the other: each value stays its own claimant's claim, and a conflict stands until one of them changes their own. A repeatable field, such as Notes, phones or emails, never conflicts: two claimants' different values there are simply both listed. The pod has one conflict about each of its three people. Every complementary value in it fills a field the other claimant left empty.
+
+**Sophia** — her form tool, Alice's graph [7](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-07>) and Dave's graph [148](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-148>):
+
+| Field | Alice says | Dave says | Case |
+|---|---|---|---|
+| Given name | Sophia | Sophia | Agreement |
+| Family name | Walker | Walker | Agreement |
+| Birthdate | 2014-05-12 | 2014-05-21 | **Conflict** |
+| Alternate name | — | Soph | Complementarity |
+| Notes | — | Plays defense on her school soccer team | Complementarity |
+
+**Alice** — her member form, her own graph [21](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-21>) and Dave's graph [150](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-150>):
+
+| Field | Alice says | Dave says | Case |
+|---|---|---|---|
+| Given name | Alice | Alice | Agreement |
+| Job title | Software Engineer | Senior Software Engineer | **Conflict** |
+| Alternate name | Alice Walker | — | Complementarity |
+| Relatives | Sophia Walker, her daughter | — | Complementarity |
+| Social network | Sophia Walker, Dave | — | Complementarity |
+| Notes | — | Ring size: 6 | Complementarity |
+
+**Dave** — his member form, his own graph [5](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-05>) and Alice's graph [149](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-149>):
+
+| Field | Dave says | Alice says | Case |
+|---|---|---|---|
+| Given name | Dave | Dave | Agreement |
+| Organization name | Self-Employed | Butte County Office of Education | **Conflict** |
+| Notes | — | Shirt size: L; shoe size: 11 | Complementarity |
+
+In all:
+
+| About | Agreements | Complementary values | Conflicts |
+|---|---|---|---|
+| Sophia | 2 | 2, both Dave's | 1 — birthdate |
+| Alice | 1 | 4: 3 hers, 1 Dave's | 1 — job title |
+| Dave | 1 | 1, Alice's | 1 — employer |
 
 <p align="center"><img src="example/images/sophia-2.png" alt="Sophia's pods, part 2 — Soccer Carpool, Sophia's Health, Jane Starostina and Appointment, in Alice's space for Sophia"></p>
 
@@ -521,7 +571,7 @@ A summary of all forty-three pods under `example/pod-spaces/`, in the order [Ali
 
 | Branch | Top-Level Category | Name | Pod DataBook | Subject(s) | Category Tag | Space | User Tags | Graphs |
 |---|---|---|---|---|---|---|---|---|
-| Person | Family | Sophia Walker | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>) {12} | Sophia Walker | `podcat:ImmediateFamily` | — | "Sophia" | 5, 7, 21 |
+| Person | Family | Sophia Walker | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>) {12} | Sophia Walker | `podcat:ImmediateFamily` | — | "Sophia" | 5, 7, 21, 148, 149, 150 |
 | Person | Family | Paula Arnold | [Paula Arnold.databook.md](<example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md>) {19} | Paula Arnold | `podcat:ImmediateFamily` | — | "Acme" | 6, 20 |
 | Person | Family | Ginger | [Ginger.databook.md](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md>) {41} | Ginger | `podcat:Pets` | — | "Ginger" | 36, 37 |
 | Person | Friends & Community | Bob Johnson | [Bob Johnson.databook.md](<example/pod-spaces/Alice Walker (default)/Bob Johnson/Bob Johnson.databook.md>) {16} | Self, Bob Johnson | `podcat:FriendsOthers` | — | — | 2, 4, 8, 12 |
@@ -573,9 +623,12 @@ Every graph in Alice's pods, grouped as [Pods Mentioned](#pods-mentioned) groups
 
 | Top-Level Category | # | Pod DataBook | Category Tag | Claimant | About | Key data | Diagram |
 |---|---|---|---|---|---|---|---|
-| Family | 5 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-05>) {12} | `podcat:ImmediateFamily` | `:Dave` | `:Dave` | Dave's own self-claimed family persona — the pod's second `member` entry, alongside Alice's own (graph 21) | [view](example/graphs/images/graph-05.png) |
+| Family | 5 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-05>) {12} | `podcat:ImmediateFamily` | `:Dave` | `:Dave` | Dave's own self-claimed family persona — the pod's second `member` entry, alongside Alice's own (graph 21); his employer (Self-Employed) conflicts with Alice's claim in graph 149 | [view](example/graphs/images/graph-05.png) |
 | Family | 7 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-07>) {12} | `podcat:ImmediateFamily` | `:Self` | `:Sophia_Walker` | Sophia as Alice's daughter (Alice-claimed) — the pod's manually-added tool graph, using the Contact Info template | [view](example/graphs/images/graph-07.png) |
-| Family | 21 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-21>) {12} | `podcat:ImmediateFamily` | `:Self` | `:Self` | Alice as a family member; family social network with Sophia and Dave | [view](example/graphs/images/graph-21.png) |
+| Family | 21 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-21>) {12} | `podcat:ImmediateFamily` | `:Self` | `:Self` | Alice as a family member; family social network with Sophia and Dave; her job title (Software Engineer) conflicts with Dave's claim in graph 150 | [view](example/graphs/images/graph-21.png) |
+| Family | 148 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-148>) {12} | `podcat:ImmediateFamily` | `:Dave` | `:Sophia_Walker` | Sophia as Dave's daughter (Dave-claimed) — the form tool's second graph, beside Alice's (graph 7); nickname "Soph", a soccer note, and a birth date (2014-05-21) that conflicts with Alice's (2014-05-12) | [view](example/graphs/images/graph-148.png) |
+| Family | 149 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-149>) {12} | `podcat:ImmediateFamily` | `:Self` | `:Dave` | Alice's entry in Dave's member form — his given name, a note of his clothing sizes, and an employer (Butte County Office of Education) that conflicts with his own (graph 5, Self-Employed) | [view](example/graphs/images/graph-149.png) |
+| Family | 150 | [Sophia Walker.databook.md](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md#graph-150>) {12} | `podcat:ImmediateFamily` | `:Dave` | `:Self` | Dave's entry in Alice's member form — her given name, a note of her ring size, and a job title (Senior Software Engineer) that conflicts with her own (graph 21, Software Engineer) | [view](example/graphs/images/graph-150.png) |
 | Family | 6 | [Paula Arnold.databook.md](<example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md#graph-06>) {19} | `podcat:ImmediateFamily` | `:Self` | `:Paula_Arnold` | Paula as Alice's Acme colleague and her mother (Alice-claimed) — the pod's manually-added tool graph, using the Contact Info template; her phone number a value copied from her own claim in graph 57 (`prov:wasDerivedFrom`); Alice keeps a separate pod space for Paula | [view](example/graphs/images/graph-06.png) |
 | Family | 20 | [Paula Arnold.databook.md](<example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md#graph-20>) {19} | `podcat:ImmediateFamily` | `:Self` | `:Self` | Acme employee graph; company email; works with Paula | [view](example/graphs/images/graph-20.png) |
 | Family | 36 | [Ginger.databook.md](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md#graph-36>) {41} | `podcat:Pets` | `:Self` | `:Self` | The Ginger pod's required member entry — carries her given name (required by `ContactInfoShape`, the template's `pod:memberShape`), plus an optional organization name and email | [view](example/graphs/images/graph-36.png) |

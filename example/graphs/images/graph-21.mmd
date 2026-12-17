@@ -4,37 +4,40 @@ flowchart TD
     classDef service fill:#e6e6e6,stroke:#aaa,color:#333
     classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
     classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
 
     subgraph ctx["Graph"]
         direction LR
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n67e7c0c53783[":Alice_Family_Network\n(SocialNetwork)"]
-    n121ef873c9a2{"PersonMention"}
-    n38a7c20980b7("Sophia Walker"):::lit
-    n5c342cd9b178[":Sophia_Walker\n(Person)"]:::person
-    n93e0afd023dd{"PersonMention"}
-    n8a34604b971d("Dave"):::lit
-    n5385e460d2e9[":Dave\n(Person)"]:::person
-    n61a8e87382f0[":Self\n(Person)"]:::person
-    n5649b030f8a1("Alice"):::lit
-    n77ec79d40254("Alice Walker"):::lit
-    n7ad2390f91aa{"RelativeMention"}
-    naf91ea713e3a("Sophia Walker"):::lit
+    na28bd3137455[":Alice_Family_Network\n(SocialNetwork)"]
+    na61af8bab58e{"PersonMention"}
+    n8585d83a6cce("Sophia Walker"):::lit
+    n35823acebad7[":Sophia_Walker\n(Person)"]:::person
+    n17e76c8fa624{"PersonMention"}
+    na932270d7894("Dave"):::lit
+    n09f1bbfc1b91[":Dave\n(Person)"]:::person
+    n8ca8daf09588[":Self\n(Person)"]:::person
+    n1ca571abd717("Alice"):::lit
+    nfb8613e190ae("Alice Walker"):::lit
+    n6e2ce93c9fd0("Software Engineer"):::lit
+    n9dcc0759b7c4{"RelativeMention"}
+    nb4e91cd11921("Sophia Walker"):::lit
 
-    n67e7c0c53783 -->|"namedMember"| n121ef873c9a2
-    n121ef873c9a2 -->|"nameAsWritten"| n38a7c20980b7
-    n121ef873c9a2 -->|"person"| n5c342cd9b178
-    n67e7c0c53783 -->|"namedMember"| n93e0afd023dd
-    n93e0afd023dd -->|"nameAsWritten"| n8a34604b971d
-    n93e0afd023dd -->|"person"| n5385e460d2e9
-    n67e7c0c53783 -->|"hasMemberPart"| n5c342cd9b178
-    n67e7c0c53783 -->|"hasMemberPart"| n5385e460d2e9
-    n61a8e87382f0 -->|"GivenName"| n5649b030f8a1
-    n61a8e87382f0 -->|"AlternateName"| n77ec79d40254
-    n61a8e87382f0 -->|"hasRelative"| n7ad2390f91aa
-    n7ad2390f91aa -->|"nameAsWritten"| naf91ea713e3a
-    n7ad2390f91aa -->|"person"| n5c342cd9b178
-    n61a8e87382f0 -->|"hasDaughter"| n5c342cd9b178
-    n61a8e87382f0 -->|"hasSocialNetwork"| n67e7c0c53783
+    na28bd3137455 -->|"namedMember"| na61af8bab58e
+    na61af8bab58e -->|"nameAsWritten"| n8585d83a6cce
+    na61af8bab58e -->|"person"| n35823acebad7
+    na28bd3137455 -->|"namedMember"| n17e76c8fa624
+    n17e76c8fa624 -->|"nameAsWritten"| na932270d7894
+    n17e76c8fa624 -->|"person"| n09f1bbfc1b91
+    na28bd3137455 -->|"hasMemberPart"| n35823acebad7
+    na28bd3137455 -->|"hasMemberPart"| n09f1bbfc1b91
+    n8ca8daf09588 -->|"GivenName"| n1ca571abd717
+    n8ca8daf09588 -->|"AlternateName"| nfb8613e190ae
+    n8ca8daf09588 -->|"JobTitle"| n6e2ce93c9fd0
+    n8ca8daf09588 -->|"hasRelative"| n9dcc0759b7c4
+    n9dcc0759b7c4 -->|"nameAsWritten"| nb4e91cd11921
+    n9dcc0759b7c4 -->|"person"| n35823acebad7
+    n8ca8daf09588 -->|"hasDaughter"| n35823acebad7
+    n8ca8daf09588 -->|"hasSocialNetwork"| na28bd3137455

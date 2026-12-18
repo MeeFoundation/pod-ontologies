@@ -23,7 +23,7 @@ Alice keeps eleven persistent views. A view is scoped to all spaces unless she n
 | Groups | category tag `podcat:Groups` | Chestnut Hill Village Association directly, and Boston Hub Society via `bhscat:BostonHubSociety`'s `skos:broadMatch` |
 | Sophia | user tag `#Sophia`, all spaces | Sophia Walker, Sophia's Health, Jane Starostina, Appointment, Soccer Carpool |
 | Ginger | user tag `#Ginger`, all spaces | Ginger, Medical, Untitled-1 |
-| Acme | user tag `#Acme`, all spaces | Acme, Paula Arnold, Alice Walker, Raj Patel, Lena Ortiz, ScooterZone |
+| Acme | user tag `#Acme`, all spaces | Acme, Paula Arnold, Priya Shah, Alice Walker, Raj Patel, Lena Ortiz, ScooterZone |
 | ScooterZone | user tag `#ScooterZone`, all spaces | RocketScooter, Sam Rivera |
 
 The user-tag views gather what no category can. Sophia's five pods carry five different category tags — `podcat:ImmediateFamily`, `podcat:Health`, `podcat:PrimaryCarePhysicians`, `podcat:MedicalAppointments`, `podcat:SportsEntertainment` — whose nearest common ancestor is the top concept `podcat:Person`, which would gather nearly everything Alice has. The "Acme" view likewise picks out one employer's pods, and the "ScooterZone" view the pods about one of Acme's customers. The Sophia and Acme views are left at all spaces because their pods sit in more than one: the Sophia view's in her default space and her space for Sophia, the Acme view's in her default space and her space for Acme. The ScooterZone view is left at all spaces too, though both of its pods sit in her ScooterZone space.

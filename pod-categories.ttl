@@ -8,8 +8,8 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.52.0> ;
-    dc:date "2026-12-16"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.53.0> ;
+    dc:date "2026-12-18"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
 
@@ -767,7 +767,7 @@ podcat:SalesMarketing rdf:type skos:Concept ;
     skos:prefLabel "Sales & Marketing"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Sales and marketing activities, campaigns, and related organizations. See podcat:Contacts for the individual people the organization's sales and marketing reach, podcat:ProspectsOpportunities for the firms it hopes to sell to and the deals it pursues, and podcat:Analysts for the industry analysts it briefs."@en .
+    rdfs:comment "Sales and marketing activities, campaigns, and related organizations. See podcat:Contacts for the individual people the organization's sales and marketing reach, podcat:ProspectsOpportunities for the firms it hopes to sell to and the deals it pursues, podcat:Analysts for the industry analysts it briefs, and podcat:MarketResearch for its studies of its markets, customers and competitors."@en .
 
 podcat:ProspectsOpportunities rdf:type skos:Concept ;
     skos:prefLabel "Prospects & Opportunities"@en ;
@@ -785,7 +785,13 @@ podcat:Analysts rdf:type skos:Concept ;
     skos:prefLabel "Analysts"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The industry analysts the organization briefs and the firms they work for, one pod per analyst or analyst firm — research and advisory firms such as Gartner, Forrester and IDC, and independent analysts — with their coverage areas, briefings, reports, and rankings that mention the organization. An analyst firm is tagged here even when the organization pays for its research or advice, rather than under podcat:Suppliers. This pod is the firm's one pod in the organization's space, holding what the firm is. Its analysts, and every other pod about the organization's dealings with it, go in a pod space for the firm once you keep any, where its analysts are tagged podcat:Employees. An independent analyst, or one at a firm the organization keeps no pod for, has a pod of their own here. Journalists and the people sales and marketing reach are tagged podcat:Contacts. An analyst the organization no longer works with carries the podcat:Former tag."@en .
+    rdfs:comment "The industry analysts the organization briefs and the firms they work for, one pod per analyst or analyst firm — research and advisory firms such as Gartner, Forrester and IDC, and independent analysts — with their coverage areas, briefings, reports, and rankings that mention the organization. Market research the organization buys from an analyst firm is tagged podcat:MarketResearch. An analyst firm is tagged here even when the organization pays for its research or advice, rather than under podcat:Suppliers. This pod is the firm's one pod in the organization's space, holding what the firm is. Its analysts, and every other pod about the organization's dealings with it, go in a pod space for the firm once you keep any, where its analysts are tagged podcat:Employees. An independent analyst, or one at a firm the organization keeps no pod for, has a pod of their own here. Journalists and the people sales and marketing reach are tagged podcat:Contacts. An analyst the organization no longer works with carries the podcat:Former tag."@en .
+
+podcat:MarketResearch rdf:type skos:Concept ;
+    skos:prefLabel "Market Research"@en ;
+    skos:broader podcat:SalesMarketing ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    rdfs:comment "The organization's research into its markets, customers and competitors, one pod per study or report — market sizing, customer surveys and interviews, focus groups, competitive analyses, and research reports the organization buys. A research firm hired to carry out a study is tagged podcat:Suppliers, and an industry analyst firm podcat:Analysts; the study itself is tagged here. Reports an analyst firm publishes that mention or rank the organization stay in that firm's podcat:Analysts pod. See podcat:Research for research behind the organization's own products or services."@en .
 
 podcat:ProductsServices rdf:type skos:Concept ;
     skos:prefLabel "Products & Services"@en ;
@@ -797,7 +803,7 @@ podcat:Research rdf:type skos:Concept ;
     skos:prefLabel "Research"@en ;
     skos:broader podcat:ProductsServices ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Research behind the organization's products or services. Most relevant to product companies, though a services firm may research its own service offerings."@en .
+    rdfs:comment "Research behind the organization's products or services. Most relevant to product companies, though a services firm may research its own service offerings. See podcat:MarketResearch for research into the organization's markets, customers and competitors."@en .
 
 podcat:Development rdf:type skos:Concept ;
     skos:prefLabel "Development"@en ;

@@ -6,4 +6,4 @@
 - **Friends & Others** is for people the user knows *socially*; "or professionally" is dropped, since professional relationships are Colleagues'. The friend-who-is-a-colleague rule is unchanged.
 - **The 14 areas are unchanged** (Rule 5).
 - **Example.** The *Priya Shah* pod's tag is unchanged. example.md moves "A Colleague Who Moved On" from Work to Friends & Community, along with its table rows.
-- **Diagrams to redraw.** `example/images/work.png` and `example/images/friends-others.png` (Priya moves from the Work diagram to the Friends & Community one), and `images/pod-categories/pod-categories.png` (Colleagues re-parented).
+- **Diagrams.** `example/images/work.png` (the #Acme view) draws Priya under a `#Friends&Community` header. `friends-others.png` (the #Friends&Others view, which Priya's pod does not match) and `images/pod-categories/pod-categories.png` (which draws only Friends & Community, Family and Work under Person) are unaffected.

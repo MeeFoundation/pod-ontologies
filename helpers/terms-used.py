@@ -35,7 +35,7 @@ dagger.
 
 Usage (from anywhere):
     python3 helpers/terms-used.py                      # Markdown to stdout
-    python3 helpers/terms-used.py notes/<date>-terms-elepod-uses.md
+    python3 helpers/terms-used.py terms.md
 """
 import collections
 import datetime
